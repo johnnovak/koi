@@ -1713,6 +1713,7 @@ proc autoLayoutPost*(section: bool = false) =
   if lastColumn or section:
     # Progress to next row
     a.currColIndex = 0
+    a.nextItemHeight = ap.defaultItemHeight
 
     a.y += a.rowHeight
     a.y += ap.sectionPad
