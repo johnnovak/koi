@@ -4062,9 +4062,7 @@ proc dropDown[T](id:               ItemId,
   discard ui.itemState.hasKeyOrPut(id, DropDownStateVars())
   var ds = cast[DropDownStateVars](ui.itemState[id])
 
-  let
-    numItems = items.len
-    itemHeight = h  # TODO just temporarily
+  let itemHeight = h  # TODO just temporarily
 
   proc closeDropDown() =
     ds.state = dsClosed
@@ -4180,9 +4178,10 @@ proc dropDown[T](id:               ItemId,
     if insideItemList:
       if not scrollBarVisible or
         (scrollBarVisible and ui.mx < itemListX + itemListW - s.scrollBarWidth):
+        # The bottom padding belongs to the last displayed item
         hoverItem = min(
           ((ui.my - itemListY - s.itemListPadVert) / itemHeight).int,
-          numItems-1
+          maxDisplayItems-1
         ) + ds.displayStartItem.Natural
 
     # LMB released inside the box selects the item under the cursor and closes

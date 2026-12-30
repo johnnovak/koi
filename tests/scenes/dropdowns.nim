@@ -83,10 +83,43 @@ proc dropDownSizeScenes() =
   moveTo(20, 20);           shot("moved-away")
 
 # }}}
+# {{{ Padding of drop-downs
+proc dropDownPaddingScenes() =
+  const
+    ItemHeight = 22.0
+    Padding    = 7.0
+    ListY      = 10 + ItemHeight
+
+  var selected = 0
+
+  var items: seq[string]
+  for i in 1..30: items.add(fmt"Item number {i}")
+
+  proc ui() =
+    koi.dropDown(10, 10, 110, ItemHeight, items, selected)
+
+  uiScene("dropdown-padding", ui)
+
+  # The list ends 10 pixels above the bottom of the window at most
+  let
+    numItems = floor((koi.winHeight() - ListY - 10 - Padding*2) / ItemHeight)
+    bottomY  = ListY + Padding + numItems*ItemHeight + 3
+
+  click(20, 20);       frame()
+  moveTo(20, bottomY); shot("hover")
+  press(); release();  shot("selected")
+
+  click(20, 20);       frame()
+  scroll(-100)
+  moveTo(20, bottomY); shot("scrolled-hover")
+  press(); release();  shot("scrolled-selected")
+
+# }}}
 # {{{ run*()
 proc run*() =
   dropDownScenes()
   dropDownSizeScenes()
+  dropDownPaddingScenes()
 
 # }}}
 
