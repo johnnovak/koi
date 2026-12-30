@@ -560,6 +560,7 @@ proc textScenes() =
   click(100, 150); shot("long-word")
   key(keyEscape);  frame()
   click(300, 150); shot("empty")
+  scroll(-1);      shot("empty-scrolled")
 
   # Rows that are narrower than a single character
   var narrow = "WW\nW"

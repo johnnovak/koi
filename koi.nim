@@ -5478,7 +5478,9 @@ proc textArea(
 
   proc getCursorXPos(currRow: TextRow): float =
     let numGlyphs = calcGlypPosForRow(textBoxX, 0, currRow)
-    if ta.cursorPos >= text.runeLen:
+    if numGlyphs == 0:
+      result = textBoxX
+    elif ta.cursorPos >= text.runeLen:
       result = glyphs[numGlyphs-1].maxX.float
     else:
       let pos = ta.cursorPos - currRow.startPos
