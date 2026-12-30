@@ -4432,7 +4432,7 @@ func normaliseSelection(sel: TextSelection): TextSelection =
 func updateSelection(sel: TextSelection,
                      cursorPos, newCursorPos: Natural): TextSelection =
   var sel = sel
-  if sel.startPos == -1:
+  if not hasSelection(sel):
     sel.startPos = cursorPos
     sel.endPos   = cursorPos
   sel.endPos = newCursorPos
