@@ -29,3 +29,14 @@ layerDefault
   text 13 11.55 font 1 14 Left Middle #b3b3b3ff clip 13 0 175 21 "Hello"
   text 188 11.55 font 1 14 Left Middle #b3b3b3ff clip 188 0 128 21 "there"
 
+=== next-item-size-normal
+layerDefault
+  push-clip 10 10 300 300
+  text 23 31.55 font 1 14 Left Middle #b3b3b3ff clip 23 20 175 21 "Tall"
+  rect 198 10 108 40 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 252 32 font 1 14 Center Middle #404040ff clip 206 10 92 40 "Button 1"
+  rect 23 65 175 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 110.5 76.55 font 1 14 Center Middle #404040ff clip 31 65 159 21 "Button 2"
+  text 198 76.55 font 1 14 Left Middle #b3b3b3ff clip 198 65 108 21 "Second"
+  pop-clip
+

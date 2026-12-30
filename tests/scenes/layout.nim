@@ -110,11 +110,36 @@ proc defaultLayoutScenes() =
   shot("normal")
 
 # }}}
+# {{{ Size of the next item
+proc nextItemSizeScenes() =
+  proc ui() =
+    koi.beginView(10, 10, 300, 300)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 300
+    initAutoLayout(ap)
+
+    # Must not affect the first item of the next row
+    koi.nextRowHeight(40)
+    koi.label("Tall")
+    koi.nextItemHeight(40)
+    discard koi.button("Button 1")
+    koi.nextRowHeight(40)
+    discard koi.button("Button 2")
+    koi.label("Second")
+
+    koi.endView()
+
+  uiScene("next-item-size", ui)
+  shot("normal")
+
+# }}}
 # {{{ run*()
 proc run*() =
   layoutScenes()
   imageLayoutScenes()
   defaultLayoutScenes()
+  nextItemSizeScenes()
 
 # }}}
 
