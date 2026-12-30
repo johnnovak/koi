@@ -3,8 +3,8 @@
 # Must be compiled with -d:koiTest. The UI is rendered into an off-screen
 # framebuffer; no window is shown.
 #
-# Screenshots depend on the GPU, the display's pixel ratio, and the NanoVG
-# version, so only compare the ones captured on the same machine.
+# Screenshots depend on the GPU and the NanoVG version, so only compare the
+# ones captured on the same machine.
 
 import std/options
 import std/os

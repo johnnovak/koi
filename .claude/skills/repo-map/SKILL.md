@@ -53,6 +53,7 @@ and do the auto-layout.
 | `tests/scenes.nim`        | Screenshot scenes for every widget                 |
 | `tests/demos.nim`         | Clicks through the two example programs            |
 | `tests/bench.nim`         | Frame time and allocation benchmark                |
+| `tests/scenes-commands.txt` | Checked-in draw command dump; generated, only diff it |
 | `menutest.nim`            | Standalone menu macro experiment                   |
 | `config.nims`             | Build tasks and compile flags                      |
 | `data/`                   | Roboto fonts                                       |

@@ -34,6 +34,19 @@ The screenshots aren't checked in because they depend on the GPU and the NanoVG
 version. Always capture and compare on the same machine. The display doesn't
 matter, as the tests always use a pixel ratio of 2.
 
+## Draw commands
+
+`scenes-commands.txt` describes the draw commands behind every screenshot of
+`scenes` at UI scale 1.0. This doesn't depend on the GPU, so it's checked in. To
+see how a change affects the commands:
+
+```
+nim scenes && tests/scenes commands tests/scenes-commands.txt
+git diff tests/scenes-commands.txt
+```
+
+Commit the updated file if the differences are intended.
+
 ## Benchmark
 
 `nim bench && tests/bench` prints the frame time and the number of memory
