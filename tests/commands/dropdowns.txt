@@ -455,3 +455,27 @@ layerWidgetOverlay
   rect 124 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 127 83 6 192 corner-radius 3 3 3 3 fill #ffffff6e stroke #000000ff 0
 
+=== dropdown-align-centred
+layerDefault
+  rect 200 10 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 208 22.1 font 1 14 Left Middle #404040ff clip 208 10 44 22 "A much longer item"
+  rect 200 100 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 208 112.1 font 1 14 Left Middle #404040ff clip 208 100 44 22 "A much longer item"
+layerWidgetOverlay
+  rect 159 29 145 66 corner-radius 0 0 0 0 fill box 163 33 137 58 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 161.75 32 136.5 58 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 169 51.1 font 1 14 Left Middle #b3b3b3ff clip 169 39 137 22 "A much longer item"
+  text 169 73.1 font 1 14 Left Middle #b3b3b3ff clip 169 61 137 22 "B"
+
+=== dropdown-align-right
+layerDefault
+  rect 200 10 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 208 22.1 font 1 14 Left Middle #404040ff clip 208 10 44 22 "A much longer item"
+  rect 200 100 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 208 112.1 font 1 14 Left Middle #404040ff clip 208 100 44 22 "A much longer item"
+layerWidgetOverlay
+  rect 121 119 145 66 corner-radius 0 0 0 0 fill box 125 123 137 58 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 123.5 122 136.5 58 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 131 141.1 font 1 14 Left Middle #b3b3b3ff clip 131 129 137 22 "A much longer item"
+  text 131 163.1 font 1 14 Left Middle #b3b3b3ff clip 131 151 137 22 "B"
+

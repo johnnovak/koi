@@ -135,12 +135,34 @@ proc dropDownQuickClickScenes() =
     shot(fmt"scrolled-{i}")
 
 # }}}
+# {{{ Alignment of drop-down lists
+proc dropDownAlignScenes() =
+  let items = @["A much longer item", "B"]
+
+  var
+    centred = 0
+    right   = 0
+
+  var style = getDefaultDropDownStyle()
+  style.itemListAlign = haRight
+
+  proc ui() =
+    koi.dropDown(200, 10, 60, 22, items, centred)
+    koi.dropDown(200, 100, 60, 22, items, right, style=style)
+
+  uiScene("dropdown-align", ui)
+  click(210, 20);  frame(); shot("centred")
+  key(keyEscape);  frame()
+  click(210, 110); frame(); shot("right")
+
+# }}}
 # {{{ run*()
 proc run*() =
   dropDownScenes()
   dropDownSizeScenes()
   dropDownPaddingScenes()
   dropDownQuickClickScenes()
+  dropDownAlignScenes()
 
 # }}}
 

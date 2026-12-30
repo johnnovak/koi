@@ -724,7 +724,7 @@ proc fitRectWithinWindow*(w, h: float, ax, ay, aw, ah: float,
   var x = case align
           of haLeft:   ax
           of haCenter: ax+aw*0.5 - w*0.5
-          of haRight:  ax+aw
+          of haRight:  ax+aw - w
 
   var y = ay+ah
   let pad = WindowEdgePad
