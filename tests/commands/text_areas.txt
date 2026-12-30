@@ -768,3 +768,89 @@ layerDefault
   text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
   pop-clip
 
+=== mac-shortcuts-line-start
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-line-end
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  path M 95 37 L 95 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-select-to-line-start
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  rect 18 37 41 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-select-to-line-end
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  rect 58.5 37 37 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  path M 95 37 L 95 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-text-start
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-text-end
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  path M 93 56 L 93 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+
+=== mac-shortcuts-select-to-text-start
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  rect 18 18 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  rect 18 37 41 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-select-to-text-end
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  rect 58.5 37 119.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  rect 18 56 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  path M 93 56 L 93 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+

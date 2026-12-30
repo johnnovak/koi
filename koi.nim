@@ -1342,16 +1342,21 @@ let g_textFieldEditShortcuts_Mac = {
                               mkKeyShortcut(keyKp6,       {mkAlt})],
 
   tesCursorToLineStart:     @[mkKeyShortcut(keyLeft,      {mkSuper}),
-                              mkKeyShortcut(keyKp4,       {mkSuper})],
+                              mkKeyShortcut(keyKp4,       {mkSuper}),
+                              mkKeyShortcut(keyA,         {mkCtrl})],
 
   tesCursorToLineEnd:       @[mkKeyShortcut(keyRight,     {mkSuper}),
-                              mkKeyShortcut(keyKp6,       {mkSuper})],
+                              mkKeyShortcut(keyKp6,       {mkSuper}),
+                              mkKeyShortcut(keyE,         {mkCtrl})],
 
+  # Home and End go to the start and end of the whole text on macOS
   tesCursorToDocumentStart: @[mkKeyShortcut(keyUp,        {mkSuper}),
-                              mkKeyShortcut(keyKp8,       {mkSuper})],
+                              mkKeyShortcut(keyKp8,       {mkSuper}),
+                              mkKeyShortcut(keyHome,      {})],
 
   tesCursorToDocumentEnd:   @[mkKeyShortcut(keyDown,      {mkSuper}),
-                              mkKeyShortcut(keyKp2,       {mkSuper})],
+                              mkKeyShortcut(keyKp2,       {mkSuper}),
+                              mkKeyShortcut(keyEnd,       {})],
 
   tesCursorToPreviousLine:  @[mkKeyShortcut(keyUp,        {}),
                               mkKeyShortcut(keyKp8,       {}),
@@ -1386,16 +1391,20 @@ let g_textFieldEditShortcuts_Mac = {
                                 mkKeyShortcut(keyKp6,     {mkAlt,   mkShift})],
 
   tesSelectionToLineStart:  @[mkKeyShortcut(keyLeft,      {mkSuper, mkShift}),
-                             mkKeyShortcut(keyKp4,        {mkSuper, mkShift})],
+                              mkKeyShortcut(keyKp4,       {mkSuper, mkShift}),
+                              mkKeyShortcut(keyA,         {mkCtrl,  mkShift})],
 
   tesSelectionToLineEnd:    @[mkKeyShortcut(keyRight,     {mkSuper, mkShift}),
-                             mkKeyShortcut(keyKp6,        {mkSuper, mkShift})],
+                              mkKeyShortcut(keyKp6,       {mkSuper, mkShift}),
+                              mkKeyShortcut(keyE,         {mkCtrl,  mkShift})],
 
-  tesSelectionToDocumentStart: @[mkKeyShortcut(keyUp,        {mkSuper, mkShift}),
-                                mkKeyShortcut(keyKp8,     {mkSuper, mkShift})],
+  tesSelectionToDocumentStart: @[mkKeyShortcut(keyUp,     {mkSuper, mkShift}),
+                                 mkKeyShortcut(keyKp8,    {mkSuper, mkShift}),
+                                 mkKeyShortcut(keyHome,   {mkShift})],
 
-  tesSelectionToDocumentEnd: @[mkKeyShortcut(keyDown,      {mkSuper, mkShift}),
-                                mkKeyShortcut(keyKp2,     {mkSuper, mkShift})],
+  tesSelectionToDocumentEnd: @[mkKeyShortcut(keyDown,     {mkSuper, mkShift}),
+                               mkKeyShortcut(keyKp2,      {mkSuper, mkShift}),
+                               mkKeyShortcut(keyEnd,      {mkShift})],
 
   tesSelectionToPreviousLine: @[mkKeyShortcut(keyUp,      {mkShift}),
                                 mkKeyShortcut(keyKp8,     {mkShift}),
