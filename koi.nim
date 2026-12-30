@@ -3509,18 +3509,89 @@ proc setDefaultScrollBarStyle*(style: ScrollBarStyle) =
   DefaultScrollBarStyle = style.deepCopy
 
 # }}}
-# {{{ horizScrollBar()
+# {{{ ScrollBarDrawParams
+type
+  ScrollBarDrawParams = object
+    horiz:          bool
+    x, y, w, h:     float
+    thumbPos:       float   # along the direction of the scroll bar
+    thumbW, thumbH: float
+    state:          WidgetState
+    alpha:          float   # zero if the scroll bar is not visible
 
-# Must be kept in sync with vertScrollBar!
-proc horizScrollBar(id:         ItemId,
-                    x, y, w, h: float,
-                    startVal:   float,
-                    endVal:     float,
-                    value_out:  var float,
-                    tooltip:    string = "",
-                    thumbSize:  float = -1.0,
-                    clickStep:  float = -1.0,
-                    style:      ScrollBarStyle) =
+# }}}
+# {{{ calcScrollBarAlpha()
+proc calcScrollBarAlpha(distance: float, alongside: bool,
+                        style: ScrollBarStyle): float =
+  alias(s, style)
+
+  if not s.autoFade: 1.0
+
+  elif distance < s.autoFadeDistance and alongside and
+       not g_uiState.focusCaptured:
+
+    lerp(s.autoFadeEndAlpha, s.autoFadeStartAlpha,
+         distance / s.autoFadeDistance)
+  else: 0.0
+
+# }}}
+# {{{ addScrollBar()
+proc addScrollBar(dl: var DrawList; p: ScrollBarDrawParams;
+                  style: ScrollBarStyle) =
+  alias(s, style)
+
+  if p.alpha <= 0: return
+
+  let (trackFillColor, trackStrokeColor,
+       thumbFillColor, thumbStrokeColor) =
+    case p.state
+    of wsHover:
+      (s.trackFillColorHover, s.trackStrokeColorHover,
+       s.thumbFillColorHover, s.thumbStrokeColorHover)
+    of wsDown, wsActiveDown:
+      (s.trackFillColorDown, s.trackStrokeColorDown,
+       s.thumbFillColorDown, s.thumbStrokeColorDown)
+    else:
+      (s.trackFillColor, s.trackStrokeColor,
+       s.thumbFillColor, s.thumbStrokeColor)
+
+  # Draw track
+  var sw = s.trackStrokeWidth
+  var (x, y, w, h) = snapToGrid(p.x, p.y, p.w, p.h, sw)
+
+  dl.addRect(x, y, w, h, s.trackCornerRadius,
+             fill=trackFillColor.scaleAlpha(p.alpha),
+             strokeColor=trackStrokeColor.scaleAlpha(p.alpha),
+             strokeWidth=sw)
+
+  # Draw thumb
+  sw = s.thumbStrokeWidth
+  (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+
+  let (thumbX, thumbY) = if p.horiz: (p.thumbPos, y + s.thumbPad)
+                         else:       (x + s.thumbPad, p.thumbPos)
+
+  dl.addRect(thumbX, thumbY, p.thumbW, p.thumbH, s.thumbCornerRadius,
+             fill=thumbFillColor.scaleAlpha(p.alpha),
+             strokeColor=thumbStrokeColor.scaleAlpha(p.alpha),
+             strokeWidth=sw)
+
+# }}}
+# {{{ updateHorizScrollBar()
+
+# This only handles the input, so widgets that contain a scroll bar can draw
+# their scrolled contents before drawing the scroll bar on top.
+#
+# Must be kept in sync with updateVertScrollBar!
+proc updateHorizScrollBar(id:         ItemId,
+                          x, y, w, h: float,
+                          startVal:   float,
+                          endVal:     float,
+                          value_out:  var float,
+                          tooltip:    string = "",
+                          thumbSize:  float = -1.0,
+                          clickStep:  float = -1.0,
+                          style:      ScrollBarStyle): ScrollBarDrawParams =
 
   alias(ui, g_uiState)
   alias(sb, ui.scrollBarState)
@@ -3667,87 +3738,36 @@ proc horizScrollBar(id:         ItemId,
 
   value_out = newValue
 
-  # Draw scrollbar
-  #
-  # The state must be calculated here because dialogs and drop-downs change the
-  # global UI state after calling this
-  let
-    focusCaptured = ui.focusCaptured
-    state         = if   isHot(id) and hasNoActiveItem(): wsHover
-                    elif isActive(id): wsDown
-                    else: wsNormal
-
-  addDrawLayer(ui.currentLayer, vg):
-    let dy = abs(y - ui.my)
-    let withinX = ui.mx >= x and ui.mx <= x + w
-
-    if not s.autoFade or (s.autoFade and dy < s.autoFadeDistance and
-                          withinX and not focusCaptured):
-      var sw = s.trackStrokeWidth
-      var (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-
-      let (trackFillColor, trackStrokeColor,
-           thumbFillColor, thumbStrokeColor) =
-        case state
-        of wsHover:
-          (s.trackFillColorHover, s.trackStrokeColorHover,
-           s.thumbFillColorHover, s.thumbStrokeColorHover)
-        of wsDown, wsActiveDown:
-          (s.trackFillColorDown, s.trackStrokeColorDown,
-           s.thumbFillColorDown, s.thumbStrokeColorDown)
-        else:
-          (s.trackFillColor, s.trackStrokeColor,
-           s.thumbFillColor, s.thumbStrokeColor)
-
-      let ga = if s.autoFade:
-                 lerp(s.autoFadeEndAlpha, s.autoFadeStartAlpha,
-                      min(dy, s.autoFadeDistance) / s.autoFadeDistance)
-               else: 1.0
-
-      vg.globalAlpha(ga)
-
-      # Draw track
-      vg.fillColor(trackFillColor)
-      vg.strokeColor(trackStrokeColor)
-      vg.strokeWidth(sw)
-
-      vg.beginPath()
-      vg.roundedRect(x, y, w, h, s.trackCornerRadius)
-      vg.fill()
-      vg.stroke()
-
-      # Draw thumb
-      sw = s.thumbStrokeWidth
-      (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-
-      vg.fillColor(thumbFillColor)
-      vg.strokeColor(thumbStrokeColor)
-      vg.strokeWidth(sw)
-
-      vg.beginPath()
-      vg.roundedRect(newThumbX, y + s.thumbPad, thumbW, thumbH,
-                     s.thumbCornerRadius)
-      vg.fill()
-      vg.stroke()
-
-      vg.globalAlpha(1.0)
-
   if isHot(id):
     handleTooltip(id, tooltip)
 
-# }}}
-# {{{ vertScrollBar()
+  let state = if   isHot(id) and hasNoActiveItem(): wsHover
+              elif isActive(id): wsDown
+              else: wsNormal
 
-# Must be kept in sync with horizScrollBar!
-proc vertScrollBar(id:         ItemId,
-                   x, y, w, h: float,
-                   startVal:   float,
-                   endVal:     float,
-                   value_out:  var float,
-                   tooltip:    string = "",
-                   thumbSize:  float = -1.0,
-                   clickStep:  float = -1.0,
-                   style:      ScrollBarStyle = DefaultScrollBarStyle) =
+  let alpha = calcScrollBarAlpha(distance=abs(y - ui.my),
+                                 alongside=ui.mx >= x and ui.mx <= x + w,
+                                 style)
+  ScrollBarDrawParams(
+    horiz: true,
+    x: x, y: y, w: w, h: h,
+    thumbPos: newThumbX, thumbW: thumbW, thumbH: thumbH,
+    state: state, alpha: alpha
+  )
+
+# }}}
+# {{{ updateVertScrollBar()
+
+# Must be kept in sync with updateHorizScrollBar!
+proc updateVertScrollBar(id:         ItemId,
+                         x, y, w, h: float,
+                         startVal:   float,
+                         endVal:     float,
+                         value_out:  var float,
+                         tooltip:    string = "",
+                         thumbSize:  float = -1.0,
+                         clickStep:  float = -1.0,
+                         style:      ScrollBarStyle = DefaultScrollBarStyle): ScrollBarDrawParams =
 
   alias(ui, g_uiState)
   alias(sb, ui.scrollBarState)
@@ -3893,73 +3913,56 @@ proc vertScrollBar(id:         ItemId,
 
   value_out = newValue
 
-  # Draw scrollbar
-  #
-  # The state must be calculated here because dialogs and drop-downs change the
-  # global UI state after calling this
-  let
-    focusCaptured = ui.focusCaptured
-    state         = if   isHot(id) and hasNoActiveItem(): wsHover
-                    elif isActive(id): wsDown
-                    else: wsNormal
-
-  addDrawLayer(ui.currentLayer, vg):
-    let dx = abs(x - ui.mx)
-    let withinY = ui.my >= y and ui.my <= y + h
-
-    if not s.autoFade or (s.autoFade and dx < s.autoFadeDistance and
-                          withinY and not focusCaptured):
-      let ga = if s.autoFade:
-                 lerp(s.autoFadeEndAlpha, s.autoFadeStartAlpha,
-                      min(dx, s.autoFadeDistance) / s.autoFadeDistance)
-               else: 1.0
-
-      vg.globalAlpha(ga)
-
-      # Draw track
-      var sw = s.trackStrokeWidth
-      var (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-
-      let (trackFillColor, trackStrokeColor,
-           thumbFillColor, thumbStrokeColor) =
-        case state
-        of wsHover:
-          (s.trackFillColorHover, s.trackStrokeColorHover,
-           s.thumbFillColorHover, s.thumbStrokeColorHover)
-        of wsDown, wsActiveDown:
-          (s.trackFillColorDown, s.trackStrokeColorDown,
-           s.thumbFillColorDown, s.thumbStrokeColorDown)
-        else:
-          (s.trackFillColor, s.trackStrokeColor,
-           s.thumbFillColor, s.thumbStrokeColor)
-
-      vg.fillColor(trackFillColor)
-      vg.strokeColor(trackStrokeColor)
-      vg.strokeWidth(sw)
-
-      vg.beginPath()
-      vg.roundedRect(x, y, w, h, s.trackCornerRadius)
-      vg.fill()
-      vg.stroke()
-
-      # Draw thumb
-      sw = s.thumbStrokeWidth
-      (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-
-      vg.fillColor(thumbFillColor)
-      vg.strokeColor(thumbStrokeColor)
-      vg.strokeWidth(sw)
-
-      vg.beginPath()
-      vg.roundedRect(x + s.thumbPad, newThumbY, thumbW, thumbH,
-                     s.thumbCornerRadius)
-      vg.fill()
-      vg.stroke()
-
-      vg.globalAlpha(1.0)
-
   if isHot(id):
     handleTooltip(id, tooltip)
+
+  let state = if   isHot(id) and hasNoActiveItem(): wsHover
+              elif isActive(id): wsDown
+              else: wsNormal
+
+  let alpha = calcScrollBarAlpha(distance=abs(x - ui.mx),
+                                 alongside=ui.my >= y and ui.my <= y + h,
+                                 style)
+  ScrollBarDrawParams(
+    horiz: false,
+    x: x, y: y, w: w, h: h,
+    thumbPos: newThumbY, thumbW: thumbW, thumbH: thumbH,
+    state: state, alpha: alpha
+  )
+
+# }}}
+# {{{ horizScrollBar()
+proc horizScrollBar(id:         ItemId,
+                    x, y, w, h: float,
+                    startVal:   float,
+                    endVal:     float,
+                    value_out:  var float,
+                    tooltip:    string = "",
+                    thumbSize:  float = -1.0,
+                    clickStep:  float = -1.0,
+                    style:      ScrollBarStyle = DefaultScrollBarStyle) =
+
+  let params = updateHorizScrollBar(id, x, y, w, h, startVal, endVal,
+                                    value_out, tooltip, thumbSize, clickStep, style)
+
+  currDrawList.addScrollBar(params, style)
+
+# }}}
+# {{{ vertScrollBar()
+proc vertScrollBar(id:         ItemId,
+                   x, y, w, h: float,
+                   startVal:   float,
+                   endVal:     float,
+                   value_out:  var float,
+                   tooltip:    string = "",
+                   thumbSize:  float = -1.0,
+                   clickStep:  float = -1.0,
+                   style:      ScrollBarStyle = DefaultScrollBarStyle) =
+
+  let params = updateVertScrollBar(id, x, y, w, h, startVal, endVal,
+                                   value_out, tooltip, thumbSize, clickStep, style)
+
+  currDrawList.addScrollBar(params, style)
 
 # }}}
 # {{{ scrollBarPost()
