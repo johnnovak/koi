@@ -1157,6 +1157,9 @@ template addDrawLayer*(layer: DrawLayer, vg, body: untyped) =
     body
   )
 
+template currDrawList(): var DrawList =
+  g_drawLayers[g_uiState.currentLayer]
+
 proc clearDrawLayers() =
   for dl in g_drawLayers.mitems:
     dl.clear()
@@ -2259,18 +2262,96 @@ proc drawLabel(vg: NVGContext; x, y, w, h: float; label: string;
   vg.restore()
 
 # }}}
+# {{{ addTextBox()
+proc addTextBox(dl: var DrawList; x, y, breakWidth: float; text: string;
+                font: Font; fontSize, lineHeight: float;
+                horizAlign: HorizontalAlign; vertAlign: VerticalAlign;
+                color: Color; clip: Option[Rect]) =
+  # Draws text wrapped to `breakWidth`, with a command for each row
+  alias(vg, g_nvgContext)
+
+  vg.fontFace(font)
+  vg.fontSize(fontSize)
+  vg.textAlign(haLeft, vertAlign)
+
+  let
+    metrics   = vg.textMetrics()
+    rowHeight = metrics.lineHeight * lineHeight
+
+  var y = y
+
+  # Split into lines first, as rows can't be empty
+  for line in text.splitLines:
+    let rows = vg.textBreakLines(line, breakRowWidth=breakWidth,
+                                 maxRows=line.len)
+
+    if rows.len == 0: y += rowHeight
+
+    for row in rows:
+      let rowX = case horizAlign
+      of haLeft:   x
+      of haCenter: x + (breakWidth - row.width)*0.5
+      of haRight:  x + breakWidth - row.width
+
+      dl.addText(rowX, y, line.toOpenArray(row.startPos, row.endPos),
+                 font, fontSize, haLeft, vertAlign, color, clip)
+
+      y += rowHeight
+
+# }}}
+# {{{ addLabel()
+proc addLabel(dl: var DrawList; x, y, w, h: float; label: string;
+              state: WidgetState = wsNormal,
+              style: LabelStyle = DefaultLabelStyle) =
+
+  alias(s, style)
+
+  let (x, y, w, h) = snapToGrid(x, y, w, h)
+
+  let
+    textBoxX = x + s.padHoriz
+    textBoxW = w - s.padHoriz*2
+    textBoxY = y
+    textBoxH = h
+
+  let tx = case s.align
+  of haLeft:   textBoxX
+  of haCenter: textBoxX + textBoxW*0.5
+  of haRight:  textBoxX + textBoxW
+
+  let ty = y + h*s.vertAlignFactor
+
+  let color = case state
+              of wsNormal:      s.color
+              of wsHover:       s.colorHover
+              of wsDown:        s.colorDown
+              of wsActive:      s.colorActive
+              of wsActiveHover: s.colorActiveHover
+              of wsActiveDown:  s.colorDown
+              of wsDisabled:    s.colorDisabled
+
+  let
+    font = g_nvgContext.findFont(s.fontFace)
+    clip = rect(textBoxX, textBoxY, textBoxW, textBoxH).some
+
+  if s.multiLine:
+    dl.addTextBox(tx, ty, textBoxW, label,
+                  font, s.fontSize, s.lineHeight,
+                  s.align, vaMiddle, color, clip)
+  else:
+    dl.addText(tx, ty, label, font, s.fontSize,
+               s.align, vaMiddle, color, clip)
+
+# }}}
 # {{{ label*()
 proc label*(x, y, w, h: float,
            labelText:  string,
            state:      WidgetState = wsNormal,
            style:      LabelStyle = DefaultLabelStyle) =
 
-  alias(ui, g_uiState)
-
   let (x, y) = addDrawOffset(x, y)
 
-  addDrawLayer(ui.currentLayer, vg):
-    vg.drawLabel(x, y, w, h, labelText, state, style)
+  currDrawList.addLabel(x, y, w, h, labelText, state, style)
 
 proc label*(labelText: string,
             state: WidgetState = wsNormal,
