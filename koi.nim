@@ -4133,7 +4133,7 @@ proc dropDown[T](id:               ItemId,
     # Calculate the position of the box around the drop-down items
     var maxItemWidth = 0.0
 
-    g_nvgContext.setFont(s.item.fontSize)
+    g_nvgContext.setFont(s.item.fontSize, name=s.item.fontFace)
 
     for i in items:
       let tw = g_nvgContext.textWidth(i)
