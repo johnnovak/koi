@@ -131,10 +131,37 @@ proc constraintScenes() =
   enter(20, 50, "abc");      shot("not-a-number")
 
 # }}}
+# {{{ Double-click timing
+proc doubleClickScenes() =
+  var text = "One two three"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text)
+
+  uiScene("double-click", ui)
+  click(50, 20)
+  wait(1)
+  click(50, 20)
+  wait(0.3)
+  click(50, 20); shot("normal-speed")
+
+  wait(1)
+  click(50, 20)
+  wait(0.6)
+  click(50, 20); shot("too-slow")
+
+  wait(1)
+  press()
+  wait(2)
+  release()
+  click(50, 20); shot("after-long-press")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textFieldEditScenes()
   constraintScenes()
+  doubleClickScenes()
 
 # }}}
 
