@@ -2828,42 +2828,36 @@ type
                             state: WidgetState, style: CheckBoxStyle)
 
 
-let DefaultCheckBoxDrawProc: CheckBoxDrawProc =
-  proc (vg: NVGContext,
-        id: ItemId, x, y, w: float, checked: bool,
-        state: WidgetState, style: CheckBoxStyle) =
+# }}}
+# {{{ addCheckBox()
+proc addCheckBox(dl: var DrawList; x, y, w: float; checked: bool;
+                 state: WidgetState, style: CheckBoxStyle) =
 
-    alias(s, style)
+  alias(s, style)
 
-    var (fillColor, strokeColor) = case state
-      of wsNormal:
-        (s.fillColor, s.strokeColor)
-      of wsHover:
-        (s.fillColorHover, s.strokeColorHover)
-      of wsDown, wsActiveDown:
-        (s.fillColorDown, s.strokeColorDown)
-      of wsActive:
-        (s.fillColorActive, s.strokeColorActive)
-      of wsActiveHover:
-        (s.fillColorActiveHover, s.strokeColorActiveHover)
-      of wsDisabled:
-        (s.fillColorDisabled, s.strokeColorDisabled)
+  let (fillColor, strokeColor) =
+    case state
+    of wsNormal:
+      (s.fillColor, s.strokeColor)
+    of wsHover:
+      (s.fillColorHover, s.strokeColorHover)
+    of wsDown, wsActiveDown:
+      (s.fillColorDown, s.strokeColorDown)
+    of wsActive:
+      (s.fillColorActive, s.strokeColorActive)
+    of wsActiveHover:
+      (s.fillColorActiveHover, s.strokeColorActiveHover)
+    of wsDisabled:
+      (s.fillColorDisabled, s.strokeColorDisabled)
 
-    let sw = s.strokeWidth
-    let (x, y, w, _) = snapToGrid(x, y, w, w, sw)
+  let sw = s.strokeWidth
+  let (x, y, w, _) = snapToGrid(x, y, w, w, sw)
 
-    vg.fillColor(fillColor)
-    vg.strokeColor(strokeColor)
-    vg.strokeWidth(sw)
-    vg.beginPath()
-    vg.roundedRect(x, y, w, w, s.cornerRadius)
-    vg.fill()
-    vg.stroke()
+  dl.addRect(x, y, w, w, s.cornerRadius, fillColor, strokeColor,
+             strokeWidth=sw)
 
-    let icon = if checked: s.iconActive else: s.iconInactive
-
-    if icon != "":
-      vg.drawLabel(x, y, w, w, icon, state, s.icon)
+  let icon = if checked: s.iconActive else: s.iconInactive
+  dl.addLabel(x, y, w, w, icon, state, s.icon)
 
 # }}}
 # {{{ checkBox()
@@ -2893,20 +2887,18 @@ proc checkBox(id:          ItemId,
 
   checked_out = checked
 
-  addDrawLayer(ui.currentLayer, vg):
-    let state = if disabled: wsDisabled
-                elif isHot(id) and hasNoActiveItem():
-                  if checked: wsActiveHover else: wsHover
-                elif isHot(id) and isActive(id): wsDown
-                else:
-                  if checked: wsActive else: wsNormal
+  let state = if disabled: wsDisabled
+              elif isHot(id) and hasNoActiveItem():
+                if checked: wsActiveHover else: wsHover
+              elif isHot(id) and isActive(id): wsDown
+              else:
+                if checked: wsActive else: wsNormal
 
-
-    let drawProc = if drawProc.isSome: drawProc.get
-                   else: DefaultCheckBoxDrawProc
-
-    drawProc(vg, id, x, y, w, checked, state, style)
-
+  if drawProc.isSome:
+    addDrawLayer(ui.currentLayer, vg):
+      drawProc.get()(vg, id, x, y, w, checked, state, style)
+  else:
+    currDrawList.addCheckBox(x, y, w, checked, state, style)
 
   if isHot(id):
     handleTooltip(id, tooltip)
