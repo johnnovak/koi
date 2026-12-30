@@ -2310,8 +2310,8 @@ proc image*(paint: Paint) =
 
   autoLayoutPre()
 
-  image(a.x, a.y, autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-        paint)
+  image(a.x, autoLayoutNextY(),
+        autoLayoutNextItemWidth(), autoLayoutNextItemHeight(), paint)
 
   autoLayoutPost()
 
