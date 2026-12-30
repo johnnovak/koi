@@ -2034,10 +2034,14 @@ proc tooltipPost() =
 type PopupStyle* = ref object
   autoClose*:              bool
   autoCloseBorder*:        float
+
+  # TODO rename these to bgCornerRadius, bgStrokeWidth, bgStrokeColor, and
+  # bgFillColor, like in TextFieldStyle and TextAreaStyle
   backgroundCornerRadius*: float
   backgroundStrokeWidth*:  float
   backgroundStrokeColor*:  Color
   backgroundFillColor*:    Color
+
   shadow*:                 ShadowStyle
 
 var DefaultPopupStyle = PopupStyle(
@@ -7316,7 +7320,7 @@ type SectionHeaderStyle* = ref object
   labelLeftPad*:    float
   height*:          float
   hitRightPad*:     float
-  backgroundColor*: Color
+  backgroundColor*: Color  # TODO rename to bgFillColor, also in Gridmonger
   separatorColor*:  Color
   triangleSize*:    float
   triangleLeftPad*: float
@@ -7692,7 +7696,7 @@ proc endScrollView*(height: float = -1.0) =
 # {{{ Dialog style
 type DialogStyle* = ref object
   cornerRadius*:       float
-  backgroundColor*:    Color
+  backgroundColor*:    Color  # TODO rename to bgFillColor, also in Gridmonger
   drawTitleBar*:       bool
   titleBarBgColor*:    Color
   titleBarTextColor*:  Color
