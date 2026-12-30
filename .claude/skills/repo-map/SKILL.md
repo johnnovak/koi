@@ -60,7 +60,7 @@ and do the auto-layout.
 
 ## Docs
 
-- `cpp-port.md`: ideas for a C++ port and future renderer
+- `docs/cpp-port.md`: ideas for a C++ port and future renderer
 - `tests/README.md`: how to run the tests
 - `TODO.md`: known bugs and plans
 
