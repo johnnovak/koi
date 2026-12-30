@@ -151,10 +151,8 @@ proc initHarness*(width, height: int) =
 
   koi.init(vg, getProcAddress)
 
-  let size = g_win.framebufferSize
-
-  g_fbWidth  = size.w.int
-  g_fbHeight = size.h.int
+  g_fbWidth  = width  * koi.TestPxRatio
+  g_fbHeight = height * koi.TestPxRatio
 
   g_fb = vg.nvgluCreateFramebuffer(g_fbWidth, g_fbHeight, {})
 

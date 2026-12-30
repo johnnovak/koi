@@ -29,9 +29,9 @@ nim demos  && tests/demos  compare tests/screenshots/demos  tests/screenshots/di
 
 Any screenshots that differ are saved to the last directory.
 
-The screenshots aren't checked in because they depend on the GPU, the display's
-pixel ratio, and the NanoVG version. Always capture and compare on the same
-machine.
+The screenshots aren't checked in because they depend on the GPU and the NanoVG
+version. Always capture and compare on the same machine. The display doesn't
+matter, as the tests always use a pixel ratio of 2.
 
 ## Benchmark
 

@@ -660,11 +660,24 @@ proc superDown*(): bool = isKeyDown(keyLeftSuper)   or isKeyDown(keyRightSuper)
 # }}}
 # {{{ Drawing & widget utils
 
+# {{{ currFramebufferSize()
+when defined(koiTest):
+  # Fixed so the tests don't depend on the display
+  const TestPxRatio* = 2
+
+proc currFramebufferSize(win: Window): tuple[w, h: int32] =
+  when defined(koiTest):
+    let (w, h) = win.size
+    (w * TestPxRatio, h * TestPxRatio)
+  else:
+    win.framebufferSize
+
+# }}}
 # {{{ getPxRatio*()
 proc getPxRatio*(): float =
   let win = glfw.currentContext()
   let (winWidth, _) = win.size
-  let (fbWidth, _) = win.framebufferSize
+  let (fbWidth, _) = currFramebufferSize(win)
 
   result = fbWidth / (winWidth / g_uiState.scale)
 
@@ -8084,7 +8097,7 @@ proc beginFrame*() =
     createCheckeredImage(vg)
 
   # Update and render
-  let (fbWidth, fbHeight) = win.framebufferSize
+  let (fbWidth, fbHeight) = currFramebufferSize(win)
   glViewport(0, 0, fbWidth.GLsizei, fbHeight.GLsizei)
 
   glClear(GL_COLOR_BUFFER_BIT or
