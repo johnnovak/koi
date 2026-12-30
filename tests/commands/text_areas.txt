@@ -640,3 +640,58 @@ layerDefault
   rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
+=== textarea-scrollbar-drag
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "Deckard.\x0A"
+  path M 49.5 18 L 49.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always "
+  text 18 89 font 1 14 Left Baseline #b3b3b3ff "surprised him to find "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 33 6 15.58 corner-radius 3 3 3 3 fill #ffffff59 stroke #000000ff 0
+
+=== textarea-scrollbar-type-after-drag
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "DeckXard.\x0A"
+  path M 58.5 18 L 58.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always "
+  text 18 89 font 1 14 Left Baseline #b3b3b3ff "surprised him to find "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 33 6 15.58 corner-radius 3 3 3 3 fill #ffffff6e stroke #000000ff 0
+
+=== textarea-scrollbar-select-over-scrollbar
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "DeckXard.\x0A"
+  rect 17.5 37 160.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 18 56 128 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always "
+  path M 146 56 L 146 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 89 font 1 14 Left Baseline #b3b3b3ff "surprised him to find "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 33 6 15.58 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== textarea-scrollbar-select-up
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 76
+  rect 82 18 96 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "DeckXard.\x0A"
+  path M 83 18 L 83 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always "
+  text 18 89 font 1 14 Left Baseline #b3b3b3ff "surprised him to find "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 33 6 15.58 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+

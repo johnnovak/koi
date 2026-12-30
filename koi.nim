@@ -5579,6 +5579,23 @@ proc textArea(
   func displayEndRow(): Natural =
     min(ta.displayStartRow.int + maxDisplayRows-1, rows.high).Natural
 
+  # Must be called after scrolling the text in edit mode, otherwise the text
+  # would be scrolled back to the cursor
+  proc moveCursorIntoView() =
+    let
+      (currRowIdx, currRow) = getCurrRow()
+      startRow              = ta.displayStartRow.Natural
+
+    if ta.lastCursorXPos.isNone:
+      ta.lastCursorXPos = getCursorXPos(currRow).some
+
+    if currRowIdx < startRow or currRowIdx > displayEndRow():
+      let targetRow = if currRowIdx < startRow: rows[startRow]
+                      else: rows[displayEndRow()]
+
+      discard calcGlypPosForRow(textBoxX, 0, targetRow)
+      ta.cursorPos = findClosestCursorPos(targetRow, ta.lastCursorXPos.get)
+
 
   var tabActivate = false
 
@@ -5639,22 +5656,15 @@ proc textArea(
 
     else:
       if hasScrollWheelEvent:
-        let (currRowIdx, currRow) = getCurrRow()
+        moveCursorIntoView()
 
-        if ta.lastCursorXPos.isNone:
-          ta.lastCursorXPos = getCursorXPos(currRow).some
+      # The scroll bar handles the LMB itself, see below
+      let insideScrollBar = mouseInside(x+w - s.scrollBarWidth, y,
+                                        s.scrollBarWidth, h)
 
-        if currRowIdx < ta.displayStartRow or currRowIdx > displayEndRow():
-          let targetRow = if currRowIdx < ta.displayStartRow:
-                            rows[ta.displayStartRow.Natural]
-                          else:
-                            rows[displayEndRow()]
+      if ui.mbLeftDown and not insideScrollBar and
+         ui.scrollBarState.state == sbsDefault:
 
-          discard calcGlypPosForRow(textBoxX, 0, targetRow)
-          ta.cursorPos = findClosestCursorPos(targetRow,
-                                              ta.lastCursorXPos.get)
-
-      if ui.mbLeftDown:
         if mouseInside(x, y, w, h):
           ta.selection = NoSelection
           ta.cursorPos = getCursorPosAt(ui.mx, ui.my)
@@ -5915,14 +5925,14 @@ proc textArea(
       break
 
   if editing:
-    if currRow < ta.displayStartRow:
+    if currRow < ta.displayStartRow.int:
       ta.displayStartRow = currRow.float
     else:
       if currRow > displayEndRow():
         ta.displayStartRow = max(currRow - (maxDisplayRows-1), 0).float
 
     let maxDisplayStartRow = max(rows.len.int - maxDisplayRows, 0)
-    ta.displayStartRow = min(ta.displayStartRow.int, maxDisplayStartRow).float
+    ta.displayStartRow = min(ta.displayStartRow, maxDisplayStartRow.float)
 
   text_out = text
 
@@ -5937,13 +5947,34 @@ proc textArea(
     thumbSize = maxDisplayRows.float *
                 ((rows.len.float - maxDisplayRows) / rows.len)
 
-    scrollBar = updateVertScrollBar(
-      sbId,
-      x = (ox+w - s.scrollBarWidth), y = oy, w = s.scrollBarWidth, h = h,
-      startVal = 0, endVal = scrollBarEndVal,
-      ta.displayStartRow,
-      thumbSize = thumbSize, clickStep = 2, style = sbStyle
-    )
+    oldDisplayStartRow = ta.displayStartRow
+
+    oldHotItem       = ui.hotItem
+    oldActiveItem    = ui.activeItem
+    oldFocusCaptured = ui.focusCaptured
+
+  # The text area captures the focus in edit mode, but its scroll bar must
+  # still work, except when selecting text with the mouse
+  let releaseFocus = editing and ta.state == tasEdit
+  if releaseFocus:
+    ui.activeItem    = if ui.scrollBarState.state == sbsDefault: 0 else: sbId
+    ui.focusCaptured = false
+
+  let scrollBar = updateVertScrollBar(
+    sbId,
+    x = (ox+w - s.scrollBarWidth), y = oy, w = s.scrollBarWidth, h = h,
+    startVal = 0, endVal = scrollBarEndVal,
+    ta.displayStartRow,
+    thumbSize = thumbSize, clickStep = 2, style = sbStyle
+  )
+
+  if releaseFocus:
+    ui.hotItem       = oldHotItem
+    ui.activeItem    = oldActiveItem
+    ui.focusCaptured = oldFocusCaptured
+
+    if ta.displayStartRow != oldDisplayStartRow:
+      moveCursorIntoView()
 
   block:
     alias(dl, currDrawList)

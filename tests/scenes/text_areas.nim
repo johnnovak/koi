@@ -192,6 +192,27 @@ proc cursorColumnScenes() =
   key(keyDown);    shot("down-after-click")
 
 # }}}
+# {{{ Scroll bar while editing a text area
+proc textAreaScrollBarScenes() =
+  var area = LongText
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 80, area)
+
+  uiScene("textarea-scrollbar", ui)
+  click(50, 30)
+  wait(1)
+  drag(184, 20, 184, 40); shot("drag")
+  release()
+  typeText("X");          shot("type-after-drag")
+
+  # The thumb doesn't react while text is being selected
+  wait(1)
+  drag(50, 40, 184, 60);  shot("select-over-scrollbar")
+  moveTo(184, 30);        shot("select-up")
+  release()
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -200,6 +221,7 @@ proc run*() =
   emptyTextAreaScenes()
   lastCharScenes()
   cursorColumnScenes()
+  textAreaScrollBarScenes()
 
 # }}}
 
