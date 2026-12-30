@@ -975,3 +975,46 @@ layerDefault
   rect 218 10 12 120 corner-radius 6 6 6 6 fill #00000000 stroke #000000e7 0
   rect 221 18.43 6 65.14 corner-radius 3 3 3 3 fill #858585e7 stroke #000000e7 0
 
+=== close-dialog-editing
+layerDialog
+  rect 149.5 140.5 225 145 corner-radius 0 0 0 0 fill box 162 153 200 120 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
+  rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
+  rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
+  text 170 166.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
+  rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 175 190 87 22
+  rect 177.5 192 28 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 206 192 L 206 210 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 178 202.1 font 1 14 Left Middle #b3b3b3ff "Text"
+  pop-clip
+  rect 280 190 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+
+=== close-dialog-closed
+
+=== close-dialog-checkbox
+layerDialog
+  rect 149.5 140.5 225 145 corner-radius 0 0 0 0 fill box 162 153 200 120 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
+  rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
+  rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
+  text 170 166.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
+  rect 170 190 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 175 190 87 22
+  text 178 202.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+  rect 280 190 22 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 291 202.1 font 1 14 Center Middle #404040ff clip 280 190 22 22 "\xE2\x88\x9A"
+
+=== close-dialog-editing-again
+layerDialog
+  rect 149.5 140.5 225 145 corner-radius 0 0 0 0 fill box 162 153 200 120 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
+  rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
+  rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
+  text 170 166.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
+  rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 175 190 87 22
+  path M 207 192 L 207 210 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 178 202.1 font 1 14 Left Middle #b3b3b3ff "New"
+  pop-clip
+  rect 280 190 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 291 202.1 font 1 14 Center Middle #404040ff clip 280 190 22 22 "\xE2\x88\x9A"
+
