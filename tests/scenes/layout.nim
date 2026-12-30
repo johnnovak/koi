@@ -128,6 +128,11 @@ proc nextItemSizeScenes() =
     discard koi.button("Button 2")
     koi.label("Second")
 
+    # Replaces the label width in the first column
+    koi.nextItemWidth(80)
+    discard koi.button("Narrow")
+    discard koi.button("The rest")
+
     koi.endView()
 
   uiScene("next-item-size", ui)
