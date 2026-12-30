@@ -2371,28 +2371,12 @@ proc label*(labelText: string,
 # }}}
 # {{{ Image
 
-# {{{ drawImage()
-proc drawImage(vg: NVGContext; x, y, w, h: float; paint: Paint) =
-  vg.save()
-
-  let (x, y, w, h) = snapToGrid(x, y, w, h)
-
-  vg.beginPath()
-  vg.rect(x, y, w, h)
-  vg.fillPaint(paint)
-  vg.fill()
-
-  vg.restore()
-
-# }}}
 # {{{ image*()
 proc image*(x, y, w, h: float, paint: Paint) =
-  alias(ui, g_uiState)
+  let (xo, yo) = addDrawOffset(x, y)
+  let (x, y, w, h) = snapToGrid(xo, yo, w, h)
 
-  let (x, y) = addDrawOffset(x, y)
-
-  addDrawLayer(ui.currentLayer, vg):
-    vg.drawImage(x, y, w, h, paint)
+  currDrawList.addRect(x, y, w, h, cornerRadius(0), paintFill(paint))
 
 
 proc image*(paint: Paint) =
