@@ -7735,53 +7735,51 @@ proc beginDialog*(w, h: float, title: string,
 
   ui.currentLayer = layerDialog
 
-  addDrawLayer(ui.currentLayer, vg):
+  # Draw dialog window
+  block:
     const TitleBarHeight = 30.0
 
-    var (x, y, w, h) = snapToGrid(x, y, w, h)
+    alias(dl, g_drawLayers[layerDialog])
 
-    drawShadow(vg, x, y, w, h, s.shadow)
+    let (x, y, w, h) = snapToGrid(x, y, w, h)
+
+    dl.addShadow(x, y, w, h, s.shadow)
 
     # Outer border
     if s.outerBorderWidth > 0:
       let bw = s.outerBorderWidth + s.innerBorderWidth
       let cr = if s.cornerRadius > 0: s.cornerRadius+bw else: 0
 
-      vg.beginPath()
-      vg.fillColor(s.outerBorderColor)
-      vg.roundedRect(x-bw, y-bw, w+bw*2, h+bw*2, cr)
-      vg.fill()
+      dl.addRect(x-bw, y-bw, w+bw*2, h+bw*2, cornerRadius=cr,
+                 s.outerBorderColor)
 
     # Inner border
     if s.innerBorderWidth > 0:
       let bw = s.innerBorderWidth
       let cr = if s.cornerRadius > 0: s.cornerRadius+bw else: 0
 
-      vg.beginPath()
-      vg.fillColor(s.innerBorderColor)
-      vg.roundedRect(x-bw, y-bw, w+bw*2, h+bw*2, cr)
-      vg.fill()
+      dl.addRect(x-bw, y-bw, w+bw*2, h+bw*2, cornerRadius=cr,
+                 s.innerBorderColor)
 
     # Dialog background
-    vg.beginPath()
-    vg.fillColor(s.backgroundColor)
-    vg.roundedRect(x, y, w, h, s.cornerRadius)
-    vg.fill()
+    dl.addRect(x, y, w, h, s.cornerRadius, s.backgroundColor)
 
     # Title bar
     if s.drawTitleBar:
-      vg.beginPath()
-      vg.fillColor(s.titleBarBgColor)
-      vg.roundedRect(x, y, w, TitleBarHeight,
-                     s.cornerRadius, s.cornerRadius, 0, 0)
-      vg.fill()
+      let cr = s.cornerRadius
+
+      dl.addRect(x, y, w, TitleBarHeight,
+                 CornerRadius(topLeft: cr, topRight: cr),
+                 s.titleBarBgColor)
 
       # TODO use label
-      vg.fontFace("sans-bold")
-      vg.fontSize(15.0)
-      vg.textAlign(haLeft, vaMiddle)
-      vg.fillColor(s.titleBarTextColor)
-      discard vg.text(x+10.0, y + TitleBarHeight * TextVertAlignFactor, title)
+      let
+        font  = g_nvgContext.findFont("sans-bold")
+        textX = x + 10.0
+        textY = y + TitleBarHeight * TextVertAlignFactor
+
+      dl.addText(textX, textY, title, font, fontSize=15.0,
+                 haLeft, vaMiddle, s.titleBarTextColor)
 
   pushDrawOffset(
     DrawOffset(ox: x, oy: y)
