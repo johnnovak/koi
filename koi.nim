@@ -5832,7 +5832,9 @@ proc textArea(
               if sc in shortcuts[tesDeleteToLineStart]:
                 let cursorPos = ta.cursorPos
                 ta.cursorPos = currRow.startPos
-                text.runeSubStr(cursorPos, currRow.endPos - cursorPos + 1)
+                if text == "": ""
+                else:
+                  text.runeSubStr(cursorPos, currRow.endPos - cursorPos + 1)
               else:
                 let hasLineBreak =
                   currRow.nextRowPos > 0 and

@@ -142,11 +142,31 @@ proc newLineScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Deleting in an empty text area
+proc emptyTextAreaScenes() =
+  const CtrlShift = {mkCtrl, mkShift}
+
+  var area = ""
+
+  proc ui() =
+    koi.textArea(10, 10, 150, 60, area)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("empty-textarea", ui)
+  click(20, 20)
+  key(keyBackspace, CtrlShift); shot("delete-to-line-start")
+  key(keyDelete, CtrlShift);    shot("delete-to-line-end")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
   scrollBarIdScenes()
   newLineScenes()
+  emptyTextAreaScenes()
 
 # }}}
 
