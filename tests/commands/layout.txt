@@ -38,5 +38,9 @@ layerDefault
   rect 23 65 175 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 110.5 76.55 font 1 14 Center Middle #404040ff clip 31 65 159 21 "Button 2"
   text 198 76.55 font 1 14 Left Middle #b3b3b3ff clip 198 65 108 21 "Second"
+  rect 23 100 80 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 63 111.55 font 1 14 Center Middle #404040ff clip 31 100 64 21 "Narrow"
+  rect 103 100 203 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 204.5 111.55 font 1 14 Center Middle #404040ff clip 111 100 187 21 "The rest"
   pop-clip
 

@@ -1653,6 +1653,7 @@ proc initAutoLayout*(params: AutoLayoutParams) =
   a = AutoLayoutStateVars.default
 
   a.rowWidth       = params.rowWidth
+  a.nextItemWidth  = params.labelWidth
   a.nextItemHeight = params.defaultItemHeight
   a.firstRow       = true
 
@@ -1689,7 +1690,6 @@ proc autoLayoutPre*(section: bool = false) =
                   else: ap.defaultRowHeight
 
     a.nextRowHeight = float.none
-    a.nextItemWidth = ap.labelWidth
     a.x             = ap.leftPad
 
   if not a.firstRow:
@@ -1712,7 +1712,8 @@ proc autoLayoutPost*(section: bool = false) =
 
   if lastColumn or section:
     # Progress to next row
-    a.currColIndex = 0
+    a.currColIndex   = 0
+    a.nextItemWidth  = ap.labelWidth
     a.nextItemHeight = ap.defaultItemHeight
 
     a.y += a.rowHeight
