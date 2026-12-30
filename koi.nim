@@ -163,6 +163,8 @@ type
     cursorPosY:   float
 
     valueText:    string
+
+    # Slider whose value is being edited, 0 if there isn't any
     editModeItem: ItemId
 
     oldValue:     float
@@ -6476,7 +6478,7 @@ proc horizSlider(id:         ItemId,
       value_out = value
       newPosX = calcPosX(value)
 
-      ss.editModeItem = -1
+      ss.editModeItem = 0
       ss.state = ssDefault
 
       # Needed for the tooltips to work correctly
@@ -7811,7 +7813,7 @@ proc closeDialog*() =
   # Leave edit mode if a value or text was still being edited in the dialog
   if ss.state == ssEditValue:
     ss.state        = ssDefault
-    ss.editModeItem = -1
+    ss.editModeItem = 0
 
   if ui.textFieldState.activeItem != 0:
     textFieldExitEditMode()
