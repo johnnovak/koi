@@ -176,6 +176,22 @@ proc lastCharScenes() =
   click(58, 20); shot("left-half")
 
 # }}}
+# {{{ Cursor column of text areas
+proc cursorColumnScenes() =
+  var area = "The first long line\nThe second long line\nThe third line"
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 80, area)
+
+  uiScene("cursor-column", ui)
+  click(120, 22)
+  key(keyDown);    shot("down")
+  click(300, 200)
+  wait(1)
+  click(20, 22)
+  key(keyDown);    shot("down-after-click")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -183,6 +199,7 @@ proc run*() =
   newLineScenes()
   emptyTextAreaScenes()
   lastCharScenes()
+  cursorColumnScenes()
 
 # }}}
 

@@ -5516,6 +5516,7 @@ proc textArea(
     ta.originalText = text
     ta.selection.startPos = -1
     ta.selection.endPos = 0
+    ta.lastCursorXPos = float.none
 
     ui.focusCaptured = true
 
