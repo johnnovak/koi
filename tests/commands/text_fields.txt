@@ -1,11 +1,11 @@
 === textfield-keys-next-word
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 47 12 L 47 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -15,13 +15,13 @@ layerDefault
 
 === textfield-keys-select-next-word
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 76.5 12 51 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 128 12 L 128 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -31,12 +31,12 @@ layerDefault
 
 === textfield-keys-selection-start
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 77.5 12 L 77.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -46,13 +46,13 @@ layerDefault
 
 === textfield-keys-select-prev-word
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 46 12 31 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 47 12 L 47 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -62,12 +62,12 @@ layerDefault
 
 === textfield-keys-selection-end
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 77.5 12 L 77.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -77,13 +77,13 @@ layerDefault
 
 === textfield-keys-select-chars
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 76.5 12 5.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 82.5 12 L 82.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -93,12 +93,12 @@ layerDefault
 
 === textfield-keys-delete-selection
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 77.5 12 L 77.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two, hree_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -108,12 +108,12 @@ layerDefault
 
 === textfield-keys-delete-chars
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 74 12 L 74 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two,ree_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -123,12 +123,12 @@ layerDefault
 
 === textfield-keys-delete-next-word
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 74 12 L 74 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two,five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -138,12 +138,12 @@ layerDefault
 
 === textfield-keys-delete-prev-word
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 47 12 L 47 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -153,13 +153,13 @@ layerDefault
 
 === textfield-keys-select-to-end
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 67 12 61 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 128.5 12 L 128.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One six sevenfive"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -169,13 +169,13 @@ layerDefault
 
 === textfield-keys-select-to-start
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 18 12 49.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One six sevenfive"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -185,12 +185,12 @@ layerDefault
 
 === textfield-keys-pasted
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 78.5 12 L 78.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "sevenfiveOne six sevenfive"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -200,11 +200,11 @@ layerDefault
 
 === textfield-keys-cut
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -214,12 +214,12 @@ layerDefault
 
 === textfield-keys-delete-to-end
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 128 12 L 128 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "sevenfiveOne six "
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -229,11 +229,11 @@ layerDefault
 
 === textfield-keys-delete-to-start
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -243,11 +243,11 @@ layerDefault
 
 === textfield-keys-cancelled
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -257,11 +257,11 @@ layerDefault
 
 === textfield-keys-tab
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 40 140 22
   rect 18 42 47.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 66 42 L 66 60 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -273,11 +273,11 @@ layerDefault
 
 === textfield-keys-tab-raw
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -290,11 +290,11 @@ layerDefault
 
 === textfield-keys-shift-tab
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "One two, three_4 five"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 40 140 22
   rect 18 42 47.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 66 42 L 66 60 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -306,12 +306,12 @@ layerDefault
 
 === textfield-mouse-cursor
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 43 12 L 43 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 14.5 22.1 font 1 14 Left Middle #b3b3b3ff "hree-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -321,13 +321,13 @@ layerDefault
 
 === textfield-mouse-select
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 42.5 12 29 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 71.5 12 L 71.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 14.5 22.1 font 1 14 Left Middle #b3b3b3ff "hree-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -337,13 +337,13 @@ layerDefault
 
 === textfield-mouse-select-backwards
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 22.5 12 20.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 23 12 L 23 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 14.5 22.1 font 1 14 Left Middle #b3b3b3ff "hree-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -353,13 +353,13 @@ layerDefault
 
 === textfield-mouse-scroll-right
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 42.5 12 109.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 152.5 12 L 152.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 14.5 22.1 font 1 14 Left Middle #b3b3b3ff "hree-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -369,13 +369,13 @@ layerDefault
 
 === textfield-mouse-scroll-left
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 17.5 12 46.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "A three-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -385,12 +385,12 @@ layerDefault
 
 === textfield-mouse-released
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 64 12 L 64 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "A three-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -400,13 +400,13 @@ layerDefault
 
 === textfield-mouse-double-click
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 69 12 46.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 116 12 L 116 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "A three-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -416,13 +416,13 @@ layerDefault
 
 === textfield-mouse-double-click-released
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 69 12 46.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 116 12 L 116 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "A three-headed monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -432,11 +432,11 @@ layerDefault
 
 === textfield-mouse-click-outside
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "Look behind you! A three-X monkey!"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "Second"
   pop-clip
@@ -446,84 +446,84 @@ layerDefault
 
 === constraints-too-long
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "123456"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "20"
   pop-clip
 
 === constraints-too-short
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "123456"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "20"
   pop-clip
 
 === constraints-stripped
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "abc"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "20"
   pop-clip
 
 === constraints-too-small
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "abc"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "10"
   pop-clip
 
 === constraints-too-large
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "abc"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "50"
   pop-clip
 
 === constraints-valid
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "abc"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "42"
   pop-clip
 
 === constraints-not-a-number
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "abc"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 Left Middle #404040ff "42"
   pop-clip
 
 === double-click-normal-speed
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   rect 46 12 24 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 70.5 12 L 70.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -532,7 +532,7 @@ layerDefault
 
 === double-click-too-slow
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 52 12 L 52 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
@@ -540,7 +540,7 @@ layerDefault
 
 === double-click-after-long-press
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
   path M 52 12 L 52 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
@@ -548,14 +548,14 @@ layerDefault
 
 === min-length-too-short
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "hello"
   pop-clip
 
 === min-length-long-enough
 layerDefault
-  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 Left Middle #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip

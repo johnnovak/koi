@@ -46,7 +46,7 @@ layerDefault
   rect 262 445.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 445.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 483.55 font 1 14 Left Middle #b3b3b3ff clip 33 472 175 21 "Text"
-  rect 208 472 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 472 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 472 98 21
   text 216 483.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -104,7 +104,7 @@ layerDefault
   rect 262 445.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 445.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 483.55 font 1 14 Left Middle #b3b3b3ff clip 33 472 175 21 "Text"
-  rect 208 472 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 472 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 472 98 21
   text 216 483.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -162,7 +162,7 @@ layerDefault
   rect 262 445.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 445.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 483.55 font 1 14 Left Middle #b3b3b3ff clip 33 472 175 21 "Text"
-  rect 208 472 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 472 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 472 98 21
   text 216 483.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -222,7 +222,7 @@ layerDefault
   rect 262 228.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 228.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 266.55 font 1 14 Left Middle #b3b3b3ff clip 33 255 175 21 "Text"
-  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 255 98 21
   text 216 266.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -282,7 +282,7 @@ layerDefault
   rect 262 228.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 228.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 266.55 font 1 14 Left Middle #b3b3b3ff clip 33 255 175 21 "Text"
-  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 255 98 21
   text 216 266.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -342,7 +342,7 @@ layerDefault
   rect 262 228.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 228.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 266.55 font 1 14 Left Middle #b3b3b3ff clip 33 255 175 21 "Text"
-  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 255 98 21
   text 216 266.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -402,7 +402,7 @@ layerDefault
   rect 262 228.5 54.5 22 corner-radius 0 5 5 0 fill #ff800080 stroke #00000000 0
   rect 207.5 228.5 109 22 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   text 33 266.55 font 1 14 Left Middle #b3b3b3ff clip 33 255 175 21 "Text"
-  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 208 255 108 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 213 255 98 21
   text 216 266.55 font 1 14 Left Middle #404040ff "text"
   pop-clip
@@ -981,7 +981,7 @@ layerDialog
   rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
   text 170 166.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
-  rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 175 190 90 22
   rect 177.5 192 28 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 206 192 L 206 210 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -997,7 +997,7 @@ layerDialog
   rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
   text 170 166.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
-  rect 170 190 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 170 190 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 175 190 90 22
   text 178 202.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
@@ -1010,7 +1010,7 @@ layerDialog
   rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
   text 170 166.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
-  rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 175 190 90 22
   path M 207 192 L 207 210 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 178 202.1 font 1 14 Left Middle #b3b3b3ff "New"

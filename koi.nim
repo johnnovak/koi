@@ -5236,19 +5236,21 @@ proc textField(
                 elif editing: wsActive
                 else: wsNormal
 
-    let (fillColor, textColor) =
+    let (fillColor, strokeColor, textColor) =
       case state
-      of wsNormal:   (s.bgFillColor,         s.textColor)
-      of wsHover:    (s.bgFillColorHover,    s.textColorHover)
-      of wsActive,
-         wsActiveHover,
-         wsActiveDown,
-         wsDown:     (s.bgFillColorActive,   s.textColorActive)
-      of wsDisabled: (s.bgFillColorDisabled, s.textColorDisabled)
+      of wsNormal:
+        (s.bgFillColor, s.bgStrokeColor, s.textColor)
+      of wsHover:
+        (s.bgFillColorHover, s.bgStrokeColorHover, s.textColorHover)
+      of wsActive, wsActiveHover, wsActiveDown, wsDown:
+        (s.bgFillColorActive, s.bgStrokeColorActive, s.textColorActive)
+      of wsDisabled:
+        (s.bgFillColorDisabled, s.bgStrokeColorDisabled, s.textColorDisabled)
 
     # Draw text field background
     if drawWidget:
-      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor)
+      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor, strokeColor,
+                 s.bgStrokeWidth)
 
     elif editing:
       dl.addRect(textBoxX, textBoxY + s.textPadVert,
@@ -6022,22 +6024,24 @@ proc textArea(
                 elif editing: wsActive
                 else: wsNormal
 
-    let (fillColor, textColor) =
+    let (fillColor, strokeColor, textColor) =
       case state
-      of wsNormal:   (s.bgFillColor,         s.textColor)
-      of wsHover:    (s.bgFillColorHover,    s.textColorHover)
-      of wsActive,
-         wsActiveHover,
-         wsActiveDown,
-         wsDown:     (s.bgFillColorActive,   s.textColorActive)
-      of wsDisabled: (s.bgFillColorDisabled, s.textColorDisabled)
+      of wsNormal:
+        (s.bgFillColor, s.bgStrokeColor, s.textColor)
+      of wsHover:
+        (s.bgFillColorHover, s.bgStrokeColorHover, s.textColorHover)
+      of wsActive, wsActiveHover, wsActiveDown, wsDown:
+        (s.bgFillColorActive, s.bgStrokeColorActive, s.textColorActive)
+      of wsDisabled:
+        (s.bgFillColorDisabled, s.bgStrokeColorDisabled, s.textColorDisabled)
 
     let sw = s.bgStrokeWidth
     let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
     # Draw text field background
     if drawWidget:
-      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor)
+      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor, strokeColor,
+                 strokeWidth=sw)
 
     elif editing:
       dl.addRect(textBoxX, textBoxY + s.textPadVert,
