@@ -4871,7 +4871,8 @@ proc textField(
   var tabActivate = false
 
   if not ui.focusCaptured and tf.state == tfsDefault:
-    tabActivate = handleTabActivation(id)
+    if not disabled:
+      tabActivate = handleTabActivation(id)
 
     # Hit testing
     if isHit(x, y, w, h) or activate or tabActivate:
@@ -5272,7 +5273,8 @@ proc textField(
   if activate or tabActivate:
     ui.tooltipState.state = tsOff
 
-  tab.prevItem = id
+  if not disabled:
+    tab.prevItem = id
 
 # }}}
 # {{{ TextField templates
@@ -5580,7 +5582,8 @@ proc textArea(
   var tabActivate = false
 
   if not ui.focusCaptured and ta.state == tasDefault:
-    tabActivate = handleTabActivation(id)
+    if not disabled:
+      tabActivate = handleTabActivation(id)
 
     # Hit testing
     if isHit(x, y, w - s.scrollBarWidth, h) or activate or tabActivate:
@@ -6062,7 +6065,8 @@ proc textArea(
   if activate or tabActivate:
     ui.tooltipState.state = tsOff
 
-  tab.prevItem = id
+  if not disabled:
+    tab.prevItem = id
 
   ui.itemState[id] = ta
 
