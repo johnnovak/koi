@@ -546,3 +546,17 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
   pop-clip
 
+=== min-length-too-short
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "hello"
+  pop-clip
+
+=== min-length-long-enough
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+
