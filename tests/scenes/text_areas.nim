@@ -1,6 +1,7 @@
 # Text areas
 
 import std/options
+import std/strformat
 
 import glfw
 
@@ -225,6 +226,29 @@ proc textAreaWheelScenes() =
   moveTo(50, 50);  scroll(-1); shot("over-text")
 
 # }}}
+# {{{ Wrapping of the last character
+proc wrapLastCharScenes() =
+  var
+    areas: array[4, string]
+    label = getDefaultLabelStyle()
+
+  for i, a in areas.mpairs:
+    for _ in 1..i+9: a.add("a")
+
+  label.multiLine = true
+
+  proc ui() =
+    for i, a in areas.mpairs:
+      let y = 10 + i.float*60
+
+      koi.setNextId(fmt"area{i}")
+      koi.textArea(10, y, 100, 50, a)
+      koi.label(150, y, 80, 50, a, style=label)
+
+  uiScene("wrap-last-char", ui)
+  shot("normal")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -235,6 +259,7 @@ proc run*() =
   cursorColumnScenes()
   textAreaScrollBarScenes()
   textAreaWheelScenes()
+  wrapLastCharScenes()
 
 # }}}
 

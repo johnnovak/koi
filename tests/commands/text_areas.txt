@@ -693,3 +693,30 @@ layerDefault
   rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 20.79 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
+=== wrap-last-char-normal
+layerDefault
+  rect 10 10 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 94 46
+  text 18 32 font 1 14 Left Baseline #404040ff "aaaaaaaaa"
+  pop-clip
+  text 150 37.5 font 1 14 Left Middle #b3b3b3ff clip 150 10 80 50 "aaaaaaaaa"
+  rect 10 70 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 72 94 46
+  text 18 92 font 1 14 Left Baseline #404040ff "aaaaaaaaaa"
+  pop-clip
+  text 150 97.5 font 1 14 Left Middle #b3b3b3ff clip 150 70 80 50 "aaaaaaaaaa"
+  rect 10 130 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 94 46
+  text 18 152 font 1 14 Left Baseline #404040ff "aaaaaaaaaa"
+  text 18 171 font 1 14 Left Baseline #404040ff "a"
+  pop-clip
+  text 150 157.5 font 1 14 Left Middle #b3b3b3ff clip 150 130 80 50 "aaaaaaaaaa"
+  text 150 177.1 font 1 14 Left Middle #b3b3b3ff clip 150 130 80 50 "a"
+  rect 10 190 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 192 94 46
+  text 18 212 font 1 14 Left Baseline #404040ff "aaaaaaaaaa"
+  text 18 231 font 1 14 Left Baseline #404040ff "aa"
+  pop-clip
+  text 150 217.5 font 1 14 Left Middle #b3b3b3ff clip 150 190 80 50 "aaaaaaaaaa"
+  text 150 237.1 font 1 14 Left Middle #b3b3b3ff clip 150 190 80 50 "aa"
+
