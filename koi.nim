@@ -5464,8 +5464,8 @@ proc setDefaultTextAreaStyle*(style: TextAreaStyle) =
   DefaultTextAreaStyle = style.deepCopy
 
 # }}}
-# {{{ textAreaExitEditMode*()
-proc textAreaExitEditMode*(id: ItemId, ta: var TextAreaStateVars) =
+# {{{ textAreaExitEditMode()
+proc textAreaExitEditMode(id: ItemId, ta: var TextAreaStateVars) =
   alias(ui, g_uiState)
 
   clearCharBuf()
