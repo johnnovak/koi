@@ -297,6 +297,30 @@ proc emptySelectionScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Tab and disabled text fields
+proc tabDisabledScenes() =
+  const Shift = {mkShift}
+
+  var
+    first = "First"
+    field = "Disabled"
+    area  = "Disabled"
+    last  = "Last"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, first)
+    koi.textField(10, 40, 150, 22, field, disabled=true)
+    koi.textArea(10, 70, 150, 40, area, disabled=true)
+    koi.textField(10, 120, 150, 22, last)
+
+  uiScene("tab-disabled", ui)
+  click(20, 20)
+  key(keyTab); frame()
+  typeText("Next");            shot("tab")
+  key(keyTab, Shift); frame()
+  typeText("Previous");        shot("shift-tab")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
@@ -307,6 +331,7 @@ proc run*() =
   longTextScenes()
   noMaxLengthScenes()
   emptySelectionScenes()
+  tabDisabledScenes()
 
 # }}}
 
