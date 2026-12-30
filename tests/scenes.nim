@@ -1097,6 +1097,15 @@ proc tooltipScenes() =
   wait(0.2)
   shot("fading")
 
+  proc trailingNewlineUI() =
+    discard koi.button(10, 10, 110, 22, "Newline",
+                       tooltip="First line\n\nThird line\n")
+
+  uiScene("tooltip-newline", trailingNewlineUI)
+  moveTo(20, 20)
+  wait(0.1); wait(0.5); frame()
+  shot("shown")
+
 # }}}
 # {{{ Tooltip timing
 proc tooltipTimingScenes() =
