@@ -40,6 +40,9 @@ var
   sliderVal3 = 30.0
   sliderVal4 = -20.0
 
+  toggleButtonVal1 = false
+  toggleButtonVal2 = true
+
   checkBoxVal1 = true
   checkBoxVal2 = false
 
@@ -68,8 +71,17 @@ var
   textFieldVal1 = "Some text"
   textFieldVal2 = "Look behind—you! A three-headed monkey!"
   textFieldVal3 = "42"
+  textFieldVal4 = "Can't edit this"
 
   textAreaVal1 = "A merry little surge of electricity piped by automatic alarm from the mood organ beside his bed awakened Rick Deckard. Surprised—it always surprised him to find himself awake without prior notice—he rose from the bed, stood up in his multicolored pajamas, and stretched.\n\nNow, in her bed, his wife Iran opened her gray, unmerry eyes, blinked, then groaned and shut her eyes again.     A merry little surge of electricity piped by automatic alarm from the mood organ beside his bed awakened Rick Deckard. Surprised—it always surprised him to find himself awake without prior notice—he rose from the bed, stood up in his multicolored pajamas, and stretched.\n\nNow, in her bed, his wife Iran opened her gray, unmerry eyes, blinked, then groaned and shut her eyes again."
+
+  dialogOpen    = false
+  dialogSection = true
+  dialogFruit   = Fruits(0)
+
+  dialogCheckBoxVals: array[12, bool]
+
+  testImage = NoImage
 
 ############################################################
 
@@ -376,6 +388,74 @@ proc renderUI*() =
 
   koi.textArea(
     650, 300, 300, 225, textAreaVal1, tooltip = "Text area 1")
+
+  # Toggle buttons
+  koi.toggleButton(500, 340, w, h, toggleButtonVal1,
+                   label = "Off", labelActive = "On",
+                   tooltip = "Toggle button 1")
+
+  koi.toggleButton(500, 370, w, h, toggleButtonVal2,
+                   label = "Disabled", tooltip = "Disabled toggle button",
+                   disabled = true)
+
+  # Disabled text field
+  koi.textField(500, 470, w, h, textFieldVal4,
+                tooltip = "Disabled text field", disabled = true)
+
+  # Image
+  if testImage == NoImage:
+    var pixels = @[
+      200'u8, 80, 80, 255,    80, 200, 80, 255,
+      80, 80, 200, 255,       200, 200, 80, 100
+    ]
+    testImage = vg.createImageRGBA(2, 2, {ifNearest}, pixels)
+
+  koi.image(500, 510, 100, 60,
+            vg.imagePattern(500, 510, 100, 60, 0, testImage, 1.0))
+
+  # Multi-line label
+  var multiLineLabelStyle = getDefaultLabelStyle()
+
+  multiLineLabelStyle.multiLine       = true
+  multiLineLabelStyle.vertAlignFactor = 0.2
+
+  koi.label(650, 540, 300, 60,
+            "A longer label that doesn't fit into a single line, so it is " &
+            "wrapped.\nThis is on a new line.",
+            style = multiLineLabelStyle)
+
+  # Dialog
+  if koi.button(650, 620, w, h, "Open dialog"):
+    dialogOpen = true
+
+  if dialogOpen:
+    koi.beginDialog(320, 300, "Test dialog")
+
+    koi.beginScrollView(x=10, y=40, w=300, h=200)
+
+    var ap = DefaultAutoLayoutParams
+
+    ap.rowWidth = 300
+    ap.rightPad = 16
+
+    koi.initAutoLayout(ap)
+
+    if koi.sectionHeader("Options", dialogSection):
+      koi.label("Fruit")
+      koi.dropDown(dialogFruit)
+
+      for i in 0..dialogCheckBoxVals.high:
+        koi.setNextId(fmt"dialogCheckBox{i}")
+        koi.label(fmt"Option {i+1}")
+        koi.checkBox(dialogCheckBoxVals[i])
+
+    koi.endScrollView()
+
+    if koi.button(200, 260, w, h, "Close", tooltip = "Close the dialog"):
+      koi.closeDialog()
+      dialogOpen = false
+
+    koi.endDialog()
 
   # Menu
 
