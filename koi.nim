@@ -1099,17 +1099,6 @@ proc rightClippedRoundedRect*(vg: NVGContext, x, y, w, h, r, clipW: float,
       vg.closePath()
 
 # }}}
-# {{{ horizLine*()
-proc horizLine*(vg: NVGContext, x, y, w: float) =
-  vg.strokeWidth(1.0)
-  vg.lineCap(lcjSquare)
-
-  var (x, y, w, _) = snapToGrid(x, y, w, 0, strokeWidth=1.0)
-
-  vg.moveTo(x-1,   y)
-  vg.lineTo(x-1+w, y)
-
-# }}}
 
 # {{{ renderToImage*()
 template renderToImage*(vg: NVGContext,
@@ -1175,6 +1164,11 @@ proc addTextRow(dl: var DrawList; x, y: float; text: string; row: TextRow;
   if row.startBytePos <= text.high:
     dl.addText(x, y, text.toOpenArray(row.startBytePos, row.endBytePos),
                font, fontSize, horizAlign, vertAlign, color)
+
+proc addHorizLine(dl: var DrawList; x, y, w: float; color: Color) =
+  # Draws a horizontal line that is aligned to the pixel grid
+  let (x, y, w, _) = snapToGrid(x, y, w, 0, strokeWidth=1.0)
+  dl.addLine(x-1, y, x-1+w, y, color, cap=lcSquare)
 
 # Draw list of the current layer; widgets add their commands to this
 template currDrawList(): var DrawList =
@@ -7397,44 +7391,37 @@ proc sectionHeader(id:           ItemId,
 
   let expanded = expanded_out
 
-  addDrawLayer(ui.currentLayer, vg):
-    var (x, y, w, h) = snapToGrid(x, y, w, h)
+  # Draw section header
+  block:
+    alias(dl, currDrawList)
+
+    let (x, y, w, h) = snapToGrid(x, y, w, h)
 
     # Draw background
-    vg.fillColor(s.backgroundColor)
-    vg.beginPath()
-    vg.rect(x, y, w, h)
-    vg.fill()
-
-    vg.strokeColor(s.separatorColor)
-    vg.beginPath()
-    vg.horizLine(x, y+h, w)
-    vg.stroke()
+    dl.addRect(x, y, w, h, cornerRadius=0, s.backgroundColor)
+    dl.addHorizLine(x, y+h, w, s.separatorColor)
 
     # Draw triangle
-    vg.save()
+    let
+      ts   = s.triangleSize
+      tx   = x + s.triangleLeftPad
+      ty   = y + h*0.5
+      fill = s.triangleColor
 
-    let ts = s.triangleSize
-
-    vg.translate(x + s.triangleLeftPad, y+h*0.5)
-    vg.scale(ts, ts)
-    vg.translate(1, 0)
-    if expanded: vg.rotate(PI*0.5)
-
-    vg.beginPath()
-    vg.moveTo(-1, 1)
-    vg.lineTo(-1, -1)
-    vg.lineTo(1.2, 0)
-    vg.closePath()
-
-    vg.fillColor(s.triangleColor)
-    vg.fill()
-
-    vg.restore()
+    if expanded:
+      # Points down
+      dl.addTriangle(x1 = tx,        y1 = ty - ts,
+                     x2 = tx + ts*2, y2 = ty - ts,
+                     x3 = tx + ts,   y3 = ty + ts*1.2, fill)
+    else:
+      # Points right
+      dl.addTriangle(x1 = tx,          y1 = ty + ts,
+                     x2 = tx,          y2 = ty - ts,
+                     x3 = tx + ts*2.2, y3 = ty, fill)
 
     # Draw label
-    vg.drawLabel(x + s.labelLeftPad, y, w - s.labelLeftPad, h, label,
-                 style=s.label)
+    dl.addLabel(x + s.labelLeftPad, y, w - s.labelLeftPad, h, label,
+                style=s.label)
 
   result = expanded_out
 

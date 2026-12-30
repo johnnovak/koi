@@ -11,6 +11,26 @@ import nanovg
 import drawlist
 
 
+# {{{ addLine*()
+proc addLine*(dl: var DrawList, x1, y1, x2, y2: float,
+              color: Color, width: float = 1.0, cap: LineCap = lcButt) =
+  dl.beginPath()
+  dl.moveTo(x1, y1)
+  dl.lineTo(x2, y2)
+  dl.addPath(strokeColor=color, strokeWidth=width, lineCap=cap)
+
+# }}}
+# {{{ addTriangle*()
+proc addTriangle*(dl: var DrawList, x1, y1, x2, y2, x3, y3: float,
+                  fill: Fill) =
+  dl.beginPath()
+  dl.moveTo(x1, y1)
+  dl.lineTo(x2, y2)
+  dl.lineTo(x3, y3)
+  dl.closePath()
+  dl.addPath(fill)
+
+# }}}
 # {{{ addShadow*()
 proc addShadow*(dl: var DrawList, x, y, w, h: float,
                 cornerRadius, feather: float, color: Color) =
