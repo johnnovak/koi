@@ -1,5 +1,7 @@
 # What text fields and text areas have in common
 
+import std/options
+
 import glfw
 
 import ../harness
@@ -174,11 +176,41 @@ proc emptyPasteScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Replacing text at the maximum length
+proc maxLengthScenes() =
+  const
+    FieldLength = TextFieldConstraint(kind: tckString, maxLen: 5.Natural.some)
+    AreaLength  = TextAreaConstraint(maxLen: 5.Natural.some)
+
+  var
+    text = "hello"
+    area = "hello"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text, constraint=FieldLength.some)
+    koi.textArea(10, 40, 150, 60, area, constraint=AreaLength.some)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("max-length", ui)
+  click(20, 20)
+  typeText("a");         shot("text-field-replaced")
+  typeText("bcdef");     shot("text-field-full")
+
+  key(keyTab); frame()
+  key(keyA, {mkCtrl})
+  typeText("a");         shot("text-area-replaced")
+  typeText("bcdef");     shot("text-area-full")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
   shortcutScenes()
   emptyPasteScenes()
+  maxLengthScenes()
 
 # }}}
 
