@@ -796,8 +796,7 @@ const TextBreakRunes = @[
 
 
 # TODO support for start & end pos
-proc textBreakLines*(text: string, maxWidth: float,
-                     maxRows: int = -1): seq[TextRow] =
+proc textBreakLines*(text: string, maxWidth: float): seq[TextRow] =
 
   var glyphs {.noinit.}: array[1024, GlyphPosition]
   result = newSeq[TextRow]()
