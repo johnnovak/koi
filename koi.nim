@@ -7308,7 +7308,7 @@ type SectionHeaderStyle* = ref object
   labelLeftPad*:    float
   height*:          float
   hitRightPad*:     float
-  backgroundColor*: Color  # TODO rename to bgFillColor, also in Gridmonger
+  bgFillColor*:     Color
   separatorColor*:  Color
   triangleSize*:    float
   triangleLeftPad*: float
@@ -7319,7 +7319,7 @@ var DefaultSectionHeaderStyle = SectionHeaderStyle(
   labelLeftPad:    28.0,
   height:          32.0,
   hitRightPad:     13.0,
-  backgroundColor: gray(0.15),
+  bgFillColor:     gray(0.15),
   separatorColor:  gray(0.3),
   triangleSize:    4.0,
   triangleLeftPad: 11.0,
@@ -7343,7 +7343,7 @@ var DefaultSubSectionHeaderStyle = SectionHeaderStyle(
   labelLeftPad:    38.0,
   height:          25.0,
   hitRightPad:     13.0,
-  backgroundColor: gray(0.25),
+  bgFillColor:     gray(0.25),
   separatorColor:  gray(0.3),
   triangleSize:    3.0,
   triangleLeftPad: 21.0,
@@ -7410,7 +7410,7 @@ proc sectionHeader(id:           ItemId,
     let (x, y, w, h) = snapToGrid(x, y, w, h)
 
     # Draw background
-    dl.addRect(x, y, w, h, cornerRadius=0, s.backgroundColor)
+    dl.addRect(x, y, w, h, cornerRadius=0, s.bgFillColor)
     dl.addHorizLine(x, y+h, w, s.separatorColor)
 
     # Draw triangle
