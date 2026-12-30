@@ -1584,8 +1584,8 @@ proc setCursorShape*(cs: CursorShape) =
   g_uiState.cursorShape = cs
 
 # }}}
-# {{{ setCursorMode*()
-proc setCursorMode*(cs: CursorShape) =
+# {{{ applyCursorShape()
+proc applyCursorShape(cs: CursorShape) =
   let win = glfw.currentContext()
 
   var c: Cursor
@@ -8131,7 +8131,7 @@ proc endFrame*() =
   # Post-frame processing
   tooltipPost()
 
-  setCursorMode(ui.cursorShape)
+  applyCursorShape(ui.cursorShape)
 
   drawDrawLayers(g_nvgContext)
 
