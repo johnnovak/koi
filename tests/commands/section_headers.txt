@@ -169,3 +169,37 @@ layerDefault
   rect 251 31.43 6 46.08 corner-radius 3 3 3 3 fill #808080ea stroke #000000ea 0
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "40.0"
 
+=== section-header-tooltip-header
+layerDefault
+  push-clip 10 10 250 200
+  rect 10 10 250 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 8.5 41.5 L 259.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 21 22 L 29 22 L 25 30.8 Z fill #a6a6a6ff stroke #00000000 0 lcButt
+  text 38 27.6 font 1 14 Left Middle #ccccccff clip 38 10 222 32 "Header"
+  rect 10 42 250 25 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  path M 8.5 66.5 L 259.5 66.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 31 57.5 L 31 51.5 L 37.6 54.5 Z fill #ffffffff stroke #00000000 0 lcButt
+  text 48 55.75 font 1 14 Left Middle #e6e6e6ff clip 48 42 212 25 "Sub-header"
+  pop-clip
+layerTooltip
+  rect 39 44 160 48 corner-radius 0 0 0 0 fill box 43 48 152 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 42 47 152 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
+  text 52 67.78 font 1 14 Left Middle #ffffffe6 "Tooltip of the header"
+
+=== section-header-tooltip-sub-header
+layerDefault
+  push-clip 10 10 250 200
+  rect 10 10 250 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 8.5 41.5 L 259.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 21 22 L 29 22 L 25 30.8 Z fill #a6a6a6ff stroke #00000000 0 lcButt
+  text 38 27.6 font 1 14 Left Middle #ccccccff clip 38 10 222 32 "Header"
+  rect 10 42 250 25 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  path M 8.5 66.5 L 259.5 66.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 31 57.5 L 31 51.5 L 37.6 54.5 Z fill #ffffffff stroke #00000000 0 lcButt
+  text 48 55.75 font 1 14 Left Middle #e6e6e6ff clip 48 42 212 25 "Sub-header"
+  pop-clip
+layerTooltip
+  rect 39 74 188 48 corner-radius 0 0 0 0 fill box 43 78 180 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 42 77 180 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
+  text 52 97.78 font 1 14 Left Middle #ffffffe6 "Tooltip of the sub-header"
+
