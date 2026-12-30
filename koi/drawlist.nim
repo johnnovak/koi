@@ -166,7 +166,6 @@ proc clear*(dl: var DrawList) =
   dl.pathStart = 0
 
 # }}}
-
 # {{{ toRect32(), point()
 converter toRect32(r: Rect): Rect32 = Rect32(x: r.x, y: r.y, w: r.w, h: r.h)
 
@@ -200,31 +199,6 @@ func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
 converter toFill*(paint: Paint): Fill = Fill(kind: fkPaint, paint: paint)
 
 func isVisible(fill: Fill): bool = fill.kind != fkColor or fill.color.a > 0
-
-# }}}
-# {{{ addRect*()
-func cornerRadius*(r: float): CornerRadius =
-  CornerRadius(topLeft: r, topRight: r, bottomRight: r, bottomLeft: r)
-
-proc addRect*(dl: var DrawList, x, y, w, h: float,
-              cornerRadius: CornerRadius, fill: Fill,
-              strokeColor: Color = Color(), strokeWidth: float = 0) =
-  # Draws a rectangle, optionally with rounded corners. The fill is skipped if
-  # it's fully transparent, and the stroke if its width is zero.
-  dl.cmds.add(DrawCmd(kind: dcRect, rect: RectCmd(
-    rect:         rect(x, y, w, h),
-    cornerRadius: cornerRadius,
-    fill:         fill,
-    strokeColor:  strokeColor,
-    strokeWidth:  strokeWidth
-  )))
-
-proc addRect*(dl: var DrawList, x, y, w, h: float,
-              cornerRadius: float, fill: Fill,
-              strokeColor: Color = Color(), strokeWidth: float = 0) =
-
-  dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fill,
-             strokeColor, strokeWidth)
 
 # }}}
 # {{{ Path building
@@ -352,6 +326,33 @@ proc closePath*(dl: var DrawList) =
 # }}}
 
 # }}}
+# {{{ Adding commands
+
+# {{{ addRect*()
+func cornerRadius*(r: float): CornerRadius =
+  CornerRadius(topLeft: r, topRight: r, bottomRight: r, bottomLeft: r)
+
+proc addRect*(dl: var DrawList, x, y, w, h: float,
+              cornerRadius: CornerRadius, fill: Fill,
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
+  # Draws a rectangle, optionally with rounded corners. The fill is skipped if
+  # it's fully transparent, and the stroke if its width is zero.
+  dl.cmds.add(DrawCmd(kind: dcRect, rect: RectCmd(
+    rect:         rect(x, y, w, h),
+    cornerRadius: cornerRadius,
+    fill:         fill,
+    strokeColor:  strokeColor,
+    strokeWidth:  strokeWidth
+  )))
+
+proc addRect*(dl: var DrawList, x, y, w, h: float,
+              cornerRadius: float, fill: Fill,
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
+
+  dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fill,
+             strokeColor, strokeWidth)
+
+# }}}
 # {{{ addPath*()
 proc addPath*(dl: var DrawList, fill: Fill = Fill(),
               strokeColor: Color = Color(), strokeWidth: float = 0,
@@ -423,6 +424,7 @@ proc addCustom*(dl: var DrawList, p: DrawProc) =
 
 # }}}
 
+# }}}
 # {{{ `$`*()
 proc `$`*(dl: DrawList): string =
   # Returns a textual description of the commands for testing, one per line.
@@ -513,6 +515,7 @@ proc `$`*(dl: DrawList): string =
     ) & "\n"
 
 # }}}
+# {{{ Drawing
 
 # {{{ setFill()
 proc setFill(vg: NVGContext, fill: Fill) =
@@ -718,6 +721,8 @@ proc draw*(dl: DrawList, vg: NVGContext) =
 
     of dcCustom:
       dl.procs[cmd.procIdx](vg)
+
+# }}}
 
 # }}}
 
