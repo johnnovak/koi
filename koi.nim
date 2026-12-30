@@ -4769,7 +4769,6 @@ proc textFieldEnterEditMode(id: ItemId, text: string, startX: float) =
   setActive(id)
   # TODO clear at the end of each frame?
   clearCharBuf()
-  clearEventBuf()
 
   tf.state = tfsEdit
   tf.activeItem = id
@@ -4788,7 +4787,6 @@ proc textFieldExitEditMode*(id: ItemId = 0, startX: float = 0) =
   alias(ui, g_uiState)
   alias(tf, ui.textFieldState)
 
-  clearEventBuf()
   clearCharBuf()
 
   tf.state = tfsDefault
@@ -4998,8 +4996,8 @@ proc textField(
           exitEditMode()
 
     # Handle text field shortcuts
-    # (If we exited edit mode above key handler, this will result in a noop as
-    # exitEditMode() clears the key buffer.)
+    # (If we exited edit mode above, this will result in a noop as the current
+    # event is not a key event.)
 
     # "Fall-through" into edit mode happens here
     var maxLen = MaxTextRuneLen.Natural.some
@@ -5078,13 +5076,13 @@ proc textField(
           text = enforceConstraint(text, tf.originalText)
           exitEditMode()
           # Note we won't process any remaining characters in the buffer
-          # because exitEditMode() clears the key buffer
+          # because exitEditMode() clears the char buffer
 
         elif sc in shortcuts[tesCancel]:
           text = tf.originalText
           exitEditMode()
           # Note we won't process any remaining characters in the buffer
-          # because exitEditMode() clears the key buffer
+          # because exitEditMode() clears the char buffer
 
     # Splice newly entered characters into the string.
     # (If we exited edit mode in the above key handler, this will result in
@@ -5400,7 +5398,6 @@ proc setDefaultTextAreaStyle*(style: TextAreaStyle) =
 proc textAreaExitEditMode*(id: ItemId, ta: var TextAreaStateVars) =
   alias(ui, g_uiState)
 
-  clearEventBuf()
   clearCharBuf()
 
   ta.state = tasDefault
@@ -5476,7 +5473,6 @@ proc textArea(
     setActive(id)
     # TODO clear at the end of each frame?
     clearCharBuf()
-    clearEventBuf()
 
     ta.state = tasEdit
     ta.activeItem = id
@@ -5639,8 +5635,8 @@ proc textArea(
           exitEditMode()
 
     # Handle text field shortcuts
-    # (If we exited edit mode above key handler, this will result in a noop as
-    # exitEditMode() clears the key buffer.)
+    # (If we exited edit mode above, this will result in a noop as the current
+    # event is not a key event.)
 
     # "Fall-through" into edit mode happens here
     var maxLen = MaxTextRuneLen.Natural.some
@@ -5820,13 +5816,13 @@ proc textArea(
         elif sc in shortcuts[tesAccept]:
           exitEditMode()
           # Note we won't process any remaining characters in the buffer
-          # because exitEditMode() clears the key buffer
+          # because exitEditMode() clears the char buffer
 
         elif sc in shortcuts[tesCancel]:
           text = ta.originalText
           exitEditMode()
           # Note we won't process any remaining characters in the buffer
-          # because exitEditMode() clears the key buffer
+          # because exitEditMode() clears the char buffer
 
     # Splice newly entered characters into the string.
     # (If we exited edit mode in the above key handler, this will result in

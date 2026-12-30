@@ -1,6 +1,7 @@
 # What text fields and text areas have in common
 
 import std/options
+import std/strformat
 
 import glfw
 
@@ -194,12 +195,47 @@ proc maxLengthScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Quick clicks on text fields
+proc quickClickScenes() =
+  var
+    text   = "Some text"
+    area   = "Text area"
+    clicks = 0
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text)
+    koi.textArea(10, 40, 150, 60, area)
+
+    if koi.button(10, 110, 150, 22, "Button"): inc(clicks)
+    koi.label(170, 110, 100, 22, fmt"Clicks: {clicks}")
+
+  # The release is still in the queue when the press is handled
+  proc quickClick(x, y: float) =
+    moveTo(x, y)
+    queueButton(pressed=true)
+    queueButton(pressed=false)
+    frame(); frame()
+
+  uiScene("quick-click", ui)
+  quickClick(50, 20)
+  key(keyRight)
+  moveTo(20, 20);     shot("text-field")
+  quickClick(20, 200)
+  click(20, 120);     shot("button")
+
+  quickClick(50, 50)
+  moveTo(20, 50);     shot("text-area")
+  quickClick(20, 200)
+  click(20, 120);     shot("button-again")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
   shortcutScenes()
   emptyPasteScenes()
   maxLengthScenes()
+  quickClickScenes()
 
 # }}}
 
