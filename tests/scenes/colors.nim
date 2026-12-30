@@ -141,11 +141,28 @@ proc hexColorScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Pasting a colour without copying
+proc pasteColorScenes() =
+  var c = rgb(1.0, 0.5, 0.0)
+
+  proc ui() =
+    koi.color(20, 20, 100, 22, c)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("color-paste", ui)
+  moveTo(40, 30)
+  key(keyV, {mkCtrl}); shot("nothing-copied")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   colorScenes()
   colorEditScenes()
   hexColorScenes()
+  pasteColorScenes()
 
 # }}}
 
