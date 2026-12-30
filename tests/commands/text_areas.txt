@@ -1,6 +1,6 @@
 === textarea-keys-normal
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #404040ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
@@ -8,14 +8,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-next-word
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -24,14 +24,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-empty-line
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
@@ -40,14 +40,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-below-empty-line
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
@@ -56,14 +56,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-last-line
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
@@ -72,14 +72,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-select-up
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
   rect 43.5 37 134.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
@@ -90,14 +90,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-select-page-up
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 46 18 132 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
@@ -109,14 +109,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-select-to-start
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 18 18 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
@@ -128,14 +128,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-end
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
@@ -144,14 +144,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-page-up
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "\x0A"
   path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -160,14 +160,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 25.8 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-select-to-line-end
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 18 18 145 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
@@ -177,14 +177,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-new-line
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
@@ -193,14 +193,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-pasted
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
@@ -209,14 +209,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-select-to-line-start
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   rect 18 37 145 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
@@ -226,14 +226,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-cut
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
@@ -242,14 +242,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-delete-to-line-start
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "five\x0A"
@@ -258,14 +258,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-delete-selection
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
@@ -274,30 +274,30 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-replaced
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "New"
   path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-keys-tab
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #404040ff "New"
   pop-clip
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 90 170 22
   rect 17.5 92 28 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 46 92 L 46 110 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -306,19 +306,19 @@ layerDefault
 
 === textarea-keys-shift-tab
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "New"
   path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-cursor
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
   path M 43.5 18 L 43.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -327,14 +327,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-select
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 42.5 18 27.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
@@ -344,14 +344,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-select-lines
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 42.5 18 135.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
@@ -363,14 +363,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-scroll-down
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 18 18 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
@@ -382,14 +382,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-scroll-up
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 18 18 43.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
@@ -399,14 +399,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-released
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 18 18 43.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
@@ -416,14 +416,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-double-click
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 79.5 18 32 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
@@ -433,14 +433,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-double-click-released
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 66
   rect 79.5 18 32 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
@@ -450,14 +450,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === textarea-mouse-click-outside
 layerDefault
-  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 174 66
   text 18 32 font 1 14 Left Baseline #404040ff "six seven X nine ten "
   text 18 51 font 1 14 Left Baseline #404040ff "eleven twelve\x0A"
@@ -465,14 +465,14 @@ layerDefault
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 15 90 170 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
 === scrollbar-id-second-area
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
   text 18 51 font 1 14 Left Baseline #404040ff "electricity piped by "
@@ -481,7 +481,7 @@ layerDefault
   pop-clip
   rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  rect 10 100 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 100 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 102 174 76
   text 18 122 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
   text 18 141 font 1 14 Left Baseline #404040ff "\x0A"
@@ -492,7 +492,7 @@ layerDefault
   rect 181 123 6 15.58 corner-radius 3 3 3 3 fill #00000059 stroke #000000ff 0
   push-clip 210 10 200 170
   text 220 32.1 font 1 14 Left Middle #b3b3b3ff clip 220 20 100 22 "Scroll view"
-  rect 220 50 160 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 220 50 160 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 228 52 154 76
   text 228 72 font 1 14 Left Baseline #404040ff "A merry little surge of "
   text 228 91 font 1 14 Left Baseline #404040ff "electricity piped by "
@@ -505,7 +505,7 @@ layerDefault
 
 === scrollbar-id-scroll-view
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
   text 18 51 font 1 14 Left Baseline #404040ff "electricity piped by "
@@ -514,7 +514,7 @@ layerDefault
   pop-clip
   rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 13 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  rect 10 100 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 100 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 102 174 76
   text 18 122 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
   text 18 141 font 1 14 Left Baseline #404040ff "\x0A"
@@ -525,7 +525,7 @@ layerDefault
   rect 181 123 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   push-clip 210 10 200 170
   text 220 -4.9 font 1 14 Left Middle #b3b3b3ff clip 220 -17 100 22 "Scroll view"
-  rect 220 13 160 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 220 13 160 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 228 15.41 154 76
   text 228 36 font 1 14 Left Baseline #404040ff "A merry little surge of "
   text 228 55 font 1 14 Left Baseline #404040ff "electricity piped by "
@@ -540,25 +540,25 @@ layerDefault
 
 === new-line-replaces-selection
 layerDefault
-  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 144 56
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "One\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff " three"
   path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 10 80 150 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 80 150 60 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 82 144 56
   text 18 102 font 1 14 Left Baseline #404040ff "abc"
   pop-clip
 
 === new-line-max-length
 layerDefault
-  rect 10 10 150 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 144 56
   text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
   text 18 51 font 1 14 Left Baseline #404040ff " three"
   pop-clip
-  rect 10 80 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 80 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 82 144 56
   text 18 102 font 1 14 Left Baseline #b3b3b3ff "abc"
   path M 41.5 88 L 41.5 107 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -566,21 +566,21 @@ layerDefault
 
 === empty-textarea-delete-to-line-start
 layerDefault
-  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 144 56
   path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
 
 === empty-textarea-delete-to-line-end
 layerDefault
-  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 144 56
   path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
 
 === last-char-right-half
 layerDefault
-  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 144 56
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "MMMM"
   path M 66.5 18 L 66.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -588,7 +588,7 @@ layerDefault
 
 === last-char-left-half
 layerDefault
-  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 144 56
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "MMMM"
   path M 54.5 18 L 54.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -596,7 +596,7 @@ layerDefault
 
 === cursor-column-down
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "The first long line\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "The second long line\x0A"
@@ -606,7 +606,7 @@ layerDefault
 
 === cursor-column-down-after-click
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "The first long line\x0A"
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "The second long line\x0A"
@@ -616,7 +616,7 @@ layerDefault
 
 === textarea-scrollbar-drag
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "Deckard.\x0A"
   path M 49.5 18 L 49.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -629,7 +629,7 @@ layerDefault
 
 === textarea-scrollbar-type-after-drag
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "DeckXard.\x0A"
   path M 58.5 18 L 58.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -642,7 +642,7 @@ layerDefault
 
 === textarea-scrollbar-select-over-scrollbar
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "DeckXard.\x0A"
   rect 17.5 37 160.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
@@ -657,7 +657,7 @@ layerDefault
 
 === textarea-scrollbar-select-up
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 76
   rect 82 18 96 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "DeckXard.\x0A"
@@ -671,7 +671,7 @@ layerDefault
 
 === textarea-wheel-over-scrollbar
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #404040ff "electricity piped by "
   text 18 51 font 1 14 Left Baseline #404040ff "automatic alarm from "
@@ -683,7 +683,7 @@ layerDefault
 
 === textarea-wheel-over-text
 layerDefault
-  rect 10 10 180 80 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   push-clip 18 12 174 76
   text 18 32 font 1 14 Left Baseline #404040ff "automatic alarm from "
   text 18 51 font 1 14 Left Baseline #404040ff "the mood organ beside "
@@ -695,24 +695,24 @@ layerDefault
 
 === wrap-last-char-normal
 layerDefault
-  rect 10 10 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 10 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 12 94 46
   text 18 32 font 1 14 Left Baseline #404040ff "aaaaaaaaa"
   pop-clip
   text 150 37.5 font 1 14 Left Middle #b3b3b3ff clip 150 10 80 50 "aaaaaaaaa"
-  rect 10 70 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 70 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 72 94 46
   text 18 92 font 1 14 Left Baseline #404040ff "aaaaaaaaaa"
   pop-clip
   text 150 97.5 font 1 14 Left Middle #b3b3b3ff clip 150 70 80 50 "aaaaaaaaaa"
-  rect 10 130 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 130 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 132 94 46
   text 18 152 font 1 14 Left Baseline #404040ff "aaaaaaaaaa"
   text 18 171 font 1 14 Left Baseline #404040ff "a"
   pop-clip
   text 150 157.5 font 1 14 Left Middle #b3b3b3ff clip 150 130 80 50 "aaaaaaaaaa"
   text 150 177.1 font 1 14 Left Middle #b3b3b3ff clip 150 130 80 50 "a"
-  rect 10 190 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  rect 10 190 100 50 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 18 192 94 46
   text 18 212 font 1 14 Left Baseline #404040ff "aaaaaaaaaa"
   text 18 231 font 1 14 Left Baseline #404040ff "aa"
@@ -722,7 +722,7 @@ layerDefault
 
 === textarea-single-row-drag-to-end
 layerDefault
-  rect 10 10 180 34 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 34 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 30
   path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
@@ -731,7 +731,7 @@ layerDefault
 
 === textarea-single-row-type-after-drag
 layerDefault
-  rect 10 10 180 34 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 180 34 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 174 30
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "X"
   path M 28 18 L 28 37 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -741,7 +741,7 @@ layerDefault
 
 === textarea-long-row-select-last-char
 layerDefault
-  rect 10 10 5000 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  rect 10 10 5000 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 18 12 4981 76
   rect 2517 13 2481 1 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 13 font 1 1 Left Baseline #b3b3b3ff "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"
