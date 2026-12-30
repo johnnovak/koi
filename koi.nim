@@ -69,7 +69,7 @@ type
 
 type
   DialogStateVars = object
-    widgetInsidePopupCapturedFocus: bool
+    widgetInsideDialogCapturedFocus: bool
 
 # }}}
 # {{{ DropDownState
@@ -7712,7 +7712,7 @@ proc beginDialog*(w, h: float, title: string,
   alias(s, style)
 
   ui.dialogOpen = true
-  ui.focusCaptured = ds.widgetInsidePopupCapturedFocus
+  ui.focusCaptured = ds.widgetInsideDialogCapturedFocus
 
   let x = if x.isSome: x.get else: floor((ui.winWidth - w) * 0.5)
   let y = if y.isSome: y.get else: floor((ui.winHeight - h) * 0.5)
@@ -7778,7 +7778,7 @@ proc endDialog*() =
   popDrawOffset()
   ui.currentLayer = layerDefault
   if ui.dialogOpen:
-    ds.widgetInsidePopupCapturedFocus = ui.focusCaptured
+    ds.widgetInsideDialogCapturedFocus = ui.focusCaptured
     ui.focusCaptured = true
 
 # }}}
@@ -7802,7 +7802,7 @@ proc closeDialog*() =
       if ta.activeItem != 0:
         textAreaExitEditMode(ta.activeItem, ta)
 
-  ds.widgetInsidePopupCapturedFocus = false
+  ds.widgetInsideDialogCapturedFocus = false
 
   ui.focusCaptured = false
   ui.dialogOpen = false
