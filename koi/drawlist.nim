@@ -14,6 +14,8 @@
 
 import std/math
 import std/options
+import std/strformat
+import std/strutils
 
 import nanovg
 from nanovg/wrapper import miterLimit   # not exported by `nanovg`
@@ -418,6 +420,97 @@ proc addCustom*(dl: var DrawList, p: DrawProc) =
   # Draws with arbitrary NanoVG calls
   dl.cmds.add(DrawCmd(kind: dcCustom, procIdx: dl.procs.len.int32))
   dl.procs.add(p)
+
+# }}}
+
+# {{{ `$`*()
+proc `$`*(dl: DrawList): string =
+  # Returns a textual description of the commands for testing, one per line.
+  # Paths are in SVG syntax.
+
+  func num(f: float32): string =
+    result = f.formatFloat(ffDecimal, precision=2)
+    result.trimZeros()
+    if result == "-0": result = "0"
+
+  func nums(values: varargs[float32]): string =
+    for i, v in values:
+      if i > 0: result &= " "
+      result &= num(v)
+
+  func nums(p: Point): string = nums(p.x, p.y)
+
+  func nums(r: Rect32): string = nums(r.x, r.y, r.w, r.h)
+
+  func nums(r: CornerRadius): string =
+    nums(r.topLeft, r.topRight, r.bottomRight, r.bottomLeft)
+
+  func color(c: Color): string =
+    result = "#"
+    for v in [c.r, c.g, c.b, c.a]:
+      result &= round(v * 255).int.toHex(2).toLowerAscii()
+
+  func fill(f: Fill): string =
+    case f.kind
+    of fkColor: color(f.color)
+
+    of fkLinearGradient:
+      fmt"linear {nums(f.startPoint)} {nums(f.endPoint)} " &
+      fmt"{color(f.startColor)} {color(f.endColor)}"
+
+    of fkBoxGradient:
+      fmt"box {nums(f.boxRect)} corner-radius {num(f.boxRadius)} " &
+      fmt"feather {num(f.boxFeather)} " &
+      fmt"{color(f.innerColor)} {color(f.outerColor)}"
+
+    of fkPaint: "paint"
+
+  func element(e: PathElement): string =
+    case e.kind
+    of peMoveTo: fmt"M {nums(e.point)}"
+    of peLineTo: fmt"L {nums(e.point)}"
+
+    of peBezierTo:
+      fmt"C {nums(e.control1)} {nums(e.control2)} {nums(e.endPoint)}"
+
+    of peClose:  "Z"
+
+  func rect(c: RectCmd): string =
+    fmt"rect {nums(c.rect)} corner-radius {nums(c.cornerRadius)} " &
+    fmt"fill {fill(c.fill)} " &
+    fmt"stroke {color(c.strokeColor)} {num(c.strokeWidth)}"
+
+  func path(c: PathCmd): string =
+    result = "path "
+    for i in c.elementStart..<(c.elementStart + c.elementCount):
+      result &= element(dl.pathElements[i]) & " "
+
+    result &= fmt"fill {fill(c.fill)} " &
+              fmt"stroke {color(c.strokeColor)} {num(c.strokeWidth)} " &
+              fmt"{c.lineCap}"
+
+  func text(c: TextCmd): string =
+    let
+      start = c.text.start
+      text  = dl.textBuffer[start..<(start + c.text.len)]
+
+      clip = if c.clip.isSome: " clip " & nums(c.clip.get)
+             else: ""
+
+    fmt"text {nums(c.pos)} font {c.font.int} {num(c.fontSize)} " &
+    fmt"{c.horizAlign} {c.vertAlign} {color(c.color)}{clip} " &
+    text.escape()
+
+  for cmd in dl.cmds:
+    result &= (
+      case cmd.kind
+      of dcRect:     rect(cmd.rect)
+      of dcPath:     path(cmd.path)
+      of dcText:     text(cmd.text)
+      of dcPushClip: fmt"push-clip {nums(cmd.clipRect)}"
+      of dcPopClip:  "pop-clip"
+      of dcCustom:   "custom"
+    ) & "\n"
 
 # }}}
 

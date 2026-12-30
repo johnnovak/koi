@@ -7939,6 +7939,13 @@ proc nvgContext*(): NVGContext =
 
 # {{{ Test API
 when defined(koiTest):
+  proc testDrawCommands*(): string =
+    # Describes the draw commands of the last frame
+    for layer, dl in g_drawLayers:
+      let commands = $dl
+      if commands != "":
+        result &= $layer & "\n" & commands.indent(2)
+
   proc testReset*() =
     # Resets all UI state except for the scale factor
     let scale = g_uiState.scale

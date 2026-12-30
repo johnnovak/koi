@@ -68,7 +68,7 @@ proc diff(a, b: Image): tuple[pixels, maxDelta: int] =
 # {{{ Setup
 
 type
-  Mode = enum mCapture, mCompare
+  Mode = enum mCapture, mCompare, mCommands
 
 var
   vg*: NVGContext
@@ -88,6 +88,7 @@ var
 
   g_numShots: int
   g_numDiffs: int
+  g_commands: string
 
 proc frame*() =
   # Renders a single frame
@@ -100,16 +101,23 @@ proc parseArgs() =
     program = getAppFilename().extractFilename
     args    = commandLineParams()
 
-  if args.len notin 2..3 or args[0] notin ["capture", "compare"]:
+  if args.len notin 2..3 or args[0] notin ["capture", "compare", "commands"]:
     echo fmt"Usage: {program} capture DIR"
     echo fmt"       {program} compare DIR [OUT]"
+    echo fmt"       {program} commands FILE"
     echo ""
     echo "capture   Save the screenshots to DIR"
     echo "compare   Compare against the screenshots in DIR, and save the ones"
     echo "          that differ to OUT"
+    echo "commands  Save a description of the draw commands to FILE"
     quit(1)
 
-  g_mode   = if args[0] == "capture": mCapture else: mCompare
+  g_mode = case args[0]
+           of "capture": mCapture
+           of "compare": mCompare
+           else:         mCommands
+
+  # This is the output file for the `commands` mode
   g_refDir = args[1]
 
   if g_mode == mCapture: createDir(g_refDir)
@@ -183,11 +191,16 @@ proc finishTests*() =
   # Prints the results and exits
   deinitHarness()
 
-  if g_mode == mCapture:
+  case g_mode
+  of mCapture:
     echo fmt"{g_numShots} screenshots captured"
-  else:
+
+  of mCompare:
     echo fmt"{g_numShots} screenshots compared, {g_numDiffs} different"
     if g_numDiffs > 0: quit(1)
+
+  of mCommands:
+    writeFile(g_refDir, g_commands)
 
 # }}}
 
@@ -210,6 +223,13 @@ proc shot*(name: string) =
   # Renders a frame, then captures or compares it
   frame()
 
+  if g_mode == mCommands:
+    # The UI scale only affects how the commands are drawn
+    if koi.getScale() == 1.0:
+      g_commands &= fmt"=== {g_sceneName}-{name}" & "\n" &
+                    koi.testDrawCommands() & "\n"
+    return
+
   let image = captureFramebuffer(g_fbWidth, g_fbHeight)
   inc(g_numShots)
 
@@ -220,6 +240,8 @@ proc shot*(name: string) =
   case g_mode
   of mCapture:
     writePng(refPath, image)
+
+  of mCommands: discard
 
   of mCompare:
     var message = ""
