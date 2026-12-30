@@ -62,9 +62,13 @@ proc customDrawScenes() =
   moveTo(20, 50); shot("toggle-hover")
   press();        shot("toggle-down")
   release();      shot("toggle-on")
+  press();        shot("toggle-on-down")
+  release()
   moveTo(20, 80)
   press();        shot("checkbox-down")
   release();      shot("checkbox-on")
+  press();        shot("checkbox-on-down")
+  release()
 
 # }}}
 # {{{ Images, views, popups, custom drawing
