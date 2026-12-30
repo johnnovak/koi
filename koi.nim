@@ -4904,7 +4904,7 @@ proc textField(
 
       case c.kind
       of tckString:
-        if text.len < c.minLen:
+        if text.runeLen < c.minLen:
           result = originalText
 
       of tckInteger:

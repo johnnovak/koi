@@ -157,11 +157,32 @@ proc doubleClickScenes() =
   click(50, 20); shot("after-long-press")
 
 # }}}
+# {{{ Minimum length of accented text
+proc minLengthScenes() =
+  const MinLength = TextFieldConstraint(
+    kind: tckString, minLen: 3, maxLen: 6.Natural.some
+  )
+
+  var text = "hello"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text, constraint=MinLength.some)
+
+  uiScene("min-length", ui)
+  click(20, 20)
+  typeText("éé")
+  key(keyEnter); frame(); shot("too-short")
+  click(20, 20)
+  typeText("ééé")
+  key(keyEnter); frame(); shot("long-enough")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textFieldEditScenes()
   constraintScenes()
   doubleClickScenes()
+  minLengthScenes()
 
 # }}}
 
