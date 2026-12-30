@@ -695,3 +695,27 @@ layerDefault
   rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 181 33 6 15.58 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
+=== textarea-wheel-over-scrollbar
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #404040ff "electricity piped by "
+  text 18 51 font 1 14 Left Baseline #404040ff "automatic alarm from "
+  text 18 70 font 1 14 Left Baseline #404040ff "the mood organ beside "
+  text 18 89 font 1 14 Left Baseline #404040ff "his bed awakened Rick "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 16.89 6 15.58 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+
+=== textarea-wheel-over-text
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #404040ff "automatic alarm from "
+  text 18 51 font 1 14 Left Baseline #404040ff "the mood organ beside "
+  text 18 70 font 1 14 Left Baseline #404040ff "his bed awakened Rick "
+  text 18 89 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 20.79 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
