@@ -4406,6 +4406,20 @@ func findPrevWordStart(text: string, cursorPos: Natural): Natural =
   result = p
 
 # }}}
+# {{{ Glyph buffer
+
+const MaxGlyphs = 4096
+
+# Scratch buffer for the glyph positions of the text widgets. It's a global, so
+# the same memory is used in every frame, without allocating or clearing it.
+#
+# The contents are only valid until the next measurement: text fields measure
+# their whole text, and text areas one row at a time, all into this buffer. So
+# always measure first, then read the positions straight away. Nothing is kept
+# for the next widget or frame.
+var g_glyphs: array[MaxGlyphs, GlyphPosition]
+
+# }}}
 # {{{ addTextCursor()
 proc addTextCursor(dl: var DrawList; x, y1, y2: float; color: Color;
                    width: float) =
@@ -4745,7 +4759,6 @@ proc textField(
   style:      TextFieldStyle = DefaultTextFieldStyle
 ) =
 
-  # TODO use global expandable array
   const MaxTextRuneLen = 1024
 
   assert text_out.runeLen <= MaxTextRuneLen
@@ -4768,8 +4781,7 @@ proc textField(
     h = h
   )
 
-  # TODO use global expandable array
-  var glyphs: array[MaxTextRuneLen, GlyphPosition]
+  alias(glyphs, g_glyphs)
 
   var tabActivate = false
 
@@ -5363,8 +5375,7 @@ proc textArea(
   alias(tab, ui.tabActivationState)
   alias(s, style)
 
-  # TODO use global expandable array
-  const MaxTextRuneLen = 4096
+  const MaxTextRuneLen = MaxGlyphs
 
   var text = if text_out.runeLen > MaxTextRuneLen:
                text_out.runeSubStr(0, MaxTextRuneLen)
@@ -5398,8 +5409,7 @@ proc textArea(
 
   var maxDisplayRows = (textBoxH / lineHeight).int
 
-  # TODO use global expandable array
-  var glyphs: array[MaxTextRuneLen, GlyphPosition]
+  alias(glyphs, g_glyphs)
 
   # TODO suboptimal to do this on every frame?
   var rows = textBreakLines(text, textBoxW)
