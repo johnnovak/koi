@@ -4147,14 +4147,14 @@ proc dropDown[T](id:               ItemId,
                                                  s.itemListAlign)
 
     # Crop item list to the window
-    let fullyFitsUpward = y+h + fullItemListH + WindowEdgePad <= ui.winHeight
-    let fullYfitsDownward = y - fullItemListH - WindowEdgePad >= 0
+    let fullyFitsBelow = y+h + fullItemListH + WindowEdgePad <= ui.winHeight
+    let fullyFitsAbove = y - fullItemListH - WindowEdgePad >= 0
 
-    if fullyFitsUpward:
+    if fullyFitsBelow:
       itemListY = y+h
       itemListH = fullItemListH
 
-    elif fullyFitsDownward:
+    elif fullyFitsAbove:
       itemListY = y - fullItemListH
       itemListH = fullItemListH
 
