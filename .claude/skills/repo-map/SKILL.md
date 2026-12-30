@@ -1,0 +1,75 @@
+---
+name: repo-map
+description: Map of the Koi repo - where things live and how to find a section of the 8000-line koi.nim without reading it all. Use before searching or exploring the code, unless you already know the location.
+---
+
+# Koi repo map
+
+Koi is an immediate mode UI library for Nim, on top of GLFW and NanoVG.
+
+## Finding code in koi.nim
+
+Never read `koi.nim` whole. Its sections are marked with nested `# {{{ Name` /
+`# }}}` folds, which work as an index. Exported procs usually have a `*` in the
+name.
+
+    grep -in '{{{.*dropdown' koi.nim    # one widget's sections
+    grep -n '{{{ [A-Z]' koi.nim         # mostly the larger sections
+
+Then Read from the matching line up to the next heading.
+
+Order of the file:
+
+1. Types: the state object of each widget, then `UIState`
+2. Globals (`g_uiState`, `g_nvgContext`), configuration constants, test hooks
+3. Drawing & widget utils, draw layers
+4. Keyboard handling and shortcuts (separate Windows/Linux and Mac tables),
+   mouse handling, layout handling
+5. Widgets: Shadow, Tooltip, Popup, Label, Image, Button, ToggleButton,
+   CheckBox, RadioButtons, ScrollBar, DropDown, common text functions,
+   TextField, TextArea, Slider, Color, View, SectionHeader, ScrollView,
+   Dialog, Menu
+6. General: `init`, `deinit`, `beginFrame`, `endFrame`,
+   `shouldRenderNextFrame`, scale
+
+A widget section typically has: style, `x()` (input handling, state,
+and drawing), then the public templates, which generate the ID and do the
+auto-layout.
+
+## Other files
+
+| Path                      | Contents                                           |
+|---------------------------|----------------------------------------------------|
+| `koi/ringbuffer.nim`      | Input event queue                                  |
+| `koi/rect.nim`            | Rectangle type                                     |
+| `koi/utils.nim`           | `alias`, `lerp`, and other small helpers           |
+| `koi/deps/with.nim`       | The `with` macro                                   |
+| `koi/glad/`, `examples/glad/` | OpenGL loaders; large, don't read              |
+| `examples/test.nim`       | Example program with the widgets                   |
+| `examples/paneltest.nim`  | Example program with panels                        |
+| `tests/harness.nim`       | Scripted input, screenshot capture and compare     |
+| `tests/scenes.nim`        | Screenshot scenes for every widget                 |
+| `tests/demos.nim`         | Clicks through the two example programs            |
+| `tests/bench.nim`         | Frame time and allocation benchmark                |
+| `menutest.nim`            | Standalone menu macro experiment                   |
+| `config.nims`             | Build tasks and compile flags                      |
+| `data/`                   | Roboto fonts                                       |
+
+## Docs
+
+- `cpp-port.md`: ideas for a C++ port and future renderer
+- `tests/README.md`: how to run the tests
+- `TODO`: known bugs and plans
+
+## Building
+
+Run from the repo root. The tasks only compile; run the binary separately.
+
+- `nim test`, `nim paneltest`: the examples (`testRelease`, `paneltestRelease`
+  for release builds)
+- `nim scenes`, `nim demos`, `nim bench`: the tests, built with `-d:koiTest`
+
+## Keeping this up to date
+
+Update this file when files, build tasks, or the order of `koi.nim` change.
+Don't add line numbers.
