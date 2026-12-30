@@ -1005,6 +1005,12 @@ proc dialogScenes() =
   moveTo(x+30,  y+250); press(); frame()
   shot("dropdown-open")
   release()
+  key(keyEscape); frame()
+
+  moveTo(x+284, y+120); shot("scrollbar-hover")
+  press()
+  moveTo(x+284, y+160); shot("scrollbar-drag")
+  release()
 
 # }}}
 # {{{ Tooltip

@@ -3680,16 +3680,21 @@ proc horizScrollBar(id:         ItemId,
   value_out = newValue
 
   # Draw scrollbar
+  #
+  # The state must be calculated here because dialogs and drop-downs change the
+  # global UI state after calling this
+  let
+    focusCaptured = ui.focusCaptured
+    state         = if   isHot(id) and hasNoActiveItem(): wsHover
+                    elif isActive(id): wsDown
+                    else: wsNormal
+
   addDrawLayer(ui.currentLayer, vg):
     let dy = abs(y - ui.my)
     let withinX = ui.mx >= x and ui.mx <= x + w
 
     if not s.autoFade or (s.autoFade and dy < s.autoFadeDistance and
-                          withinX and not ui.focusCaptured):
-      let state = if   isHot(id) and hasNoActiveItem(): wsHover
-                  elif isActive(id): wsDown
-                  else: wsNormal
-
+                          withinX and not focusCaptured):
       var sw = s.trackStrokeWidth
       var (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
@@ -3901,16 +3906,21 @@ proc vertScrollBar(id:         ItemId,
   value_out = newValue
 
   # Draw scrollbar
+  #
+  # The state must be calculated here because dialogs and drop-downs change the
+  # global UI state after calling this
+  let
+    focusCaptured = ui.focusCaptured
+    state         = if   isHot(id) and hasNoActiveItem(): wsHover
+                    elif isActive(id): wsDown
+                    else: wsNormal
+
   addDrawLayer(ui.currentLayer, vg):
     let dx = abs(x - ui.mx)
     let withinY = ui.my >= y and ui.my <= y + h
 
     if not s.autoFade or (s.autoFade and dx < s.autoFadeDistance and
-                          withinY and not ui.focusCaptured):
-      let state = if   isHot(id) and hasNoActiveItem(): wsHover
-                  elif isActive(id): wsDown
-                  else: wsNormal
-
+                          withinY and not focusCaptured):
       let ga = if s.autoFade:
                  lerp(s.autoFadeEndAlpha, s.autoFadeStartAlpha,
                       min(dx, s.autoFadeDistance) / s.autoFadeDistance)
