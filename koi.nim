@@ -4369,7 +4369,7 @@ proc dropDown[T](id:               ItemId,
     let oldFocusCaptured = ui.focusCaptured
     let oldCurrentLayer = ui.currentLayer
 
-    ui.activeItem = 0
+    ui.activeItem    = 0
     ui.focusCaptured = false
     ui.currentLayer = layerWidgetOverlay
 
@@ -4386,8 +4386,8 @@ proc dropDown[T](id:               ItemId,
       style = s.scrollBarStyle
     )
 
-    ui.hotItem = oldHotItem
-    ui.activeItem = oldActiveItem
+    ui.hotItem       = oldHotItem
+    ui.activeItem    = oldActiveItem
     ui.focusCaptured = oldFocusCaptured
     ui.currentLayer = oldCurrentLayer
 
@@ -7625,6 +7625,8 @@ proc endScrollView*(height: float = -1.0) =
   let contentHeight = if autoLayout: a.y else: height
 
   if contentHeight > visibleHeight:
+    let offs = drawOffset()
+
     # Handle scrollwheel
     let thumbSize = visibleHeight *
                     ((contentHeight - visibleHeight) / contentHeight)
@@ -7643,7 +7645,8 @@ proc endScrollView*(height: float = -1.0) =
 
     vertScrollBar(
       sbId,
-      x = (ss.x + ss.w - ss.style.vertScrollBarWidth), y = ss.y,
+      x = (ss.x + ss.w - ss.style.vertScrollBarWidth) - offs.ox,
+      y = ss.y - offs.oy,
       w = ss.style.vertScrollBarWidth, h = visibleHeight,
       startVal = 0, endVal = endVal,
       viewStartY,
