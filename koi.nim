@@ -6272,7 +6272,7 @@ proc horizSlider(id:         ItemId,
                    trimZeros: bool): string =
     result = if precision == 0: $value.int
              else: value.formatFloat(ffDecimal, precision)
-    trimZeros(result)
+    if trimZeros: trimZeros(result)
     result &= s.valueSuffix
 
   let posX = calcPosX(value)
