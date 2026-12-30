@@ -156,6 +156,23 @@ proc dropDownAlignScenes() =
   click(210, 110); frame(); shot("right")
 
 # }}}
+# {{{ Font of drop-down items
+proc dropDownFontScenes() =
+  var selected = 0
+
+  var style = getDefaultDropDownStyle()
+  style.item.fontFace = "sans"
+  style.item.fontSize = 18.0
+
+  proc ui() =
+    koi.dropDown(10, 10, 60, 24, @["A long item, mmmmmmmm", "B"], selected,
+                 style=style)
+
+  uiScene("dropdown-font", ui)
+  click(20, 20); frame()
+  shot("open")
+
+# }}}
 # {{{ run*()
 proc run*() =
   dropDownScenes()
@@ -163,6 +180,7 @@ proc run*() =
   dropDownPaddingScenes()
   dropDownQuickClickScenes()
   dropDownAlignScenes()
+  dropDownFontScenes()
 
 # }}}
 

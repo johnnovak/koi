@@ -479,3 +479,13 @@ layerWidgetOverlay
   text 131 141.1 font 1 14 Left Middle #b3b3b3ff clip 131 129 137 22 "A much longer item"
   text 131 163.1 font 1 14 Left Middle #b3b3b3ff clip 131 151 137 22 "B"
 
+=== dropdown-font-open
+layerDefault
+  rect 10 10 60 24 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 23.2 font 1 14 Left Middle #404040ff clip 18 10 44 24 "A long item, mmmmmmmm"
+layerWidgetOverlay
+  rect 7 31 245 70 corner-radius 0 0 0 0 fill box 11 35 237 62 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 10 34 236.5 62 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 17 54.2 font 0 18 Left Middle #b3b3b3ff clip 17 41 237 24 "A long item, mmmmmmmm"
+  text 17 78.2 font 0 18 Left Middle #b3b3b3ff clip 17 65 237 24 "B"
+
