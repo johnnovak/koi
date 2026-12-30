@@ -7071,7 +7071,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
           r = color.r.float * RgbMax
           g = color.g.float * RgbMax
           b = color.b.float * RgbMax
-          a = color.a.float * RgbMax
+          a = color.a.float * AlphaMax
 
         let (oldR, oldG, oldB, oldA) = (r, g, b, a)
 
@@ -7087,7 +7087,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
                     grouping=wgEnd, label="B", style=ColorPickerSliderStyle)
 
         y += 30
-        horizSlider(x, y, w, h-1, startVal=0, endVal=RgbMax, a,
+        horizSlider(x, y, w, h-1, startVal=0, endVal=AlphaMax, a,
                     label="A", style=ColorPickerSliderStyle)
 
         const Eps = 0.0001
@@ -7124,7 +7124,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         var
           hue = cs.h * HueMax
           sat = cs.s * SatMax
-          val = cs.v * 100
+          val = cs.v * ValMax
 
         var a = color.a.float * AlphaMax
 
@@ -7138,7 +7138,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
                     grouping=wgMiddle, label="S", style=ColorPickerSliderStyle)
 
         y += 20
-        horizSlider(x, y, w, h, startVal=0, endVal=SatMax, val,
+        horizSlider(x, y, w, h, startVal=0, endVal=ValMax, val,
                     grouping=wgEnd, label="V", style=ColorPickerSliderStyle)
 
         y += 30
@@ -7162,14 +7162,14 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         if cs.opened or cs.lastColorMode != ccmHex:
           cs.hexString = color.toHex
 
-        var a = color.a.float * RgbMax
+        var a = color.a.float * AlphaMax
 
         let (oldHexString, oldA) = (cs.hexString, a)
 
         textField(x, y, w, h-1, cs.hexString, style=ColorPickerTextFieldStyle)
 
         y += 20 + 20 + 30
-        horizSlider(x, y, w, h-1, startVal=0, endVal=RgbMax, a,
+        horizSlider(x, y, w, h-1, startVal=0, endVal=AlphaMax, a,
                     label="A", style=ColorPickerSliderStyle)
 
         # Keep the current color until a valid one has been entered
@@ -7178,7 +7178,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
                     .withAlpha(color.a.float)
 
         if a != oldA:
-          color = color.withAlpha(a/RgbMax)
+          color = color.withAlpha(a/AlphaMax)
 
         if ui.textFieldState.state == tfsDefault:
           cs.hexString = color.toHex
