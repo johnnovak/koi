@@ -4809,12 +4809,10 @@ proc textField(
   style:      TextFieldStyle = DefaultTextFieldStyle
 ) =
 
+  # Longer texts are displayed as they are, and are only cut when editing them
   const MaxTextRuneLen = 1024
 
-  assert text_out.runeLen <= MaxTextRuneLen
-  var text = if text_out.runeLen > MaxTextRuneLen:
-               text_out.runeSubStr(0, MaxTextRuneLen)
-             else: text_out
+  var text = text_out
 
   alias(ui, g_uiState)
   alias(tf, ui.textFieldState)
@@ -4843,8 +4841,10 @@ proc textField(
       setHot(id)
       if not disabled and
          ((ui.mbLeftDown and hasNoActiveItem()) or activate or tabActivate):
-        textFieldEnterEditMode(id, text, textBoxX)
+        textFieldEnterEditMode(id, text.firstRunes(MaxTextRuneLen),
+                               textBoxX)
         tf.state = tfsEditLMBPressed
+        tf.originalText = text
 
 
   proc exitEditMode() = textFieldExitEditMode(id, textBoxX)
@@ -4907,6 +4907,7 @@ proc textField(
   # We 'fall through' to the edit state to avoid a 1-frame delay when going
   # into edit mode
   if tf.activeItem == id and tf.state >= tfsEditLMBPressed:
+    text = text.firstRunes(MaxTextRuneLen)
     calcGlyphPos()  # required for the mouse interactions
 
     setHot(id)
@@ -5093,10 +5094,11 @@ proc textField(
       setEventHandled()
 
     # Update textfield state vars based on the new text & current cursor
-    # position
+    # position. There's nothing to update if we exited edit mode above, and
+    # the original text might be too long for the glyph buffer.
     let textLen = text.runeLen
 
-    if textLen == 0:
+    if textLen == 0 or tf.state == tfsDefault:
       tf.cursorPos = 0
       tf.selection = NoSelection
       tf.displayStartPos = 0
@@ -5424,12 +5426,10 @@ proc textArea(
   alias(tab, ui.tabActivationState)
   alias(s, style)
 
+  # Only limits what can be entered; the app's text can be longer
   const MaxTextRuneLen = MaxGlyphs
 
-  var text = if text_out.runeLen > MaxTextRuneLen:
-               text_out.runeSubStr(0, MaxTextRuneLen)
-             else: text_out
-
+  var text = text_out
 
   discard ui.itemState.hasKeyOrPut(id, TextAreaStateVars())
   var ta = cast[TextAreaStateVars](ui.itemState[id])
