@@ -62,7 +62,7 @@ type
     h, s, v:         float
     hexString:       string
     lastHue:         float
-    colorCopyBuffer: Color
+    colorCopyBuffer: Option[Color]
 
 # }}}
 # {{{ DialogState
@@ -6968,10 +6968,11 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
 
       if sc == g_copyColorShortcut:
         setEventHandled()
-        cs.colorCopyBuffer = color
+        cs.colorCopyBuffer = color.some
       elif sc == g_pasteColorShortcut:
         setEventHandled()
-        color_out = cs.colorCopyBuffer
+        if cs.colorCopyBuffer.isSome:
+          color_out = cs.colorCopyBuffer.get
 
     # Handle open colorpicker popup
     if ui.mbLeftDown and hasNoActiveItem():
