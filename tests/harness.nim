@@ -1,0 +1,283 @@
+# Drives Koi UIs with scripted input, and captures or compares screenshots.
+#
+# Must be compiled with -d:koiTest. The UI is rendered into an off-screen
+# framebuffer; no window is shown.
+#
+# Screenshots depend on the GPU, the display's pixel ratio, and the NanoVG
+# version, so only compare the ones captured on the same machine.
+
+import std/options
+import std/os
+import std/strformat
+
+import glfw
+import nanovg except Image
+import pixie/common
+import pixie/fileformats/png
+import pixie/images
+
+import koi
+import koi/glad/gl
+
+when not defined(koiTest):
+  {.error: "The tests must be compiled with -d:koiTest".}
+
+# {{{ Screenshots
+
+# {{{ captureFramebuffer()
+proc captureFramebuffer(w, h: int): Image =
+  result = newImage(w, h)
+
+  glPixelStorei(GL_PACK_ALIGNMENT, 1)
+  glReadPixels(0, 0, w.GLsizei, h.GLsizei, GL_RGBA, GL_UNSIGNED_BYTE,
+               result.data[0].addr)
+
+  # The alpha of the framebuffer is never visible, and Pixie would use it to
+  # convert the colours when saving the image
+  for c in result.data.mitems: c.a = 255
+
+  # OpenGL returns the bottom row first
+  result.flipVertical()
+
+# }}}
+
+proc writePng(path: string, image: Image) =
+  writeFile(path, encodePng(image))
+
+proc readPng(path: string): Image =
+  decodePng(readFile(path)).convertToImage()
+
+# {{{ diff()
+proc diff(a, b: Image): tuple[pixels, maxDelta: int] =
+  if a.width != b.width or a.height != b.height:
+    return (a.width * a.height, 255)
+
+  for i in 0..a.data.high:
+    let
+      p     = a.data[i]
+      q     = b.data[i]
+      delta = max([abs(p.r.int - q.r.int), abs(p.g.int - q.g.int),
+                   abs(p.b.int - q.b.int)])
+
+    if delta > 0: inc(result.pixels)
+    result.maxDelta = max(result.maxDelta, delta)
+
+# }}}
+
+# }}}
+# {{{ Setup
+
+type
+  Mode = enum mCapture, mCompare
+
+var
+  vg*: NVGContext
+
+  g_mode:   Mode
+  g_refDir: string
+  g_outDir: string
+
+  g_win: Window
+
+  g_fb:       NVGLUFramebuffer
+  g_fbWidth:  int
+  g_fbHeight: int
+
+  g_sceneName: string
+  g_renderUI:  proc ()
+
+  g_numShots: int
+  g_numDiffs: int
+
+proc frame*() =
+  # Renders a single frame
+  nvgluBindFramebuffer(g_fb)
+  g_renderUI()
+
+# {{{ startTests*()
+proc startTests*(width, height: int) =
+  # Parses the command line and sets up rendering
+  let
+    program = getAppFilename().extractFilename
+    args    = commandLineParams()
+
+  if args.len notin 2..3 or args[0] notin ["capture", "compare"]:
+    echo fmt"Usage: {program} capture DIR"
+    echo fmt"       {program} compare DIR [OUT]"
+    echo ""
+    echo "capture   Save the screenshots to DIR"
+    echo "compare   Compare against the screenshots in DIR, and save the ones"
+    echo "          that differ to OUT"
+    quit(1)
+
+  g_mode   = if args[0] == "capture": mCapture else: mCompare
+  g_refDir = args[1]
+
+  if g_mode == mCapture: createDir(g_refDir)
+
+  if args.len > 2:
+    g_outDir = args[2]
+    createDir(g_outDir)
+
+  glfw.initialize()
+
+  var cfg = DefaultOpenglWindowConfig
+
+  cfg.size    = (w: width, h: height)
+  cfg.title   = "Koi tests"
+  cfg.visible = false
+
+  cfg.bits = (r: 8'i32.some, g: 8'i32.some, b: 8'i32.some,
+              a: 8'i32.some, stencil: 8'i32.some, depth: 16'i32.some)
+
+  cfg.nMultiSamples = 0
+
+  when defined(macosx):
+    cfg.version       = glv32
+    cfg.forwardCompat = true
+    cfg.profile       = opCoreProfile
+
+  g_win = newWindow(cfg)
+
+  nvgInit(getProcAddress)
+  vg = nvgCreateContext({nifStencilStrokes, nifAntialias, nifDebug})
+
+  if vg.createFont("sans",      "data/Roboto-Regular.ttf") == NoFont or
+     vg.createFont("sans-bold", "data/Roboto-Bold.ttf") == NoFont:
+    quit "Could not load the fonts; run the tests from the project root"
+
+  koi.init(vg, getProcAddress)
+
+  let size = g_win.framebufferSize
+
+  g_fbWidth  = size.w.int
+  g_fbHeight = size.h.int
+
+  g_fb = vg.nvgluCreateFramebuffer(g_fbWidth, g_fbHeight, {})
+
+  # Koi creates some images in the very first frame, which resets the bound
+  # framebuffer
+  g_renderUI = proc () =
+    koi.beginFrame()
+    koi.endFrame()
+
+  frame()
+
+# }}}
+# {{{ finishTests*()
+proc finishTests*() =
+  # Prints the results and exits
+  nvgluDeleteFramebuffer(g_fb)
+  koi.deinit()
+  nvgDeleteContext(vg)
+  glfw.terminate()
+
+  if g_mode == mCapture:
+    echo fmt"{g_numShots} screenshots captured"
+  else:
+    echo fmt"{g_numShots} screenshots compared, {g_numDiffs} different"
+    if g_numDiffs > 0: quit(1)
+
+# }}}
+
+# }}}
+# {{{ Scenes
+
+# {{{ scene*()
+proc scene*(name: string, renderUI: proc ()) =
+  # Starts a new scene with a clean UI state. `renderUI` must render a whole
+  # frame, including the beginFrame() and endFrame() calls.
+  g_sceneName = name
+  g_renderUI  = renderUI
+
+  koi.testReset()
+  frame()
+
+# }}}
+# {{{ shot*()
+proc shot*(name: string) =
+  # Renders a frame, then captures or compares it
+  frame()
+
+  let image = captureFramebuffer(g_fbWidth, g_fbHeight)
+  inc(g_numShots)
+
+  let
+    filename = fmt"{g_sceneName}-{name}@{koi.getScale()}.png"
+    refPath  = g_refDir / filename
+
+  case g_mode
+  of mCapture:
+    writePng(refPath, image)
+
+  of mCompare:
+    var message = ""
+    if not fileExists(refPath):
+      message = "no reference screenshot"
+    else:
+      let d = diff(readPng(refPath), image)
+      if d.pixels > 0:
+        message = fmt"{d.pixels} pixels differ, max delta {d.maxDelta}"
+
+    if message != "":
+      inc(g_numDiffs)
+      echo fmt"{filename}: {message}"
+      if g_outDir != "": writePng(g_outDir / filename, image)
+
+# }}}
+
+# }}}
+# {{{ Input events
+
+# All of these render a frame after the input event, except for the queue*
+# procs
+
+proc queueButton*(pressed: bool, mods: set[ModifierKey] = {}) =
+  koi.testEvent(Event(kind: ekMouseButton, button: mbLeft, pressed: pressed,
+                      mods: mods))
+
+proc queueKey*(k: Key, mods: set[ModifierKey] = {}) =
+  koi.testEvent(Event(kind: ekKey, key: k, action: kaDown, mods: mods))
+
+proc moveTo*(x, y: float) =
+  koi.testMoveMouse(x, y)
+  frame()
+
+proc press*(mods: set[ModifierKey] = {}) =
+  queueButton(pressed=true, mods)
+  frame()
+
+proc release*(mods: set[ModifierKey] = {}) =
+  queueButton(pressed=false, mods)
+  frame()
+
+proc click*(x, y: float) =
+  moveTo(x, y)
+  press()
+  release()
+
+proc drag*(x1, y1, x2, y2: float) =
+  # Doesn't release the button
+  moveTo(x1, y1)
+  press()
+  moveTo(x2, y2)
+
+proc scroll*(oy: float) =
+  koi.testEvent(Event(kind: ekScroll, ox: 0, oy: oy))
+  frame()
+
+proc key*(k: Key, mods: set[ModifierKey] = {}) =
+  queueKey(k, mods)
+  frame()
+
+proc typeText*(s: string) =
+  koi.testTypeText(s)
+  frame()
+
+proc wait*(seconds: float) =
+  koi.testAdvanceTime(seconds)
+  frame()
+
+# }}}
+
+# vim: et:ts=2:sw=2:fdm=marker
