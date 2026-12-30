@@ -521,3 +521,28 @@ layerDefault
   text 18 52.1 font 1 14 Left Middle #404040ff "42"
   pop-clip
 
+=== double-click-normal-speed
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  rect 46 12 24 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 70.5 12 L 70.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+
+=== double-click-too-slow
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 52 12 L 52 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+
+=== double-click-after-long-press
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 52 12 L 52 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+

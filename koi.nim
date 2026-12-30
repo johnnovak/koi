@@ -504,7 +504,7 @@ const
   # TODO make it a font param for every widget
   TextVertAlignFactor = 0.55
 
-  DoubleClickMaxDelay = 0.1
+  DoubleClickMaxDelay = 0.5
   DoubleClickMaxXOffs = 4.0
   DoubleClickMaxYOffs = 4.0
 
@@ -7958,13 +7958,14 @@ proc beginFrame*() =
       of mbLeft:
         ui.mbLeftDown = ev.pressed
 
-        ui.lastMbLeftDownX = ui.mbLeftDownX
-        ui.lastMbLeftDownY = ui.mbLeftDownY
-        ui.lastMbLeftDownT = ui.mbLeftDownT
+        if ev.pressed:
+          ui.lastMbLeftDownX = ui.mbLeftDownX
+          ui.lastMbLeftDownY = ui.mbLeftDownY
+          ui.lastMbLeftDownT = ui.mbLeftDownT
 
-        ui.mbLeftDownT = currTime()
-        ui.mbLeftDownX = ui.mx
-        ui.mbLeftDownY = ui.my
+          ui.mbLeftDownT = currTime()
+          ui.mbLeftDownX = ui.mx
+          ui.mbLeftDownY = ui.my
 
       of mbRight:  ui.mbRightDown  = ev.pressed
       of mbMiddle: ui.mbMiddleDown = ev.pressed
