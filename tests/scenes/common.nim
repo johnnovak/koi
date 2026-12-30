@@ -40,4 +40,7 @@ type Fruit* = enum
   fBanana = "Banana"
   fApple  = "Apple"
 
+# Koi's templates must not use this instead of their own variables
+proc ui*() {.used.} = discard
+
 # vim: et:ts=2:sw=2:fdm=marker
