@@ -6882,41 +6882,6 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
       cs.mouseMode = cmmNormal
 
 
-  # Draw color widget
-  addDrawLayer(ui.currentLayer, vg):
-    # it's important to use "unsnapped" x & y coords here
-    let paint = vg.imagePattern(
-      ox=ox+x, oy=oy+y, ex=g_checkeredImageSize, ey=g_checkeredImageSize,
-      angle=0, g_checkeredImage, alpha=1.0
-    )
-
-    let
-      sw = 1.0
-      (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-      cr = 5.0
-      colorWidth = floor(w*0.5)+0.5
-      alphaWidth = w - colorWidth
-
-    vg.fillColor(color.withAlpha(1.0))
-    vg.beginPath()
-    vg.roundedRect(x, y, colorWidth, h, cr, 0, 0, cr)
-    vg.fill()
-
-    vg.beginPath()
-    vg.roundedRect(x+colorWidth, y, alphaWidth, h, 0, cr, cr, 0)
-
-    vg.fillPaint(paint)
-    vg.fill()
-    vg.fillColor(color)
-    vg.fill()
-
-    vg.strokeColor(gray(0.1))
-    vg.strokeWidth(sw)
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, cr)
-    vg.stroke()
-
-
   const PopupWidth = 180.0
 
   if cs.activeItem == id:
@@ -7050,6 +7015,40 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
       cs.opened = false
 
       endPopup()
+
+  # Draw color widget
+  #
+  # This must come after the popup because editing the hex value changes the
+  # color
+  block:
+    alias(dl, currDrawList)
+
+    # it's important to use "unsnapped" x & y coords here
+    let paint = g_nvgContext.imagePattern(
+      ox=ox+x, oy=oy+y, ex=g_checkeredImageSize, ey=g_checkeredImageSize,
+      angle=0, g_checkeredImage, alpha=1.0
+    )
+
+    let
+      sw = 1.0
+      (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+      cr = 5.0
+
+      colorWidth        = floor(w*0.5)+0.5
+      colorCornerRadius = CornerRadius(topLeft: cr, bottomLeft: cr)
+
+      alphaX            = x + colorWidth
+      alphaWidth        = w - colorWidth
+      alphaCornerRadius = CornerRadius(topRight: cr, bottomRight: cr)
+
+    dl.addRect(x, y, colorWidth, h, colorCornerRadius,
+               fill=color.withAlpha(1.0))
+
+    dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=paint)
+    dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=color)
+
+    dl.addRect(x, y, w, h, cornerRadius=cr, fill=Color(),
+               strokeColor=gray(0.1), strokeWidth=sw)
 
 # }}}
 # {{{ Color templates
