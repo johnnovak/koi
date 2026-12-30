@@ -1165,6 +1165,17 @@ template addDrawLayer*(layer: DrawLayer, vg, body: untyped) =
     body
   )
 
+proc addTextRow(dl: var DrawList; x, y: float; text: string; row: TextRow;
+                font: Font, fontSize: float,
+                horizAlign: HorizontalAlign, vertAlign: VerticalAlign,
+                color: Color) =
+
+  # If the text ends with a newline, the last row is empty and starts after the
+  # end of the text
+  if row.startBytePos <= text.high:
+    dl.addText(x, y, text.toOpenArray(row.startBytePos, row.endBytePos),
+               font, fontSize, horizAlign, vertAlign, color)
+
 # Draw list of the current layer; widgets add their commands to this
 template currDrawList(): var DrawList =
   g_drawLayers[g_uiState.currentLayer]
@@ -1959,47 +1970,47 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
 
 proc drawTooltip(x, y: float, text: string, alpha: float = 1.0) =
   # TODO make visual parameters configurable
-  addDrawLayer(layerTooltip, vg):
-    var w = 300.0
-    let fontSize = 14.0
-    let lineHeight = 1.4
-    let padX = 10.0
-    let padY = 10.0
+  alias(vg, g_nvgContext)
+  alias(dl, g_drawLayers[layerTooltip])
 
-    vg.setFont(fontSize, "sans-bold")
+  let
+    font       = vg.findFont("sans-bold")
+    fontSize   = 14.0
+    lineHeight = 1.4
+    padX       = 10.0
+    padY       = 10.0
 
-    var rows = textBreakLines(text, w-padX*2)
-    var h = fontSize * lineHeight * rows.len + padY*2
+  var w = 300.0
 
-    if rows.len == 1:
-      w = vg.textWidth(text) + padX*2
+  vg.setFont(fontSize, "sans-bold")
 
-    var (x, y) = fitRectWithinWindow(w, h, x-8, y-8, 30, 30, haLeft)
+  let rows = textBreakLines(text, w-padX*2)
+  let h = fontSize * lineHeight * rows.len + padY*2
 
-    (x, y, w, h) = snapToGrid(x, y, w, h)
+  if rows.len == 1:
+    w = vg.textWidth(text) + padX*2
 
-    vg.globalAlpha(alpha)
+  let (xo, yo) = fitRectWithinWindow(w, h, x-8, y-8, 30, 30, haLeft)
 
-    # Draw shadow
-    drawShadow(vg, x, y, w, h, DefaultShadowStyle)
+  block:
+    let (x, y, w, h) = snapToGrid(xo, yo, w, h)
+
+    dl.addShadow(x, y, w, h, DefaultShadowStyle, alpha)
 
     # Draw tooltip background
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, 5)
-    vg.fillColor(gray(0.1, 0.88))
-    vg.fill()
+    let bgColor = gray(0.1, 0.88).scaleAlpha(alpha)
+    dl.addRect(x, y, w, h, cornerRadius=5, fill=bgColor)
 
     # Draw text
-    vg.fillColor(white(0.9))
+    let textColor = white(0.9).scaleAlpha(alpha)
 
-    x += padX
-    y += padY + fontSize * lineHeight * 0.55 # TODO hacky
+    let tx = x + padX
+    var ty = y + padY + fontSize * lineHeight * 0.55 # TODO hacky
 
     for row in rows:
-      discard vg.text(x, y, text, row.startBytePos, row.endBytePos)
-      y += fontSize * lineHeight
-
-    vg.globalAlpha(1.0)
+      dl.addTextRow(tx, ty, text, row, font, fontSize,
+                    haLeft, vaMiddle, textColor)
+      ty += fontSize * lineHeight
 
 # }}}
 # {{{ tooltipPost()
