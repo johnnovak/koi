@@ -5624,7 +5624,9 @@ proc textArea(
 
   let scrollBarEndVal = max(rows.len.float - maxDisplayRows, 0)
 
-  if isHot(id) and ui.hasEvent and ui.currEvent.kind == ekScroll:
+  # The mouse can be over the scroll bar too
+  if (isHot(id) or isHit(x, y, w, h)) and
+     ui.hasEvent and ui.currEvent.kind == ekScroll:
     ta.displayStartRow = (ta.displayStartRow - ui.currEvent.oy)
                            .clamp(0, scrollBarEndVal)
     hasScrollWheelEvent = true

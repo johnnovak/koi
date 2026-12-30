@@ -213,6 +213,18 @@ proc textAreaScrollBarScenes() =
   release()
 
 # }}}
+# {{{ Mouse wheel over the scroll bar of text areas
+proc textAreaWheelScenes() =
+  var area = LongText
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 80, area)
+
+  uiScene("textarea-wheel", ui)
+  moveTo(184, 50); scroll(-1); shot("over-scrollbar")
+  moveTo(50, 50);  scroll(-1); shot("over-text")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -222,6 +234,7 @@ proc run*() =
   lastCharScenes()
   cursorColumnScenes()
   textAreaScrollBarScenes()
+  textAreaWheelScenes()
 
 # }}}
 
