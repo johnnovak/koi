@@ -4416,6 +4416,12 @@ proc drawCursor(vg: NVGContext, x, y1, y2: float, color: Color, width: float) =
   vg.stroke()
 
 # }}}
+# {{{ addTextCursor()
+proc addTextCursor(dl: var DrawList; x, y1, y2: float; color: Color;
+                   width: float) =
+  dl.addLine(x+0.5, y1, x+0.5, y2, color, width)
+
+# }}}
 # {{{ insertString()
 func insertString(
   text: string, cursorPos: Natural, selection: TextSelection, toInsert: string,
@@ -5095,8 +5101,9 @@ proc textField(
 
   let editing = tf.activeItem == id
 
-  addDrawLayer(ui.currentLayer, vg):
-    vg.save()
+  # Draw text field
+  block:
+    alias(dl, currDrawList)
 
     let (x, y, w, h) = snapToGrid(x, y, w, h, s.bgStrokeWidth)
 
@@ -5105,43 +5112,31 @@ proc textField(
                 elif editing: wsActive
                 else: wsNormal
 
-    let (fillColor, _) = case state
-      of wsNormal:   (s.bgFillColor,         s.bgStrokeColor)
-      of wsHover:    (s.bgFillColorHover,    s.bgStrokeColorHover)
+    let (fillColor, textColor) =
+      case state
+      of wsNormal:   (s.bgFillColor,         s.textColor)
+      of wsHover:    (s.bgFillColorHover,    s.textColorHover)
       of wsActive,
          wsActiveHover,
          wsActiveDown,
-         wsDown:     (s.bgFillColorActive,   s.bgStrokeColorActive)
-      of wsDisabled: (s.bgFillColorDisabled, s.bgStrokeColorDisabled)
-
-    var
-      textX = textBoxX
-      textY = y + h*TextVertAlignFactor
+         wsDown:     (s.bgFillColorActive,   s.textColorActive)
+      of wsDisabled: (s.bgFillColorDisabled, s.textColorDisabled)
 
     # Draw text field background
     if drawWidget:
-      vg.beginPath()
-      vg.roundedRect(x, y, w, h, s.bgCornerRadius)
-      vg.fillColor(fillColor)
-      vg.fill()
+      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor)
 
     elif editing:
-      vg.beginPath()
-      vg.rect(
-        textBoxX, textBoxY + s.textPadVert,
-        textBoxW, textBoxH - s.textPadVert*2
-      )
-      vg.fillColor(fillColor)
-      vg.fill()
+      dl.addRect(textBoxX, textBoxY + s.textPadVert,
+                 textBoxW, textBoxH - s.textPadVert*2,
+                 cornerRadius=0, fillColor)
 
-    # Make scissor region slightly wider because of the cursor
+    # Make clip region slightly wider because of the cursor
     let xPad = 3
-    vg.intersectScissor(textBoxX-xPad, textBoxY, textBoxW+xPad, textBoxH)
+    dl.pushClip(textBoxX-xPad, textBoxY, textBoxW+xPad, textBoxH)
 
-    # Scroll content into view & draw cursor when editing
+    # Draw selection & cursor when editing
     if editing:
-      textX = tf.displayStartX
-
       # Draw selection
       if hasSelection(tf.selection):
         var ns = normaliseSelection(tf.selection)
@@ -5154,33 +5149,28 @@ proc textField(
           selEndX = tf.displayStartX + glyphs[ns.endPos].maxX -
                                        glyphs[tf.displayStartPos].x
 
-        vg.beginPath()
-        let selYPad = 2
-        vg.rect(selStartX, y+selYPad, selEndX - selStartX, h-selYPad*2)
-        vg.fillColor(s.selectionColor)
-        vg.fill()
+          selWidth = selEndX - selStartX
+          selYPad  = 2
+
+        dl.addRect(selStartX, y+selYPad, selWidth, h-selYPad*2,
+                   cornerRadius=0, s.selectionColor)
 
       # Draw cursor
       let cursorX = getCursorXPos()
-      drawCursor(vg, cursorX, y+2, y+h-2, s.cursorColor, s.cursorWidth)
 
-      text = text.runeSubStr(tf.displayStartPos)
+      dl.addTextCursor(cursorX, y+2, y+h-2, s.cursorColor, s.cursorWidth)
 
-    # Draw text
-    let textColor = case state
-      of wsNormal:   s.textColor
-      of wsHover:    s.textColorHover
-      of wsActive,
-         wsActiveHover,
-         wsActiveDown,
-         wsDown:     s.textColorActive
-      of wsDisabled: s.textColorDisabled
+    # Draw text, scrolled into view when editing
+    let
+      font        = g_nvgContext.findFont(s.textFontFace)
+      textX       = if editing: tf.displayStartX else: textBoxX
+      textY       = y + h*TextVertAlignFactor
+      displayText = if editing: text.runeSubStr(tf.displayStartPos) else: text
 
-    setFont()
-    vg.fillColor(textColor)
-    discard vg.text(textX, textY, text)
+    dl.addText(textX, textY, displayText, font, s.textFontSize,
+               haLeft, vaMiddle, textColor)
 
-    vg.restore()
+    dl.popClip()
 
   if isHot(id):
     handleTooltip(id, tooltip)
