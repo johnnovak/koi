@@ -6,6 +6,8 @@
 # Only use the public procs of the draw list here. If a shape pushes a clip
 # area, it must pop it as well.
 
+import std/math
+
 import nanovg
 
 import drawlist
@@ -29,6 +31,15 @@ proc addTriangle*(dl: var DrawList, x1, y1, x2, y2, x3, y3: float,
   dl.lineTo(x3, y3)
   dl.closePath()
   dl.addPath(fill)
+
+# }}}
+# {{{ addCircle*()
+proc addCircle*(dl: var DrawList, cx, cy, r: float, fill: Fill,
+                strokeColor: Color = Color(), strokeWidth: float = 0) =
+  dl.beginPath()
+  dl.arc(cx, cy, r, 0, 2*PI)
+  dl.closePath()
+  dl.addPath(fill, strokeColor, strokeWidth)
 
 # }}}
 # {{{ addShadow*()

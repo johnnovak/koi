@@ -38,6 +38,7 @@ type
 
   FillKind* = enum
     fkColor,
+    fkLinearGradient,
     fkBoxGradient,
     fkPaint          # NanoVG paint, such as an image
 
@@ -45,6 +46,14 @@ type
     case kind*: FillKind
     of fkColor:
       color*:      Color
+
+    # The colour changes from `startColor` to `endColor` between the two points,
+    # and stays the same beyond them
+    of fkLinearGradient:
+      startPoint*: Point
+      endPoint*:   Point
+      startColor*: Color
+      endColor*:   Color
 
     # The colour depends on the distance from the edge of a rounded rectangle:
     # it changes from `innerColor` to `outerColor` over `boxFeather` pixels,
@@ -164,6 +173,16 @@ func point(x, y: float): Point = Point(x: x, y: y)
 # }}}
 # {{{ Fills
 converter toFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
+
+func linearGradient*(x1, y1, x2, y2: float,
+                     startColor, endColor: Color): Fill =
+  Fill(
+    kind: fkLinearGradient,
+    startPoint: point(x1, y1),
+    endPoint:   point(x2, y2),
+    startColor: startColor,
+    endColor:   endColor
+  )
 
 func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
                   innerColor, outerColor: Color): Fill =
@@ -408,6 +427,13 @@ proc setFill(vg: NVGContext, fill: Fill) =
   of fkColor:
     vg.fillColor(fill.color)
 
+  of fkLinearGradient:
+    let
+      p1 = fill.startPoint
+      p2 = fill.endPoint
+
+    vg.fillPaint(vg.linearGradient(p1.x, p1.y, p2.x, p2.y,
+                                   fill.startColor, fill.endColor))
   of fkBoxGradient:
     let r = fill.boxRect
     vg.fillPaint(vg.boxGradient(r.x, r.y, r.w, r.h,

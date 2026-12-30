@@ -6754,100 +6754,60 @@ proc colorWheel(x, y, w, h: float; hue, sat, val: var float) =
       sat = clamp(sat, 0, 1)  # there's a chance to over/undershoot
 
 
-  let hue = hue
-  let sat = sat
-  let val = val
+  # Draw color wheel
+  block:
+    alias(dl, currDrawList)
 
-  addDrawLayer(ui.currentLayer, vg):
-    let da = 0.5 / r1
+    proc addMarker(x, y: float) =
+      dl.addCircle(x, y, r=5, Fill(), strokeColor=black(0.8), strokeWidth=1)
+      dl.addCircle(x, y, r=4, Fill(), strokeColor=white(0.8), strokeWidth=1)
 
     # Draw triangle
-    vg.strokeColor(black())
-    vg.strokeWidth(1.0)
-    vg.beginPath()
-    vg.moveTo(x1, y1)
-    vg.lineTo(x2, y2)
-    vg.lineTo(x3, y3)
-    vg.closePath()
+    dl.addTriangle(x1, y1, x2, y2, x3, y3,
+                   linearGradient(x3, y3, x2, y2,
+                                  hsla(hue, 1.0, 0.5, 1.0), white()))
 
-    var paint = vg.linearGradient(x3, y3, x2, y2,
-                                  hsla(hue, 1.0, 0.5, 1.0), white())
-    vg.fillPaint(paint)
-    vg.fill()
+    dl.addTriangle(x1, y1, x2, y2, x3, y3,
+                   linearGradient(x1, y1, (x2+x3)*0.5, (y2+y3)*0.5,
+                                  black(), black(0)))
 
-    paint = vg.linearGradient(x1, y1, x3+(x2-x3)*0.5, y3+(y2-y3)*0.5,
-                              black(), black(0))
-    vg.fillPaint(paint)
-    vg.fill()
+    # Draw triangle marker. The first corner is black, the second one is white,
+    # and the third one is the pure hue.
+    let
+      xs = lerp(x1, x2, val)
+      ys = lerp(y1, y2, val)
+      xe = lerp(x1, x3, val)
+      ye = lerp(y1, y3, val)
 
-    # Draw triangle marker
-    let xs = lerp(x3, x1, val)
-    let xe = lerp(x3, x2, val)
-
-    var my = lerp(y3, y1, val)
-    var mx = lerp(xs, xe, sat)
-
-    vg.save()
-    vg.translate(cx, cy)
-    vg.rotate(-2*PI/3)
-
-    vg.strokeWidth(1.0)
-    vg.beginPath()
-    vg.circle(mx-cx, my-cy, 5)
-    vg.strokeColor(black(0.8))
-    vg.stroke()
-
-    vg.beginPath()
-    vg.circle(mx-cx, my-cy, 4)
-    vg.strokeColor(white(0.8))
-    vg.stroke()
-
-    vg.restore()
+    addMarker(lerp(xs, xe, sat), lerp(ys, ye, sat))
 
     # Draw wheel
     const Segments = 6
 
+    let
+      r  = (r0 + r1)*0.5
+
+      # Hides the gaps between the segments
+      da = 0.5 / r1
+
     for i in 0..<Segments:
-      var
+      let
         a0 =  float(i)        / Segments * 2*PI - da
         a1 = (float(i) + 1.0) / Segments * 2*PI + da
 
-      vg.beginPath()
-      vg.arc(cx, cy, r0, a0, a1, pwCW)
-      vg.arc(cx, cy, r1, a1, a0, pwCCW)
-      vg.closePath()
+      dl.beginPath()
+      dl.arc(cx, cy, r0, a0, a1)
+      dl.arc(cx, cy, r1, a1, a0)
+      dl.closePath()
 
-      let
-        r = r0 + r1
-        ax = cx + cos(a0) * r * 0.5
-        ay = cy + sin(a0) * r * 0.5
-        bx = cx + cos(a1) * r * 0.5
-        by = cy + sin(a1) * r * 0.5
-
-        paint = vg.linearGradient(ax, ay, bx, by,
-                                  hsla(0.5 + a0 / (2*PI), 1.0, 0.50, 1.00),
-                                  hsla(0.5 + a1 / (2*PI), 1.0, 0.50, 1.00))
-      vg.fillPaint(paint)
-      vg.fill()
+      dl.addPath(linearGradient(cx + r*cos(a0), cy + r*sin(a0),
+                                cx + r*cos(a1), cy + r*sin(a1),
+                                hsla(0.5 + a0 / (2*PI), 1.0, 0.5, 1.0),
+                                hsla(0.5 + a1 / (2*PI), 1.0, 0.5, 1.0)))
 
     # Draw wheel marker
-    vg.save()
-    vg.translate(cx, cy)
-    vg.rotate(PI + hue * 2*PI)
-
-    mx = (r0 + r1)*0.5
-    vg.strokeWidth(1.0)
-    vg.beginPath()
-    vg.circle(mx, 0, 5)
-    vg.strokeColor(black(0.8))
-    vg.stroke()
-
-    vg.beginPath()
-    vg.circle(mx, 0, 4)
-    vg.strokeColor(white(0.8))
-    vg.stroke()
-
-    vg.restore()
+    let a = PI + hue * 2*PI
+    addMarker(cx + r*cos(a), cy + r*sin(a))
 
 # }}}
 # {{{ color()
