@@ -32,14 +32,15 @@ Order of the file:
 6. General: `init`, `deinit`, `beginFrame`, `endFrame`,
    `shouldRenderNextFrame`, scale
 
-A widget section typically has: style, `x()` (input handling, state,
-and drawing), then the public templates, which generate the ID and do the
-auto-layout.
+A widget section typically has: style, `addX()` (adds the draw commands), `x()`
+(input handling and state), then the public templates, which generate the ID
+and do the auto-layout.
 
 ## Other files
 
 | Path                      | Contents                                           |
 |---------------------------|----------------------------------------------------|
+| `koi/drawlist.nim`        | Draw commands: storing and drawing them            |
 | `koi/ringbuffer.nim`      | Input event queue                                  |
 | `koi/rect.nim`            | Rectangle type                                     |
 | `koi/utils.nim`           | `alias`, `lerp`, and other small helpers           |

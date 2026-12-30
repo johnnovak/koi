@@ -15,6 +15,7 @@ import glfw
 import nanovg
 
 import koi/deps/with
+import koi/drawlist
 import koi/glad/gl
 import koi/rect
 import koi/ringbuffer
@@ -1148,34 +1149,22 @@ proc enumToSeq*[E: enum](): seq[string] =
 # }}}
 # {{{ Draw layers
 
-type
-  DrawProc = proc (vg: NVGContext)
-
-  DrawLayers = object
-    layers:        array[0..ord(DrawLayer.high), seq[DrawProc]]
-    lastUsedLayer: Natural
-
 var
-  g_drawLayers: DrawLayers
-
-func init(dl: var DrawLayers) =
-  for i in 0..dl.layers.high:
-    dl.layers[i] = @[]
-
-func add(dl: var DrawLayers, layer: Natural, p: DrawProc) =
-  dl.layers[layer].add(p)
-  dl.lastUsedLayer = layer
+  g_drawLayers: array[DrawLayer, DrawList]
 
 template addDrawLayer*(layer: DrawLayer, vg, body: untyped) =
-  g_drawLayers.add(ord(layer), proc (vg: NVGContext) =
+  g_drawLayers[layer].addCustom(proc (vg: NVGContext) =
     body
   )
 
-proc draw(dl: DrawLayers, vg: NVGContext) =
+proc clearDrawLayers() =
+  for dl in g_drawLayers.mitems:
+    dl.clear()
+
+proc drawDrawLayers(vg: NVGContext) =
   # Draw all layers on top of each other
-  for layer in dl.layers:
-    for drawProc in layer:
-      drawProc(vg)
+  for dl in g_drawLayers:
+    dl.draw(vg)
 
 # TODO shouldn't expose this...
 proc currentLayer*(): DrawLayer = g_uiState.currentLayer
@@ -8121,7 +8110,7 @@ proc beginFrame*() =
   ui.autoLayoutParams = DefaultAutoLayoutParams
 
   # Clear all draw layers
-  g_drawLayers.init()
+  clearDrawLayers()
 
   # Render to FBO before starting the main frame
   if g_checkeredImage == NoImage:
@@ -8149,7 +8138,7 @@ proc endFrame*() =
 
   setCursorMode(ui.cursorShape)
 
-  g_drawLayers.draw(g_nvgContext)
+  drawDrawLayers(g_nvgContext)
 
   # Widget specific postprocessing
   #
