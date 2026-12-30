@@ -241,6 +241,30 @@ proc valueScenes() =
   release()
 
 # }}}
+# {{{ Slider bars
+proc sliderBarScenes() =
+  var vals = [0.0, 1.0, 2.0, 3.0, 5.0, 8.0,
+              50.0, 92.0, 95.0, 97.0, 99.0, 100.0]
+
+  var ss = getDefaultSliderStyle()
+
+  ss.trackStrokeWidth = 1.0
+  ss.trackStrokeColor = white()
+
+  proc ui() =
+    for i in 0..vals.high:
+      let y = 10 + i.float * 25
+
+      # The default corner radius is more than half the height of the lower
+      # bars
+      koi.horizSlider(10,  y, 100, 22, 0, 100, vals[i])
+      koi.horizSlider(120, y, 100, 17, 0, 100, vals[i])
+      koi.horizSlider(230, y, 100, 17, 0, 100, vals[i], style=ss)
+
+  uiScene("slider-bars", ui)
+  shot("normal")
+
+# }}}
 # {{{ Drop-downs
 proc dropDownScenes() =
   var
@@ -555,6 +579,7 @@ proc miscScenes() =
 proc runScenes() =
   buttonScenes()
   valueScenes()
+  sliderBarScenes()
   dropDownScenes()
   textScenes()
   scrollViewScenes()
