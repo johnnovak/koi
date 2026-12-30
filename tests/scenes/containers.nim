@@ -276,6 +276,21 @@ proc nestedScrollViewScenes() =
   moveTo(50, 110); scroll(-1); shot("outer-scrolled")
 
 # }}}
+# {{{ Layer after a dialog
+proc dialogLayerScenes() =
+  proc ui() =
+    koi.setCurrentLayer(layerPopup)
+    koi.beginDialog(200, 100, "Dialog")
+    koi.endDialog()
+
+    # Drawn on top of the dialog
+    discard koi.button(10, koi.winHeight()*0.5, 400, 22, "On the popup layer")
+    koi.setCurrentLayer(layerDefault)
+
+  uiScene("dialog-layer", ui)
+  shot("normal")
+
+# }}}
 # {{{ run*()
 proc run*() =
   scrollViewScenes()
@@ -285,6 +300,7 @@ proc run*() =
   closeDialogScenes()
   nestedViewScenes()
   nestedScrollViewScenes()
+  dialogLayerScenes()
 
 # }}}
 

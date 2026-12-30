@@ -1107,3 +1107,13 @@ layerDefault
   text 20 276.1 font 1 14 Left Middle #b3b3b3ff clip 20 264 100 22 "Outer 12"
   pop-clip
 
+=== dialog-layer-normal
+layerDialog
+  rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
+  rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
+  rect 160 160 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
+  text 170 176.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
+layerPopup
+  rect 10 210 400 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 210 222.1 font 1 14 Center Middle #404040ff clip 18 210 384 22 "On the popup layer"
+
