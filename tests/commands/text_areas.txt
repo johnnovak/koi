@@ -616,3 +616,27 @@ layerDefault
   rect 148 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
+=== cursor-column-down
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "The first long line\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "The second long line\x0A"
+  path M 122 37 L 122 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "The third line"
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== cursor-column-down-after-click
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "The first long line\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "The second long line\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "The third line"
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
