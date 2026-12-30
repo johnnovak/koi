@@ -69,6 +69,7 @@ type
 
 type
   DialogStateVars = object
+    prevLayer: DrawLayer
     widgetInsideDialogCapturedFocus: bool
 
 # }}}
@@ -7730,6 +7731,7 @@ proc beginDialog*(w, h: float, title: string,
   let x = if x.isSome: x.get else: floor((ui.winWidth - w) * 0.5)
   let y = if y.isSome: y.get else: floor((ui.winHeight - h) * 0.5)
 
+  ds.prevLayer = ui.currentLayer
   ui.currentLayer = layerDialog
 
   # Draw dialog window
@@ -7789,7 +7791,7 @@ proc endDialog*() =
   alias(ds, ui.dialogState)
 
   popDrawOffset()
-  ui.currentLayer = layerDefault
+  ui.currentLayer = ds.prevLayer
   if ui.dialogOpen:
     ds.widgetInsideDialogCapturedFocus = ui.focusCaptured
     ui.focusCaptured = true
