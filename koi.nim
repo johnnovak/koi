@@ -3261,7 +3261,7 @@ template radioButtons*[T](
 
 template radioButtons*[E: enum](
   x, y, w, h:   float,
-  activeButton: E,
+  activeButton: var E,
   tooltips:     seq[string] = @[],
   layout:       RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:     Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
@@ -3282,7 +3282,7 @@ template radioButtons*[E: enum](
 
 
 template radioButtons*[E: enum](
-  activeButton: E,
+  activeButton: var E,
   tooltips:     seq[string] = @[],
   layout:       RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:     Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
@@ -3354,7 +3354,7 @@ template multiRadioButtons*[T](
 
 template multiRadioButtons*[E: enum](
   x, y, w, h:       float,
-  activeButtons:    set[E],
+  activeButtons:    var set[E],
   allowNoSelection: bool = false,
   tooltips:         seq[string] = @[],
   layout:           RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
@@ -3375,7 +3375,7 @@ template multiRadioButtons*[E: enum](
 
 
 template multiRadioButtons*[E: enum](
-  activeButtons:    set[E],
+  activeButtons:    var set[E],
   allowNoSelection: bool = false,
   tooltips:         seq[string] = @[],
   layout:           RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
@@ -4345,10 +4345,10 @@ proc dropDown[T](id:               ItemId,
 
 # }}}
 # {{{ DropDown templates - seq[string]
-template dropDown*(
+template dropDown*[T: SomeInteger](
   x, y, w, h:   float,
   items:        seq[string],
-  selectedItem: Natural,
+  selectedItem: var T,
   tooltip:      string = "",
   disabled:     bool = false,
   style:        DropDownStyle = DefaultDropDownStyle
@@ -4360,9 +4360,9 @@ template dropDown*(
   dropDown(id, x, y, w, h, items, selectedItem, tooltip, disabled, style)
 
 
-template dropDown*(
+template dropDown*[T: SomeInteger](
   items:        seq[string],
-  selectedItem: Natural,
+  selectedItem: var T,
   tooltip:      string = "",
   disabled:     bool = false,
   style:        DropDownStyle = DefaultDropDownStyle
@@ -4385,7 +4385,7 @@ template dropDown*(
 
 template dropDown*[E: enum](
   x, y, w, h:   float,
-  selectedItem: E,
+  selectedItem: var E,
   tooltip:      string = "",
   disabled:     bool = false,
   style:        DropDownStyle = DefaultDropDownStyle
@@ -4400,7 +4400,7 @@ template dropDown*[E: enum](
 
 
 template dropDown*[E: enum](
-  selectedItem: E,
+  selectedItem: var E,
   tooltip:      string = "",
   disabled:     bool = false,
   style:        DropDownStyle = DefaultDropDownStyle
@@ -6483,7 +6483,7 @@ proc horizSlider(id:         ItemId,
 template horizSlider*(x, y, w, h: float,
                       startVal:   float = 0.0,
                       endVal:     float = 1.0,
-                      value:      float,
+                      value:      var float,
                       tooltip:    string = "",
                       label:      string = "",
                       style:      SliderStyle = DefaultSliderStyle,
@@ -6498,7 +6498,7 @@ template horizSlider*(x, y, w, h: float,
 
 template horizSlider*(startVal:   float = 0.0,
                       endVal:     float = 1.0,
-                      value:      float,
+                      value:      var float,
                       tooltip:    string = "",
                       label:      string = "",
                       style:      SliderStyle = DefaultSliderStyle,
@@ -6636,7 +6636,7 @@ proc vertSlider(id:         ItemId,
 template vertSlider*(x, y, w, h: float,
                      startVal:   float,
                      endVal:     float,
-                     value:      float,
+                     value:      var float,
                      tooltip:    string = "",
                      style:      SliderStyle = DefaultSliderStyle) =
 
