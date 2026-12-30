@@ -2462,37 +2462,30 @@ type
                           id: ItemId, x, y, w, h: float, label: string,
                           state: WidgetState, style: ButtonStyle)
 
-let DefaultButtonDrawProc: ButtonDrawProc =
-  proc (vg: NVGContext,
-        id: ItemId, x, y, w, h: float, label: string,
-        state: WidgetState, style: ButtonStyle) =
+# }}}
+# {{{ addButton()
+proc addButton(dl: var DrawList; x, y, w, h: float; label: string;
+               state: WidgetState, style: ButtonStyle) =
 
-    alias(s, style)
+  alias(s, style)
 
-    let sw = s.strokeWidth
-    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+  let sw = s.strokeWidth
+  let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    let (fillColor, strokeColor) =
-      case state
-      of wsNormal, wsActive, wsActiveHover:
-        (s.fillColor, s.strokeColor)
-      of wsHover:
-        (s.fillColorHover, s.strokeColorHover)
-      of wsDown, wsActiveDown:
-        (s.fillColorDown, s.strokeColorDown)
-      of wsDisabled:
-        (s.fillColorDisabled, s.strokeColorDisabled)
+  let (fillColor, strokeColor) =
+    case state
+    of wsNormal, wsActive, wsActiveHover:
+      (s.fillColor, s.strokeColor)
+    of wsHover:
+      (s.fillColorHover, s.strokeColorHover)
+    of wsDown, wsActiveDown:
+      (s.fillColorDown, s.strokeColorDown)
+    of wsDisabled:
+      (s.fillColorDisabled, s.strokeColorDisabled)
 
-    vg.fillColor(fillColor)
-    vg.strokeColor(strokeColor)
-    vg.strokeWidth(sw)
-
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, s.cornerRadius)
-    vg.fill()
-    vg.stroke()
-
-    vg.drawLabel(x, y, w, h, label, state, s.label)
+  dl.addRect(x, y, w, h, s.cornerRadius, fillColor, strokeColor,
+             strokeWidth=sw)
+  dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
 # {{{ button()
@@ -2518,17 +2511,16 @@ proc button(id:         ItemId,
   if not ui.mbLeftDown and isHot(id) and isActive(id):
     result = true
 
-  addDrawLayer(ui.currentLayer, vg):
-    let state = if   disabled: wsDisabled
-                elif isHot(id) and hasNoActiveItem(): wsHover
-                elif isHot(id) and isActive(id): wsDown
-                else: wsNormal
+  let state = if   disabled: wsDisabled
+              elif isHot(id) and hasNoActiveItem(): wsHover
+              elif isHot(id) and isActive(id): wsDown
+              else: wsNormal
 
-    let drawProc = if drawProc.isSome: drawProc.get
-                   else: DefaultButtonDrawProc
-
-    drawProc(vg, id, x, y, w, h, label, state, style)
-
+  if drawProc.isSome:
+    addDrawLayer(ui.currentLayer, vg):
+      drawProc.get()(vg, id, x, y, w, h, label, state, style)
+  else:
+    currDrawList.addButton(x, y, w, h, label, state, style)
 
   if isHot(id):
     handleTooltip(id, tooltip)
