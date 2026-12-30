@@ -267,6 +267,36 @@ proc noMaxLengthScenes() =
   typeText("abcdef");    shot("text-area")
 
 # }}}
+# {{{ Selecting after an empty selection
+proc emptySelectionScenes() =
+  const Shift = {mkShift}
+
+  var
+    text = "One two three"
+    area = "One two three"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text)
+    koi.textArea(10, 40, 150, 60, area)
+
+  proc select() =
+    key(keyHome)
+    key(keyRight, Shift)
+    key(keyLeft, Shift)
+    for _ in 1..3: key(keyRight)
+    key(keyLeft, Shift)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("empty-selection", ui)
+  click(20, 20)
+  select();             shot("text-field")
+  key(keyTab); frame()
+  select();             shot("text-area")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
@@ -276,6 +306,7 @@ proc run*() =
   quickClickScenes()
   longTextScenes()
   noMaxLengthScenes()
+  emptySelectionScenes()
 
 # }}}
 

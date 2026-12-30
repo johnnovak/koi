@@ -1350,3 +1350,33 @@ layerDefault
   rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
+=== empty-selection-text-field
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  rect 35.5 12 8 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 36 12 L 36 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 10 40 150 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 42 144 56
+  text 18 62 font 1 14 Left Baseline #404040ff "One two three"
+  pop-clip
+  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== empty-selection-text-area
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 10 40 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 42 144 56
+  rect 35.5 48 8 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 62 font 1 14 Left Baseline #b3b3b3ff "One two three"
+  path M 36 48 L 36 67 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
