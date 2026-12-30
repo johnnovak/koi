@@ -4871,7 +4871,7 @@ proc textField(
   tooltip:    string = "",
   disabled:   bool = false,
   activate:   bool = false,
-  drawWidget: bool = true,  # TODO should be style option?
+  drawWidget: bool,  # TODO should be style option?
   constraint: Option[TextFieldConstraint] = TextFieldConstraint.none,
   style:      TextFieldStyle = DefaultTextFieldStyle
 ) =
@@ -5489,7 +5489,7 @@ proc textArea(
   tooltip:    string = "",
   disabled:   bool = false,
   activate:   bool = false,
-  drawWidget: bool = false,
+  drawWidget: bool,
   constraint: Option[TextAreaConstraint] = TextAreaConstraint.none,
   style:      TextAreaStyle = DefaultTextAreaStyle
 ) =
