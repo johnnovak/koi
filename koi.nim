@@ -508,6 +508,36 @@ const
 
 # {{{ Event helpers
 
+# {{{ Test hooks
+#
+# Compiling with -d:koiTest replaces the real mouse and clock with scripted
+# ones, so that UI scenes can be rendered repeatably. See tests/scenes.nim
+
+when defined(koiTest):
+  var
+    # In window coordinates (unscaled)
+    g_testMouseX: float
+    g_testMouseY: float
+
+    g_testTime: float
+
+proc currTime(): float =
+  when defined(koiTest): g_testTime
+  else:                  getTime()
+
+proc currCursorPos(win: Window): tuple[x, y: float64] =
+  when defined(koiTest): (g_testMouseX.float64, g_testMouseY.float64)
+  else:                  win.cursorPos()
+
+proc moveCursor(win: Window, x, y: float64) =
+  when defined(koiTest):
+    g_testMouseX = x
+    g_testMouseY = y
+  else:
+    win.cursorPos = (x, y)
+
+# }}}
+
 func hashId*(id: string): ItemId =
   let hash32 = hash(id).uint32
   # Make sure the IDs are always positive integers
@@ -1531,7 +1561,7 @@ proc fromClipboard*(): string =
 proc mouseButtonCb(win: Window, button: MouseButton, pressed: bool,
                    modKeys: set[ModifierKey]) =
 
-  let (x, y) = win.cursorPos()
+  let (x, y) = win.currCursorPos()
 
   discard g_eventBuf.write(
     Event(
@@ -1561,17 +1591,20 @@ proc scrollCb(win: Window, offset: tuple[x, y: float64]) =
 
 # {{{ showCursor*()
 proc showCursor*() =
-  glfw.currentContext().cursorMode = cmNormal
+  when not defined(koiTest):
+    glfw.currentContext().cursorMode = cmNormal
 
 # }}}
 # {{{ hideCursor*()
 proc hideCursor*() =
-  glfw.currentContext().cursorMode = cmHidden
+  when not defined(koiTest):
+    glfw.currentContext().cursorMode = cmHidden
 
 # }}}
 # {{{ disableCursor*()
 proc disableCursor*() =
-  glfw.currentContext().cursorMode = cmDisabled
+  when not defined(koiTest):
+    glfw.currentContext().cursorMode = cmDisabled
 
 # }}}
 # {{{ setCursorShape*()
@@ -1600,15 +1633,15 @@ proc setCursorMode*(cs: CursorShape) =
 # {{{ setCursorPosX*()
 proc setCursorPosX*(x: float) =
   let win = glfw.currentContext()
-  let (_, currY) = win.cursorPos()
-  win.cursorPos = (x * g_uiState.scale, currY)
+  let (_, currY) = win.currCursorPos()
+  win.moveCursor(x * g_uiState.scale, currY)
 
 # }}}
 # {{{ setCursorPosY*()
 proc setCursorPosY*(y: float) =
   let win = glfw.currentContext()
-  let (currX, _) = win.cursorPos()
-  win.cursorPos = (currX, y * g_uiState.scale)
+  let (currX, _) = win.currCursorPos()
+  win.moveCursor(currX, y * g_uiState.scale)
 
 # }}}
 # {{{ isDoubleClick*()
@@ -1616,7 +1649,7 @@ proc isDoubleClick*(): bool =
   alias(ui, g_uiState)
 
   ui.mbLeftDown and
-  getTime() - ui.lastMbLeftDownT <= DoubleClickMaxDelay and
+  currTime() - ui.lastMbLeftDownT <= DoubleClickMaxDelay and
   abs(ui.lastMbLeftDownX - ui.mx) <= DoubleClickMaxXOffs and
   abs(ui.lastMbLeftDownY - ui.my) <= DoubleClickMaxYOffs
 
@@ -1867,7 +1900,7 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
     if tt.state == tsShowDelay:
       let cursorMoved = ui.mx != ui.lastmx or ui.my != ui.lastmy
       if cursorMoved:
-        tt.t0 = getTime()
+        tt.t0 = currTime()
       setFramesLeft()
 
     # Hide the tooltip immediately if the LMB is pressed inside the widget
@@ -1880,12 +1913,12 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
     elif tt.state == tsOff and not ui.mbLeftDown and
          tt.lastHotItem != id:
       tt.state = tsShowDelay
-      tt.t0 = getTime()
+      tt.t0 = currTime()
       setFramesLeft()
 
     elif tt.state >= tsShow:
       tt.state = tsShow
-      tt.t0 = getTime()
+      tt.t0 = currTime()
       tt.text = tooltip
       setFramesLeft()
 
@@ -1951,7 +1984,7 @@ proc tooltipPost() =
   of tsOff: discard
 
   of tsShowDelay:
-    if getTime() - tt.t0 > TooltipShowDelay:
+    if currTime() - tt.t0 > TooltipShowDelay:
       tt.state = tsShow
 
   of tsShow:
@@ -1959,12 +1992,12 @@ proc tooltipPost() =
 
   of tsFadeOutDelay:
     drawToolTip(ttx, tty, tt.text)
-    if getTime() - tt.t0 > TooltipFadeOutDelay:
+    if currTime() - tt.t0 > TooltipFadeOutDelay:
       tt.state = tsFadeOut
-      tt.t0 = getTime()
+      tt.t0 = currTime()
 
   of tsFadeOut:
-    let t = getTime() - tt.t0
+    let t = currTime() - tt.t0
     if t > TooltipFadeOutDuration:
       tt.state = tsOff
     else:
@@ -1982,7 +2015,7 @@ proc tooltipPost() =
     tt.state = tsOff
   elif tt.state == tsShow:
     tt.state = tsFadeOutDelay
-    tt.t0 = getTime()
+    tt.t0 = currTime()
 
   # Make sure to keep drawing until the tooltip animation cycle is over
   if tt.state > tsOff:
@@ -3553,7 +3586,7 @@ proc horizScrollBar(id:         ItemId,
         if ui.mx < thumbX: sb.clickDir = -1 * s
         else:              sb.clickDir =  1 * s
         sb.state = sbsTrackClickFirst
-        ui.t0 = getTime()
+        ui.t0 = currTime()
 
     of sbsDragNormal:
       if shiftDown():
@@ -3598,17 +3631,17 @@ proc horizScrollBar(id:         ItemId,
       newThumbX = calcThumbX(newValue)
 
       sb.state = sbsTrackClickDelay
-      ui.t0 = getTime()
+      ui.t0 = currTime()
       setFramesLeft()
 
     of sbsTrackClickDelay:
-      if getTime() - ui.t0 > ScrollBarTrackClickRepeatDelay:
+      if currTime() - ui.t0 > ScrollBarTrackClickRepeatDelay:
         sb.state = sbsTrackClickRepeat
       setFramesLeft()
 
     of sbsTrackClickRepeat:
       if isHot(id):
-        if getTime() - ui.t0 > ScrollBarTrackClickRepeatTimeout:
+        if currTime() - ui.t0 > ScrollBarTrackClickRepeatTimeout:
           newValue = calcNewValueTrackClick(newValue)
           newThumbX = calcThumbX(newValue)
 
@@ -3621,9 +3654,9 @@ proc horizScrollBar(id:         ItemId,
               newThumbX = thumbX
               newValue = value
 
-          ui.t0 = getTime()
+          ui.t0 = currTime()
       else:
-        ui.t0 = getTime()
+        ui.t0 = currTime()
       setFramesLeft()
 
   value_out = newValue
@@ -3775,7 +3808,7 @@ proc vertScrollBar(id:         ItemId,
         if ui.my < thumbY: sb.clickDir = -1 * s
         else:              sb.clickDir =  1 * s
         sb.state = sbsTrackClickFirst
-        ui.t0 = getTime()
+        ui.t0 = currTime()
 
     of sbsDragNormal:
       if shiftDown():
@@ -3819,17 +3852,17 @@ proc vertScrollBar(id:         ItemId,
       newThumbY = calcThumbY(newValue)
 
       sb.state = sbsTrackClickDelay
-      ui.t0 = getTime()
+      ui.t0 = currTime()
       setFramesLeft()
 
     of sbsTrackClickDelay:
-      if getTime() - ui.t0 > ScrollBarTrackClickRepeatDelay:
+      if currTime() - ui.t0 > ScrollBarTrackClickRepeatDelay:
         sb.state = sbsTrackClickRepeat
       setFramesLeft()
 
     of sbsTrackClickRepeat:
       if isHot(id):
-        if getTime() - ui.t0 > ScrollBarTrackClickRepeatTimeout:
+        if currTime() - ui.t0 > ScrollBarTrackClickRepeatTimeout:
           newValue = calcNewValueTrackClick()
           newThumbY = calcThumbY(newValue)
 
@@ -3842,9 +3875,9 @@ proc vertScrollBar(id:         ItemId,
               newThumbY = thumbY
               newValue = value
 
-          ui.t0 = getTime()
+          ui.t0 = currTime()
       else:
-        ui.t0 = getTime()
+        ui.t0 = currTime()
       setFramesLeft()
 
   value_out = newValue
@@ -4951,7 +4984,7 @@ proc textField(
         if (ui.mx < textBoxX and cursorX < textBoxX + 10) or
            (ui.mx > textBoxX + textBoxW - ScrollRightOffset and
             cursorX > textBoxX + textBoxW - ScrollRightOffset - 10):
-          ui.t0 = getTime()
+          ui.t0 = currTime()
           tf.state = tfsDragDelay
         else:
           let mouseCursorPos = getCursorPosAt(ui.mx)
@@ -4968,7 +5001,7 @@ proc textField(
           dx = (textBoxX + textBoxW - ScrollRightOffset) - ui.mx
 
         if dx < 0:
-          if getTime() - ui.t0 > TextFieldScrollDelay / (-dx/10):
+          if currTime() - ui.t0 > TextFieldScrollDelay / (-dx/10):
             tf.state = tfsDragScroll
         else:
           tf.state = tfsDragStart
@@ -4987,7 +5020,7 @@ proc textField(
         tf.selection = updateSelection(tf.selection, tf.cursorPos,
                                        newCursorPos)
         tf.cursorPos = newCursorPos
-        ui.t0 = getTime()
+        ui.t0 = currTime()
         tf.state = tfsDragDelay
       else:
         tf.state = tfsEdit
@@ -7997,11 +8030,11 @@ proc beginFrame*() =
   ui.lastmy = ui.my
 
   if ui.widgetMouseDrag:
-    (ui.dx, ui.dy) = win.cursorPos()
+    (ui.dx, ui.dy) = win.currCursorPos()
     ui.dx /= g_uiState.scale
     ui.dy /= g_uiState.scale
   else:
-    (ui.mx, ui.my) = win.cursorPos()
+    (ui.mx, ui.my) = win.currCursorPos()
     ui.mx /= g_uiState.scale
     ui.my /= g_uiState.scale
 
@@ -8026,7 +8059,7 @@ proc beginFrame*() =
         ui.lastMbLeftDownY = ui.mbLeftDownY
         ui.lastMbLeftDownT = ui.mbLeftDownT
 
-        ui.mbLeftDownT = getTime()
+        ui.mbLeftDownT = currTime()
         ui.mbLeftDownX = ui.mx
         ui.mbLeftDownY = ui.my
 
@@ -8111,6 +8144,35 @@ proc shouldRenderNextFrame*(): bool =
 # {{{ nvgContext*()
 proc nvgContext*(): NVGContext =
   g_nvgContext
+
+# }}}
+
+# {{{ Test API
+when defined(koiTest):
+  proc testReset*() =
+    # Resets all UI state except for the scale factor
+    let scale = g_uiState.scale
+    g_uiState = UIState(scale: scale)
+
+    g_nextIdString = ""
+    g_testMouseX   = -1000
+    g_testMouseY   = -1000
+    g_testTime     = 100
+
+    clearCharBuf()
+    clearEventBuf()
+
+  proc testMoveMouse*(x, y: float) =
+    # Coordinates are in virtual pixels
+    g_testMouseX = x * g_uiState.scale
+    g_testMouseY = y * g_uiState.scale
+
+  proc testAdvanceTime*(seconds: float) = g_testTime += seconds
+
+  proc testEvent*(ev: Event) = discard g_eventBuf.write(ev)
+
+  proc testTypeText*(s: string) =
+    for r in s.runes: charCb(nil, r)
 
 # }}}
 
