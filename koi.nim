@@ -4049,9 +4049,9 @@ with DefaultDropDownStyle:
   scrollBarStyle = getDefaultScrollBarStyle()
   with scrollBarStyle:
     trackCornerRadius   = 3.0
-    trackFillColor      = black().withAlpha(0)
-    trackFillColorHover = black().withAlpha(0)
-    trackFillColorDown  = black().withAlpha(0)
+    trackFillColor      = gray(0, 0)
+    trackFillColorHover = gray(0, 0)
+    trackFillColorDown  = gray(0, 0)
     thumbCornerRadius   = 3.0
     thumbFillColor      = white().withAlpha(0.4)
     thumbFillColorHover = white().withAlpha(0.43)
