@@ -222,6 +222,23 @@ proc sliderNanScenes() =
   shot("entered")
 
 # }}}
+# {{{ Padding of slider tracks
+proc trackPadScenes() =
+  var
+    horiz = 50.0
+    vert  = 50.0
+
+  var style = getDefaultSliderStyle()
+  style.trackPad = 8.0
+
+  proc ui() =
+    koi.horizSlider(10, 10, 200, 30, 0, 100, horiz, style=style)
+    koi.vertSlider(230, 10, 30, 150, 0, 100, vert, style=style)
+
+  uiScene("track-pad", ui)
+  shot("normal")
+
+# }}}
 # {{{ run*()
 proc run*() =
   valueScenes()
@@ -229,6 +246,7 @@ proc run*() =
   dragScenes()
   sliderEditScenes()
   sliderNanScenes()
+  trackPadScenes()
 
 # }}}
 
