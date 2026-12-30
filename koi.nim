@@ -5717,9 +5717,11 @@ proc textArea(
 
         # Editing
         if sc in shortcuts[tesInsertNewline]:
-          text = text.runeSubstr(0, ta.cursorPos) & "\n" &
-                 text.runeSubstr(ta.cursorPos)
-          inc(ta.cursorPos)
+          let res = insertString(text, ta.cursorPos, ta.selection, "\n",
+                                 maxLen)
+          text         = res.text
+          ta.cursorPos = res.cursorPos
+          ta.selection = res.selection
 
         # Cursor movement
         elif sc in shortcuts[tesCursorToLineStart]:
