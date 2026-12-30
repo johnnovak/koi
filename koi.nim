@@ -1018,16 +1018,21 @@ func toHex*(c: Color): string =
   (c.b * RgbMax).int.toHex(2)
 
 # }}}
-# {{{ colorFromHex*()
-func colorFromHexStr*(s: string): Color =
+# {{{ colorFromHexStr*()
+func colorFromHexStr*(s: string, default: Color = Color()): Color =
+  # Accepts "FF8000" and "#FF8000"; returns `default` for anything else
   const RgbMax = 255
-  try:
-    let r = parseHexInt(s.substr(0, 1)) / RgbMax
-    let g = parseHexInt(s.substr(2, 3)) / RgbMax
-    let b = parseHexInt(s.substr(4, 5)) / RgbMax
-    result = rgb(r, g, b)
-  except CatchableError:
-    discard
+
+  let s = s.strip
+  let h = if s.startsWith("#"): s.substr(1) else: s
+
+  if h.len == 6 and h.allCharsInSet(HexDigits):
+    let r = parseHexInt(h.substr(0, 1)) / RgbMax
+    let g = parseHexInt(h.substr(2, 3)) / RgbMax
+    let b = parseHexInt(h.substr(4, 5)) / RgbMax
+    rgb(r, g, b)
+  else:
+    default
 
 # }}}
 
@@ -7096,7 +7101,12 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         horizSlider(x, y, w, h-1, startVal=0, endVal=RgbMax, a,
                     label="A", style=ColorPickerSliderStyle)
 
-        color = colorFromHexStr(cs.hexString).withAlpha(a/RgbMax)
+        # Keep the current color until a valid one has been entered
+        color = colorFromHexStr(cs.hexString, default=color)
+                  .withAlpha(a/RgbMax)
+
+        if ui.textFieldState.state == tfsDefault:
+          cs.hexString = color.toHex
 
         var (hue, sat, val) = color.toHSV
         let (oldHue, oldSat, oldVal) = (hue, sat, val)

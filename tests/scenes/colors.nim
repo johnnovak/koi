@@ -112,10 +112,40 @@ proc colorEditScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Entering hex colours
+proc hexColorScenes() =
+  var c = rgb(0.2, 0.3, 0.4)
+
+  proc ui() =
+    koi.color(20, 20, 100, 22, c)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("hex-color", ui)
+  click(40, 30); frame()
+
+  let (x, y) = koi.fitRectWithinWindow(w=180, h=311, ax=19, ay=20, aw=102,
+                                       ah=22, haLeft)
+
+  proc enter(s, name: string) =
+    click(x + 60, y + 217); frame()
+    key(keyA, {mkCtrl})
+    typeText(s);            shot(name & "-typed")
+    key(keyEnter); frame(); shot(name & "-entered")
+
+  click(x + 140, y + 189); frame(); frame()
+  enter("#FF8000", "hash")
+  enter("zz",      "invalid")
+  enter("12",      "incomplete")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   colorScenes()
   colorEditScenes()
+  hexColorScenes()
 
 # }}}
 
