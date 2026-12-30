@@ -161,12 +161,28 @@ proc emptyTextAreaScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Clicking on the last character
+proc lastCharScenes() =
+  var area = "MMMM"
+
+  proc ui() =
+    koi.textArea(10, 10, 150, 60, area)
+
+  uiScene("last-char", ui)
+  click(20, 20)
+  wait(1)
+  click(64, 20); shot("right-half")
+  wait(1)
+  click(58, 20); shot("left-half")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
   scrollBarIdScenes()
   newLineScenes()
   emptyTextAreaScenes()
+  lastCharScenes()
 
 # }}}
 
