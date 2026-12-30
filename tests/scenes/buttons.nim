@@ -151,10 +151,25 @@ proc radioGridEdgeScenes() =
   press(); release();            shot("bottom-clicked")
 
 # }}}
+# {{{ Single radio button
+proc singleRadioButtonScenes() =
+  var
+    selected = 0
+    multi    = @[0]
+
+  proc ui() =
+    koi.radioButtons(10, 10, 100, 24, @["Only"], selected)
+    koi.multiRadioButtons(10, 50, 100, 24, @["Only"], multi)
+
+  uiScene("single-radio-button", ui)
+  shot("normal")
+
+# }}}
 # {{{ run*()
 proc run*() =
   buttonScenes()
   radioGridEdgeScenes()
+  singleRadioButtonScenes()
 
 # }}}
 
