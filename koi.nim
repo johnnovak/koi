@@ -2246,7 +2246,8 @@ proc addLabel(dl: var DrawList; x, y, w, h: float; label: string;
     clip = rect(textBoxX, textBoxY, textBoxW, textBoxH).some
 
   if s.multiLine:
-    dl.addTextBox(tx, ty, textBoxW, label,
+    # The text is aligned inside the box, so always pass in the left edge
+    dl.addTextBox(textBoxX, ty, textBoxW, label,
                   font, s.fontSize, s.lineHeight,
                   s.align, vaMiddle, color, clip)
   else:
