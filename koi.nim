@@ -8085,8 +8085,8 @@ proc beginFrame*() =
   ui.hitClipStack = @[]
   ui.scrollViewState.activeItems = @[]
 
-  # Reset layout params
-  ui.autoLayoutParams = DefaultAutoLayoutParams
+  # Reset auto-layout
+  initAutoLayout(DefaultAutoLayoutParams)
 
   # Clear all draw layers
   clearDrawLayers()

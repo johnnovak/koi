@@ -24,3 +24,8 @@ layerDefault
   rect 198 30 108 21 corner-radius 0 0 0 0 fill paint stroke #00000000 0
   pop-clip
 
+=== default-layout-normal
+layerDefault
+  text 13 11.55 font 1 14 Left Middle #b3b3b3ff clip 13 0 175 21 "Hello"
+  text 188 11.55 font 1 14 Left Middle #b3b3b3ff clip 188 0 128 21 "there"
+
