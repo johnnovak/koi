@@ -7380,6 +7380,9 @@ proc sectionHeader(id:           ItemId,
     dl.addLabel(x + s.labelLeftPad, y, w - s.labelLeftPad, h, label,
                 style=s.label)
 
+  if isHot(id):
+    handleTooltip(id, tooltip)
+
   result = expanded_out
 
 # }}}

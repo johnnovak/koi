@@ -62,9 +62,34 @@ proc sectionHeaderScenes() =
   release()
 
 # }}}
+# {{{ Tooltips of section headers
+proc sectionHeaderTooltipScenes() =
+  var
+    open    = true
+    subOpen = false
+
+  proc ui() =
+    koi.beginView(10, 10, 250, 200)
+
+    var ap = DefaultAutoLayoutParams
+    ap.itemsPerRow = 1
+    ap.rowWidth    = 250
+    initAutoLayout(ap)
+
+    if koi.sectionHeader("Header", open, tooltip="Tooltip of the header"):
+      discard koi.subSectionHeader("Sub-header", subOpen,
+                                   tooltip="Tooltip of the sub-header")
+    koi.endView()
+
+  uiScene("section-header-tooltip", ui)
+  moveTo(50, 25); wait(0.5); frame(); shot("header")
+  moveTo(50, 55); wait(0.5); frame(); shot("sub-header")
+
+# }}}
 # {{{ run*()
 proc run*() =
   sectionHeaderScenes()
+  sectionHeaderTooltipScenes()
 
 # }}}
 
