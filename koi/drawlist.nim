@@ -21,6 +21,18 @@ type
   # Radius of the top left, top right, bottom right, and bottom left corners
   CornerRadius* = array[4, float32]
 
+  FillKind* = enum
+    fkColor,
+    fkPaint    # NanoVG paint, such as an image
+
+  Fill* = object
+    case kind*: FillKind
+    of fkColor:
+      color*: Color
+
+    of fkPaint:
+      paint*: Paint
+
   DrawCmdKind* = enum
     dcRect,
     dcText,
@@ -36,7 +48,7 @@ type
     case kind*: DrawCmdKind
     of dcRect:
       cornerRadius*:  CornerRadius
-      fillColor*:     Color
+      fill*:          Fill
       strokeColor*:   Color
       strokeWidth*:   float32
 
@@ -69,6 +81,14 @@ proc clear*(dl: var DrawList) =
 
 # }}}
 
+# {{{ Fills
+func colorFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
+
+func paintFill*(paint: Paint): Fill = Fill(kind: fkPaint, paint: paint)
+
+func isVisible(fill: Fill): bool = fill.kind != fkColor or fill.color.a > 0
+
+# }}}
 # {{{ addRect*()
 func cornerRadius*(topLeft, topRight,
                    bottomRight, bottomLeft: float): CornerRadius =
@@ -77,7 +97,7 @@ func cornerRadius*(topLeft, topRight,
 func cornerRadius*(r: float): CornerRadius = cornerRadius(r, r, r, r)
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
-              cornerRadius: CornerRadius, fillColor: Color,
+              cornerRadius: CornerRadius, fill: Fill,
               strokeColor: Color = Color(), strokeWidth: float = 0) =
   # Draws a rectangle, optionally with rounded corners. The fill is skipped if
   # it's fully transparent, and the stroke if its width is zero.
@@ -85,10 +105,17 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
     kind: dcRect,
     x: x, y: y, w: w, h: h,
     cornerRadius: cornerRadius,
-    fillColor:    fillColor,
+    fill:         fill,
     strokeColor:  strokeColor,
     strokeWidth:  strokeWidth
   ))
+
+proc addRect*(dl: var DrawList, x, y, w, h: float,
+              cornerRadius: CornerRadius, fillColor: Color,
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
+
+  dl.addRect(x, y, w, h, cornerRadius, colorFill(fillColor),
+             strokeColor, strokeWidth)
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: float, fillColor: Color,
@@ -140,6 +167,13 @@ proc addCustom*(dl: var DrawList, p: DrawProc) =
 
 # }}}
 
+# {{{ setFill()
+proc setFill(vg: NVGContext, fill: Fill) =
+  case fill.kind
+  of fkColor: vg.fillColor(fill.color)
+  of fkPaint: vg.fillPaint(fill.paint)
+
+# }}}
 # {{{ drawRect()
 proc drawRect(cmd: DrawCmd, vg: NVGContext) =
   let r = cmd.cornerRadius
@@ -147,8 +181,8 @@ proc drawRect(cmd: DrawCmd, vg: NVGContext) =
   vg.beginPath()
   vg.roundedRect(cmd.x, cmd.y, cmd.w, cmd.h, r[0], r[1], r[2], r[3])
 
-  if cmd.fillColor.a > 0:
-    vg.fillColor(cmd.fillColor)
+  if cmd.fill.isVisible:
+    vg.setFill(cmd.fill)
     vg.fill()
 
   if cmd.strokeWidth > 0 and cmd.strokeColor.a > 0:
