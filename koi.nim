@@ -2032,26 +2032,22 @@ proc tooltipPost() =
 
 # {{{ Popup style
 type PopupStyle* = ref object
-  autoClose*:              bool
-  autoCloseBorder*:        float
-
-  # TODO rename these to bgCornerRadius, bgStrokeWidth, bgStrokeColor, and
-  # bgFillColor, like in TextFieldStyle and TextAreaStyle
-  backgroundCornerRadius*: float
-  backgroundStrokeWidth*:  float
-  backgroundStrokeColor*:  Color
-  backgroundFillColor*:    Color
-
-  shadow*:                 ShadowStyle
+  autoClose*:       bool
+  autoCloseBorder*: float
+  bgCornerRadius*:  float
+  bgStrokeWidth*:   float
+  bgStrokeColor*:   Color
+  bgFillColor*:     Color
+  shadow*:          ShadowStyle
 
 var DefaultPopupStyle = PopupStyle(
-  autoClose:              true,
-  autoCloseBorder:        40,
-  backgroundCornerRadius: 5,
-  backgroundStrokeWidth:  0,
-  backgroundStrokeColor:  black(),
-  backgroundFillColor:    gray(0.1),
-  shadow:                 getDefaultShadowStyle()
+  autoClose:       true,
+  autoCloseBorder: 40,
+  bgCornerRadius:  5,
+  bgStrokeWidth:   0,
+  bgStrokeColor:   black(),
+  bgFillColor:     gray(0.1),
+  shadow:          getDefaultShadowStyle()
 )
 
 proc getDefaultPopupStyle*(): PopupStyle =
@@ -2127,11 +2123,11 @@ proc beginPopup*(w, h: float,
     dl.addShadow(x, y, w, h, s.shadow)
 
     # Draw background
-    let sw = s.backgroundStrokeWidth
+    let sw = s.bgStrokeWidth
     let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    dl.addRect(x, y, w, h, s.backgroundCornerRadius, s.backgroundFillColor,
-               s.backgroundStrokeColor, strokeWidth=sw)
+    dl.addRect(x, y, w, h, s.bgCornerRadius, s.bgFillColor, s.bgStrokeColor,
+               strokeWidth=sw)
 
   pushDrawOffset(
     DrawOffset(ox: x, oy: y)
