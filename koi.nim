@@ -5375,7 +5375,7 @@ type
     maxLen*: Option[Natural]
 
 # {{{ TextArea style
-type TextAreaStyle* = object
+type TextAreaStyle* = ref object
   bgCornerRadius*:        float
   bgStrokeWidth*:         float
   bgStrokeColor*:         Color
