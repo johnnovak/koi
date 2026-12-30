@@ -4289,12 +4289,15 @@ proc dropDown[T](id:               ItemId,
               elif isHot(id) and isActive(id): wsDown
               else: wsNormal
 
-  # Drop-down button
-  addDrawLayer(ui.currentLayer, vg):
+  # Draw button
+  block:
+    alias(dl, currDrawList)
+
     let sw = s.buttonStrokeWidth
     let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    let (fillColor, strokeColor) = case state
+    let (fillColor, strokeColor) =
+      case state
       of wsNormal, wsActive, wsActiveHover:
         (s.buttonFillColor, s.buttonStrokeColor)
       of wsHover:
@@ -4304,93 +4307,78 @@ proc dropDown[T](id:               ItemId,
       of wsDisabled:
         (s.buttonFillColorDisabled, s.buttonStrokeColorDisabled)
 
-    vg.fillColor(fillColor)
-    vg.strokeColor(strokeColor)
-    vg.strokeWidth(sw)
-
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, s.buttonCornerRadius)
-    vg.fill()
-    vg.stroke()
+    dl.addRect(x, y, w, h, s.buttonCornerRadius, fillColor, strokeColor,
+               strokeWidth=sw)
 
     let itemText = items[ord(selectedItem)]
 
-    vg.drawLabel(x, y, w, h, itemText, state, s.label)
+    dl.addLabel(x, y, w, h, itemText, state, s.label)
 
-  # Drop-down items
+  # Draw item list
   if isActive(id) and ds.state >= dsOpenLMBPressed:
+    alias(dl, g_drawLayers[layerWidgetOverlay])
 
-    addDrawLayer(layerWidgetOverlay, vg):
-      drawShadow(vg, itemListX, itemListY, itemListW, itemListH, s.shadow)
+    # The scroll bar must be updated first as that changes the displayed items
+    var scrollBar: ScrollBarDrawParams
 
-      # Draw item list box
-      vg.fillColor(s.itemListFillColor)
-      vg.strokeColor(s.itemListStrokeColor)
-      vg.strokeWidth(s.itemListStrokeWidth)
+    if scrollBarVisible:
+      let
+        sbId = hashId(lastIdString() & ":scrollBar")
+        offs = drawOffset()
 
-      vg.beginPath()
-      vg.roundedRect(itemListX, itemListY, itemListW, itemListH,
-                     s.itemListCornerRadius)
-      vg.fill()
-      vg.stroke()
-
-      # Draw items
-      var
-        ix = itemListX + s.itemListPadHoriz
-        iy = itemListY + s.itemListPadVert
-
-      let start = ds.displayStartItem.Natural
-
-      for i in start..<(start + maxDisplayItems):
-        var state = wsNormal
-        if i == hoverItem:
-          vg.beginPath()
-          vg.rect(itemListX, iy, itemListW, h)
-          vg.fillColor(s.itemBackgroundColorHover)
-          vg.fill()
-          state = wsHover
-
-        vg.drawLabel(ix, iy, itemListW, h, items[i], state, s.item)
-
-        iy += itemHeight
-
-
-  # Scrollbar
-  if isActive(id) and scrollBarVisible:
-
-    # Display scroll bar
-    let sbId = hashId(lastIdString() & ":scrollBar")
-
-    let endVal = max(items.len.float - maxDisplayItems, 0)
-    let thumbSize = maxDisplayItems.float *
+        endVal    = max(items.len.float - maxDisplayItems, 0)
+        thumbSize = maxDisplayItems.float *
                     ((items.len.float - maxDisplayItems) / items.len)
 
-    let oldHotItem = ui.hotItem
-    let oldActiveItem = ui.activeItem
-    let oldFocusCaptured = ui.focusCaptured
-    let oldCurrentLayer = ui.currentLayer
+        oldHotItem       = ui.hotItem
+        oldActiveItem    = ui.activeItem
+        oldFocusCaptured = ui.focusCaptured
 
-    ui.activeItem    = 0
-    ui.focusCaptured = false
-    ui.currentLayer = layerWidgetOverlay
+      ui.activeItem    = 0
+      ui.focusCaptured = false
 
-    let offs = drawOffset()
+      scrollBar = updateVertScrollBar(
+        sbId,
+        x = (itemListX + itemListW - s.scrollBarWidth) - offs.ox,
+        y = itemListY - offs.oy,
+        w = s.scrollBarWidth, h = itemListH,
+        startVal = 0, endVal = endVal,
+        ds.displayStartItem,
+        thumbSize = thumbSize, clickStep = 2,
+        style = s.scrollBarStyle
+      )
 
-    vertScrollBar(
-      sbId,
-      x = (itemListX + itemListW - s.scrollBarWidth) - offs.ox,
-      y = itemListY - offs.oy,
-      w = s.scrollBarWidth, h = itemListH,
-      startVal = 0, endVal = endVal,
-      ds.displayStartItem,
-      thumbSize = thumbSize, clickStep = 2,
-      style = s.scrollBarStyle
-    )
+      ui.hotItem       = oldHotItem
+      ui.activeItem    = oldActiveItem
+      ui.focusCaptured = oldFocusCaptured
 
-    ui.hotItem       = oldHotItem
-    ui.activeItem    = oldActiveItem
-    ui.focusCaptured = oldFocusCaptured
-    ui.currentLayer = oldCurrentLayer
+    dl.addShadow(itemListX, itemListY, itemListW, itemListH, s.shadow)
+
+    # Draw item list box
+    dl.addRect(itemListX, itemListY, itemListW, itemListH,
+               s.itemListCornerRadius, s.itemListFillColor,
+               s.itemListStrokeColor, s.itemListStrokeWidth)
+
+    # Draw items
+    let
+      ix    = itemListX + s.itemListPadHoriz
+      start = ds.displayStartItem.Natural
+
+    var iy = itemListY + s.itemListPadVert
+
+    for i in start..<(start + maxDisplayItems):
+      let state = if i == hoverItem: wsHover else: wsNormal
+
+      if state == wsHover:
+        dl.addRect(itemListX, iy, itemListW, h, cornerRadius=0,
+                   s.itemBackgroundColorHover)
+
+      dl.addLabel(ix, iy, itemListW, h, items[i], state, s.item)
+
+      iy += itemHeight
+
+    if scrollBarVisible:
+      dl.addScrollBar(scrollBar, s.scrollBarStyle)
 
   if isHot(id):
     handleTooltip(id, tooltip)
