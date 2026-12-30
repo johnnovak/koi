@@ -77,7 +77,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-button-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -157,7 +157,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-button-down
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -237,7 +237,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-button-overlap
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -317,7 +317,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-button-disabled-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -397,7 +397,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-button-stroke-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -477,7 +477,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-toggle-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -557,7 +557,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-toggle-down
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -637,7 +637,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-toggle-on-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -717,7 +717,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-checkbox-on-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -798,7 +798,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-radio-hover
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -879,7 +879,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-radio-down
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -960,7 +960,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-multiradio
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -1041,7 +1041,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-radio-grid
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -1122,7 +1122,7 @@ layerDefault
   custom
   custom
   custom
-  
+
 === buttons-radio-custom
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
@@ -1203,55 +1203,55 @@ layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-normal
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-button-hover
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-button-down
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-toggle-hover
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-toggle-down
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-toggle-on
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-checkbox-down
 layerDefault
   custom
   custom
   custom
-  
+
 === custom-draw-checkbox-on
 layerDefault
   custom
   custom
   custom
-  
+
 === values-normal
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1324,7 +1324,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-scrollbar-hover
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
@@ -1397,7 +1397,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-scrollbar-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1470,7 +1470,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-scrollbar-released
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
@@ -1543,7 +1543,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-scrollbar-fade
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1618,7 +1618,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-slider-hover
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1691,7 +1691,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-slider-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1764,7 +1764,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-slider-released
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1837,7 +1837,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-slider-edit
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1912,7 +1912,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-slider-edit-ending
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -1984,7 +1984,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-slider-edit-done
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2057,7 +2057,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 81.4 17 46.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === values-vert-slider-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2130,7 +2130,7 @@ layerDefault
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #999999ff stroke #00000000 0
   rect 362.5 61.4 17 66.1 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
   rect 359.5 9.5 23 121 corner-radius 4 4 4 4 fill #00000000 stroke #ffffffff 1
-  
+
 === slider-bars-normal
 layerDefault
   rect 10 10 100 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -2349,7 +2349,7 @@ layerDefault
   pop-clip
   text 280.5 294.9 font 1 14 Center Middle #ffffffff clip 230 285 101 18 "100"
   rect 229.5 284.5 101 18 corner-radius 10 10 10 10 fill #00000000 stroke #ffffffff 1
-  
+
 === drag-scrollbar-horiz-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2375,7 +2375,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2401,7 +2401,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2427,7 +2427,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2453,7 +2453,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2479,7 +2479,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2505,7 +2505,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2531,7 +2531,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2557,7 +2557,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2583,7 +2583,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2609,7 +2609,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2635,7 +2635,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2661,7 +2661,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2687,7 +2687,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2713,7 +2713,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2739,7 +2739,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2765,7 +2765,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-track-click
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2791,7 +2791,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-track-repeat
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2817,7 +2817,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-track-end
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2843,7 +2843,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-track-click
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2869,7 +2869,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-track-repeat
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2895,7 +2895,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-horiz-inverted-track-end
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2921,7 +2921,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-track-click
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2947,7 +2947,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-track-repeat
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2973,7 +2973,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-track-end
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -2999,7 +2999,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-track-click
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3025,7 +3025,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-track-repeat
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3051,7 +3051,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-scrollbar-vert-inverted-track-end
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3077,7 +3077,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3103,7 +3103,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3129,7 +3129,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3155,7 +3155,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3181,7 +3181,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-inverted-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3207,7 +3207,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-inverted-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3233,7 +3233,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-inverted-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3259,7 +3259,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-horiz-inverted-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3285,7 +3285,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 148.8 16 58.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-vert-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3311,7 +3311,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 128.8 16 78.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-vert-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3337,7 +3337,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 124.8 16 82.2 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-vert-ultra-fine-drag
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3363,7 +3363,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 123.6 16 83.4 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === drag-slider-vert-drag-again
 layerDefault
   rect 10 10 200 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3389,7 +3389,7 @@ layerDefault
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 293 123.6 16 83.4 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 290 10 22 200 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-valid
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
@@ -3399,7 +3399,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "42.5"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-too-large
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
@@ -3409,7 +3409,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "100"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-too-small
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
@@ -3419,7 +3419,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "0"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-not-a-number
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
@@ -3429,7 +3429,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "50"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-empty
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
@@ -3439,7 +3439,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "50"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-cancelled
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
@@ -3449,7 +3449,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "50"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === slider-edit-click-outside
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -3459,7 +3459,7 @@ layerDefault
   text 18 22.1 font 1 14 Left Middle #ffffffff clip 18 10 184 22 "Value"
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "80"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === dropdown-closed
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3470,7 +3470,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  
+
 === dropdown-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
@@ -3481,7 +3481,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  
+
 === dropdown-open
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3492,13 +3492,13 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 7 29 118 88 corner-radius 0 0 0 0 fill box 11 33 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 32 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 Left Middle #b3b3b3ff clip 17 39 110 22 "Orange"
   text 17 73.1 font 1 14 Left Middle #b3b3b3ff clip 17 61 110 22 "Banana"
   text 17 95.1 font 1 14 Left Middle #b3b3b3ff clip 17 83 110 22 "Apple"
-  
+
 === dropdown-item-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3509,14 +3509,14 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 7 29 118 88 corner-radius 0 0 0 0 fill box 11 33 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 32 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 Left Middle #b3b3b3ff clip 17 39 110 22 "Orange"
   rect 10 61 110 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
   text 17 73.1 font 1 14 Left Middle #404040ff clip 17 61 110 22 "Banana"
   text 17 95.1 font 1 14 Left Middle #b3b3b3ff clip 17 83 110 22 "Apple"
-  
+
 === dropdown-selected
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3527,7 +3527,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  
+
 === dropdown-long-open
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3538,7 +3538,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 1"
@@ -3559,7 +3559,7 @@ layerDefault
   text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 16"
   rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 259 35 6 192 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-long-item-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3570,7 +3570,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 1"
@@ -3592,7 +3592,7 @@ layerDefault
   text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 16"
   rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 259 35 6 192 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-long-scrolled
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3603,7 +3603,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 6"
@@ -3625,7 +3625,7 @@ layerDefault
   text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 21"
   rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 259 95 6 192 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-long-scrollbar-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3636,7 +3636,7 @@ layerDefault
   text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 6"
@@ -3657,7 +3657,7 @@ layerDefault
   text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 21"
   rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 259 95 6 192 corner-radius 3 3 3 3 fill #ffffff6e stroke #000000ff 0
-  
+
 === dropdown-size-above
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3666,7 +3666,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 7 143 122 242 corner-radius 0 0 0 0 fill box 11 147 114 234 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 146 114 234 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 165.1 font 1 14 Left Middle #b3b3b3ff clip 17 153 114 22 "Item number 1"
@@ -3679,7 +3679,7 @@ layerDefault
   text 17 319.1 font 1 14 Left Middle #b3b3b3ff clip 17 307 114 22 "Item number 8"
   text 17 341.1 font 1 14 Left Middle #b3b3b3ff clip 17 329 114 22 "Item number 9"
   text 17 363.1 font 1 14 Left Middle #b3b3b3ff clip 17 351 114 22 "Item number 10"
-  
+
 === dropdown-size-escape
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
@@ -3688,7 +3688,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  
+
 === dropdown-size-cropped-below
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3697,7 +3697,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 119 189 134 220 corner-radius 0 0 0 0 fill box 123 193 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 122 192 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 129 211.1 font 1 14 Left Middle #b3b3b3ff clip 129 199 126 22 "Item number 1"
@@ -3711,7 +3711,7 @@ layerDefault
   text 129 387.1 font 1 14 Left Middle #b3b3b3ff clip 129 375 126 22 "Item number 9"
   rect 236 192 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 239 195 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-size-cropped-below-scrolled
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3720,7 +3720,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 119 189 134 220 corner-radius 0 0 0 0 fill box 123 193 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 122 192 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   rect 122 199 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
@@ -3735,7 +3735,7 @@ layerDefault
   text 129 387.1 font 1 14 Left Middle #b3b3b3ff clip 129 375 126 22 "Item number 10"
   rect 236 192 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 239 215.6 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-size-cropped-below-selected
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3744,7 +3744,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  
+
 === dropdown-size-cropped-above
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3753,7 +3753,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 239 15 134 220 corner-radius 0 0 0 0 fill box 243 19 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 242 18 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 249 37.1 font 1 14 Left Middle #b3b3b3ff clip 249 25 126 22 "Item number 1"
@@ -3767,7 +3767,7 @@ layerDefault
   text 249 213.1 font 1 14 Left Middle #b3b3b3ff clip 249 201 126 22 "Item number 9"
   rect 356 18 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 359 21 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-size-cropped-above-hover
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3776,7 +3776,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 239 15 134 220 corner-radius 0 0 0 0 fill box 243 19 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 242 18 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 249 37.1 font 1 14 Left Middle #b3b3b3ff clip 249 25 126 22 "Item number 1"
@@ -3791,7 +3791,7 @@ layerDefault
   text 249 213.1 font 1 14 Left Middle #b3b3b3ff clip 249 201 126 22 "Item number 9"
   rect 356 18 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 359 21 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === dropdown-size-moved-away
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -3800,7 +3800,7 @@ layerDefault
   text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
-  
+
 === text-normal
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -3835,7 +3835,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-hover
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
@@ -3870,7 +3870,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-all-selected
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -3907,7 +3907,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-cursor-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -3943,7 +3943,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-typed
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -3979,7 +3979,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-cursor-home
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4015,7 +4015,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-long
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4052,7 +4052,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-long-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4088,7 +4088,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-raw
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4126,7 +4126,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-edit-empty
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4162,7 +4162,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-area-hover
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4197,7 +4197,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-area-edit
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4233,7 +4233,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === text-area-selection
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4272,7 +4272,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === text-area-scrolled
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4310,7 +4310,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === text-area-scrollbar-hover
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4348,7 +4348,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === text-area-done
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4383,7 +4383,7 @@ layerDefault
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-rows-normal
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4412,7 +4412,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-rows-newline
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4445,7 +4445,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-rows-multi-byte
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4475,7 +4475,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-rows-multi-byte-typed
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4505,7 +4505,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-rows-long-word
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4535,7 +4535,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === text-rows-empty
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4565,7 +4565,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === text-rows-empty-scrolled
 layerDefault
   rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4595,7 +4595,7 @@ layerDefault
   pop-clip
   rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === text-narrow-normal
 layerDefault
   rect 10 10 20 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4606,7 +4606,7 @@ layerDefault
   pop-clip
   rect 18 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 21 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Mac-line-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4628,7 +4628,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Mac-line-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4650,7 +4650,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Mac-select-to-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4673,7 +4673,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Mac-page-down
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4695,7 +4695,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Mac-page-up
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4717,7 +4717,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Mac-select-page-down
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4748,7 +4748,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Mac-delete-to-line-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4763,7 +4763,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Windows-line-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4785,7 +4785,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Windows-line-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4807,7 +4807,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Windows-select-to-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4830,7 +4830,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
-  
+
 === shortcuts-Windows-page-down
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4852,7 +4852,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Windows-page-up
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4874,7 +4874,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Windows-select-page-down
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4905,7 +4905,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === shortcuts-Windows-delete-to-line-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -4920,7 +4920,7 @@ layerDefault
   pop-clip
   rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
-  
+
 === textfield-keys-next-word
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4935,7 +4935,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-select-next-word
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4951,7 +4951,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-selection-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4966,7 +4966,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-select-prev-word
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4982,7 +4982,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-selection-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -4997,7 +4997,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-select-chars
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5013,7 +5013,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-delete-selection
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5028,7 +5028,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-delete-chars
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5043,7 +5043,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-delete-next-word
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5058,7 +5058,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-delete-prev-word
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5073,7 +5073,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-select-to-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5089,7 +5089,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-select-to-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5105,7 +5105,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-pasted
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5120,7 +5120,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-cut
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5134,7 +5134,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-delete-to-end
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5149,7 +5149,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-delete-to-start
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5163,7 +5163,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-cancelled
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
@@ -5177,7 +5177,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-tab
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5193,7 +5193,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-keys-tab-raw
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5210,7 +5210,7 @@ layerDefault
   path M 51 72 L 51 90 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 82.1 font 1 14 Left Middle #b3b3b3ff "Third"
   pop-clip
-  
+
 === textfield-keys-shift-tab
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5226,7 +5226,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-cursor
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5241,7 +5241,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-select
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5257,7 +5257,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-select-backwards
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5273,7 +5273,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-scroll-right
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5289,7 +5289,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-scroll-left
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5305,7 +5305,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-released
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5320,7 +5320,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-double-click
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5336,7 +5336,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-double-click-released
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5352,7 +5352,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === textfield-mouse-click-outside
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5366,7 +5366,7 @@ layerDefault
   push-clip 15 70 137 22
   text 18 82.1 font 1 14 Left Middle #404040ff "Third"
   pop-clip
-  
+
 === constraints-too-long
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
@@ -5377,7 +5377,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "20"
   pop-clip
-  
+
 === constraints-too-short
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
@@ -5388,7 +5388,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "20"
   pop-clip
-  
+
 === constraints-stripped
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
@@ -5399,7 +5399,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "20"
   pop-clip
-  
+
 === constraints-too-small
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5410,7 +5410,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "10"
   pop-clip
-  
+
 === constraints-too-large
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5421,7 +5421,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "50"
   pop-clip
-  
+
 === constraints-valid
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5432,7 +5432,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "42"
   pop-clip
-  
+
 === constraints-not-a-number
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5443,7 +5443,7 @@ layerDefault
   push-clip 15 40 137 22
   text 18 52.1 font 1 14 Left Middle #404040ff "42"
   pop-clip
-  
+
 === textarea-keys-normal
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5458,7 +5458,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-next-word
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5474,7 +5474,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-empty-line
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5490,7 +5490,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-below-empty-line
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5506,7 +5506,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-last-line
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5522,7 +5522,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-select-up
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5540,7 +5540,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-select-page-up
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5559,7 +5559,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-select-to-start
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5578,7 +5578,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-end
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5594,7 +5594,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-page-up
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5610,7 +5610,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-select-to-line-end
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5627,7 +5627,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-new-line
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5643,7 +5643,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-pasted
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5659,7 +5659,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-select-to-line-start
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5676,7 +5676,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-cut
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5692,7 +5692,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-delete-to-line-start
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5708,7 +5708,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-delete-selection
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5724,7 +5724,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-replaced
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5738,7 +5738,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-keys-tab
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5753,7 +5753,7 @@ layerDefault
   path M 46 92 L 46 110 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 102.1 font 1 14 Left Middle #b3b3b3ff "Text"
   pop-clip
-  
+
 === textarea-keys-shift-tab
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5767,7 +5767,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-cursor
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5783,7 +5783,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-select
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5800,7 +5800,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-select-lines
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5819,7 +5819,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-scroll-down
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5838,7 +5838,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-scroll-up
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5855,7 +5855,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-released
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5872,7 +5872,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-double-click
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5889,7 +5889,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-double-click-released
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
@@ -5906,7 +5906,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === textarea-mouse-click-outside
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -5921,7 +5921,7 @@ layerDefault
   push-clip 15 90 167 22
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
-  
+
 === scrollview-normal
 layerDefault
   push-clip 20 20 300 300
@@ -5979,7 +5979,7 @@ layerDefault
   path M 31 525 L 31 517 L 39.8 521 Z fill #a6a6a6ff stroke #00000000 0 lcButt
   text 48 522.6 font 1 14 Left Middle #ccccccff clip 48 505 272 32 "Closed section"
   pop-clip
-  
+
 === scrollview-scrollbar-fade
 layerDefault
   push-clip 20 20 300 300
@@ -6037,7 +6037,7 @@ layerDefault
   path M 31 525 L 31 517 L 39.8 521 Z fill #a6a6a6ff stroke #00000000 0 lcButt
   text 48 522.6 font 1 14 Left Middle #ccccccff clip 48 505 272 32 "Closed section"
   pop-clip
-  
+
 === scrollview-scrollbar-fade-near
 layerDefault
   push-clip 20 20 300 300
@@ -6097,7 +6097,7 @@ layerDefault
   pop-clip
   rect 308 20 12 300 corner-radius 6 6 6 6 fill #00000000 stroke #000000ac 0
   rect 311 23 6 170.6 corner-radius 3 3 3 3 fill #858585ac stroke #000000ac 0
-  
+
 === scrollview-scrolled
 layerDefault
   push-clip 20 20 300 300
@@ -6157,7 +6157,7 @@ layerDefault
   pop-clip
   rect 308 20 12 300 corner-radius 6 6 6 6 fill #00000000 stroke #000000ac 0
   rect 311 146.4 6 170.6 corner-radius 3 3 3 3 fill #858585ac stroke #000000ac 0
-  
+
 === scrollview-scrollbar-hover
 layerDefault
   push-clip 20 20 300 300
@@ -6217,7 +6217,7 @@ layerDefault
   pop-clip
   rect 308 20 12 300 corner-radius 6 6 6 6 fill #00000024 stroke #000000f3 0
   rect 311 146.4 6 170.6 corner-radius 3 3 3 3 fill #8c8c8cf3 stroke #000000f3 0
-  
+
 === scrollview-scrollbar-over-slider
 layerDefault
   push-clip 20 20 300 300
@@ -6277,7 +6277,7 @@ layerDefault
   pop-clip
   rect 308 20 12 300 corner-radius 6 6 6 6 fill #00000024 stroke #000000f3 0
   rect 311 146.4 6 170.6 corner-radius 3 3 3 3 fill #8c8c8cf3 stroke #000000f3 0
-  
+
 === scrollview-scrollbar-drag
 layerDefault
   push-clip 20 20 300 300
@@ -6337,7 +6337,7 @@ layerDefault
   pop-clip
   rect 308 20 12 300 corner-radius 6 6 6 6 fill #00000024 stroke #000000f3 0
   rect 311 146.4 6 170.6 corner-radius 3 3 3 3 fill #808080f3 stroke #000000f3 0
-  
+
 === section-header-closed
 layerDefault
   push-clip 10 10 250 100
@@ -6351,7 +6351,7 @@ layerDefault
   text 38 59.6 font 1 14 Left Middle #ccccccff clip 38 42 222 32 "Second"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
-  
+
 === section-header-open
 layerDefault
   push-clip 10 10 250 100
@@ -6373,7 +6373,7 @@ layerDefault
   text 38 109.6 font 1 14 Left Middle #ccccccff clip 38 92 222 32 "Second"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
-  
+
 === section-header-sub-open
 layerDefault
   push-clip 10 10 250 100
@@ -6396,7 +6396,7 @@ layerDefault
   text 38 154.6 font 1 14 Left Middle #ccccccff clip 38 137 222 32 "Second"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
-  
+
 === section-header-closed-again
 layerDefault
   push-clip 10 10 250 100
@@ -6410,7 +6410,7 @@ layerDefault
   text 38 59.6 font 1 14 Left Middle #ccccccff clip 38 42 222 32 "Second"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
-  
+
 === section-header-all-open
 layerDefault
   push-clip 10 10 250 100
@@ -6434,7 +6434,7 @@ layerDefault
   text 23 192.55 font 1 14 Left Middle #b3b3b3ff clip 23 181 175 21 "Label 4"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
-  
+
 === section-header-start-y
 layerDefault
   push-clip 10 10 250 100
@@ -6458,7 +6458,7 @@ layerDefault
   text 23 152.55 font 1 14 Left Middle #b3b3b3ff clip 23 141 175 21 "Label 4"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "40.0"
-  
+
 === section-header-start-y-too-large
 layerDefault
   push-clip 10 10 250 100
@@ -6482,7 +6482,7 @@ layerDefault
   text 23 88.55 font 1 14 Left Middle #b3b3b3ff clip 23 77 175 21 "Label 4"
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "104.0"
-  
+
 === section-header-track-click
 layerDefault
   push-clip 10 10 250 100
@@ -6508,7 +6508,7 @@ layerDefault
   rect 248 10 12 100 corner-radius 6 6 6 6 fill #00000023 stroke #000000ea 0
   rect 251 31.43 6 46.08 corner-radius 3 3 3 3 fill #808080ea stroke #000000ea 0
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "40.0"
-  
+
 === color-closed
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff801aff stroke #00000000 0
@@ -6519,7 +6519,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  
+
 === color-rgb
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff7f1aff stroke #00000000 0
@@ -6530,7 +6530,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -6579,7 +6579,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 52.92 101.45 C 52.92 104.21 50.69 106.45 47.92 106.45 C 45.16 106.45 42.92 104.21 42.92 101.45 C 42.92 98.69 45.16 96.45 47.92 96.45 C 50.69 96.45 52.92 98.69 52.92 101.45 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 51.92 101.45 C 51.92 103.66 50.13 105.45 47.92 105.45 C 45.72 105.45 43.92 103.66 43.92 101.45 C 43.92 99.24 45.72 97.45 47.92 97.45 C 50.13 97.45 51.92 99.24 51.92 101.45 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-wheel-drag
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff211aff stroke #00000000 0
@@ -6590,7 +6590,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -6639,7 +6639,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 45.66 130.02 C 45.66 132.78 43.42 135.02 40.66 135.02 C 37.9 135.02 35.66 132.78 35.66 130.02 C 35.66 127.26 37.9 125.02 40.66 125.02 C 43.42 125.02 45.66 127.26 45.66 130.02 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 44.66 130.02 C 44.66 132.23 42.87 134.02 40.66 134.02 C 38.45 134.02 36.66 132.23 36.66 130.02 C 36.66 127.81 38.45 126.02 40.66 126.02 C 42.87 126.02 44.66 127.81 44.66 130.02 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-triangle-drag
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
@@ -6650,7 +6650,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -6699,7 +6699,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 45.66 130.02 C 45.66 132.78 43.42 135.02 40.66 135.02 C 37.9 135.02 35.66 132.78 35.66 130.02 C 35.66 127.26 37.9 125.02 40.66 125.02 C 43.42 125.02 45.66 127.26 45.66 130.02 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 44.66 130.02 C 44.66 132.23 42.87 134.02 40.66 134.02 C 38.45 134.02 36.66 132.23 36.66 130.02 C 36.66 127.81 38.45 126.02 40.66 126.02 C 42.87 126.02 44.66 127.81 44.66 130.02 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-mode-hover
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
@@ -6710,7 +6710,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -6759,7 +6759,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 45.66 130.02 C 45.66 132.78 43.42 135.02 40.66 135.02 C 37.9 135.02 35.66 132.78 35.66 130.02 C 35.66 127.26 37.9 125.02 40.66 125.02 C 43.42 125.02 45.66 127.26 45.66 130.02 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 44.66 130.02 C 44.66 132.23 42.87 134.02 40.66 134.02 C 38.45 134.02 36.66 132.23 36.66 130.02 C 36.66 127.81 38.45 126.02 40.66 126.02 C 42.87 126.02 44.66 127.81 44.66 130.02 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-hsv
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
@@ -6770,7 +6770,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
@@ -6819,7 +6819,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 45.66 130.02 C 45.66 132.78 43.42 135.02 40.66 135.02 C 37.9 135.02 35.66 132.78 35.66 130.02 C 35.66 127.26 37.9 125.02 40.66 125.02 C 43.42 125.02 45.66 127.26 45.66 130.02 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 44.66 130.02 C 44.66 132.23 42.87 134.02 40.66 134.02 C 38.45 134.02 36.66 132.23 36.66 130.02 C 36.66 127.81 38.45 126.02 40.66 126.02 C 42.87 126.02 44.66 127.81 44.66 130.02 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-hex
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ae5653ff stroke #00000000 0
@@ -6830,7 +6830,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
@@ -6862,7 +6862,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 45.67 129.88 C 45.67 132.64 43.43 134.88 40.67 134.88 C 37.9 134.88 35.67 132.64 35.67 129.88 C 35.67 127.12 37.9 124.88 40.67 124.88 C 43.43 124.88 45.67 127.12 45.67 129.88 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 44.67 129.88 C 44.67 132.09 42.88 133.88 40.67 133.88 C 38.46 133.88 36.67 132.09 36.67 129.88 C 36.67 127.67 38.46 125.88 40.67 125.88 C 42.88 125.88 44.67 127.67 44.67 129.88 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-hex-edit
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ae5653ff stroke #00000000 0
@@ -6873,7 +6873,7 @@ layerDefault
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
@@ -6907,7 +6907,7 @@ layerDefault
   path M 139.4 79.22 C 158.6 90.14 170.39 110.57 170.25 132.65 L 185.5 132.75 C 185.68 105.15 170.93 79.61 146.94 65.97 Z fill linear 143.17 72.6 177.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 45.67 129.88 C 45.67 132.64 43.43 134.88 40.67 134.88 C 37.9 134.88 35.67 132.64 35.67 129.88 C 35.67 127.12 37.9 124.88 40.67 124.88 C 43.43 124.88 45.67 127.12 45.67 129.88 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 44.67 129.88 C 44.67 132.09 42.88 133.88 40.67 133.88 C 38.46 133.88 36.67 132.09 36.67 129.88 C 36.67 127.67 38.46 125.88 40.67 125.88 C 42.88 125.88 44.67 127.67 44.67 129.88 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-copy-pasted
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff801aff stroke #00000000 0
@@ -6918,7 +6918,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff801a99 stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  
+
 === color-edit-wheel-drag-outside
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #77ff1aff stroke #00000000 0
@@ -6929,7 +6929,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -6978,7 +6978,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 300.89 63.95 C 300.89 66.71 298.65 68.95 295.89 68.95 C 293.13 68.95 290.89 66.71 290.89 63.95 C 290.89 61.19 293.13 58.95 295.89 58.95 C 298.65 58.95 300.89 61.19 300.89 63.95 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 299.89 63.95 C 299.89 66.16 298.1 67.95 295.89 67.95 C 293.68 67.95 291.89 66.16 291.89 63.95 C 291.89 61.74 293.68 59.95 295.89 59.95 C 298.1 59.95 299.89 61.74 299.89 63.95 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-wheel-drag-right
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1ab1ffff stroke #00000000 0
@@ -6989,7 +6989,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7038,7 +7038,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-triangle-drag-left
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #003856ff stroke #00000000 0
@@ -7049,7 +7049,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7098,7 +7098,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-triangle-drag-right
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #c5ebffff stroke #00000000 0
@@ -7109,7 +7109,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7158,7 +7158,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-triangle-drag-below
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #676767ff stroke #00000000 0
@@ -7169,7 +7169,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7218,7 +7218,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-triangle-drag-above
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #00a8ffff stroke #00000000 0
@@ -7229,7 +7229,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7278,7 +7278,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-triangle-drag-inside
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #6796afff stroke #00000000 0
@@ -7289,7 +7289,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7338,7 +7338,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-drag-from-corner
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #6796afff stroke #00000000 0
@@ -7349,7 +7349,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
@@ -7398,7 +7398,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 358.55 156.24 C 358.55 159 356.31 161.24 353.55 161.24 C 350.79 161.24 348.55 159 348.55 156.24 C 348.55 153.47 350.79 151.24 353.55 151.24 C 356.31 151.24 358.55 153.47 358.55 156.24 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 357.55 156.24 C 357.55 158.44 355.76 160.24 353.55 160.24 C 351.34 160.24 349.55 158.44 349.55 156.24 C 349.55 154.03 351.34 152.24 353.55 152.24 C 355.76 152.24 357.55 154.03 357.55 156.24 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-hex-entered
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #20c040ff stroke #00000000 0
@@ -7409,7 +7409,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
@@ -7441,7 +7441,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 340.17 81.25 C 340.17 84.01 337.93 86.25 335.17 86.25 C 332.41 86.25 330.17 84.01 330.17 81.25 C 330.17 78.49 332.41 76.25 335.17 76.25 C 337.93 76.25 340.17 78.49 340.17 81.25 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 339.17 81.25 C 339.17 83.46 337.38 85.25 335.17 85.25 C 332.96 85.25 331.17 83.46 331.17 81.25 C 331.17 79.04 332.96 77.25 335.17 77.25 C 337.38 77.25 339.17 79.04 339.17 81.25 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-hex-wheel-drag
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #c01f1eff stroke #00000000 0
@@ -7452,7 +7452,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
@@ -7484,7 +7484,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 225.63 132.01 C 225.63 134.77 223.39 137.01 220.63 137.01 C 217.86 137.01 215.63 134.77 215.63 132.01 C 215.63 129.24 217.86 127.01 220.63 127.01 C 223.39 127.01 225.63 129.24 225.63 132.01 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 224.63 132.01 C 224.63 134.21 222.83 136.01 220.63 136.01 C 218.42 136.01 216.63 134.21 216.63 132.01 C 216.63 129.8 218.42 128.01 220.63 128.01 C 222.83 128.01 224.63 129.8 224.63 132.01 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === color-edit-hex-alpha-drag
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #c01e1eff stroke #00000000 0
@@ -7495,7 +7495,7 @@ layerDefault
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
-  layerPopup
+layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 213 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
@@ -7527,7 +7527,7 @@ layerDefault
   path M 319.4 79.22 C 338.6 90.14 350.39 110.57 350.25 132.65 L 365.5 132.75 C 365.68 105.15 350.93 79.61 326.94 65.97 Z fill linear 323.17 72.6 357.87 132.7 #02ff00ff #00fdffff stroke #00000000 0 lcButt
   path M 225.62 132.25 C 225.62 135.01 223.39 137.25 220.62 137.25 C 217.86 137.25 215.62 135.01 215.62 132.25 C 215.62 129.49 217.86 127.25 220.62 127.25 C 223.39 127.25 225.62 129.49 225.62 132.25 Z fill #00000000 stroke #000000cc 1 lcButt
   path M 224.62 132.25 C 224.62 134.46 222.83 136.25 220.62 136.25 C 218.42 136.25 216.62 134.46 216.62 132.25 C 216.62 130.04 218.42 128.25 220.62 128.25 C 222.83 128.25 224.62 130.04 224.62 132.25 Z fill #00000000 stroke #ffffffcc 1 lcButt
-  
+
 === dialog-normal
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7536,7 +7536,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7581,7 +7581,7 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  
+
 === dialog-scrollview-near
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7590,7 +7590,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7637,7 +7637,7 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  
+
 === dialog-scrolled
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7646,7 +7646,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7693,7 +7693,7 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  
+
 === dialog-button-hover
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7702,7 +7702,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7747,7 +7747,7 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  
+
 === dialog-dropdown-open
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7756,7 +7756,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7801,13 +7801,13 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 117 227 118 88 corner-radius 0 0 0 0 fill box 121 231 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 120 230 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 127 249.1 font 1 14 Left Middle #b3b3b3ff clip 127 237 110 22 "Orange"
   text 127 271.1 font 1 14 Left Middle #b3b3b3ff clip 127 259 110 22 "Banana"
   text 127 293.1 font 1 14 Left Middle #b3b3b3ff clip 127 281 110 22 "Apple"
-  
+
 === dialog-scrollbar-hover
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7816,7 +7816,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7863,7 +7863,7 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  
+
 === dialog-scrollbar-drag
 layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
@@ -7872,7 +7872,7 @@ layerDefault
   pop-clip
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  layerDialog
+layerDialog
   rect 99.5 60.5 325 305 corner-radius 0 0 0 0 fill box 112 73 300 280 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 105 65 310 290 corner-radius 12 12 12 12 fill #ff0000ff stroke #00000000 0
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
@@ -7919,7 +7919,7 @@ layerDefault
   text 128 322.1 font 1 14 Left Middle #404040ff clip 128 310 94 22 "Orange"
   rect 310 310 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 350 322.1 font 1 14 Center Middle #404040ff clip 318 310 64 22 "OK"
-  
+
 === tooltip-short
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
@@ -7927,11 +7927,11 @@ layerDefault
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Long"
   text 10 112.1 font 1 14 Left Middle #b3b3b3ff clip 10 100 200 22 "Underneath"
-  layerTooltip
+layerTooltip
   rect 9 39 108 48 corner-radius 0 0 0 0 fill box 13 43 100 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 42 100 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
   text 22 62.78 font 1 14 Left Middle #ffffffe6 "Short tooltip"
-  
+
 === tooltip-long
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -7939,7 +7939,7 @@ layerDefault
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Long"
   text 10 112.1 font 1 14 Left Middle #b3b3b3ff clip 10 100 200 22 "Underneath"
-  layerTooltip
+layerTooltip
   rect 9 69 308 244 corner-radius 0 0 0 0 fill box 13 73 300 236 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 72 300 236 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
   text 22 92.78 font 1 14 Left Middle #ffffffe6 "A merry little surge of electricity piped by "
@@ -7953,7 +7953,7 @@ layerDefault
   text 22 249.58 font 1 14 Left Middle #ffffffe6 "Now, in her bed, his wife Iran opened her "
   text 22 269.18 font 1 14 Left Middle #ffffffe6 "gray, unmerry eyes, blinked, then groaned "
   text 22 288.78 font 1 14 Left Middle #ffffffe6 "and shut her eyes again."
-  
+
 === tooltip-fading
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -7961,7 +7961,7 @@ layerDefault
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Long"
   text 10 112.1 font 1 14 Left Middle #b3b3b3ff clip 10 100 200 22 "Underneath"
-  layerTooltip
+layerTooltip
   rect 19 53 308 244 corner-radius 0 0 0 0 fill box 23 57 300 236 corner-radius 8 feather 8 #00000033 #00000000 stroke #00000000 0
   rect 22 56 300 236 corner-radius 5 5 5 5 fill #1a1a1a70 stroke #00000000 0
   text 32 76.78 font 1 14 Left Middle #ffffff73 "A merry little surge of electricity piped by "
@@ -7975,97 +7975,97 @@ layerDefault
   text 32 233.58 font 1 14 Left Middle #ffffff73 "Now, in her bed, his wife Iran opened her "
   text 32 253.18 font 1 14 Left Middle #ffffff73 "gray, unmerry eyes, blinked, then groaned "
   text 32 272.78 font 1 14 Left Middle #ffffff73 "and shut her eyes again."
-  
+
 === tooltip-newline-shown
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Newline"
-  layerTooltip
+layerTooltip
   rect 9 39 308 106 corner-radius 0 0 0 0 fill box 13 43 300 98 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 42 300 98 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
   text 22 62.78 font 1 14 Left Middle #ffffffe6 "First line\x0A"
   text 22 82.38 font 1 14 Left Middle #ffffffe6 "\x0A"
   text 22 101.98 font 1 14 Left Middle #ffffffe6 "Third line\x0A"
-  
+
 === tooltip-timing-delay
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  
+
 === tooltip-timing-delay-restarted
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  
+
 === tooltip-timing-shown
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  layerTooltip
+layerTooltip
   rect 19 39 101 48 corner-radius 0 0 0 0 fill box 23 43 93 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 22 42 93 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
   text 32 62.78 font 1 14 Left Middle #ffffffe6 "First tooltip"
-  
+
 === tooltip-timing-fade-out-delay
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  layerTooltip
+layerTooltip
   rect 189 219 101 48 corner-radius 0 0 0 0 fill box 193 223 93 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 192 222 93 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
   text 202 242.78 font 1 14 Left Middle #ffffffe6 "First tooltip"
-  
+
 === tooltip-timing-other-widget
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  layerTooltip
+layerTooltip
   rect 9 69 120 48 corner-radius 0 0 0 0 fill box 13 73 112 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 72 112 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
   text 22 92.78 font 1 14 Left Middle #ffffffe6 "Second tooltip"
-  
+
 === tooltip-timing-hidden-by-press
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  
+
 === tooltip-timing-fading
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  layerTooltip
+layerTooltip
   rect 189 219 101 48 corner-radius 0 0 0 0 fill box 193 223 93 40 corner-radius 8 feather 8 #00000033 #00000000 stroke #00000000 0
   rect 192 222 93 40 corner-radius 5 5 5 5 fill #1a1a1a70 stroke #00000000 0
   text 202 242.78 font 1 14 Left Middle #ffffff73 "First tooltip"
-  
+
 === tooltip-timing-faded
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
-  
+
 === popup-moved-away
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  layerPopup
+layerPopup
   rect 7 29 158 108 corner-radius 0 0 0 0 fill box 11 33 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 32 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 20 54.1 font 1 14 Left Middle #b3b3b3ff clip 20 42 100 22 "In popup"
@@ -8075,28 +8075,28 @@ layerDefault
   pop-clip
   text 85 84.1 font 1 14 Center Middle #ffffffff clip 20 72 130 22 "30"
   rect 20 72 130 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === popup-click-outside
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  
+
 === popup-escape
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  
+
 === popup-inside
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  layerPopup
+layerPopup
   rect 7 29 158 108 corner-radius 0 0 0 0 fill box 11 33 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 32 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 20 54.1 font 1 14 Left Middle #b3b3b3ff clip 20 42 100 22 "In popup"
@@ -8106,14 +8106,14 @@ layerDefault
   pop-clip
   text 85 84.1 font 1 14 Center Middle #ffffffff clip 20 72 130 22 "30"
   rect 20 72 130 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === popup-auto-close-border
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  layerPopup
+layerPopup
   rect 7 29 158 108 corner-radius 0 0 0 0 fill box 11 33 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 32 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 20 54.1 font 1 14 Left Middle #b3b3b3ff clip 20 42 100 22 "In popup"
@@ -8123,21 +8123,21 @@ layerDefault
   pop-clip
   text 85 84.1 font 1 14 Center Middle #ffffffff clip 20 72 130 22 "30"
   rect 20 72 130 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === popup-auto-closed
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  
+
 === popup-drag-outside
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Open popup"
   rect 200 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 255 22.1 font 1 14 Center Middle #404040ff clip 208 10 94 22 "Behind"
-  layerPopup
+layerPopup
   rect 7 29 158 108 corner-radius 0 0 0 0 fill box 11 33 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 32 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 20 54.1 font 1 14 Left Middle #b3b3b3ff clip 20 42 100 22 "In popup"
@@ -8147,7 +8147,7 @@ layerDefault
   pop-clip
   text 85 84.1 font 1 14 Center Middle #ffffffff clip 20 72 130 22 "100"
   rect 20 72 130 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  
+
 === misc-normal
 layerDefault
   rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
@@ -8167,9 +8167,9 @@ layerDefault
   pop-clip
   rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
-  layerGlobalOverlay
+layerGlobalOverlay
   custom
-  
+
 === misc-popup
 layerDefault
   rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
@@ -8189,15 +8189,15 @@ layerDefault
   pop-clip
   rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
-  layerPopup
+layerPopup
   rect 27 179 158 108 corner-radius 0 0 0 0 fill box 31 183 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 30 182 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 40 204.1 font 1 14 Left Middle #b3b3b3ff clip 40 192 100 22 "In popup"
   rect 40 222 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 90 234.1 font 1 14 Center Middle #404040ff clip 48 222 84 22 "Close"
-  layerGlobalOverlay
+layerGlobalOverlay
   custom
-  
+
 === misc-popup-hover
 layerDefault
   rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
@@ -8217,15 +8217,15 @@ layerDefault
   pop-clip
   rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
-  layerPopup
+layerPopup
   rect 27 179 158 108 corner-radius 0 0 0 0 fill box 31 183 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 30 182 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 40 204.1 font 1 14 Left Middle #b3b3b3ff clip 40 192 100 22 "In popup"
   rect 40 222 100 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 90 234.1 font 1 14 Center Middle #404040ff clip 48 222 84 22 "Close"
-  layerGlobalOverlay
+layerGlobalOverlay
   custom
-  
+
 === misc-popup-closing
 layerDefault
   rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
@@ -8245,15 +8245,15 @@ layerDefault
   pop-clip
   rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
-  layerPopup
+layerPopup
   rect 27 179 158 108 corner-radius 0 0 0 0 fill box 31 183 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 30 182 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   text 40 204.1 font 1 14 Left Middle #b3b3b3ff clip 40 192 100 22 "In popup"
   rect 40 222 100 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 90 234.1 font 1 14 Center Middle #404040ff clip 48 222 84 22 "Close"
-  layerGlobalOverlay
+layerGlobalOverlay
   custom
-  
+
 === misc-popup-closed
 layerDefault
   rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
@@ -8273,13 +8273,13 @@ layerDefault
   pop-clip
   rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
-  layerGlobalOverlay
+layerGlobalOverlay
   custom
-  
+
 === draw-list-paths
 layerDefault
   custom
-  
+
 === default-styles-normal
 layerDefault
   text 10 22.1 font 1 14 Left Middle #ffff00ff clip 10 10 100 22 "Label"
@@ -8325,10 +8325,10 @@ layerDefault
   text 263 90.55 font 1 14 Left Middle #ffff00ff clip 263 79 175 21 "Label"
   pop-clip
   custom
-  layerPopup
+layerPopup
   rect 247 129 108 58 corner-radius 0 0 0 0 fill box 251 133 100 50 corner-radius 8 feather 8 #00ff00ff #00000000 stroke #00000000 0
   rect 250 132 100 50 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  
+
 === default-styles-dialog
 layerDefault
   text 10 22.1 font 1 14 Left Middle #ffff00ff clip 10 10 100 22 "Label"
@@ -8374,12 +8374,12 @@ layerDefault
   text 263 90.55 font 1 14 Left Middle #ffff00ff clip 263 79 175 21 "Label"
   pop-clip
   custom
-  layerDialog
+layerDialog
   rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 160 200 30 corner-radius 7 7 0 0 fill #0000ffff stroke #00000000 0
   text 170 176.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
-  
+
 === layout-normal
 layerDefault
   push-clip 10 10 300 300
@@ -8398,11 +8398,11 @@ layerDefault
   custom
   text 23 118.55 font 1 14 Left Middle #b3b3b3ff clip 23 107 100 21 "Last row"
   pop-clip
-  
+
 === frames-left-normal
 layerDefault
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 200 22 "3 more frames rendered"
-  
+
 === view-normal
 layerDefault
   push-clip 10 10 220 120
@@ -8421,7 +8421,7 @@ layerDefault
   text 20 185.1 font 1 14 Left Middle #b3b3b3ff clip 20 173 100 22 "Outside 4"
   text 20 207.1 font 1 14 Left Middle #b3b3b3ff clip 20 195 100 22 "Outside 5"
   pop-clip
-  
+
 === view-button-hover
 layerDefault
   push-clip 10 10 220 120
@@ -8440,7 +8440,7 @@ layerDefault
   text 20 185.1 font 1 14 Left Middle #b3b3b3ff clip 20 173 100 22 "Outside 4"
   text 20 207.1 font 1 14 Left Middle #b3b3b3ff clip 20 195 100 22 "Outside 5"
   pop-clip
-  
+
 === view-outside-view
 layerDefault
   push-clip 10 10 220 120
@@ -8461,7 +8461,7 @@ layerDefault
   pop-clip
   rect 218 10 12 120 corner-radius 6 6 6 6 fill #00000000 stroke #000000ac 0
   rect 221 13 6 65.14 corner-radius 3 3 3 3 fill #858585ac stroke #000000ac 0
-  
+
 === view-scrolled
 layerDefault
   push-clip 10 10 220 120
@@ -8482,7 +8482,7 @@ layerDefault
   pop-clip
   rect 218 10 12 120 corner-radius 6 6 6 6 fill #00000000 stroke #000000e7 0
   rect 221 18.43 6 65.14 corner-radius 3 3 3 3 fill #858585e7 stroke #000000e7 0
-  
+
 === ui-state-normal
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8491,7 +8491,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot false, active false, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
-  
+
 === ui-state-hot
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8500,7 +8500,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
-  
+
 === ui-state-active
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8509,7 +8509,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot true, active true, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left true, right false, middle false"
-  
+
 === ui-state-right-button
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8518,7 +8518,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right true, middle false"
-  
+
 === ui-state-middle-button
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8527,7 +8527,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle true"
-  
+
 === ui-state-outside-hit-clip
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8536,7 +8536,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot false, active false, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
-  
+
 === ui-state-inside-hit-clip
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8545,7 +8545,7 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
-  
+
 === ui-state-drop-down
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8554,13 +8554,13 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot true, active true, captured true, dialog false"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
-  layerWidgetOverlay
+layerWidgetOverlay
   rect 7 89 108 88 corner-radius 0 0 0 0 fill box 11 93 100 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 10 92 100 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 111.1 font 1 14 Left Middle #b3b3b3ff clip 17 99 100 22 "Orange"
   text 17 133.1 font 1 14 Left Middle #b3b3b3ff clip 17 121 100 22 "Banana"
   text 17 155.1 font 1 14 Left Middle #b3b3b3ff clip 17 143 100 22 "Apple"
-  
+
 === ui-state-dialog
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -8569,13 +8569,13 @@ layerDefault
   text 170 82.1 font 1 14 Center Middle #404040ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 400 22 "hot false, active false, captured true, dialog true"
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
-  layerDialog
+layerDialog
   rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 160 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
   text 170 176.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
-  
+
 === render-to-image-normal
 layerDefault
   rect 10 10 80 40 corner-radius 0 0 0 0 fill paint stroke #00000000 0
-  
+
