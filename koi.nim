@@ -7684,7 +7684,7 @@ proc endScrollView*(height: float = -1.0) =
 # {{{ Dialog style
 type DialogStyle* = ref object
   cornerRadius*:       float
-  backgroundColor*:    Color  # TODO rename to bgFillColor, also in Gridmonger
+  bgFillColor*:        Color
   drawTitleBar*:       bool
   titleBarBgColor*:    Color
   titleBarTextColor*:  Color
@@ -7696,7 +7696,7 @@ type DialogStyle* = ref object
 
 var DefaultDialogStyle = DialogStyle(
   cornerRadius:      7.0,
-  backgroundColor:   gray(0.2),
+  bgFillColor:       gray(0.2),
   drawTitleBar:      true,
   titleBarBgColor:   gray(0.05),
   titleBarTextColor: gray(0.85),
@@ -7770,7 +7770,7 @@ proc beginDialog*(w, h: float, title: string,
                  s.innerBorderColor)
 
     # Dialog background
-    dl.addRect(x, y, w, h, s.cornerRadius, s.backgroundColor)
+    dl.addRect(x, y, w, h, s.cornerRadius, s.bgFillColor)
 
     # Title bar
     if s.drawTitleBar:
