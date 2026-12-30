@@ -137,3 +137,14 @@ layerDefault
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
 
+=== tooltip-due-left
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+layerTooltip
+  rect 289 219 120 48 corner-radius 0 0 0 0 fill box 293 223 112 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 292 222 112 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
+  text 302 242.78 font 1 14 Left Middle #ffffffe6 "Second tooltip"
+

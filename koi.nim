@@ -1875,6 +1875,7 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
       let cursorMoved = ui.mx != ui.lastmx or ui.my != ui.lastmy
       if cursorMoved:
         tt.t0 = currTime()
+      tt.text = tooltip
       setFramesLeft()
 
     # Hide the tooltip immediately if the LMB is pressed inside the widget
@@ -1888,6 +1889,7 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
          tt.lastHotItem != id:
       tt.state = tsShowDelay
       tt.t0 = currTime()
+      tt.text = tooltip
       setFramesLeft()
 
     elif tt.state >= tsShow:

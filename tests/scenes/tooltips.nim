@@ -58,10 +58,29 @@ proc tooltipTimingScenes() =
   wait(0.3);                shot("faded")
 
 # }}}
+# {{{ Leaving a widget when its tooltip is due
+proc tooltipDueScenes() =
+  proc ui() =
+    discard koi.button(10, 10, 110, 22, "First", tooltip="First tooltip")
+    discard koi.button(10, 40, 110, 22, "Second", tooltip="Second tooltip")
+
+  uiScene("tooltip-due", ui)
+  moveTo(20, 20)
+  wait(0.5); frame()
+  moveTo(300, 200)
+  for _ in 1..4: wait(0.3)
+
+  # The second tooltip isn't drawn yet when it becomes due
+  moveTo(20, 50)
+  wait(0.5)
+  moveTo(300, 200); shot("left")
+
+# }}}
 # {{{ run*()
 proc run*() =
   tooltipScenes()
   tooltipTimingScenes()
+  tooltipDueScenes()
 
 # }}}
 
