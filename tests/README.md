@@ -1,4 +1,6 @@
-# Screenshot tests
+# Tests
+
+## Screenshot tests
 
 These drive the UI with scripted mouse, keyboard, and clock input, and compare
 the result with earlier screenshots. Everything is rendered off-screen.
@@ -30,3 +32,8 @@ Any screenshots that differ are saved to the last directory.
 The screenshots aren't checked in because they depend on the GPU, the display's
 pixel ratio, and the NanoVG version. Always capture and compare on the same
 machine.
+
+## Benchmark
+
+`nim bench && tests/bench` prints the frame time and the number of memory
+allocations for the two example programs.

@@ -44,3 +44,10 @@ task demos, "build screenshot test of the example programs":
   --d:koiTest
   setCommand "c", "tests/demos"
   setCommonCompileParams()
+
+task bench, "build benchmark":
+  --d:release
+  --d:koiTest
+  --d:nimAllocStats
+  setCommand "c", "tests/bench"
+  setCommonCompileParams()

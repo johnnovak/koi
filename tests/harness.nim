@@ -94,9 +94,8 @@ proc frame*() =
   nvgluBindFramebuffer(g_fb)
   g_renderUI()
 
-# {{{ startTests*()
-proc startTests*(width, height: int) =
-  # Parses the command line and sets up rendering
+# {{{ parseArgs()
+proc parseArgs() =
   let
     program = getAppFilename().extractFilename
     args    = commandLineParams()
@@ -119,6 +118,10 @@ proc startTests*(width, height: int) =
     g_outDir = args[2]
     createDir(g_outDir)
 
+# }}}
+# {{{ initHarness*()
+proc initHarness*(width, height: int) =
+  # Sets up off-screen rendering
   glfw.initialize()
 
   var cfg = DefaultOpenglWindowConfig
@@ -164,13 +167,23 @@ proc startTests*(width, height: int) =
   frame()
 
 # }}}
-# {{{ finishTests*()
-proc finishTests*() =
-  # Prints the results and exits
+# {{{ deinitHarness*()
+proc deinitHarness*() =
   nvgluDeleteFramebuffer(g_fb)
   koi.deinit()
   nvgDeleteContext(vg)
   glfw.terminate()
+
+# }}}
+
+proc startTests*(width, height: int) =
+  parseArgs()
+  initHarness(width, height)
+
+# {{{ finishTests*()
+proc finishTests*() =
+  # Prints the results and exits
+  deinitHarness()
 
   if g_mode == mCapture:
     echo fmt"{g_numShots} screenshots captured"
