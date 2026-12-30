@@ -5233,7 +5233,7 @@ proc textField(
 
     # Make clip region slightly wider because of the cursor
     let xPad = 3
-    dl.pushClip(textBoxX-xPad, textBoxY, textBoxW+xPad, textBoxH)
+    dl.pushClip(textBoxX-xPad, textBoxY, textBoxW + xPad*2, textBoxH)
 
     # Draw selection & cursor when editing
     if editing:

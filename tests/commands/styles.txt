@@ -16,7 +16,7 @@ layerDefault
   rect 10 190 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
   text 18 202.1 font 1 14 Left Middle #404040ff clip 18 190 84 22 "Two"
   rect 10 220 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
-  push-clip 15 220 87 22
+  push-clip 15 220 90 22
   text 18 232.1 font 1 14 Left Middle #ff0000ff "Text"
   pop-clip
   rect 130 10 100 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -65,7 +65,7 @@ layerDefault
   rect 10 190 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
   text 18 202.1 font 1 14 Left Middle #404040ff clip 18 190 84 22 "Two"
   rect 10 220 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
-  push-clip 15 220 87 22
+  push-clip 15 220 90 22
   text 18 232.1 font 1 14 Left Middle #ff0000ff "Text"
   pop-clip
   rect 130 10 100 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0

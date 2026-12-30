@@ -7,7 +7,7 @@ layerDefault
   text 263 21.55 font 1 14 Center Middle #404040ff clip 251 10 24 21 "B"
   text 23 57.55 font 1 14 Left Middle #b3b3b3ff clip 23 46 100 21 "Row height"
   rect 123 46 120 20 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
-  push-clip 128 46 107 20
+  push-clip 128 46 110 20
   text 131 57 font 1 14 Left Middle #404040ff "Text"
   pop-clip
   rect 243 46 60 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
