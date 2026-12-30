@@ -151,10 +151,34 @@ proc shortcutScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Pasting an empty string
+proc emptyPasteScenes() =
+  const Ctrl = {mkCtrl}
+
+  var
+    text = "Text"
+    area = "Text area"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text)
+    koi.textArea(10, 40, 150, 60, area)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("paste-empty", ui)
+  click(20, 20)
+  key(keyV, Ctrl);      shot("text-field")
+  key(keyTab); frame()
+  key(keyV, Ctrl);      shot("text-area")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
   shortcutScenes()
+  emptyPasteScenes()
 
 # }}}
 

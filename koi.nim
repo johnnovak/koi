@@ -4479,7 +4479,10 @@ func insertString(
 
   let insertLen = toInsert.runeLen
 
-  if insertLen > 0:
+  if insertLen == 0:
+    result = TextEditResult(text: text, cursorPos: cursorPos,
+                            selection: selection)
+  else:
     let textLen = text.runeLen
     let toInsert = if maxLen.isSome and textLen + insertLen > maxLen.get:
                      toInsert.runeSubStr(0, maxLen.get - textLen)
