@@ -8171,6 +8171,10 @@ when defined(koiTest):
 
   proc testEvent*(ev: Event) = discard g_eventBuf.write(ev)
 
+  proc testHoldKey*(key: Key, down: bool) =
+    # Only updates the key's state; doesn't generate any events
+    g_uiState.keyStates[ord(key)] = down
+
   proc testTypeText*(s: string) =
     for r in s.runes: charCb(nil, r)
 

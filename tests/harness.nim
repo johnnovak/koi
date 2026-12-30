@@ -270,6 +270,9 @@ proc key*(k: Key, mods: set[ModifierKey] = {}) =
   queueKey(k, mods)
   frame()
 
+proc holdKey*(k: Key)    = koi.testHoldKey(k, down=true)
+proc releaseKey*(k: Key) = koi.testHoldKey(k, down=false)
+
 proc typeText*(s: string) =
   koi.testTypeText(s)
   frame()

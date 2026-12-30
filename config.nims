@@ -33,8 +33,14 @@ task paneltestRelease, "build panel test":
   setCommand "c", "examples/paneltest"
   setCommonCompileParams()
 
-task scenes, "build scene screenshot test":
+task scenes, "build screenshot test of all widgets":
   --d:release
   --d:koiTest
   setCommand "c", "tests/scenes"
+  setCommonCompileParams()
+
+task demos, "build screenshot test of the example programs":
+  --d:release
+  --d:koiTest
+  setCommand "c", "tests/demos"
   setCommonCompileParams()

@@ -1,0 +1,32 @@
+# Screenshot tests
+
+These drive the UI with scripted mouse, keyboard, and clock input, and compare
+the result with earlier screenshots. Everything is rendered off-screen.
+
+- `scenes` shows every widget in its various states, at two UI scales
+- `demos` clicks through the two programs in the `examples` directory
+
+The screenshots are saved as PNG files with [Pixie](https://github.com/treeform/pixie),
+which only the tests need:
+
+```
+nimble install pixie
+```
+
+To check a change for visual differences, run these from the project root:
+
+```
+# Before the change
+nim scenes && tests/scenes capture tests/screenshots/scenes
+nim demos  && tests/demos  capture tests/screenshots/demos
+
+# After the change
+nim scenes && tests/scenes compare tests/screenshots/scenes tests/screenshots/diff
+nim demos  && tests/demos  compare tests/screenshots/demos  tests/screenshots/diff
+```
+
+Any screenshots that differ are saved to the last directory.
+
+The screenshots aren't checked in because they depend on the GPU, the display's
+pixel ratio, and the NanoVG version. Always capture and compare on the same
+machine.
