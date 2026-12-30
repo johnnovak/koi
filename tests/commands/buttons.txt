@@ -1204,3 +1204,111 @@ layerDefault
   custom
   custom
 
+=== radio-grid-edge-right-hover
+layerDefault
+  rect 10 10 27 21 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 23.5 21.55 font 1 14 Center Middle #404040ff clip 18 10 11 21 "1"
+  rect 40 10 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 21.55 font 1 14 Center Middle #404040ff clip 48 10 11 21 "2"
+  rect 70 10 27 21 corner-radius 0 0 0 0 fill #b3b3b3ff stroke #000000ff 0
+  text 83.5 21.55 font 1 14 Center Middle #404040ff clip 78 10 11 21 "3"
+  rect 10 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 23.5 45.55 font 1 14 Center Middle #404040ff clip 18 34 11 21 "4"
+  rect 40 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 45.55 font 1 14 Center Middle #404040ff clip 48 34 11 21 "5"
+  rect 70 34 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 45.55 font 1 14 Center Middle #404040ff clip 78 34 11 21 "6"
+  rect 10 100 27 21 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 23.5 111.55 font 1 14 Center Middle #404040ff clip 18 100 11 21 "1"
+  rect 10 124 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 23.5 135.55 font 1 14 Center Middle #404040ff clip 18 124 11 21 "2"
+  rect 40 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 111.55 font 1 14 Center Middle #404040ff clip 48 100 11 21 "3"
+  rect 40 124 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 135.55 font 1 14 Center Middle #404040ff clip 48 124 11 21 "4"
+  rect 70 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 83.5 111.55 font 1 14 Center Middle #404040ff clip 78 100 11 21 "5"
+  rect 70 124 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 135.55 font 1 14 Center Middle #404040ff clip 78 124 11 21 "6"
+
+=== radio-grid-edge-right-clicked
+layerDefault
+  rect 10 10 27 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 23.5 21.55 font 1 14 Center Middle #404040ff clip 18 10 11 21 "1"
+  rect 40 10 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 21.55 font 1 14 Center Middle #404040ff clip 48 10 11 21 "2"
+  rect 70 10 27 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 83.5 21.55 font 1 14 Center Middle #404040ff clip 78 10 11 21 "3"
+  rect 10 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 23.5 45.55 font 1 14 Center Middle #404040ff clip 18 34 11 21 "4"
+  rect 40 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 45.55 font 1 14 Center Middle #404040ff clip 48 34 11 21 "5"
+  rect 70 34 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 45.55 font 1 14 Center Middle #404040ff clip 78 34 11 21 "6"
+  rect 10 100 27 21 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 23.5 111.55 font 1 14 Center Middle #404040ff clip 18 100 11 21 "1"
+  rect 10 124 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 23.5 135.55 font 1 14 Center Middle #404040ff clip 18 124 11 21 "2"
+  rect 40 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 111.55 font 1 14 Center Middle #404040ff clip 48 100 11 21 "3"
+  rect 40 124 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 135.55 font 1 14 Center Middle #404040ff clip 48 124 11 21 "4"
+  rect 70 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 83.5 111.55 font 1 14 Center Middle #404040ff clip 78 100 11 21 "5"
+  rect 70 124 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 135.55 font 1 14 Center Middle #404040ff clip 78 124 11 21 "6"
+
+=== radio-grid-edge-bottom-hover
+layerDefault
+  rect 10 10 27 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 23.5 21.55 font 1 14 Center Middle #404040ff clip 18 10 11 21 "1"
+  rect 40 10 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 21.55 font 1 14 Center Middle #404040ff clip 48 10 11 21 "2"
+  rect 70 10 27 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 83.5 21.55 font 1 14 Center Middle #404040ff clip 78 10 11 21 "3"
+  rect 10 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 23.5 45.55 font 1 14 Center Middle #404040ff clip 18 34 11 21 "4"
+  rect 40 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 45.55 font 1 14 Center Middle #404040ff clip 48 34 11 21 "5"
+  rect 70 34 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 45.55 font 1 14 Center Middle #404040ff clip 78 34 11 21 "6"
+  rect 10 100 27 21 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 23.5 111.55 font 1 14 Center Middle #404040ff clip 18 100 11 21 "1"
+  rect 10 124 27 21 corner-radius 0 0 0 0 fill #b3b3b3ff stroke #000000ff 0
+  text 23.5 135.55 font 1 14 Center Middle #404040ff clip 18 124 11 21 "2"
+  rect 40 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 111.55 font 1 14 Center Middle #404040ff clip 48 100 11 21 "3"
+  rect 40 124 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 135.55 font 1 14 Center Middle #404040ff clip 48 124 11 21 "4"
+  rect 70 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 83.5 111.55 font 1 14 Center Middle #404040ff clip 78 100 11 21 "5"
+  rect 70 124 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 135.55 font 1 14 Center Middle #404040ff clip 78 124 11 21 "6"
+
+=== radio-grid-edge-bottom-clicked
+layerDefault
+  rect 10 10 27 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 23.5 21.55 font 1 14 Center Middle #404040ff clip 18 10 11 21 "1"
+  rect 40 10 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 21.55 font 1 14 Center Middle #404040ff clip 48 10 11 21 "2"
+  rect 70 10 27 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 83.5 21.55 font 1 14 Center Middle #404040ff clip 78 10 11 21 "3"
+  rect 10 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 23.5 45.55 font 1 14 Center Middle #404040ff clip 18 34 11 21 "4"
+  rect 40 34 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 45.55 font 1 14 Center Middle #404040ff clip 48 34 11 21 "5"
+  rect 70 34 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 45.55 font 1 14 Center Middle #404040ff clip 78 34 11 21 "6"
+  rect 10 100 27 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 23.5 111.55 font 1 14 Center Middle #404040ff clip 18 100 11 21 "1"
+  rect 10 124 27 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 23.5 135.55 font 1 14 Center Middle #404040ff clip 18 124 11 21 "2"
+  rect 40 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 111.55 font 1 14 Center Middle #404040ff clip 48 100 11 21 "3"
+  rect 40 124 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 53.5 135.55 font 1 14 Center Middle #404040ff clip 48 124 11 21 "4"
+  rect 70 100 27 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 83.5 111.55 font 1 14 Center Middle #404040ff clip 78 100 11 21 "5"
+  rect 70 124 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 83.5 135.55 font 1 14 Center Middle #404040ff clip 78 124 11 21 "6"
+
