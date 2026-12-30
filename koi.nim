@@ -1335,8 +1335,11 @@ let g_textFieldEditShortcuts_Mac = {
                               mkKeyShortcut(keyKp6,       {}),
                               mkKeyShortcut(keyF,         {mkCtrl})],
 
-  tesCursorToPreviousWord:  @[mkKeyShortcut(keyLeft,      {mkAlt})],
-  tesCursorToNextWord:      @[mkKeyShortcut(keyRight,     {mkAlt})],
+  tesCursorToPreviousWord:  @[mkKeyShortcut(keyLeft,      {mkAlt}),
+                              mkKeyShortcut(keyKp4,       {mkAlt})],
+
+  tesCursorToNextWord:      @[mkKeyShortcut(keyRight,     {mkAlt}),
+                              mkKeyShortcut(keyKp6,       {mkAlt})],
 
   tesCursorToLineStart:     @[mkKeyShortcut(keyLeft,      {mkSuper}),
                               mkKeyShortcut(keyKp4,       {mkSuper})],

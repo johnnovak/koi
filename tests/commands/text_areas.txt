@@ -748,3 +748,23 @@ layerDefault
   path M 2518 13 L 2518 14 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
 
+=== mac-shortcuts-previous-word
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  path M 51 37 L 51 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+
+=== mac-shortcuts-next-word
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "Four five six\x0A"
+  path M 77.5 37 L 77.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Seven eight"
+  pop-clip
+

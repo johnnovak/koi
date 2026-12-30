@@ -287,6 +287,30 @@ proc longRowScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Shortcuts on macOS
+proc macShortcutScenes() =
+  const Alt = {mkAlt}
+
+  var area = "One two three\nFour five six\nSeven eight"
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 80, area)
+
+  # Places the cursor in the middle of the second line
+  proc start() =
+    wait(1)
+    click(60, 40)
+
+  koi.setShortcuts(smMac)
+
+  uiScene("mac-shortcuts", ui)
+  click(60, 40)
+  start(); key(keyKp4, Alt);     shot("previous-word")
+  start(); key(keyKp6, Alt);     shot("next-word")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -300,6 +324,7 @@ proc run*() =
   wrapLastCharScenes()
   singleRowScenes()
   longRowScenes()
+  macShortcutScenes()
 
 # }}}
 
