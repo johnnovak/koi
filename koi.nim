@@ -5630,13 +5630,13 @@ proc textArea(
     setHot(id)
     setActive(id)
 
-  let scrollBarEndVal = max(rows.len.float - maxDisplayRows, 0)
+  proc calcScrollBarEndVal(): float = max(rows.len.float - maxDisplayRows, 0)
 
   # The mouse can be over the scroll bar too
   if (isHot(id) or isHit(x, y, w, h)) and
      ui.hasEvent and ui.currEvent.kind == ekScroll:
     ta.displayStartRow = (ta.displayStartRow - ui.currEvent.oy)
-                           .clamp(0, scrollBarEndVal)
+                           .clamp(0, calcScrollBarEndVal())
     hasScrollWheelEvent = true
     setEventHandled()
 
@@ -5947,6 +5947,9 @@ proc textArea(
     sbId    = hashId($id & ":scrollBar")
     sbStyle = if editing: s.scrollBarStyleEdit else: s.scrollBarStyleNormal
 
+    scrollBarEndVal  = calcScrollBarEndVal()
+    scrollBarVisible = scrollBarEndVal > 0
+
     thumbSize = maxDisplayRows.float *
                 ((rows.len.float - maxDisplayRows) / rows.len)
 
@@ -5958,18 +5961,23 @@ proc textArea(
 
   # The text area captures the focus in edit mode, but its scroll bar must
   # still work, except when selecting text with the mouse
-  let releaseFocus = editing and ta.state == tasEdit
+  let releaseFocus = scrollBarVisible and editing and ta.state == tasEdit
   if releaseFocus:
     ui.activeItem    = if ui.scrollBarState.state == sbsDefault: 0 else: sbId
     ui.focusCaptured = false
 
-  let scrollBar = updateVertScrollBar(
-    sbId,
-    x = (ox+w - s.scrollBarWidth), y = oy, w = s.scrollBarWidth, h = h,
-    startVal = 0, endVal = scrollBarEndVal,
-    ta.displayStartRow,
-    thumbSize = thumbSize, clickStep = 2, style = sbStyle
-  )
+  var scrollBar: ScrollBarDrawParams
+
+  if scrollBarVisible:
+    scrollBar = updateVertScrollBar(
+      sbId,
+      x = (ox+w - s.scrollBarWidth), y = oy, w = s.scrollBarWidth, h = h,
+      startVal = 0, endVal = scrollBarEndVal,
+      ta.displayStartRow,
+      thumbSize = thumbSize, clickStep = 2, style = sbStyle
+    )
+  else:
+    ta.displayStartRow = 0
 
   if releaseFocus:
     ui.hotItem       = oldHotItem
@@ -6094,7 +6102,9 @@ proc textArea(
       textY += lineHeight
 
     dl.popClip()
-    dl.addScrollBar(scrollBar, sbStyle)
+
+    if scrollBarVisible:
+      dl.addScrollBar(scrollBar, sbStyle)
 
   # }}}
 

@@ -589,26 +589,18 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 132 194 96
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === text-rows-newline
 layerDefault
@@ -622,26 +614,18 @@ layerDefault
   text 18 70 font 1 14 Left Baseline #b3b3b3ff "Three\x0A"
   path M 18.5 75 L 18.5 94 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 132 194 96
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === text-rows-multi-byte
 layerDefault
@@ -651,27 +635,19 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #b3b3b3ff "Caf\xC3\xA9"
   path M 268 18 L 268 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 132 194 96
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === text-rows-multi-byte-typed
 layerDefault
@@ -681,27 +657,19 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #b3b3b3ff "Caf\xC3\xA9\xC3\xA9"
   path M 275.5 18 L 275.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 132 194 96
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === text-rows-long-word
 layerDefault
@@ -711,27 +679,19 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #b3b3b3ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   path M 101 138 L 101 157 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 171 font 1 14 Left Baseline #b3b3b3ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 132 194 96
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === text-rows-empty
 layerDefault
@@ -741,27 +701,19 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 238 132 194 96
   path M 238.5 138 L 238.5 157 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === text-rows-empty-scrolled
 layerDefault
@@ -771,27 +723,19 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
   pop-clip
-  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 238 12 194 96
   text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
   pop-clip
-  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 132 194 96
   text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
   pop-clip
-  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 230 130 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 238 132 194 96
   path M 238.5 138 L 238.5 157 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === text-narrow-normal
 layerDefault
@@ -801,8 +745,6 @@ layerDefault
   text 18 51 font 1 14 Left Baseline #404040ff "W\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "W"
   pop-clip
-  rect 18 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 21 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === shortcuts-Mac-line-start
 layerDefault
@@ -958,8 +900,6 @@ layerDefault
   path M 233.5 18 L 233.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 208 51 font 1 14 Left Baseline #b3b3b3ff "Three"
   pop-clip
-  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === shortcuts-Windows-line-start
 layerDefault
@@ -1115,8 +1055,6 @@ layerDefault
   path M 233.5 18 L 233.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 208 51 font 1 14 Left Baseline #b3b3b3ff "Three"
   pop-clip
-  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === paste-empty-text-field
 layerDefault
@@ -1130,8 +1068,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "Text area"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === paste-empty-text-area
 layerDefault
@@ -1144,8 +1080,6 @@ layerDefault
   text 18 62 font 1 14 Left Baseline #b3b3b3ff "Text area"
   path M 77.5 48 L 77.5 67 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === max-length-text-field-replaced
 layerDefault
@@ -1158,8 +1092,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "hello"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === max-length-text-field-full
 layerDefault
@@ -1172,8 +1104,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "hello"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === max-length-text-area-replaced
 layerDefault
@@ -1186,8 +1116,6 @@ layerDefault
   text 18 62 font 1 14 Left Baseline #b3b3b3ff "a"
   path M 26.5 48 L 26.5 67 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === max-length-text-area-full
 layerDefault
@@ -1200,8 +1128,6 @@ layerDefault
   text 18 62 font 1 14 Left Baseline #b3b3b3ff "abcde"
   path M 57 48 L 57 67 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === quick-click-text-field
 layerDefault
@@ -1214,8 +1140,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "Text area"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 110 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 85 122.1 font 1 14 Center Middle #404040ff clip 18 110 134 22 "Button"
   text 170 122.1 font 1 14 Left Middle #b3b3b3ff clip 170 110 100 22 "Clicks: 0"
@@ -1230,8 +1154,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "Text area"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 110 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 85 122.1 font 1 14 Center Middle #404040ff clip 18 110 134 22 "Button"
   text 170 122.1 font 1 14 Left Middle #b3b3b3ff clip 170 110 100 22 "Clicks: 1"
@@ -1247,8 +1169,6 @@ layerDefault
   text 18 62 font 1 14 Left Baseline #b3b3b3ff "Text area"
   path M 49.5 48 L 49.5 67 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
   rect 10 110 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 85 122.1 font 1 14 Center Middle #404040ff clip 18 110 134 22 "Button"
   text 170 122.1 font 1 14 Left Middle #b3b3b3ff clip 170 110 100 22 "Clicks: 1"
@@ -1263,8 +1183,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "Text area"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 110 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
   text 85 122.1 font 1 14 Center Middle #404040ff clip 18 110 134 22 "Button"
   text 170 122.1 font 1 14 Left Middle #b3b3b3ff clip 170 110 100 22 "Clicks: 2"
@@ -1333,8 +1251,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "hello"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === no-max-length-text-area
 layerDefault
@@ -1347,8 +1263,6 @@ layerDefault
   text 18 62 font 1 14 Left Baseline #b3b3b3ff "helloabcdef"
   path M 93 48 L 93 67 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === empty-selection-text-field
 layerDefault
@@ -1362,8 +1276,6 @@ layerDefault
   push-clip 18 42 144 56
   text 18 62 font 1 14 Left Baseline #404040ff "One two three"
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
 
 === empty-selection-text-area
 layerDefault
@@ -1377,8 +1289,6 @@ layerDefault
   text 18 62 font 1 14 Left Baseline #b3b3b3ff "One two three"
   path M 36 48 L 36 67 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
-  rect 148 40 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
 === tab-disabled-tab
 layerDefault
@@ -1394,8 +1304,6 @@ layerDefault
   push-clip 18 72 144 36
   text 18 92 font 1 14 Left Baseline #b3b3b380 "Disabled"
   pop-clip
-  rect 148 70 12 40 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 10 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 120 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 15 120 140 22
   path M 48 122 L 48 140 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -1417,8 +1325,6 @@ layerDefault
   push-clip 18 72 144 36
   text 18 92 font 1 14 Left Baseline #b3b3b380 "Disabled"
   pop-clip
-  rect 148 70 12 40 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 151 nan 6 10 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 10 120 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 15 120 140 22
   text 18 132.1 font 1 14 Left Middle #404040ff "Next"
