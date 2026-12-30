@@ -238,6 +238,26 @@ proc closeDialogScenes() =
   typeText("New");           shot("editing-again")
 
 # }}}
+# {{{ Hidden widgets of nested views
+proc nestedViewScenes() =
+  var clicks = 0
+
+  proc ui() =
+    koi.beginView(10, 10, 200, 40)
+    koi.beginView(0, 0, 100, 20)
+    koi.label(10, 0, 90, 20, "Inner view")
+    koi.endView()
+
+    # Below the visible part of the outer view
+    if koi.button(0, 60, 100, 22, "Hidden"): inc(clicks)
+    koi.endView()
+
+    koi.label(10, 120, 100, 22, fmt"Clicks: {clicks}")
+
+  uiScene("nested-views", ui)
+  click(20, 80); shot("hidden-clicked")
+
+# }}}
 # {{{ run*()
 proc run*() =
   scrollViewScenes()
@@ -245,6 +265,7 @@ proc run*() =
   popupScenes()
   viewScenes()
   closeDialogScenes()
+  nestedViewScenes()
 
 # }}}
 
