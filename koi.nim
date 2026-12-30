@@ -2634,7 +2634,8 @@ proc toggleButton(
   let state = if disabled: wsDisabled
               elif isHot(id) and hasNoActiveItem():
                 if active: wsActiveHover else: wsHover
-              elif isHot(id) and isActive(id): wsDown
+              elif isHot(id) and isActive(id):
+                if active: wsActiveDown else: wsDown
               else:
                 if active: wsActive else: wsNormal
 
@@ -2832,7 +2833,8 @@ proc checkBox(id:          ItemId,
   let state = if disabled: wsDisabled
               elif isHot(id) and hasNoActiveItem():
                 if checked: wsActiveHover else: wsHover
-              elif isHot(id) and isActive(id): wsDown
+              elif isHot(id) and isActive(id):
+                if checked: wsActiveDown else: wsDown
               else:
                 if checked: wsActive else: wsNormal
 

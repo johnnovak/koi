@@ -34,6 +34,12 @@ layerDefault
   custom
   custom
 
+=== custom-draw-toggle-on-down
+layerDefault
+  custom
+  custom
+  custom
+
 === custom-draw-checkbox-down
 layerDefault
   custom
@@ -41,6 +47,12 @@ layerDefault
   custom
 
 === custom-draw-checkbox-on
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-checkbox-on-down
 layerDefault
   custom
   custom
