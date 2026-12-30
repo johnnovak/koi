@@ -534,6 +534,47 @@ proc textScenes() =
   key(keyEscape);   shot("area-done")
 
 # }}}
+# {{{ Text editing shortcuts
+proc shortcutScenes() =
+  const Text = "One two three"
+
+  var
+    text = Text
+    area = LongText
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text)
+    koi.textArea(200, 10, 300, 180, area)
+
+  proc test(mode: ShortcutMode, lineStart, lineEnd: KeyShortcut) =
+    let name = $mode
+
+    text = Text
+    area = LongText
+
+    koi.setShortcuts(mode)
+
+    uiScene("shortcuts-" & name, ui)
+    click(20, 20)
+    key(lineStart.key, lineStart.mods);             shot("line-start")
+    key(lineEnd.key, lineEnd.mods);                 shot("line-end")
+    key(lineStart.key, lineStart.mods + {mkShift}); shot("select-to-start")
+    key(keyEscape); frame()
+
+    click(250, 30)
+    key(keyPageDown);            shot("page-down")
+    key(keyPageUp);              shot("page-up")
+    key(keyPageDown, {mkShift}); shot("select-page-down")
+    key(keyEscape); frame()
+
+  test(smMac, mkKeyShortcut(keyLeft, {mkSuper}),
+              mkKeyShortcut(keyRight, {mkSuper}))
+
+  test(smWindows, mkKeyShortcut(keyHome), mkKeyShortcut(keyEnd))
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ Text field editing
 proc textFieldEditScenes() =
   const
@@ -1422,6 +1463,7 @@ proc runScenes() =
   dropDownScenes()
   dropDownSizeScenes()
   textScenes()
+  shortcutScenes()
   textFieldEditScenes()
   constraintScenes()
   textAreaEditScenes()

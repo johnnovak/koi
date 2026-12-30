@@ -1422,22 +1422,22 @@ let g_textFieldEditShortcuts_Mac = {
   tesSelectionOneCharRight: @[mkKeyShortcut(keyRight,     {mkShift}),
                                 mkKeyShortcut(keyKp6,     {mkShift})],
 
-  tesSelectionToPreviousWord: @[mkKeyShortcut(keyLeft,    {mkSuper, mkShift}),
-                                mkKeyShortcut(keyKp4,     {mkSuper, mkShift})],
+  tesSelectionToPreviousWord: @[mkKeyShortcut(keyLeft,    {mkAlt,   mkShift}),
+                                mkKeyShortcut(keyKp4,     {mkAlt,   mkShift})],
 
-  tesSelectionToNextWord:   @[mkKeyShortcut(keyRight,     {mkSuper, mkShift}),
-                                mkKeyShortcut(keyKp6,     {mkSuper, mkShift})],
+  tesSelectionToNextWord:   @[mkKeyShortcut(keyRight,     {mkAlt,   mkShift}),
+                                mkKeyShortcut(keyKp6,     {mkAlt,   mkShift})],
 
-  tesCursorToLineStart:     @[mkKeyShortcut(keyLeft,      {mkSuper, mkShift}),
+  tesSelectionToLineStart:  @[mkKeyShortcut(keyLeft,      {mkSuper, mkShift}),
                              mkKeyShortcut(keyKp4,        {mkSuper, mkShift})],
 
-  tesCursorToLineEnd:       @[mkKeyShortcut(keyRight,     {mkSuper, mkShift}),
+  tesSelectionToLineEnd:    @[mkKeyShortcut(keyRight,     {mkSuper, mkShift}),
                              mkKeyShortcut(keyKp6,        {mkSuper, mkShift})],
 
-  tesCursorToDocumentStart: @[mkKeyShortcut(keyUp,        {mkSuper, mkShift}),
+  tesSelectionToDocumentStart: @[mkKeyShortcut(keyUp,        {mkSuper, mkShift}),
                                 mkKeyShortcut(keyKp8,     {mkSuper, mkShift})],
 
-  tesCursorToDocumentEnd:   @[mkKeyShortcut(keyDown,      {mkSuper, mkShift}),
+  tesSelectionToDocumentEnd: @[mkKeyShortcut(keyDown,      {mkSuper, mkShift}),
                                 mkKeyShortcut(keyKp2,     {mkSuper, mkShift})],
 
   tesSelectionToPreviousLine: @[mkKeyShortcut(keyUp,      {mkShift}),
@@ -1449,10 +1449,10 @@ let g_textFieldEditShortcuts_Mac = {
                               mkKeyShortcut(keyN,         {mkCtrl, mkShift})],
 
   # These two are additions to the standard macOS text editing behaviour.
-  tesCursorPageUp:          @[mkKeyShortcut(keyPageUp,    {mkShift}),
+  tesSelectionPageUp:       @[mkKeyShortcut(keyPageUp,    {mkShift}),
                                 mkKeyShortcut(keyKp9,     {mkShift})],
 
-  tesCursorPageDown:        @[mkKeyShortcut(keyPageDown,  {mkShift}),
+  tesSelectionPageDown:     @[mkKeyShortcut(keyPageDown,  {mkShift}),
                               mkKeyShortcut(keyKp3,       {mkShift})],
 
   # Delete
@@ -1467,7 +1467,7 @@ let g_textFieldEditShortcuts_Mac = {
 
   tesDeleteToLineStart:   @[mkKeyShortcut(keyBackspace,   {mkSuper})],
 
-  tesDeleteToLineEnd:     @[mkKeyShortcut(keyDelete,      {mkAlt}),
+  tesDeleteToLineEnd:     @[mkKeyShortcut(keyDelete,      {mkSuper}),
                             mkKeyShortcut(keyK,           {mkCtrl})],
 
   # Clipboard
