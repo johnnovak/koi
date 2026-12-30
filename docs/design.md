@@ -1,0 +1,247 @@
+# How Koi works
+
+Design notes for people working on Koi itself. For using it, see the programs in
+the `examples` directory.
+
+## Overview
+
+Koi is an immediate mode UI library. The app calls a proc for every widget in
+every frame; the widget handles its input, updates the app's data, and draws
+itself. There's no widget tree, and the app never has to synchronise its data
+with the UI.
+
+| File                 | Contents                                               |
+|----------------------|--------------------------------------------------------|
+| `koi.nim`            | Everything not listed below, including all the widgets |
+| `koi/drawlist.nim`   | Draw commands: storing and drawing them                |
+| `koi/shapes.nim`     | Mid-level primitives made of several draw commands     |
+| `koi/ringbuffer.nim` | Queue used for the input events                        |
+| `koi/rect.nim`       | Rectangle type                                         |
+| `koi/utils.nim`      | Small helpers such as `alias` and `lerp`               |
+| `koi/deps/with.nim`  | The `with` macro                                       |
+| `koi/glad`           | OpenGL loader                                          |
+
+Koi uses GLFW for the window and input, and NanoVG for drawing. The UI state is
+in a single global object, `g_uiState`.
+
+## The frame
+
+```nim
+while not win.shouldClose:
+  if koi.shouldRenderNextFrame(): glfw.pollEvents()
+  else:                           glfw.waitEvents()
+
+  koi.beginFrame()
+  # call the widgets here
+  koi.endFrame()
+
+  glfw.swapBuffers(win)
+```
+
+1. `beginFrame` reads the mouse position, takes one event from the queue, resets
+   the per-frame state, clears the draw lists, and starts a NanoVG frame.
+2. Each widget handles its input and adds its draw commands to a draw list.
+3. `endFrame` updates the tooltip, draws all lists, and resets the active item
+   if no mouse button is down.
+
+Koi only renders when needed. Every event sets `framesLeft` to 5, `endFrame`
+decrements it, and the app waits for the next event once it reaches zero.
+Anything that changes without input, such as a tooltip fading out, must keep
+calling `setFramesLeft`.
+
+## Input
+
+GLFW callbacks put key, mouse button, and scroll events into a queue. **Only one
+event is processed per frame**, so a quick press and release can't get lost. The
+widget that uses an event calls `setEventHandled`, and the others then ignore
+it. Typed characters are kept in a separate buffer.
+
+## Widget IDs
+
+Widgets need an ID to be recognised across frames. The public widget calls are
+templates that create it by hashing the source file name and line number of the
+call. Two widgets created by the same line, for example in a loop, therefore get
+the same ID. Call `setNextId` with a unique string before each one to avoid
+that.
+
+## Hot, active, and focus
+
+- **Hot:** the widget under the mouse cursor. Reset in every frame.
+- **Active:** the widget being interacted with, normally from pressing the left
+  mouse button until releasing it. Other widgets don't react in the meantime.
+  It's set to -1 if the button was pressed outside of all widgets, so dragging
+  the cursor onto a widget doesn't activate it.
+- **Focus captured:** a text field being edited, an open drop-down, a popup, or
+  a dialog blocks everything else. `isHit` and `hasEvent` always return false
+  while `focusCaptured` is set. Dialogs and popups lift this for their own
+  contents between their begin and end calls.
+
+If widgets overlap, the last one called becomes hot. The ones before it have
+already added their draw commands by then, so they can appear hovered too.
+
+## Widget state
+
+The app owns the values, and passes them in as `var` parameters. Koi only keeps
+what's needed for the interaction, in one of two places:
+
+- **Per widget type,** for example `sliderState`. This is enough when only one
+  widget of that type can be in use at a time.
+- **Per widget,** in the `itemState` table by ID. Used by scroll views,
+  drop-downs, and text areas, which must remember their scroll position.
+
+Most widgets with several stages of interaction are small state machines, such
+as `ScrollBarState`. The `...Post` procs called by `endFrame` clean up when the
+button is released outside of the widget.
+
+## Coordinates and layout
+
+All coordinates are in *virtual pixels*: window coordinates divided by the UI
+scale. `snapToGrid` rounds shapes to whole virtual pixels to keep edges sharp.
+
+Views, dialogs, and popups push a *draw offset*, so the coordinates of the
+widgets inside them are relative to their top left corner. Views also restrict
+hit testing to their own area.
+
+Most widgets come in two versions:
+
+- With `x, y, w, h` parameters, placed exactly there.
+- Without them, using *auto-layout*. This fills rows from left to right,
+  typically with a label and a widget. `initAutoLayout` sets the row width,
+  column count, and padding; `nextRowHeight`, `nextItemWidth`, and
+  `nextItemHeight` override the next row or item.
+
+## Drawing
+
+Widgets don't draw directly. They add commands to the `DrawList` of the current
+layer, and `endFrame` draws the layers from bottom to top:
+
+`layerDefault`, `layerDialog`, `layerPopup`, `layerWidgetOverlay`,
+`layerTooltip`, `layerGlobalOverlay`, `layerWindowDecoration`
+
+This is how an open drop-down can cover widgets that are called after it. Within
+a layer, commands are drawn in the order they were added.
+
+### Commands
+
+- Commands are generic primitives: rectangles, paths, text, and clips. They
+  don't know about widgets; a button is a rectangle and a text command.
+- Commands are plain data and fully resolved. Colours, coordinates, and
+  transparency are final, so drawing them needs no styles or UI state.
+- Text, path elements, and custom drawing procs are stored in separate buffers
+  of the list. Commands refer to them by position.
+- Lists keep their memory between frames.
+- Every command sets all the NanoVG state it needs, and doesn't rely on what was
+  drawn before it.
+- Clips are push and pop commands. They only affect drawing, not hit testing.
+
+### Fills
+
+Rectangles and paths can be filled with a colour, a gradient, or a NanoVG paint.
+The latter is only for images. Colours and paints can be used as fills directly,
+without converting them. Strokes always have a single colour.
+
+- **Linear gradient:** the colour changes between two points.
+- **Box gradient:** the colour depends on the distance from the edge of a
+  rounded rectangle. This is how shadows and glows are drawn. With a zero-sized
+  rectangle, it's a radial gradient.
+
+The gradient's position doesn't depend on the shape it fills. For example, a
+shadow is a box gradient that fills a larger rectangle, so there's room for the
+blurred edges.
+
+### Paths
+
+Paths work like in SVG. They're made of lines and Bézier curves, and can have
+any number of subpaths:
+
+```nim
+dl.beginPath()
+dl.moveTo(10, 10)
+dl.lineTo(30, 10)
+dl.lineTo(20, 30)
+dl.closePath()
+dl.addPath(fill=red())
+```
+
+The order of the points decides what is a hole: if a subpath inside another one
+goes the opposite way around, it's cut out. For example, this is a donut:
+
+```nim
+dl.beginPath()
+dl.arc(cx, cy, outerRadius, 0, 2*PI)
+dl.closePath()
+dl.arc(cx, cy, innerRadius, 2*PI, 0)
+dl.closePath()
+dl.addPath(fill)
+```
+
+Separate shapes in the same path must all go the same way around, otherwise the
+smaller ones are taken for holes.
+
+### Mid-level primitives
+
+`koi/shapes.nim` has procs such as `addLine`, `addCircle`, and `addShadow`. Each
+one adds a complete shape made of ordinary commands, so new ones can be added
+without touching the renderer.
+
+To draw thousands of small shapes with the same fill, it's faster to add them
+all to a single path.
+
+### Custom drawing
+
+- `addDrawLayer` adds a closure to a layer, which is called with the NanoVG
+  context when the layer is drawn. Variables are captured by reference, so it
+  sees the values they have at that point.
+- Buttons, toggle buttons, checkboxes, and radio buttons accept a `drawProc`
+  that replaces their built-in drawing. It works the same way.
+- Drawing with NanoVG directly during the frame ends up beneath all layers.
+
+NanoVG's state isn't saved and restored around custom drawing, so an app can
+open a clip in one closure and close it in another.
+
+## Styles
+
+Most widget types have a style, a `ref object` with colours and sizes. Pass one
+to a widget to change its look, or change the default for all of them.
+`getDefault...Style` returns a copy that can be modified safely.
+
+## Writing a widget
+
+`button` is a good example of the usual structure:
+
+1. Convert the position with `addDrawOffset`.
+2. Hit test with `isHit`, then call `setHot`, and `setActive` if the button is
+   down and there's no active item.
+3. Update the value and the widget's state.
+4. Work out the `WidgetState` (normal, hover, down, and so on).
+5. Add the draw commands to `currDrawList`.
+6. Call `handleTooltip` if the widget is hot.
+
+Then add the templates that create the ID, one with coordinates and one using
+auto-layout.
+
+Things to watch out for:
+
+- Add the commands *after* updating the state, otherwise the widget is drawn one
+  frame late.
+- If the widget contains a scroll bar, update it first with
+  `updateVertScrollBar`, then draw the contents, then call `addScrollBar`. The
+  scroll bar changes what is displayed, but must be drawn on top.
+- Text widgets share one buffer for glyph positions. Its contents are only valid
+  until the next measurement.
+- Create closures in a separate proc. Nim allocates their context when entering
+  the enclosing proc, even if the closure is never created.
+
+## Limitations
+
+- Only one popup can be open at a time, so popups can't be nested.
+- Views don't fully support nesting. Drawing is clipped correctly, but ending
+  the inner view resets hit testing to the whole window.
+- The contents of a scroll view follow its scroll bar one frame late, as they're
+  drawn before the bar is updated.
+- Apps can't use the draw commands directly yet, only custom drawing.
+
+## Tests
+
+Compiling with `-d:koiTest` replaces the mouse, keyboard, and clock with
+scripted input. See [tests/README.md](../tests/README.md).
