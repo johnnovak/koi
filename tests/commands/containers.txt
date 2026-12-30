@@ -1029,3 +1029,81 @@ layerDefault
   pop-clip
   text 10 132.1 font 1 14 Left Middle #b3b3b3ff clip 10 120 100 22 "Clicks: 0"
 
+=== nested-scroll-views-normal
+layerDefault
+  push-clip 10 10 220 120
+  push-clip 10 10 180 80
+  text 20 22.1 font 1 14 Left Middle #b3b3b3ff clip 20 10 100 22 "Inner 0"
+  text 20 44.1 font 1 14 Left Middle #b3b3b3ff clip 20 32 100 22 "Inner 1"
+  text 20 66.1 font 1 14 Left Middle #b3b3b3ff clip 20 54 100 22 "Inner 2"
+  text 20 88.1 font 1 14 Left Middle #b3b3b3ff clip 20 76 100 22 "Inner 3"
+  text 20 110.1 font 1 14 Left Middle #b3b3b3ff clip 20 98 100 22 "Inner 4"
+  text 20 132.1 font 1 14 Left Middle #b3b3b3ff clip 20 120 100 22 "Inner 5"
+  text 20 154.1 font 1 14 Left Middle #b3b3b3ff clip 20 142 100 22 "Inner 6"
+  text 20 176.1 font 1 14 Left Middle #b3b3b3ff clip 20 164 100 22 "Inner 7"
+  text 20 198.1 font 1 14 Left Middle #b3b3b3ff clip 20 186 100 22 "Inner 8"
+  text 20 220.1 font 1 14 Left Middle #b3b3b3ff clip 20 208 100 22 "Inner 9"
+  pop-clip
+  text 20 110.1 font 1 14 Left Middle #b3b3b3ff clip 20 98 100 22 "Outer 4"
+  text 20 132.1 font 1 14 Left Middle #b3b3b3ff clip 20 120 100 22 "Outer 5"
+  text 20 154.1 font 1 14 Left Middle #b3b3b3ff clip 20 142 100 22 "Outer 6"
+  text 20 176.1 font 1 14 Left Middle #b3b3b3ff clip 20 164 100 22 "Outer 7"
+  text 20 198.1 font 1 14 Left Middle #b3b3b3ff clip 20 186 100 22 "Outer 8"
+  text 20 220.1 font 1 14 Left Middle #b3b3b3ff clip 20 208 100 22 "Outer 9"
+  text 20 242.1 font 1 14 Left Middle #b3b3b3ff clip 20 230 100 22 "Outer 10"
+  text 20 264.1 font 1 14 Left Middle #b3b3b3ff clip 20 252 100 22 "Outer 11"
+  text 20 286.1 font 1 14 Left Middle #b3b3b3ff clip 20 274 100 22 "Outer 12"
+  pop-clip
+
+=== nested-scroll-views-inner-scrolled
+layerDefault
+  push-clip 10 10 220 120
+  push-clip 10 10 180 80
+  text 20 12.1 font 1 14 Left Middle #b3b3b3ff clip 20 0 100 22 "Inner 0"
+  text 20 34.1 font 1 14 Left Middle #b3b3b3ff clip 20 22 100 22 "Inner 1"
+  text 20 56.1 font 1 14 Left Middle #b3b3b3ff clip 20 44 100 22 "Inner 2"
+  text 20 78.1 font 1 14 Left Middle #b3b3b3ff clip 20 66 100 22 "Inner 3"
+  text 20 100.1 font 1 14 Left Middle #b3b3b3ff clip 20 88 100 22 "Inner 4"
+  text 20 122.1 font 1 14 Left Middle #b3b3b3ff clip 20 110 100 22 "Inner 5"
+  text 20 144.1 font 1 14 Left Middle #b3b3b3ff clip 20 132 100 22 "Inner 6"
+  text 20 166.1 font 1 14 Left Middle #b3b3b3ff clip 20 154 100 22 "Inner 7"
+  text 20 188.1 font 1 14 Left Middle #b3b3b3ff clip 20 176 100 22 "Inner 8"
+  text 20 210.1 font 1 14 Left Middle #b3b3b3ff clip 20 198 100 22 "Inner 9"
+  pop-clip
+  text 20 110.1 font 1 14 Left Middle #b3b3b3ff clip 20 98 100 22 "Outer 4"
+  text 20 132.1 font 1 14 Left Middle #b3b3b3ff clip 20 120 100 22 "Outer 5"
+  text 20 154.1 font 1 14 Left Middle #b3b3b3ff clip 20 142 100 22 "Outer 6"
+  text 20 176.1 font 1 14 Left Middle #b3b3b3ff clip 20 164 100 22 "Outer 7"
+  text 20 198.1 font 1 14 Left Middle #b3b3b3ff clip 20 186 100 22 "Outer 8"
+  text 20 220.1 font 1 14 Left Middle #b3b3b3ff clip 20 208 100 22 "Outer 9"
+  text 20 242.1 font 1 14 Left Middle #b3b3b3ff clip 20 230 100 22 "Outer 10"
+  text 20 264.1 font 1 14 Left Middle #b3b3b3ff clip 20 252 100 22 "Outer 11"
+  text 20 286.1 font 1 14 Left Middle #b3b3b3ff clip 20 274 100 22 "Outer 12"
+  pop-clip
+
+=== nested-scroll-views-outer-scrolled
+layerDefault
+  push-clip 10 10 220 120
+  push-clip 10 0 180 80
+  text 20 2.1 font 1 14 Left Middle #b3b3b3ff clip 20 -10 100 22 "Inner 0"
+  text 20 24.1 font 1 14 Left Middle #b3b3b3ff clip 20 12 100 22 "Inner 1"
+  text 20 46.1 font 1 14 Left Middle #b3b3b3ff clip 20 34 100 22 "Inner 2"
+  text 20 68.1 font 1 14 Left Middle #b3b3b3ff clip 20 56 100 22 "Inner 3"
+  text 20 90.1 font 1 14 Left Middle #b3b3b3ff clip 20 78 100 22 "Inner 4"
+  text 20 112.1 font 1 14 Left Middle #b3b3b3ff clip 20 100 100 22 "Inner 5"
+  text 20 134.1 font 1 14 Left Middle #b3b3b3ff clip 20 122 100 22 "Inner 6"
+  text 20 156.1 font 1 14 Left Middle #b3b3b3ff clip 20 144 100 22 "Inner 7"
+  text 20 178.1 font 1 14 Left Middle #b3b3b3ff clip 20 166 100 22 "Inner 8"
+  text 20 200.1 font 1 14 Left Middle #b3b3b3ff clip 20 188 100 22 "Inner 9"
+  pop-clip
+  text 20 100.1 font 1 14 Left Middle #b3b3b3ff clip 20 88 100 22 "Outer 4"
+  text 20 122.1 font 1 14 Left Middle #b3b3b3ff clip 20 110 100 22 "Outer 5"
+  text 20 144.1 font 1 14 Left Middle #b3b3b3ff clip 20 132 100 22 "Outer 6"
+  text 20 166.1 font 1 14 Left Middle #b3b3b3ff clip 20 154 100 22 "Outer 7"
+  text 20 188.1 font 1 14 Left Middle #b3b3b3ff clip 20 176 100 22 "Outer 8"
+  text 20 210.1 font 1 14 Left Middle #b3b3b3ff clip 20 198 100 22 "Outer 9"
+  text 20 232.1 font 1 14 Left Middle #b3b3b3ff clip 20 220 100 22 "Outer 10"
+  text 20 254.1 font 1 14 Left Middle #b3b3b3ff clip 20 242 100 22 "Outer 11"
+  text 20 276.1 font 1 14 Left Middle #b3b3b3ff clip 20 264 100 22 "Outer 12"
+  pop-clip
+

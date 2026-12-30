@@ -258,6 +258,24 @@ proc nestedViewScenes() =
   click(20, 80); shot("hidden-clicked")
 
 # }}}
+# {{{ Nested scroll views
+proc nestedScrollViewScenes() =
+  proc ui() =
+    koi.beginScrollView(10, 10, 220, 120)
+    koi.beginScrollView(0, 0, 180, 80)
+
+    for i in 0..9:  koi.label(10, i.float*22, 100, 22, fmt"Inner {i}")
+    koi.endScrollView(height=220)
+
+    for i in 4..12: koi.label(10, i.float*22, 100, 22, fmt"Outer {i}")
+    koi.endScrollView(height=290)
+
+  uiScene("nested-scroll-views", ui)
+  shot("normal")
+  moveTo(50, 40);  scroll(-1); shot("inner-scrolled")
+  moveTo(50, 110); scroll(-1); shot("outer-scrolled")
+
+# }}}
 # {{{ run*()
 proc run*() =
   scrollViewScenes()
@@ -266,6 +284,7 @@ proc run*() =
   viewScenes()
   closeDialogScenes()
   nestedViewScenes()
+  nestedScrollViewScenes()
 
 # }}}
 

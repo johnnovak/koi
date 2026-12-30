@@ -140,7 +140,8 @@ type
 
 type
   ScrollViewStateVars = object
-    activeItem: ItemId
+    # The scroll views we're currently inside of, the innermost one is the last
+    activeItems: seq[ItemId]
 
 # }}}
 # {{{ SliderState
@@ -7408,7 +7409,7 @@ proc beginScrollView*(id: ItemId, x, y, w, h: float,
 
   currDrawList.pushClip(x, y, w, h)
 
-  ui.scrollViewState.activeItem = id
+  ui.scrollViewState.activeItems.add(id)
 
   pushHitClip(x, y, w, h)
 
@@ -7459,7 +7460,7 @@ proc endScrollView*(height: float = -1.0) =
   if autoLayout:
     autoLayoutFinal()
 
-  let id = ui.scrollViewState.activeItem
+  let id = ui.scrollViewState.activeItems.pop()
   var ss = cast[ScrollViewState](ui.itemState[id])
 
   var viewStartY = ss.getClampedStartY
@@ -7504,8 +7505,6 @@ proc endScrollView*(height: float = -1.0) =
   ss.contentHeight = contentHeight
 
   ui.itemState[id] = ss
-
-  ui.scrollViewState.activeItem = 0
 
   # If cascade opening sub-headers was activated on the last subheader of the
   # scrollview, there's no further header elements that would reset the flag,
@@ -7953,6 +7952,7 @@ proc beginFrame*() =
   # Reset hit area clipping
   resetHitClip()
   ui.hitClipStack = @[]
+  ui.scrollViewState.activeItems = @[]
 
   # Reset layout params
   ui.autoLayoutParams = DefaultAutoLayoutParams
