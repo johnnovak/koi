@@ -74,9 +74,35 @@ proc layoutScenes() =
   vg.deleteImage(image)
 
 # }}}
+# {{{ Images in high rows
+proc imageLayoutScenes() =
+  var pixels = @[255'u8, 255, 255, 255]
+
+  let
+    image = vg.createImageRGBA(1, 1, {ifRepeatX, ifRepeatY}, pixels)
+    paint = vg.imagePattern(0, 0, 20, 20, 0, image, 1.0)
+
+  proc ui() =
+    koi.beginView(10, 10, 300, 200)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 300
+    initAutoLayout(ap)
+
+    koi.nextRowHeight(60)
+    koi.label("Image")
+    koi.image(paint)
+    koi.endView()
+
+  uiScene("image-layout", ui)
+  shot("normal")
+  vg.deleteImage(image)
+
+# }}}
 # {{{ run*()
 proc run*() =
   layoutScenes()
+  imageLayoutScenes()
 
 # }}}
 

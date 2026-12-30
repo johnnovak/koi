@@ -17,3 +17,10 @@ layerDefault
   text 23 118.55 font 1 14 Left Middle #b3b3b3ff clip 23 107 100 21 "Last row"
   pop-clip
 
+=== image-layout-normal
+layerDefault
+  push-clip 10 10 300 200
+  text 23 41.55 font 1 14 Left Middle #b3b3b3ff clip 23 30 175 21 "Image"
+  rect 198 30 108 21 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  pop-clip
+
