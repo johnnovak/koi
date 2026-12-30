@@ -476,3 +476,71 @@ layerDefault
   text 18 102.1 font 1 14 Left Middle #404040ff "Text"
   pop-clip
 
+=== scrollbar-id-second-area
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 18 51 font 1 14 Left Baseline #404040ff "electricity piped by "
+  text 18 70 font 1 14 Left Baseline #404040ff "automatic alarm from "
+  text 18 89 font 1 14 Left Baseline #404040ff "the mood organ beside "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 100 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 102 174 76
+  text 18 122 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 18 141 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 160 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always "
+  text 18 179 font 1 14 Left Baseline #404040ff "surprised him to find "
+  pop-clip
+  rect 178 100 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 123 6 15.58 corner-radius 3 3 3 3 fill #00000059 stroke #000000ff 0
+  push-clip 210 10 200 170
+  text 220 32.1 font 1 14 Left Middle #b3b3b3ff clip 220 20 100 22 "Scroll view"
+  rect 220 50 160 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 228 52 154 76
+  text 228 72 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 228 91 font 1 14 Left Baseline #404040ff "electricity piped by "
+  text 228 110 font 1 14 Left Baseline #404040ff "automatic alarm from "
+  text 228 129 font 1 14 Left Baseline #404040ff "the mood organ "
+  pop-clip
+  rect 368 50 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 371 53 6 12.87 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  pop-clip
+
+=== scrollbar-id-scroll-view
+layerDefault
+  rect 10 10 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 174 76
+  text 18 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 18 51 font 1 14 Left Baseline #404040ff "electricity piped by "
+  text 18 70 font 1 14 Left Baseline #404040ff "automatic alarm from "
+  text 18 89 font 1 14 Left Baseline #404040ff "the mood organ beside "
+  pop-clip
+  rect 178 10 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 100 180 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 102 174 76
+  text 18 122 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 18 141 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 160 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always "
+  text 18 179 font 1 14 Left Baseline #404040ff "surprised him to find "
+  pop-clip
+  rect 178 100 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 123 6 15.58 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  push-clip 210 10 200 170
+  text 220 -4.9 font 1 14 Left Middle #b3b3b3ff clip 220 -17 100 22 "Scroll view"
+  rect 220 13 160 80 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 228 15.41 154 76
+  text 228 36 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 228 55 font 1 14 Left Baseline #404040ff "electricity piped by "
+  text 228 74 font 1 14 Left Baseline #404040ff "automatic alarm from "
+  text 228 93 font 1 14 Left Baseline #404040ff "the mood organ "
+  pop-clip
+  rect 368 13 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 371 16.41 6 12.87 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  pop-clip
+  rect 398 10 12 170 corner-radius 6 6 6 6 fill #00000024 stroke #000000ed 0
+  rect 401 33 6 92.93 corner-radius 3 3 3 3 fill #808080ed stroke #000000ed 0
+

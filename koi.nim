@@ -554,12 +554,9 @@ func mkIdString*(filename: string, line: int, id: string): string =
   result = filename & ":" & $line & ":" & id
 
 var g_nextIdString: string
-var g_lastIdString: string
 
 proc generateId*(filename: string, line: int, id: string = ""): ItemId =
-  let idString = mkIdString(filename, line, id)
-  g_lastIdString = idString
-  hashId(idString)
+  hashId(mkIdString(filename, line, id))
 
 proc getNextId*(filename: string, line: int, id: string = ""): ItemId =
   if g_nextIdString == "":
@@ -567,8 +564,6 @@ proc getNextId*(filename: string, line: int, id: string = ""): ItemId =
   else:
     result = hashId(g_nextIdString)
     g_nextIdString = ""
-
-proc lastIdString*(): string = g_lastIdString
 
 proc setNextId*(id: string) =
   g_nextIdString = id
@@ -4242,7 +4237,7 @@ proc dropDown[T](id:               ItemId,
 
     if scrollBarVisible:
       let
-        sbId = hashId(lastIdString() & ":scrollBar")
+        sbId = hashId($id & ":scrollBar")
         offs = drawOffset()
 
         endVal    = max(items.len.float - maxDisplayItems, 0)
@@ -5886,7 +5881,7 @@ proc textArea(
 
   # The scroll bar must be updated first as that changes the displayed rows
   let
-    sbId    = hashId(lastIdString() & ":scrollBar")
+    sbId    = hashId($id & ":scrollBar")
     sbStyle = if editing: s.scrollBarStyleEdit else: s.scrollBarStyleNormal
 
     thumbSize = maxDisplayRows.float *
@@ -7472,7 +7467,7 @@ proc endScrollView*(height: float = -1.0) =
     viewStartY = viewStartY.clamp(0, endVal)
 
     # Display scroll bar
-    let sbId = hashId(lastIdString() & ":scrollBar")
+    let sbId = hashId($id & ":scrollBar")
 
     vertScrollBar(
       sbId,

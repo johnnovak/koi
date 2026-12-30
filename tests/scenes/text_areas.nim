@@ -86,9 +86,35 @@ proc textAreaEditScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Scroll bars of several text areas
+proc scrollBarIdScenes() =
+  var
+    area1 = LongText
+    area2 = LongText
+    area3 = LongText
+
+  proc ui() =
+    koi.setNextId("area1")
+    koi.textArea(10, 10, 180, 80, area1)
+    koi.setNextId("area2")
+    koi.textArea(10, 100, 180, 80, area2)
+
+    koi.beginScrollView(210, 10, 200, 170)
+    koi.label(10, 10, 100, 22, "Scroll view")
+    koi.textArea(10, 40, 160, 80, area3)
+    koi.endScrollView(height=300)
+
+  uiScene("scrollbar-id", ui)
+  drag(184, 110, 184, 130); shot("second-area")
+  release()
+  drag(404, 20, 404, 40);   shot("scroll-view")
+  release()
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
+  scrollBarIdScenes()
 
 # }}}
 
