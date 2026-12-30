@@ -19,6 +19,7 @@ import koi/drawlist
 import koi/glad/gl
 import koi/rect
 import koi/ringbuffer
+import koi/shapes
 import koi/utils
 
 export CursorShape
@@ -676,6 +677,10 @@ proc currFramebufferSize(win: Window): tuple[w, h: int32] =
     (w * TestPxRatio, h * TestPxRatio)
   else:
     win.framebufferSize
+
+# }}}
+# {{{ scaleAlpha()
+func scaleAlpha(c: Color, factor: float): Color = c.withAlpha(c.a * factor)
 
 # }}}
 # {{{ getPxRatio*()
@@ -1896,6 +1901,19 @@ proc drawShadow*(vg: NVGContext, x, y, w, h: float,
     vg.fill()
 
 # }}}
+# {{{ addShadow()
+proc addShadow(dl: var DrawList; x, y, w, h: float; style: ShadowStyle,
+               alpha: float = 1.0) =
+  alias(s, style)
+
+  if s.enabled:
+    let (x, y, w, h) = snapToGrid(x, y, w, h)
+
+    dl.addShadow(x + s.xOffset, y + s.yOffset,
+                 w + s.widthOffset, h + s.heightOffset,
+                 s.cornerRadius, s.feather, s.color.scaleAlpha(alpha))
+
+# }}}
 
 # }}}
 # {{{ Tooltip
@@ -2129,22 +2147,17 @@ proc beginPopup*(w, h: float,
   ps.prevLayer = ui.currentLayer
 
   # Draw popup window
-  addDrawLayer(layerPopup, vg):
-    drawShadow(vg, x, y, w, h, s.shadow)
+  block:
+    alias(dl, g_drawLayers[layerPopup])
+
+    dl.addShadow(x, y, w, h, s.shadow)
 
     # Draw background
     let sw = s.backgroundStrokeWidth
     let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    vg.fillColor(s.backgroundFillColor)
-    vg.strokeColor(s.backgroundStrokeColor)
-    vg.strokeWidth(sw)
-
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, s.backgroundCornerRadius)
-    vg.fill()
-    vg.stroke()
-
+    dl.addRect(x, y, w, h, s.backgroundCornerRadius, s.backgroundFillColor,
+               s.backgroundStrokeColor, strokeWidth=sw)
 
   pushDrawOffset(
     DrawOffset(ox: x, oy: y)

@@ -30,15 +30,26 @@ type
 
   FillKind* = enum
     fkColor,
-    fkPaint    # NanoVG paint, such as an image
+    fkBoxGradient,
+    fkPaint          # NanoVG paint, such as an image
 
   Fill* = object
     case kind*: FillKind
     of fkColor:
-      color*: Color
+      color*:      Color
+
+    # The colour depends on the distance from the edge of a rounded rectangle:
+    # it changes from `innerColor` to `outerColor` over `boxFeather` pixels,
+    # and the middle of the transition is at the edge
+    of fkBoxGradient:
+      boxRect*:    Rect32
+      boxRadius*:  float32
+      boxFeather*: float32
+      innerColor*: Color
+      outerColor*: Color
 
     of fkPaint:
-      paint*: Paint
+      paint*:      Paint
 
   DrawCmdKind* = enum
     dcRect,
@@ -105,6 +116,17 @@ func point(x, y: float): Point = Point(x: x, y: y)
 # }}}
 # {{{ Fills
 converter toFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
+
+func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
+                  innerColor, outerColor: Color): Fill =
+  Fill(
+    kind: fkBoxGradient,
+    boxRect:    rect(x, y, w, h),
+    boxRadius:  cornerRadius,
+    boxFeather: max(feather, 1),
+    innerColor: innerColor,
+    outerColor: outerColor
+  )
 
 converter toFill*(paint: Paint): Fill = Fill(kind: fkPaint, paint: paint)
 
@@ -188,8 +210,16 @@ proc addCustom*(dl: var DrawList, p: DrawProc) =
 # {{{ setFill()
 proc setFill(vg: NVGContext, fill: Fill) =
   case fill.kind
-  of fkColor: vg.fillColor(fill.color)
-  of fkPaint: vg.fillPaint(fill.paint)
+  of fkColor:
+    vg.fillColor(fill.color)
+
+  of fkBoxGradient:
+    let r = fill.boxRect
+    vg.fillPaint(vg.boxGradient(r.x, r.y, r.w, r.h,
+                                fill.boxRadius, fill.boxFeather,
+                                fill.innerColor, fill.outerColor))
+  of fkPaint:
+    vg.fillPaint(fill.paint)
 
 # }}}
 # {{{ drawRect()

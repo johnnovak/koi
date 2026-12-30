@@ -41,6 +41,7 @@ and do the auto-layout.
 | Path                      | Contents                                           |
 |---------------------------|----------------------------------------------------|
 | `koi/drawlist.nim`        | Draw commands: storing and drawing them            |
+| `koi/shapes.nim`          | Mid-level primitives made of several draw commands |
 | `koi/ringbuffer.nim`      | Input event queue                                  |
 | `koi/rect.nim`            | Rectangle type                                     |
 | `koi/utils.nim`           | `alias`, `lerp`, and other small helpers           |
