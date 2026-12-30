@@ -1018,3 +1018,14 @@ layerDialog
   rect 280 190 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 291 202.1 font 1 14 Center Middle #404040ff clip 280 190 22 22 "\xE2\x88\x9A"
 
+=== nested-views-hidden-clicked
+layerDefault
+  push-clip 10 10 200 40
+  push-clip 10 10 100 20
+  text 20 21 font 1 14 Left Middle #b3b3b3ff clip 20 10 90 20 "Inner view"
+  pop-clip
+  rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 60 82.1 font 1 14 Center Middle #404040ff clip 18 70 84 22 "Hidden"
+  pop-clip
+  text 10 132.1 font 1 14 Left Middle #b3b3b3ff clip 10 120 100 22 "Clicks: 0"
+

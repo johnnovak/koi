@@ -235,8 +235,9 @@ Things to watch out for:
 ## Limitations
 
 - Only one popup can be open at a time, so popups can't be nested.
-- Views don't fully support nesting. Drawing is clipped correctly, but ending
-  the inner view resets hit testing to the whole window.
+- Views can be nested, but there's only one auto-layout state. Call
+  `initAutoLayout` in the inner view, and don't use auto-layout in the outer one
+  after that.
 - The contents of a scroll view follow its scroll bar one frame late, as they're
   drawn before the bar is updated.
 - Apps can't use the draw commands directly yet, only custom drawing.

@@ -340,6 +340,9 @@ type
     hitClipRect:     Rect
     oldHitClipRect:  Rect
 
+    # The hit clip rectangles of the outer views
+    hitClipStack:    seq[Rect]
+
     # Mouse state
     # -----------
     mx, my:          float
@@ -609,6 +612,18 @@ proc setHitClip*(x, y, w, h: float) =
 proc resetHitClip*() =
   alias(ui, g_uiState)
   ui.hitClipRect = rect(0, 0, ui.winWidth, ui.winHeight)
+
+proc pushHitClip(x, y, w, h: float) =
+  # Nested views can only be hit inside the outer view
+  alias(ui, g_uiState)
+  const Nothing = Rect(x: -1, y: -1, w: 0, h: 0)
+
+  ui.hitClipStack.add(ui.hitClipRect)
+  ui.hitClipRect = rect(x, y, w, h).intersect(ui.hitClipRect).get(Nothing)
+
+proc popHitClip() =
+  alias(ui, g_uiState)
+  ui.hitClipRect = ui.hitClipStack.pop()
 
 
 proc focusCaptured*(): bool = g_uiState.focusCaptured
@@ -7102,7 +7117,7 @@ proc beginView*(id: ItemId, x, y, w, h: float) =
 
   currDrawList.pushClip(x, y, w, h)
 
-  setHitClip(x, y, w, h)
+  pushHitClip(x, y, w, h)
 
   pushDrawOffset(
     DrawOffset(ox: x, oy: y)
@@ -7123,7 +7138,7 @@ proc endView*() =
 
   popDrawOffset()
   autoLayoutFinal()
-  resetHitClip()
+  popHitClip()
 
 # }}}
 
@@ -7395,7 +7410,7 @@ proc beginScrollView*(id: ItemId, x, y, w, h: float,
 
   ui.scrollViewState.activeItem = id
 
-  setHitClip(x, y, w, h)
+  pushHitClip(x, y, w, h)
 
   # Update scroll view instance state
   discard ui.itemState.hasKeyOrPut(id,
@@ -7497,7 +7512,7 @@ proc endScrollView*(height: float = -1.0) =
   # so we must do it here
   ui.sectionHeaderState.openSubHeaders = false
 
-  resetHitClip()
+  popHitClip()
 
 # }}}
 
@@ -7937,6 +7952,7 @@ proc beginFrame*() =
 
   # Reset hit area clipping
   resetHitClip()
+  ui.hitClipStack = @[]
 
   # Reset layout params
   ui.autoLayoutParams = DefaultAutoLayoutParams
