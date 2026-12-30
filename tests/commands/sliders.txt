@@ -2216,3 +2216,15 @@ layerDefault
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
   text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 200 22 "Value: 30.0"
 
+=== track-pad-normal
+layerDefault
+  rect 10 10 200 30 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
+  push-clip 17 17 93 16
+  rect 18 18 184 14 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
+  pop-clip
+  text 110 26.5 font 1 14 Center Middle #ffffffff clip 10 10 200 30 "50.000"
+  rect 10 10 200 30 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
+  rect 230 10 30 150 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
+  rect 238 85 14 67 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
+  rect 230 10 30 150 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
+

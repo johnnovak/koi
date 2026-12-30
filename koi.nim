@@ -6206,7 +6206,7 @@ template textArea*(
 
 type SliderStyle* = ref object
   trackCornerRadius*:     float
-  trackPad:               float
+  trackPad*:              float
   trackStrokeWidth*:      float
   trackStrokeColor*:      Color
   trackStrokeColorHover*: Color
