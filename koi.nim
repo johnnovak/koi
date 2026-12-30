@@ -6697,7 +6697,7 @@ const
 
 var
   g_copyColorShortcut  = CopyColorShortcut_WinLinux
-  g_pasteColorShortcut = CopyColorShortcut_WinLinux
+  g_pasteColorShortcut = PasteColorShortcut_WinLinux
 
 # {{{ Color style
 var ColorPickerRadioButtonStyle = RadioButtonsStyle(
