@@ -544,7 +544,7 @@ layerDefault
   text 208 184 font 1 14 Left Baseline #b3b3b3ff "stretched.\x0A"
   pop-clip
   rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #ffffff6e stroke #000000ff 0
 
 === text-area-done
 layerDefault
