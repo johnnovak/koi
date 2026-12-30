@@ -4471,25 +4471,34 @@ proc addTextCursor(dl: var DrawList; x, y1, y2: float; color: Color;
   dl.addLine(x+0.5, y1, x+0.5, y2, color, width)
 
 # }}}
+# {{{ firstRunes()
+func firstRunes(s: string, n: Natural): string =
+  # runeSubStr(0, n) crashes on empty strings
+  if s.len <= n: s else: s.runeSubStr(0, n)
+
+# }}}
 # {{{ insertString()
 func insertString(
   text: string, cursorPos: Natural, selection: TextSelection, toInsert: string,
   maxLen: Option[Natural]
 ): TextEditResult =
 
-  let insertLen = toInsert.runeLen
+  let ns = normaliseSelection(selection)
 
-  if insertLen == 0:
+  # The selected text will be replaced, so it doesn't count
+  let remainingLen = if hasSelection(selection):
+                       text.runeLen - (ns.endPos - ns.startPos)
+                     else: text.runeLen
+
+  let toInsert = if maxLen.isSome:
+                   toInsert.firstRunes(max(maxLen.get - remainingLen, 0))
+                 else: toInsert
+
+  if toInsert == "":
     result = TextEditResult(text: text, cursorPos: cursorPos,
                             selection: selection)
   else:
-    let textLen = text.runeLen
-    let toInsert = if maxLen.isSome and textLen + insertLen > maxLen.get:
-                     toInsert.runeSubStr(0, maxLen.get - textLen)
-                   else: toInsert
-
     if hasSelection(selection):
-      let ns = normaliseSelection(selection)
       result.text = text.runeSubStr(0, ns.startPos) & toInsert &
                     text.runeSubStr(ns.endPos)
       result.cursorPos = ns.startPos + toInsert.runeLen
