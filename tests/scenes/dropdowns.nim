@@ -115,11 +115,32 @@ proc dropDownPaddingScenes() =
   press(); release();  shot("scrolled-selected")
 
 # }}}
+# {{{ Quick clicks on the scroll bar of drop-downs
+proc dropDownQuickClickScenes() =
+  var selected = 0
+
+  var items: seq[string]
+  for i in 1..30: items.add(fmt"Item number {i}")
+
+  proc ui() =
+    koi.dropDown(10, 10, 110, 22, items, selected)
+
+  uiScene("dropdown-quick-click", ui)
+  click(20, 20); frame()
+  moveTo(126, koi.winHeight() - 30)
+  for i in 1..2:
+    queueButton(pressed=true)
+    queueButton(pressed=false)
+    frame(); frame()
+    shot(fmt"scrolled-{i}")
+
+# }}}
 # {{{ run*()
 proc run*() =
   dropDownScenes()
   dropDownSizeScenes()
   dropDownPaddingScenes()
+  dropDownQuickClickScenes()
 
 # }}}
 

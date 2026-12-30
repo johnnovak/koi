@@ -4269,7 +4269,7 @@ proc dropDown[T](id:               ItemId,
         oldActiveItem    = ui.activeItem
         oldFocusCaptured = ui.focusCaptured
 
-      ui.activeItem    = 0
+      ui.activeItem    = if ui.scrollBarState.state == sbsDefault: 0 else: sbId
       ui.focusCaptured = false
 
       scrollBar = updateVertScrollBar(
