@@ -18,7 +18,11 @@ import rect
 type
   DrawProc* = proc (vg: NVGContext)
 
+  # Radius of the top left, top right, bottom right, and bottom left corners
+  CornerRadius* = array[4, float32]
+
   DrawCmdKind* = enum
+    dcRect,
     dcText,
     dcCustom
 
@@ -27,9 +31,16 @@ type
     start*, len*: int32
 
   DrawCmd* = object
+    x*, y*, w*, h*:   float32
+
     case kind*: DrawCmdKind
+    of dcRect:
+      cornerRadius*:  CornerRadius
+      fillColor*:     Color
+      strokeColor*:   Color
+      strokeWidth*:   float32
+
     of dcText:
-      x*, y*:         float32
       text*:          TextSlice
       font*:          Font
       fontSize*:      float32
@@ -58,6 +69,35 @@ proc clear*(dl: var DrawList) =
 
 # }}}
 
+# {{{ addRect*()
+func cornerRadius*(topLeft, topRight,
+                   bottomRight, bottomLeft: float): CornerRadius =
+  [topLeft.float32, topRight.float32, bottomRight.float32, bottomLeft.float32]
+
+func cornerRadius*(r: float): CornerRadius = cornerRadius(r, r, r, r)
+
+proc addRect*(dl: var DrawList, x, y, w, h: float,
+              cornerRadius: CornerRadius, fillColor: Color,
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
+  # Draws a rectangle, optionally with rounded corners. The fill is skipped if
+  # it's fully transparent, and the stroke if its width is zero.
+  dl.cmds.add(DrawCmd(
+    kind: dcRect,
+    x: x, y: y, w: w, h: h,
+    cornerRadius: cornerRadius,
+    fillColor:    fillColor,
+    strokeColor:  strokeColor,
+    strokeWidth:  strokeWidth
+  ))
+
+proc addRect*(dl: var DrawList, x, y, w, h: float,
+              cornerRadius: float, fillColor: Color,
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
+
+  dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fillColor,
+             strokeColor, strokeWidth)
+
+# }}}
 # {{{ addTextSlice()
 proc addTextSlice(dl: var DrawList, text: openArray[char]): TextSlice =
   let start = dl.text.len
@@ -100,6 +140,24 @@ proc addCustom*(dl: var DrawList, p: DrawProc) =
 
 # }}}
 
+# {{{ drawRect()
+proc drawRect(cmd: DrawCmd, vg: NVGContext) =
+  let r = cmd.cornerRadius
+
+  vg.beginPath()
+  vg.roundedRect(cmd.x, cmd.y, cmd.w, cmd.h, r[0], r[1], r[2], r[3])
+
+  if cmd.fillColor.a > 0:
+    vg.fillColor(cmd.fillColor)
+    vg.fill()
+
+  if cmd.strokeWidth > 0 and cmd.strokeColor.a > 0:
+    vg.strokeColor(cmd.strokeColor)
+    vg.strokeWidth(cmd.strokeWidth)
+    vg.lineJoin(lcjMiter)
+    vg.stroke()
+
+# }}}
 # {{{ drawText()
 proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
   if cmd.hasClip:
@@ -126,6 +184,9 @@ proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
 proc draw*(dl: DrawList, vg: NVGContext) =
   for cmd in dl.cmds:
     case cmd.kind
+    of dcRect:
+      drawRect(cmd, vg)
+
     of dcText:
       dl.drawText(cmd, vg)
 
