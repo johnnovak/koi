@@ -1,5 +1,7 @@
 # Text areas
 
+import std/options
+
 import glfw
 
 import ../harness
@@ -111,10 +113,40 @@ proc scrollBarIdScenes() =
   release()
 
 # }}}
+# {{{ New lines in text areas
+proc newLineScenes() =
+  const
+    Shift     = {mkShift}
+    MaxLength = TextAreaConstraint(maxLen: 3.Natural.some)
+
+  var
+    area = "One two three"
+    full = "abc"
+
+  proc ui() =
+    koi.textArea(10, 10, 150, 60, area)
+    koi.textArea(10, 80, 150, 60, full, constraint=MaxLength.some)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("new-line", ui)
+  click(20, 20)
+  key(keyHome)
+  for _ in 1..3: key(keyRight)
+  for _ in 1..4: key(keyRight, Shift)
+  key(keyEnter, Shift);  shot("replaces-selection")
+  key(keyTab); frame()
+  key(keyEnd)
+  key(keyEnter, Shift);  shot("max-length")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
   scrollBarIdScenes()
+  newLineScenes()
 
 # }}}
 
