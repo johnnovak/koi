@@ -123,9 +123,38 @@ proc buttonScenes() =
   click(400, 210);  shot("radio-custom")
 
 # }}}
+# {{{ Edges of radio button grids
+proc radioGridEdgeScenes() =
+  const
+    Columns = 3
+    Rows    = 2
+
+  let labels = @["1", "2", "3", "4", "5", "6"]
+
+  var
+    horiz = 0
+    vert  = 0
+
+  proc ui() =
+    koi.radioButtons(10, 10, 30, 24, labels, horiz,
+                     layout=RadioButtonsLayout(kind: rblGridHoriz,
+                                               itemsPerRow: Columns))
+
+    koi.radioButtons(10, 100, 30, 24, labels, vert,
+                     layout=RadioButtonsLayout(kind: rblGridVert,
+                                               itemsPerColumn: Rows))
+
+  uiScene("radio-grid-edge", ui)
+  moveTo(10 + Columns*30, 20);   shot("right-hover")
+  press(); release();            shot("right-clicked")
+  moveTo(20, 100 + Rows*24);     shot("bottom-hover")
+  press(); release();            shot("bottom-clicked")
+
+# }}}
 # {{{ run*()
 proc run*() =
   buttonScenes()
+  radioGridEdgeScenes()
 
 # }}}
 

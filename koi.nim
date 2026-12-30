@@ -3061,7 +3061,8 @@ proc radioButtons[T](
       numRows = ceil(numButtons.float / layout.itemsPerRow).Natural
       bbHeight = numRows * h
       row = ((ui.my - y) / h).int
-      col = ((ui.mx - x) / w).int
+      # The right edge still belongs to the last column
+      col = min(((ui.mx - x) / w).int, layout.itemsPerRow-1)
       button = row * layout.itemsPerRow + col
 
     if row >= 0 and col >= 0 and button < numButtons:
@@ -3075,7 +3076,8 @@ proc radioButtons[T](
       bbHeight = layout.itemsPerColumn * h
       numCols = ceil(numButtons.float / layout.itemsPerColumn).Natural
       bbWidth = numCols * w
-      row = ((ui.my - y) / h).int
+      # The bottom edge still belongs to the last row
+      row = min(((ui.my - y) / h).int, layout.itemsPerColumn-1)
       col = ((ui.mx - x) / w).int
       button = col * layout.itemsPerColumn + row
 
