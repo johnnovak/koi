@@ -596,3 +596,23 @@ layerDefault
   rect 148 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
+=== last-char-right-half
+layerDefault
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 144 56
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "MMMM"
+  path M 66.5 18 L 66.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 148 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== last-char-left-half
+layerDefault
+  rect 10 10 150 60 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 144 56
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "MMMM"
+  path M 54.5 18 L 54.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 148 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 151 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
