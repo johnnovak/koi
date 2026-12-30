@@ -7991,7 +7991,7 @@ when defined(koiTest):
     for layer, dl in g_drawLayers:
       let commands = $dl
       if commands != "":
-        result &= $layer & "\n" & commands.indent(2)
+        result &= $layer & "\n" & commands.strip().indent(2) & "\n"
 
   proc testReset*() =
     # Resets all UI state except for the scale factor
