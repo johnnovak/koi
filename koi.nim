@@ -7236,14 +7236,9 @@ template color*(col: var Color) =
 
 # {{{ beginView*()
 proc beginView*(id: ItemId, x, y, w, h: float) =
-  alias(ui, g_uiState)
-
   let (x, y) = addDrawOffset(x, y)
 
-  # Set up scissor
-  addDrawLayer(ui.currentLayer, vg):
-    vg.save()
-    vg.intersectScissor(x, y, w, h)
+  currDrawList.pushClip(x, y, w, h)
 
   setHitClip(x, y, w, h)
 
@@ -7262,10 +7257,7 @@ template beginView*(x, y, w, h: float) =
 # }}}
 # {{{ endView*()
 proc endView*() =
-  alias(ui, g_uiState)
-
-  addDrawLayer(ui.currentLayer, vg):
-    vg.restore()
+  currDrawList.popClip()
 
   popDrawOffset()
   autoLayoutFinal()
@@ -7544,10 +7536,7 @@ proc beginScrollView*(id: ItemId, x, y, w, h: float,
 
   let (x, y) = addDrawOffset(x, y)
 
-  # Set up scissor
-  addDrawLayer(ui.currentLayer, vg):
-    vg.save()
-    vg.intersectScissor(x, y, w, h)
+  currDrawList.pushClip(x, y, w, h)
 
   ui.scrollViewState.activeItem = id
 
@@ -7592,8 +7581,7 @@ proc endScrollView*(height: float = -1.0) =
   alias(ui, g_uiState)
   alias(a, ui.autoLayoutState)
 
-  addDrawLayer(ui.currentLayer, vg):
-    vg.restore()
+  currDrawList.popClip()
 
   popDrawOffset()
 
