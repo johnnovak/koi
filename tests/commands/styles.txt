@@ -23,8 +23,6 @@ layerDefault
   push-clip 138 12 94 56
   text 138 32 font 1 14 Left Baseline #ff0000ff "Text"
   pop-clip
-  rect 218 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 221 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 130 80 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #00000000 0
   push-clip 132 82 48 18
   rect 133 83 94 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
@@ -72,8 +70,6 @@ layerDefault
   push-clip 138 12 94 56
   text 138 32 font 1 14 Left Baseline #ff0000ff "Text"
   pop-clip
-  rect 218 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 221 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
   rect 130 80 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #00000000 0
   push-clip 132 82 48 18
   rect 133 83 94 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
