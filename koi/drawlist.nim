@@ -43,6 +43,8 @@ type
   DrawCmdKind* = enum
     dcRect,
     dcText,        # single line
+    dcPushClip,
+    dcPopClip,
     dcCustom       # arbitrary NanoVG calls
 
   # The text of a command, as a byte range in the list's `textBuffer`. Storing
@@ -69,9 +71,11 @@ type
 
   DrawCmd* = object
     case kind*: DrawCmdKind
-    of dcRect:   rect*:    RectCmd
-    of dcText:   text*:    TextCmd
-    of dcCustom: procIdx*: int32   # index into the list's `procs`
+    of dcRect:     rect*:     RectCmd
+    of dcText:     text*:     TextCmd
+    of dcPushClip: clipRect*: Rect32
+    of dcPopClip:  discard
+    of dcCustom:   procIdx*:  int32   # index into the list's `procs`
 
   DrawList* = object
     cmds:       seq[DrawCmd]    # in drawing order
@@ -161,6 +165,18 @@ proc addText*(dl: var DrawList, x, y: float, text: openArray[char],
   )))
 
 # }}}
+# {{{ pushClip*()
+proc pushClip*(dl: var DrawList, x, y, w, h: float) =
+  # Restricts drawing to the intersection of the rectangle and the current
+  # clip area until the matching `popClip`
+  dl.cmds.add(DrawCmd(kind: dcPushClip, clipRect: rect(x, y, w, h)))
+
+# }}}
+# {{{ popClip*()
+proc popClip*(dl: var DrawList) =
+  dl.cmds.add(DrawCmd(kind: dcPopClip))
+
+# }}}
 # {{{ addCustom*()
 proc addCustom*(dl: var DrawList, p: DrawProc) =
   # Draws with arbitrary NanoVG calls
@@ -230,6 +246,14 @@ proc draw*(dl: DrawList, vg: NVGContext) =
 
     of dcText:
       dl.drawText(cmd.text, vg)
+
+    of dcPushClip:
+      let r = cmd.clipRect
+      vg.save()
+      vg.intersectScissor(r.x, r.y, r.w, r.h)
+
+    of dcPopClip:
+      vg.restore()
 
     of dcCustom:
       dl.procs[cmd.procIdx](vg)
