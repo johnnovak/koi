@@ -229,6 +229,25 @@ proc quickClickScenes() =
   click(20, 120);     shot("button-again")
 
 # }}}
+# {{{ Long texts
+proc longTextScenes() =
+  var text, area: string
+
+  for _ in 1..1000:
+    text.add("word ")
+    area.add("word ")
+
+  proc ui() =
+    koi.textField(10, 10, 200, 22, text)
+    koi.textArea(10, 40, 200, 80, area, disabled=true)
+    koi.label(10, 130, 200, 22, fmt"Lengths: {text.len}, {area.len}")
+
+  uiScene("long-text", ui)
+  shot("normal")
+  click(20, 20);           shot("editing")
+  key(keyEscape); frame(); shot("cancelled")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
@@ -236,6 +255,7 @@ proc run*() =
   emptyPasteScenes()
   maxLengthScenes()
   quickClickScenes()
+  longTextScenes()
 
 # }}}
 
