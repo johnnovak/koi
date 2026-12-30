@@ -7628,6 +7628,24 @@ proc endDialog*() =
 # {{{ closeDialog*()
 proc closeDialog*() =
   alias(ui, g_uiState)
+  alias(ds, ui.dialogState)
+  alias(ss, ui.sliderState)
+
+  # Leave edit mode if a value or text was still being edited in the dialog
+  if ss.state == ssEditValue:
+    ss.state        = ssDefault
+    ss.editModeItem = -1
+
+  if ui.textFieldState.activeItem != 0:
+    textFieldExitEditMode()
+
+  for state in ui.itemState.values:
+    if state of TextAreaStateVars:
+      var ta = TextAreaStateVars(state)
+      if ta.activeItem != 0:
+        textAreaExitEditMode(ta.activeItem, ta)
+
+  ds.widgetInsidePopupCapturedFocus = false
 
   ui.focusCaptured = false
   ui.dialogOpen = false

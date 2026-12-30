@@ -198,12 +198,53 @@ proc viewScenes() =
   moveTo(210, 30); shot("scrolled")
 
 # }}}
+# {{{ Closing a dialog while editing
+proc closeDialogScenes() =
+  const
+    DialogWidth  = 200.0
+    DialogHeight = 120.0
+
+  var
+    isOpen = true
+    check  = false
+    text   = "Text"
+
+  proc ui() =
+    if isOpen:
+      koi.beginDialog(DialogWidth, DialogHeight, "Dialog")
+      koi.textField(10, 40, 100, 22, text)
+      koi.checkBox(120, 40, 22, check)
+
+      if koi.ctrlDown():
+        koi.closeDialog()
+        isOpen = false
+
+      koi.endDialog()
+
+  uiScene("close-dialog", ui)
+  let
+    x = floor((koi.winWidth()  - DialogWidth)  * 0.5)
+    y = floor((koi.winHeight() - DialogHeight) * 0.5)
+
+  click(x+20, y+50);         shot("editing")
+  holdKey(keyLeftControl);   frame()
+  releaseKey(keyLeftControl)
+  frame();                   shot("closed")
+
+  isOpen = true
+  frame()
+  click(x+130, y+50);        shot("checkbox")
+  click(x+20, y+50)
+  typeText("New");           shot("editing-again")
+
+# }}}
 # {{{ run*()
 proc run*() =
   scrollViewScenes()
   dialogScenes()
   popupScenes()
   viewScenes()
+  closeDialogScenes()
 
 # }}}
 
