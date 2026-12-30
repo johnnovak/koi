@@ -329,7 +329,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #00000000 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   text 41 260.5 font 1 13 Left Middle #ccccccff "AE5653"
   pop-clip
   rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
@@ -372,7 +372,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   rect 40.5 251.5 46.5 16 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 87.5 251.5 L 87.5 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 41 260.5 font 1 13 Left Middle #ccccccff "AE5653"
@@ -908,7 +908,7 @@ layerPopup
   rect 317 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 342 232.1 font 1 13 Center Middle #ffffffff clip 317 220 50 22 "Hex"
   rect 212.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #00000000 0
-  push-clip 218 250 139 19
+  push-clip 218 250 142 19
   text 221 260.5 font 1 13 Left Middle #ccccccff "20C040"
   pop-clip
   rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
@@ -951,7 +951,7 @@ layerPopup
   rect 317 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 342 232.1 font 1 13 Center Middle #ffffffff clip 317 220 50 22 "Hex"
   rect 212.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 218 250 139 19
+  push-clip 218 250 142 19
   text 221 260.5 font 1 13 Left Middle #ccccccff "C0201F"
   pop-clip
   rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
@@ -994,7 +994,7 @@ layerPopup
   rect 317 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 342 232.1 font 1 13 Center Middle #ffffffff clip 317 220 50 22 "Hex"
   rect 212.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 218 250 139 19
+  push-clip 218 250 142 19
   text 221 260.5 font 1 13 Left Middle #ccccccff "C0201F"
   pop-clip
   rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
@@ -1033,7 +1033,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   path M 94 251.5 L 94 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 41 260.5 font 1 13 Left Middle #ccccccff "#FF8000"
   pop-clip
@@ -1073,7 +1073,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   text 41 260.5 font 1 13 Left Middle #ccccccff "FF8000"
   pop-clip
   rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
@@ -1112,7 +1112,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   path M 55 251.5 L 55 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 41 260.5 font 1 13 Left Middle #ccccccff "zz"
   pop-clip
@@ -1152,7 +1152,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   text 41 260.5 font 1 13 Left Middle #ccccccff "FF8000"
   pop-clip
   rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
@@ -1191,7 +1191,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   path M 56.5 251.5 L 56.5 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 41 260.5 font 1 13 Left Middle #ccccccff "12"
   pop-clip
@@ -1231,7 +1231,7 @@ layerPopup
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 Center Middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #00000000 0
-  push-clip 38 250 139 19
+  push-clip 38 250 142 19
   text 41 260.5 font 1 13 Left Middle #ccccccff "FF8000"
   pop-clip
   rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0

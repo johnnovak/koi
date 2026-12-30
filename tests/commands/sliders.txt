@@ -604,7 +604,7 @@ layerDefault
   rect 10 150 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 10 150 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
   rect 18 152 184 18 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
-  push-clip 15 150 187 22
+  push-clip 15 150 190 22
   rect 17.5 152 8.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   path M 26.5 152 L 26.5 170 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 162.1 font 1 14 Left Middle #b3b3b3ff "3"
@@ -678,7 +678,7 @@ layerDefault
   rect 10 120 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
   rect 10 150 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
   rect 10 150 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
-  push-clip 15 150 187 22
+  push-clip 15 150 190 22
   text 18 162.1 font 1 14 Left Middle #404040ff "3"
   pop-clip
   rect 10 180 200 22 corner-radius 10 10 10 10 fill #999999ff stroke #00000000 0
