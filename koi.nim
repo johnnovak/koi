@@ -3038,7 +3038,7 @@ proc radioButtons[T](
     activeButtons_out[i] = activeButtons_out[i].clamp(T.low, T.high)
 
   alias(ui, g_uiState)
-  alias(rs, ui.radioButtonState)
+  alias(rs, g_uiState.radioButtonState)
   alias(s, style)
 
   let (xo, yo) = addDrawOffset(x, y)
