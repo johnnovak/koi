@@ -248,6 +248,25 @@ proc longTextScenes() =
   key(keyEscape); frame(); shot("cancelled")
 
 # }}}
+# {{{ Constraints without a maximum length
+proc noMaxLengthScenes() =
+  const MinLength = TextFieldConstraint(kind: tckString, minLen: 3)
+
+  var
+    text = "hello"
+    area = "hello"
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text, constraint=MinLength.some)
+    koi.textArea(10, 40, 150, 60, area, constraint=TextAreaConstraint().some)
+
+  uiScene("no-max-length", ui)
+  click(20, 20)
+  typeText("abcdef");    shot("text-field")
+  key(keyTab); frame()
+  typeText("abcdef");    shot("text-area")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
@@ -256,6 +275,7 @@ proc run*() =
   maxLengthScenes()
   quickClickScenes()
   longTextScenes()
+  noMaxLengthScenes()
 
 # }}}
 
