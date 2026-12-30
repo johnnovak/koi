@@ -1144,7 +1144,7 @@ proc miscScenes() =
       vg.fillColor(white(0.5))
       vg.fill()
 
-    koi.beginView(hashId("view2"), 20, 150, 300, 250)
+    koi.beginView(hashId("view2"), 20, 150, 300, 60)
     if koi.button(10, 10, 110, 22, "Open popup"): popupOpen = true
     if popupOpen:
       if koi.beginPopup(150, 100, 10, 10, 110, 22):

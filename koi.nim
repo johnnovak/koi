@@ -2168,10 +2168,11 @@ proc endPopup*() =
 
   popDrawOffset()
 
-  # Do nothing closePopup() was called before this
+  ui.currentLayer = ps.prevLayer
+
+  # Don't capture the focus again if closePopup() was called before this
   if not ps.closed:
     ui.focusCaptured = true
-    ui.currentLayer = ps.prevLayer
 
   ui.hitClipRect = ui.oldHitClipRect
 
