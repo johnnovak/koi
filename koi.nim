@@ -2236,54 +2236,6 @@ proc setDefaultLabelStyle*(style: LabelStyle) =
   DefaultLabelStyle = style.deepCopy
 
 # }}}
-# {{{ drawLabel()
-proc drawLabel(vg: NVGContext; x, y, w, h: float; label: string;
-               state: WidgetState = wsNormal,
-               style: LabelStyle = DefaultLabelStyle) =
-
-  alias(s, style)
-
-  let (x, y, w, h) = snapToGrid(x, y, w, h)
-
-  let
-    textBoxX = x + s.padHoriz
-    textBoxW = w - s.padHoriz*2
-    textBoxY = y
-    textBoxH = h
-
-  let tx = case s.align:
-  of haLeft:   textBoxX
-  of haCenter: textBoxX + textBoxW*0.5
-  of haRight:  textBoxX + textBoxW
-
-  let ty = y + h*s.vertAlignFactor
-
-  vg.save()
-
-  vg.intersectScissor(textBoxX, textBoxY, textBoxW, textBoxH)
-
-  vg.setFont(s.fontSize, s.fontFace, s.align)
-
-  let color = case state
-              of wsNormal:      s.color
-              of wsHover:       s.colorHover
-              of wsDown:        s.colorDown
-              of wsActive:      s.colorActive
-              of wsActiveHover: s.colorActiveHover
-              of wsActiveDown:  s.colorDown
-              of wsDisabled:    s.colorDisabled
-
-  vg.fillColor(color)
-
-  if s.multiLine:
-    vg.textLineHeight(s.lineHeight)
-    vg.textBox(tx, ty, textBoxW, label)
-  else:
-    discard vg.text(tx, ty, label)
-
-  vg.restore()
-
-# }}}
 # {{{ addTextBox()
 proc addTextBox(dl: var DrawList; x, y, breakWidth: float; text: string;
                 font: Font; fontSize, lineHeight: float;
@@ -6352,85 +6304,65 @@ proc horizSlider(id:         ItemId,
   value_out = value
 
   # Draw slider
-  addDrawLayer(ui.currentLayer, vg):
+  block:
+    alias(dl, currDrawList)
+
     let state = if isHot(id) and hasNoActiveItem(): wsHover
                 elif isActive(id): wsDown
                 else: wsNormal
 
-    var sw = s.trackStrokeWidth
-    var (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+    let sw = s.trackStrokeWidth
+    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    let (trackFillColor, trackStrokeColor, sliderColor) =
-      case state
-      of wsHover:
-        (s.trackFillColorHover, s.trackStrokeColorHover, s.sliderColorHover)
-      of wsDown, wsActiveDown:
-        (s.trackFillColorDown, s.trackStrokeColorDown, s.sliderColorDown)
-      else:
-        (s.trackFillColor, s.trackStrokeColor, s.sliderColor)
+    let colors = getSliderColors(state, s)
+
+    func groupedCornerRadius(r: float): CornerRadius =
+      case grouping
+      of wgNone:   cornerRadius(r)
+      of wgStart:  CornerRadius(topLeft: r, topRight: r)
+      of wgMiddle: cornerRadius(0)
+      of wgEnd:    CornerRadius(bottomRight: r, bottomLeft: r)
+
+    let trackCornerRadius = groupedCornerRadius(s.trackCornerRadius)
 
     # Draw track background
-    proc drawTrackShape() =
-      let cr = s.trackCornerRadius
-      case grouping
-      of wgNone:   vg.roundedRect(x, y, w, h, cr)
-      of wgStart:  vg.roundedRect(x, y, w, h, cr, cr, 0, 0)
-      of wgMiddle: vg.rect(x, y, w, h)
-      of wgEnd:    vg.roundedRect(x, y, w, h, 0, 0, cr, cr)
+    dl.addRect(x, y, w, h, trackCornerRadius, colors.track)
 
-    vg.fillColor(trackFillColor)
-
-    vg.beginPath()
-    drawTrackShape()
-    vg.fill()
-
-    # Draw slider bar
     if not (ss.editModeItem == id and ss.state == ssEditValue):
+      # Draw slider bar
       let
         vx = x + s.trackPad
         vy = y + s.trackPad
         vw = w - s.trackPad*2
         vh = h - s.trackPad*2
         cr = s.valueCornerRadius
+
         # TODO hacky
-        clipW = (newPosX - x - s.trackPad).int +
-                (if sw mod 2 == 1: 0.5 else: 0)
+        barW = (newPosX - vx).int + (if sw mod 2 == 1: 0.5 else: 0)
 
+      # Only the right edge must be clipped, hence the extra padding
+      let
+        clipX = vx - 1
+        clipY = vy - 1
+        clipW = barW + 1
+        clipH = vh + 2
 
-
-      vg.fillColor(sliderColor)
-      vg.beginPath()
-
-      case grouping
-      of wgNone:
-        vg.rightClippedRoundedRect(vx, vy, vw, vh, cr, clipW, wgNone)
-      of wgStart:
-        vg.rightClippedRoundedRect(vx, vy, vw, vh, cr, clipW, wgStart)
-      of wgMiddle:
-        vg.rightClippedRoundedRect(vx, vy, vw, vh, cr, clipW, wgMiddle)
-      of wgEnd:
-        vg.rightClippedRoundedRect(vx, vy, vw, vh, cr, clipW, wgEnd)
-
-      vg.fill()
+      dl.pushClip(clipX, clipY, clipW, clipH)
+      dl.addRect(vx, vy, vw, vh, groupedCornerRadius(cr), colors.slider)
+      dl.popClip()
 
       # Draw label text
-      if label != "":
-        vg.drawLabel(x, y, w, h, label, state, s.label)
+      dl.addLabel(x, y, w, h, label, state, s.label)
 
       # Draw value text
-      let valueString  = formatValue(value, s.valuePrecision, s.valueSuffix,
-                                     trimZeros=false)
+      let valueString = formatValue(value, s.valuePrecision, s.valueSuffix,
+                                    trimZeros=false)
 
-      vg.drawLabel(x, y, w, h, valueString, state, s.value)
+      dl.addLabel(x, y, w, h, valueString, state, s.value)
 
     # Draw track outline
-    vg.strokeColor(trackStrokeColor)
-    vg.strokeWidth(sw)
-
-    vg.beginPath()
-    drawTrackShape()
-    vg.stroke()
-
+    dl.addRect(x, y, w, h, trackCornerRadius, fill=Color(),
+               colors.trackStroke, strokeWidth=sw)
 
   # Handle text field edit mode
   if isActive(id) and ss.state == ssEditValue:
