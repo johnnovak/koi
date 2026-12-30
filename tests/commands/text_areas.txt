@@ -431,9 +431,9 @@ layerDefault
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 18 12 174 66
-  rect 38.5 18 76.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  rect 79.5 18 32 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
-  path M 115.5 18 L 115.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  path M 112 18 L 112 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
   text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
   pop-clip
@@ -448,9 +448,9 @@ layerDefault
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 18 12 174 66
-  rect 38.5 18 76.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  rect 79.5 18 32 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
   text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
-  path M 115.5 18 L 115.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  path M 112 18 L 112 37 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
   text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
   pop-clip
@@ -465,8 +465,8 @@ layerDefault
 layerDefault
   rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 18 12 174 66
-  text 18 32 font 1 14 Left Baseline #404040ff "six Xnine ten eleven "
-  text 18 51 font 1 14 Left Baseline #404040ff "twelve\x0A"
+  text 18 32 font 1 14 Left Baseline #404040ff "six seven X nine ten "
+  text 18 51 font 1 14 Left Baseline #404040ff "eleven twelve\x0A"
   text 18 70 font 1 14 Left Baseline #404040ff "thirteen"
   pop-clip
   rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0

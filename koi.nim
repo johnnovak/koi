@@ -4462,6 +4462,27 @@ func findPrevWordStart(text: string, cursorPos: Natural): Natural =
   result = p
 
 # }}}
+# {{{ findWordAt()
+func findWordAt(text: string,
+                cursorPos: Natural): tuple[startPos, endPos: Natural] =
+  # Returns the word on either side of the cursor. If there isn't any, returns
+  # the spaces and other characters between the surrounding words instead.
+  let runes = text.toRunes
+
+  func isWord(p: int): bool =
+    p >= 0 and p < runes.len and runes[p].isAlphanumeric
+
+  let word = isWord(cursorPos-1) or isWord(cursorPos)
+
+  func isPartOfIt(p: int): bool =
+    p >= 0 and p < runes.len and isWord(p) == word and
+    runes[p] != "\n".runeAt(0)
+
+  result = (cursorPos, cursorPos)
+  while isPartOfIt(result.startPos.int - 1): dec(result.startPos)
+  while isPartOfIt(result.endPos):           inc(result.endPos)
+
+# }}}
 # {{{ Glyph buffer
 
 const MaxGlyphs = 4096
@@ -4994,9 +5015,10 @@ proc textField(
           tf.cursorPos = getCursorPosAt(ui.mx)
 
           if isDoubleClick():
-            tf.selection.startPos = findPrevWordStart(text, tf.cursorPos)
-            tf.selection.endPos = findNextWordEnd(text, tf.cursorPos)
-            tf.cursorPos = tf.selection.endPos
+            let word = findWordAt(text, tf.cursorPos)
+            tf.selection.startPos = word.startPos
+            tf.selection.endPos   = word.endPos
+            tf.cursorPos          = word.endPos
             tf.state = tfsDoubleClicked
           else:
             ui.x0 = ui.mx
@@ -5634,9 +5656,10 @@ proc textArea(
           ta.lastCursorXPos = float.none
 
           if isDoubleClick():
-            ta.selection.startPos = findPrevWordStart(text, ta.cursorPos)
-            ta.selection.endPos = findNextWordEnd(text, ta.cursorPos)
-            ta.cursorPos = ta.selection.endPos
+            let word = findWordAt(text, ta.cursorPos)
+            ta.selection.startPos = word.startPos
+            ta.selection.endPos   = word.endPos
+            ta.cursorPos          = word.endPos
             ta.state = tasDoubleClicked
           else:
             ui.x0 = ui.mx
