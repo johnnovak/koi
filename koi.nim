@@ -7205,11 +7205,11 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
 # }}}
 # {{{ Color templates
 
-template color*(x, y, w, h: float, color: var Color) =
+template color*(x, y, w, h: float, col: var Color) =
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  color(id, x, y, w, h, color)
+  color(id, x, y, w, h, col)
 
 
 template color*(col: var Color) =
