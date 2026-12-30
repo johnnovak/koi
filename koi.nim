@@ -2368,6 +2368,18 @@ proc addButton(dl: var DrawList; x, y, w, h: float; label: string;
   dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
+# {{{ addCustomButton()
+proc addCustomButton(dl: var DrawList; drawProc: ButtonDrawProc;
+                     id: ItemId, x, y, w, h: float, label: string,
+                     state: WidgetState, style: ButtonStyle) =
+
+  # The closure must be in a separate proc because its context would be allocated
+  # even if the widget has no custom drawing proc
+  dl.addCustom(proc (vg: NVGContext) =
+    drawProc(vg, id, x, y, w, h, label, state, style)
+  )
+
+# }}}
 # {{{ button()
 proc button(id:         ItemId,
             x, y, w, h: float,
@@ -2397,8 +2409,8 @@ proc button(id:         ItemId,
               else: wsNormal
 
   if drawProc.isSome:
-    addDrawLayer(ui.currentLayer, vg):
-      drawProc.get()(vg, id, x, y, w, h, label, state, style)
+    currDrawList.addCustomButton(drawProc.get, id, x, y, w, h, label, state,
+                                 style)
   else:
     currDrawList.addButton(x, y, w, h, label, state, style)
 
@@ -2549,6 +2561,16 @@ proc addToggleButton(dl: var DrawList; x, y, w, h: float; label: string;
   dl.addLabel(x, y, w, h, label, state, labelStyle)
 
 # }}}
+# {{{ addCustomToggleButton()
+proc addCustomToggleButton(dl: var DrawList; drawProc: ToggleButtonDrawProc;
+                           id: ItemId, x, y, w, h: float, label: string,
+                           state: WidgetState, style: ToggleButtonStyle) =
+
+  dl.addCustom(proc (vg: NVGContext) =
+    drawProc(vg, id, x, y, w, h, label, state, style)
+  )
+
+# }}}
 # {{{ toggleButton()
 proc toggleButton(
   id:          ItemId,
@@ -2590,8 +2612,8 @@ proc toggleButton(
                      else: label
 
   if drawProc.isSome:
-    addDrawLayer(ui.currentLayer, vg):
-      drawProc.get()(vg, id, x, y, w, h, displayLabel, state, style)
+    currDrawList.addCustomToggleButton(drawProc.get, id, x, y, w, h,
+                                       displayLabel, state, style)
   else:
     currDrawList.addToggleButton(x, y, w, h, displayLabel, state, style)
 
@@ -2740,6 +2762,16 @@ proc addCheckBox(dl: var DrawList; x, y, w: float; checked: bool;
   dl.addLabel(x, y, w, w, icon, state, s.icon)
 
 # }}}
+# {{{ addCustomCheckBox()
+proc addCustomCheckBox(dl: var DrawList; drawProc: CheckBoxDrawProc;
+                       id: ItemId, x, y, w: float, checked: bool,
+                       state: WidgetState, style: CheckBoxStyle) =
+
+  dl.addCustom(proc (vg: NVGContext) =
+    drawProc(vg, id, x, y, w, checked, state, style)
+  )
+
+# }}}
 # {{{ checkBox()
 proc checkBox(id:          ItemId,
               x, y, w:     float,
@@ -2775,8 +2807,8 @@ proc checkBox(id:          ItemId,
                 if checked: wsActive else: wsNormal
 
   if drawProc.isSome:
-    addDrawLayer(ui.currentLayer, vg):
-      drawProc.get()(vg, id, x, y, w, checked, state, style)
+    currDrawList.addCustomCheckBox(drawProc.get, id, x, y, w, checked, state,
+                                   style)
   else:
     currDrawList.addCheckBox(x, y, w, checked, state, style)
 
@@ -2931,6 +2963,17 @@ proc addRadioButton(dl: var DrawList; x, y, w, h: float;
   dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
+# {{{ addCustomRadioButton()
+proc addCustomRadioButton(dl: var DrawList; drawProc: RadioButtonsDrawProc;
+                          id: ItemId, x, y, w, h: float,
+                          buttonIdx, numButtons: Natural, label: string,
+                          state: WidgetState, style: RadioButtonsStyle) =
+
+  dl.addCustom(proc (vg: NVGContext) =
+    drawProc(vg, id, x, y, w, h, buttonIdx, numButtons, label, state, style)
+  )
+
+# }}}
 # {{{ radioButtons()
 proc radioButtons[T](
   id:                ItemId,
@@ -3068,9 +3111,9 @@ proc radioButtons[T](
       state = buttonDrawState(i)
 
     if drawProc.isSome:
-      addDrawLayer(ui.currentLayer, vg):
-        drawProc.get()(vg, id, x, y, w, h, buttonIdx=i, numButtons, label,
-                       state, style)
+      currDrawList.addCustomRadioButton(drawProc.get, id, x, y, w, h,
+                                        buttonIdx=i, numButtons, label, state,
+                                        style)
 
     elif layout.kind == rblHoriz:
       currDrawList.addRadioButton(x, y, w, h, buttonIdx=i, numButtons, label,
