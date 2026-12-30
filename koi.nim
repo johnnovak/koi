@@ -361,7 +361,7 @@ type
     mbMiddleDown:    bool
 
     # Time and position of the last left mouse button down event (for
-    # double-click detenction)
+    # double-click detection)
     mbLeftDownT:     float
     mbLeftDownX:     float
     mbLeftDownY:     float
@@ -1295,12 +1295,12 @@ let g_textFieldEditShortcuts_WinLinux = {
   tesDeleteWordToLeft:      @[mkKeyShortcut(keyBackspace, {mkCtrl})],
 
   tesDeleteWordToRight:     @[mkKeyShortcut(keyDelete,    {mkCtrl}),
-                              mkKeyShortcut(keykpDecimal, {mkCtrl})],
+                              mkKeyShortcut(keyKpDecimal, {mkCtrl})],
 
   tesDeleteToLineStart:     @[mkKeyShortcut(keyBackspace, {mkCtrl, mkShift})],
 
   tesDeleteToLineEnd:       @[mkKeyShortcut(keyDelete,    {mkCtrl, mkShift}),
-                              mkKeyShortcut(keykpDecimal, {mkCtrl, mkShift})],
+                              mkKeyShortcut(keyKpDecimal, {mkCtrl, mkShift})],
 
   # Clipboard
   tesCutText:                 @[mkKeyShortcut(keyX,       {mkCtrl})],
@@ -1358,7 +1358,7 @@ let g_textFieldEditShortcuts_Mac = {
                               mkKeyShortcut(keyKp2,       {}),
                               mkKeyShortcut(keyN,         {mkCtrl})],
 
-  # There two are slight alterations of the standard macOS behaviour (the
+  # These two are slight alterations of the standard macOS behaviour (the
   # standard is to just scroll the content but leave the cursor in the same
   # spot on the screen).
   tesCursorPageUp:          @[mkKeyShortcut(keyPageUp,    {}),
@@ -1977,10 +1977,10 @@ proc tooltipPost() =
       tt.state = tsShow
 
   of tsShow:
-    drawToolTip(ttx, tty, tt.text)
+    drawTooltip(ttx, tty, tt.text)
 
   of tsFadeOutDelay:
-    drawToolTip(ttx, tty, tt.text)
+    drawTooltip(ttx, tty, tt.text)
     if currTime() - tt.t0 > TooltipFadeOutDelay:
       tt.state = tsFadeOut
       tt.t0 = currTime()
@@ -1991,7 +1991,7 @@ proc tooltipPost() =
       tt.state = tsOff
     else:
       let alpha = 1.0 - t / TooltipFadeOutDuration
-      drawToolTip(ttx, tty, tt.text, alpha)
+      drawTooltip(ttx, tty, tt.text, alpha)
 
   # We reset the show delay state or move into the fade out state if the
   # tooltip is being shown; this is to handle the case when the user just
@@ -2859,7 +2859,7 @@ template checkBox*(x, y, w:  float,
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  checkbox(id, x, y, w, active, tooltip, disabled, drawProc, style)
+  checkBox(id, x, y, w, active, tooltip, disabled, drawProc, style)
 
 
 template checkBox*(active:   var bool,
@@ -2873,7 +2873,7 @@ template checkBox*(active:   var bool,
 
   autoLayoutPre()
 
-  checkbox(id,
+  checkBox(id,
            g_uiState.autoLayoutState.x, autoLayoutNextY(),
            autoLayoutNextItemHeight(),
            active, tooltip, disabled, drawProc, style)
@@ -5553,7 +5553,7 @@ proc textArea(
 
   proc exitEditMode() = textAreaExitEditMode(id, ta)
 
-  proc calcGlypPosForRow(x, y: float, row: TextRow): Natural =
+  proc calcGlyphPosForRow(x, y: float, row: TextRow): Natural =
     let rowLen = row.endPos - row.startPos + 1
     if rowLen > glyphs.len:
       glyphs.setLen(rowLen)
@@ -5568,7 +5568,7 @@ proc textArea(
       (floor((y - textStartY) / lineHeight) + ta.displayStartRow + 1).int,
       0, rows.high.int
     )
-    let numGlyphs = calcGlypPosForRow(textBoxX, 0, rows[row])
+    let numGlyphs = calcGlyphPosForRow(textBoxX, 0, rows[row])
 
     for p in 0..<numGlyphs:
       let midX = glyphs[p].minX + (glyphs[p].maxX - glyphs[p].minX) * 0.5
@@ -5605,7 +5605,7 @@ proc textArea(
           return row.startPos + prevPos
 
   proc getCursorXPos(currRow: TextRow): float =
-    let numGlyphs = calcGlypPosForRow(textBoxX, 0, currRow)
+    let numGlyphs = calcGlyphPosForRow(textBoxX, 0, currRow)
     if numGlyphs == 0:
       result = textBoxX
     elif ta.cursorPos >= text.runeLen:
@@ -5631,7 +5631,7 @@ proc textArea(
       let targetRow = if currRowIdx < startRow: rows[startRow]
                       else: rows[displayEndRow()]
 
-      discard calcGlypPosForRow(textBoxX, 0, targetRow)
+      discard calcGlyphPosForRow(textBoxX, 0, targetRow)
       ta.cursorPos = findClosestCursorPos(targetRow, ta.lastCursorXPos.get)
 
 
@@ -5816,7 +5816,7 @@ proc textArea(
             else: currRowIdx-1
 
             let targetRow = rows[targetRowIdx]
-            discard calcGlypPosForRow(textBoxX, 0, targetRow)
+            discard calcGlyphPosForRow(textBoxX, 0, targetRow)
             let newCursorPos = findClosestCursorPos(targetRow,
                                                     ta.lastCursorXPos.get)
 
@@ -5845,7 +5845,7 @@ proc textArea(
             else: currRowIdx+1
 
             let targetRow = rows[targetRowIdx]
-            discard calcGlypPosForRow(textBoxX, 0, targetRow)
+            discard calcGlyphPosForRow(textBoxX, 0, targetRow)
 
             let newCursorPos = findClosestCursorPos(targetRow,
                                                     ta.lastCursorXPos.get)
@@ -6064,7 +6064,7 @@ proc textArea(
 
       # Draw selection
       if editing:
-        numGlyphs = calcGlypPosForRow(textX, textY, row)
+        numGlyphs = calcGlyphPosForRow(textX, textY, row)
 
         if hasSelection(ta.selection):
           let selStartX =
@@ -7939,7 +7939,7 @@ proc setShortcuts*(sm: ShortcutMode) =
   alias(shortcuts, g_textFieldEditShortcuts)
   shortcuts = initTable[TextEditShortcuts, seq[KeyShortcut]]()
 
-  # Make sure all shorcuts are present in the table
+  # Make sure all shortcuts are present in the table
   for e in TextEditShortcuts:
     shortcuts[e] = @[]
 
