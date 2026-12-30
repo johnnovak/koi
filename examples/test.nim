@@ -11,7 +11,7 @@ import koi
 
 
 # Global NanoVG context
-var vg: NVGContext
+var vg*: NVGContext
 
 
 ### UI DATA ################################################
@@ -103,7 +103,7 @@ proc loadData(vg: NVGContext) =
     quit "Could not load bold font.\n"
 
 
-proc renderUI() =
+proc renderUI*() =
   koi.beginFrame()
 
   vg.beginPath()
@@ -514,6 +514,7 @@ proc main() =
   cleanup()
 
 
-main()
+when isMainModule:
+  main()
 
 # vim: et:ts=2:sw=2:fdm=marker
