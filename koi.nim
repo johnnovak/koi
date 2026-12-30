@@ -6317,8 +6317,8 @@ proc horizSlider(id:         ItemId,
     let t = invLerp(startVal, endVal, val)
     lerp(posMinX, posMaxX, t)
 
-  func formatValue(value: float, precision: Natural, suffix: string,
-                   trimZeros: bool): string =
+  func formatValue(value: float, trimZeros: bool): string =
+    let precision = s.valuePrecision
     result = if precision == 0: $value.int
              else: value.formatFloat(ffDecimal, precision)
     if trimZeros: trimZeros(result)
@@ -6355,8 +6355,7 @@ proc horizSlider(id:         ItemId,
 
       if not ui.mbLeftDown and not ss.cursorMoved:
         ss.state = ssEditValue
-        ss.valueText = formatValue(value, s.valuePrecision, s.valueSuffix,
-                                   trimZeros=true)
+        ss.valueText = formatValue(value, trimZeros=true)
         ss.editModeItem = id
         showCursor()
 
@@ -6444,8 +6443,7 @@ proc horizSlider(id:         ItemId,
       dl.addLabel(x, y, w, h, label, state, s.label)
 
       # Draw value text
-      let valueString = formatValue(value, s.valuePrecision, s.valueSuffix,
-                                    trimZeros=false)
+      let valueString = formatValue(value, trimZeros=false)
 
       dl.addLabel(x, y, w, h, valueString, state, s.value)
 
