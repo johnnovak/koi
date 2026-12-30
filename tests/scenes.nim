@@ -38,6 +38,9 @@ const DefaultShortcutMode = when defined(windows):  smWindows
                             elif defined(macosx): smMac
                             else:                 smLinux
 
+const SelectAllMods = if DefaultShortcutMode == smMac: {mkSuper}
+                      else: {mkCtrl}
+
 const LongText =
   "A merry little surge of electricity piped by automatic " &
   "alarm from the mood organ beside his bed awakened Rick Deckard.\n\n" &
@@ -533,6 +536,39 @@ proc textScenes() =
   moveTo(414, 100); shot("area-scrollbar-hover")
   moveTo(250, 60)
   key(keyEscape);   shot("area-done")
+
+  # Rows that end with a newline or a multi-byte character
+  var
+    newline   = "One\n\nThree\n"
+    multiByte = "Café"
+    longWord  = "éééééééééééééééééééééééééééééé"
+    emptyArea = ""
+
+  proc rowEndsUI() =
+    koi.textArea(10,  10,  200, 100, newline)
+    koi.textArea(230, 10,  200, 100, multiByte)
+    koi.textArea(10,  130, 200, 100, longWord)
+    koi.textArea(230, 130, 200, 100, emptyArea)
+
+  uiScene("text-rows", rowEndsUI)
+  shot("normal")
+  click(100, 90);  key(keyA, SelectAllMods); shot("newline")
+  key(keyEscape);  frame()
+  click(400, 30);  shot("multi-byte")
+  typeText("é");   shot("multi-byte-typed")
+  key(keyEscape);  frame()
+  click(100, 150); shot("long-word")
+  key(keyEscape);  frame()
+  click(300, 150); shot("empty")
+
+  # Rows that are narrower than a single character
+  var narrow = "WW\nW"
+
+  proc narrowUI() =
+    koi.textArea(10, 10, 20, 100, narrow)
+
+  uiScene("text-narrow", narrowUI)
+  shot("normal")
 
 # }}}
 # {{{ Text editing shortcuts

@@ -748,7 +748,7 @@ type
     startBytePos*:   Natural
 
     endPos*:         Natural
-    endBytePos*:     Natural
+    endBytePos*:     Natural   # last byte of the last character
 
     nextRowPos*:     int
     nextRowBytePos*: int
@@ -835,7 +835,7 @@ proc textBreakLines*(text: string, maxWidth: float,
     lastBreakPos = -1
     lastBreakBytePos = -1
     lastBreakPosStartX: float
-    lastBreakPosPrev, lastBreakBytePosPrev: Natural
+    lastBreakPosPrev: Natural
 
 
   fillGlyphsBuffer(textPos, textBytePos)
@@ -880,7 +880,6 @@ proc textBreakLines*(text: string, maxWidth: float,
           lastBreakBytePos = textBytePos
 
           lastBreakPosPrev = prevTextPos
-          lastBreakBytePosPrev = prevTextBytePos
 
           let prevRuneEndX = glyphs[glyphPos-1].x
           lastBreakPosStartX = prevRuneEndX
@@ -894,7 +893,7 @@ proc textBreakLines*(text: string, maxWidth: float,
               startPos:       rowStartPos,
               startBytePos:   rowStartBytePos,
               endPos:         lastBreakPosPrev,
-              endBytePos:     lastBreakBytePosPrev,
+              endBytePos:     lastBreakBytePos-1,
               nextRowPos:     lastBreakPos,
               nextRowBytePos: lastBreakBytePos,
               width:          lastBreakPosStartX - rowStartX
@@ -908,14 +907,15 @@ proc textBreakLines*(text: string, maxWidth: float,
             lastBreakBytePos = -1
 
           # no break position has been found (the line is basically a single
-          # long word)
-          else:
+          # long word); a row always has at least one character, even if it
+          # doesn't fit
+          elif textPos > rowStartPos:
             let prevRuneEndX = glyphs[glyphPos-1].x
             let row = TextRow(
               startPos:       rowStartPos,
               startBytePos:   rowStartBytePos,
               endPos:         prevTextPos,
-              endBytePos:     prevTextBytePos,
+              endBytePos:     textBytePos-1,
               nextRowPos:     textPos,
               nextRowBytePos: textBytePos,
               width:          prevRuneEndX - rowStartX
@@ -960,7 +960,7 @@ proc textBreakLines*(text: string, maxWidth: float,
           startPos:       rowStartPos,
           startBytePos:   rowStartBytePos,
           endPos:         textPos,
-          endBytePos:     textBytePos,
+          endBytePos:     text.high,
           nextRowPos:     -1,
           nextRowBytePos: -1,
           width:          currRuneEndX - rowStartX
