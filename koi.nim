@@ -6246,6 +6246,26 @@ proc setDefaultSliderStyle*(style: SliderStyle) =
   DefaultSliderStyle = style.deepCopy
 
 # }}}
+# {{{ getSliderColors()
+func getSliderColors(state: WidgetState, style: SliderStyle): auto =
+  alias(s, style)
+
+  case state
+  of wsHover:
+    (track:       s.trackFillColorHover,
+     trackStroke: s.trackStrokeColorHover,
+     slider:      s.sliderColorHover)
+
+  of wsDown, wsActiveDown:
+    (track:       s.trackFillColorDown,
+     trackStroke: s.trackStrokeColorDown,
+     slider:      s.sliderColorDown)
+  else:
+    (track:       s.trackFillColor,
+     trackStroke: s.trackStrokeColor,
+     slider:      s.sliderColor)
+
+# }}}
 # {{{ horizSlider()
 proc horizSlider(id:         ItemId,
                  x, y, w, h: float,
@@ -6581,29 +6601,20 @@ proc vertSlider(id:         ItemId,
   value_out = value
 
   # Draw slider
-  addDrawLayer(ui.currentLayer, vg):
+  block:
+    alias(dl, currDrawList)
+
     let state = if isHot(id) and hasNoActiveItem(): wsHover
                 elif isActive(id): wsDown
                 else: wsNormal
 
-    var sw = s.trackStrokeWidth
-    var (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+    let sw = s.trackStrokeWidth
+    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    let (trackFillColor, trackStrokeColor, sliderColor) =
-      case state
-      of wsHover:
-        (s.trackFillColorHover, s.trackStrokeColorHover, s.sliderColorHover)
-      of wsDown, wsActiveDown:
-        (s.trackFillColorDown, s.trackStrokeColorDown, s.sliderColorDown)
-      else:
-        (s.trackFillColor, s.trackStrokeColor, s.sliderColor)
+    let colors = getSliderColors(state, s)
 
     # Draw track background
-    vg.fillColor(trackFillColor)
-
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, s.trackCornerRadius)
-    vg.fill()
+    dl.addRect(x, y, w, h, s.trackCornerRadius, colors.track)
 
     # Draw value
     let
@@ -6613,19 +6624,11 @@ proc vertSlider(id:         ItemId,
       vh = y + h - newPosY - s.trackPad
       cr = s.valueCornerRadius
 
-    vg.fillColor(sliderColor)
-
-    vg.beginPath()
-    vg.roundedRect(vx, vy, vw, vh, cr)
-    vg.fill()
+    dl.addRect(vx, vy, vw, vh, cornerRadius=cr, colors.slider)
 
     # Draw track outline
-    vg.strokeColor(trackStrokeColor)
-    vg.strokeWidth(sw)
-
-    vg.beginPath()
-    vg.roundedRect(x, y, w, h, s.trackCornerRadius)
-    vg.stroke()
+    dl.addRect(x, y, w, h, s.trackCornerRadius, fill=Color(),
+               colors.trackStroke, strokeWidth=sw)
 
   if isHot(id):
     handleTooltip(id, tooltip)
