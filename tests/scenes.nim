@@ -1406,6 +1406,30 @@ proc framesLeftScenes() =
   shot("normal")
 
 # }}}
+# {{{ View in a scroll view
+proc viewScenes() =
+  proc ui() =
+    koi.beginScrollView(10, 10, 220, 120)
+
+    koi.beginView(10, 10, 150, 60)
+    for i in 0..3:
+      koi.label(10, 5 + i.float*22, 100, 22, fmt"Label {i}")
+    discard koi.button(70, 5, 110, 22, "Button")
+    koi.endView()
+
+    for i in 0..5:
+      koi.label(10, 75 + i.float*22, 100, 22, fmt"Outside {i}")
+
+    koi.endScrollView(210)
+
+  uiScene("view", ui)
+  shot("normal")
+  moveTo(100, 30); shot("button-hover")
+  moveTo(190, 30); shot("outside-view")
+  scroll(-1)
+  moveTo(210, 30); shot("scrolled")
+
+# }}}
 # {{{ UI state
 proc uiStateScenes() =
   var
@@ -1496,6 +1520,7 @@ proc runScenes() =
   defaultStyleScenes()
   layoutScenes()
   framesLeftScenes()
+  viewScenes()
   uiStateScenes()
   renderToImageScenes()
 

@@ -7283,7 +7283,7 @@ template beginView*(x, y, w, h: float) =
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  beginScrollView(id, x, y, w, h)
+  beginView(id, x, y, w, h)
 
 # }}}
 # {{{ endView*()
