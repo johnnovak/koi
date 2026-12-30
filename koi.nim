@@ -2373,8 +2373,8 @@ proc addCustomButton(dl: var DrawList; drawProc: ButtonDrawProc;
                      id: ItemId, x, y, w, h: float, label: string,
                      state: WidgetState, style: ButtonStyle) =
 
-  # The closure must be in a separate proc because its context would be allocated
-  # even if the widget has no custom drawing proc
+  # The closure must be in a separate proc because its context would be
+  # allocated even if the widget has no custom drawing proc
   dl.addCustom(proc (vg: NVGContext) =
     drawProc(vg, id, x, y, w, h, label, state, style)
   )
@@ -3508,7 +3508,8 @@ proc updateHorizScrollBar(id:         ItemId,
                           tooltip:    string = "",
                           thumbSize:  float = -1.0,
                           clickStep:  float = -1.0,
-                          style:      ScrollBarStyle): ScrollBarDrawParams =
+                          style:      ScrollBarStyle
+                         ): ScrollBarDrawParams =
 
   alias(ui, g_uiState)
   alias(sb, ui.scrollBarState)
@@ -3684,7 +3685,8 @@ proc updateVertScrollBar(id:         ItemId,
                          tooltip:    string = "",
                          thumbSize:  float = -1.0,
                          clickStep:  float = -1.0,
-                         style:      ScrollBarStyle = DefaultScrollBarStyle): ScrollBarDrawParams =
+                         style:      ScrollBarStyle
+                        ): ScrollBarDrawParams =
 
   alias(ui, g_uiState)
   alias(sb, ui.scrollBarState)
@@ -3860,7 +3862,8 @@ proc horizScrollBar(id:         ItemId,
                     style:      ScrollBarStyle = DefaultScrollBarStyle) =
 
   let params = updateHorizScrollBar(id, x, y, w, h, startVal, endVal,
-                                    value_out, tooltip, thumbSize, clickStep, style)
+                                    value_out, tooltip, thumbSize, clickStep,
+                                    style)
 
   currDrawList.addScrollBar(params, style)
 
@@ -3877,7 +3880,8 @@ proc vertScrollBar(id:         ItemId,
                    style:      ScrollBarStyle = DefaultScrollBarStyle) =
 
   let params = updateVertScrollBar(id, x, y, w, h, startVal, endVal,
-                                   value_out, tooltip, thumbSize, clickStep, style)
+                                   value_out, tooltip, thumbSize, clickStep,
+                                   style)
 
   currDrawList.addScrollBar(params, style)
 
