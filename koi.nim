@@ -2973,9 +2973,14 @@ proc addRadioButton(dl: var DrawList; x, y, w, h: float;
     sw = s.buttonStrokeWidth
     cr = s.buttonCornerRadius
 
-    cornerRadius = if   first: CornerRadius(topLeft:  cr, bottomLeft:  cr)
-                   elif last:  CornerRadius(topRight: cr, bottomRight: cr)
-                   else:       cornerRadius(0)
+    cornerRadius = if numButtons == 1:
+                     cornerRadius(cr)
+                   elif first:
+                     CornerRadius(topLeft:  cr, bottomLeft:  cr)
+                   elif last:
+                     CornerRadius(topRight: cr, bottomRight: cr)
+                   else:
+                     cornerRadius(0)
 
   dl.addRect(x, y, w, h, cornerRadius, fillColor, strokeColor, strokeWidth=sw)
   dl.addLabel(x, y, w, h, label, state, s.label)

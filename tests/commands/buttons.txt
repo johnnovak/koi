@@ -1312,3 +1312,10 @@ layerDefault
   rect 70 124 27 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
   text 83.5 135.55 font 1 14 Center Middle #404040ff clip 78 124 11 21 "6"
 
+=== single-radio-button-normal
+layerDefault
+  rect 10 10 100 24 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
+  text 60 23.2 font 1 14 Center Middle #404040ff clip 18 10 84 24 "Only"
+  rect 10 50 100 24 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
+  text 60 63.2 font 1 14 Center Middle #404040ff clip 18 50 84 24 "Only"
+
