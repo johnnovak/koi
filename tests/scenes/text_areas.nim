@@ -289,7 +289,11 @@ proc longRowScenes() =
 # }}}
 # {{{ Shortcuts on macOS
 proc macShortcutScenes() =
-  const Alt = {mkAlt}
+  const
+    Alt       = {mkAlt}
+    Ctrl      = {mkCtrl}
+    Shift     = {mkShift}
+    CtrlShift = {mkCtrl, mkShift}
 
   var area = "One two three\nFour five six\nSeven eight"
 
@@ -307,6 +311,14 @@ proc macShortcutScenes() =
   click(60, 40)
   start(); key(keyKp4, Alt);     shot("previous-word")
   start(); key(keyKp6, Alt);     shot("next-word")
+  start(); key(keyA, Ctrl);      shot("line-start")
+  start(); key(keyE, Ctrl);      shot("line-end")
+  start(); key(keyA, CtrlShift); shot("select-to-line-start")
+  start(); key(keyE, CtrlShift); shot("select-to-line-end")
+  start(); key(keyHome);         shot("text-start")
+  start(); key(keyEnd);          shot("text-end")
+  start(); key(keyHome, Shift);  shot("select-to-text-start")
+  start(); key(keyEnd, Shift);   shot("select-to-text-end")
 
   koi.setShortcuts(DefaultShortcutMode)
 

@@ -181,7 +181,7 @@ layerDefault
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 15 10 140 22
-  path M 94.5 12 L 94.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "Some text\xC3\xA9!"
   pop-clip
   rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
