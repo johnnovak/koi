@@ -7017,6 +7017,8 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
           b = color.b.float * RgbMax
           a = color.a.float * RgbMax
 
+        let (oldR, oldG, oldB, oldA) = (r, g, b, a)
+
         horizSlider(x, y, w, h, startVal=0, endVal=RgbMax, r,
                     grouping=wgStart, label="R", style=ColorPickerSliderStyle)
 
@@ -7039,10 +7041,19 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         if sat < Eps or r < Eps and g < Eps and b < Eps:
           hue = cs.lastHue
 
+        let (oldHue, oldSat, oldVal) = (hue, sat, val)
+
         colorWheel(x, startY, w+0.5, w+0.5, hue, sat, val)
 
         cs.lastHue = hue
-        color_out = hsva(hue, sat, val, a/AlphaMax)
+
+        # Only write the color if it has been changed, otherwise the
+        # conversions would alter it slightly
+        if (hue, sat, val) != (oldHue, oldSat, oldVal):
+          color_out = hsva(hue, sat, val, a/AlphaMax)
+
+        elif (r, g, b, a) != (oldR, oldG, oldB, oldA):
+          color_out = rgba(r/RgbMax, g/RgbMax, b/RgbMax, a/AlphaMax)
 
 
       of ccmHSV:
@@ -7061,6 +7072,8 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
 
         var a = color.a.float * AlphaMax
 
+        let (oldHue, oldSat, oldVal, oldA) = (hue, sat, val, a)
+
         horizSlider(x, y, w, h, startVal=0, endVal=HueMax, hue,
                     grouping=wgStart, label="H", style=ColorPickerSliderStyle)
 
@@ -7076,11 +7089,17 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         horizSlider(x, y, w, h-1, startVal=0, endVal=AlphaMax, a,
                     label="A", style=ColorPickerSliderStyle)
 
+        let slidersChanged = (hue, sat, val, a) !=
+                             (oldHue, oldSat, oldVal, oldA)
+
         (cs.h, cs.s, cs.v) = (hue/HueMax, sat/SatMax, val/ValMax)
+
+        let (oldH, oldS, oldV) = (cs.h, cs.s, cs.v)
 
         colorWheel(x, startY, w+0.5, w+0.5, cs.h, cs.s, cs.v)
 
-        color_out = hsva(cs.h, cs.s, cs.v, a/AlphaMax)
+        if slidersChanged or (cs.h, cs.s, cs.v) != (oldH, oldS, oldV):
+          color_out = hsva(cs.h, cs.s, cs.v, a/AlphaMax)
 
 
       of ccmHex:
@@ -7089,6 +7108,8 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
 
         var a = color.a.float * RgbMax
 
+        let (oldHexString, oldA) = (cs.hexString, a)
+
         textField(x, y, w, h-1, cs.hexString, style=ColorPickerTextFieldStyle)
 
         y += 20 + 20 + 30
@@ -7096,8 +7117,12 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
                     label="A", style=ColorPickerSliderStyle)
 
         # Keep the current color until a valid one has been entered
-        color = colorFromHexStr(cs.hexString, default=color)
-                  .withAlpha(a/RgbMax)
+        if cs.hexString != oldHexString:
+          color = colorFromHexStr(cs.hexString, default=color)
+                    .withAlpha(color.a.float)
+
+        if a != oldA:
+          color = color.withAlpha(a/RgbMax)
 
         if ui.textFieldState.state == tfsDefault:
           cs.hexString = color.toHex
@@ -7107,8 +7132,8 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
 
         colorWheel(x, startY, w+0.5, w+0.5, hue, sat, val)
 
-        color = hsva(hue, sat, val, a/RgbMax)
-        if hue != oldHue or sat != oldSat or val != oldVal:
+        if (hue, sat, val) != (oldHue, oldSat, oldVal):
+          color = hsva(hue, sat, val, color.a.float)
           cs.hexString = color.toHex
 
         color_out = color
