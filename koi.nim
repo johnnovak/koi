@@ -5590,7 +5590,8 @@ proc textArea(
       setHot(id)
       if not disabled and
          ((ui.mbLeftDown and hasNoActiveItem()) or activate or tabActivate):
-        let cursorPos = getCursorPosAt(ui.mx, ui.my)
+        let cursorPos = if activate or tabActivate: text.runeLen.Natural
+                        else: getCursorPosAt(ui.mx, ui.my)
         enterEditMode(id, text, cursorPos)
         ta.state = tasEditLMBPressed
 

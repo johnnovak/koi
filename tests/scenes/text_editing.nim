@@ -332,6 +332,23 @@ proc tabDisabledScenes() =
   typeText("Previous");        shot("shift-tab")
 
 # }}}
+# {{{ Cursor position after Tab
+proc tabCursorScenes() =
+  var
+    text = "Text"
+    area = LongText
+
+  proc ui() =
+    koi.textField(10, 10, 180, 22, text)
+    koi.textArea(10, 40, 180, 80, area)
+
+  uiScene("tab-cursor", ui)
+  click(20, 20)
+  moveTo(60, 60)
+  key(keyTab); frame()
+  shot("end-of-text")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textScenes()
@@ -343,6 +360,7 @@ proc run*() =
   noMaxLengthScenes()
   emptySelectionScenes()
   tabDisabledScenes()
+  tabCursorScenes()
 
 # }}}
 
