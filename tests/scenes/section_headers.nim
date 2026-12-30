@@ -39,6 +39,8 @@ proc sectionHeaderScenes() =
 
   uiScene("section-header", ui)
   shot("closed")
+  moveTo(50, 25);  press();   shot("pressed")
+  moveTo(50, 200); release(); shot("released-outside")
   click(50, 25);          shot("open")
   click(50, 55);          shot("sub-open")
   click(50, 25);          shot("closed-again")

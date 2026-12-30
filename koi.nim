@@ -7374,12 +7374,15 @@ proc sectionHeader(id:           ItemId,
       if ui.mbLeftDown and hasNoActiveItem():
         setActive(id)
 
-        # Ctrl+LMB cascade-opens all sub-headers of this header
-        if not subHeader and ctrlDown():
-          expanded_out = true
-          ss.openSubHeaders = true
-        else:
-          expanded_out = not expanded_out
+    # LMB released over active widget means it was clicked
+    if not ui.mbLeftDown and isHot(id) and isActive(id):
+
+      # Ctrl+LMB cascade-opens all sub-headers of this header
+      if not subHeader and ctrlDown():
+        expanded_out = true
+        ss.openSubHeaders = true
+      else:
+        expanded_out = not expanded_out
 
   let expanded = expanded_out
 

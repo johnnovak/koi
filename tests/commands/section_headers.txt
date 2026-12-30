@@ -12,6 +12,34 @@ layerDefault
   pop-clip
   text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
 
+=== section-header-pressed
+layerDefault
+  push-clip 10 10 250 100
+  rect 10 10 250 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 8.5 41.5 L 259.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 21 30 L 21 22 L 29.8 26 Z fill #a6a6a6ff stroke #00000000 0 lcButt
+  text 38 27.6 font 1 14 Left Middle #ccccccff clip 38 10 222 32 "First"
+  rect 10 42 250 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 8.5 73.5 L 259.5 73.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 21 62 L 21 54 L 29.8 58 Z fill #a6a6a6ff stroke #00000000 0 lcButt
+  text 38 59.6 font 1 14 Left Middle #ccccccff clip 38 42 222 32 "Second"
+  pop-clip
+  text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
+
+=== section-header-released-outside
+layerDefault
+  push-clip 10 10 250 100
+  rect 10 10 250 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 8.5 41.5 L 259.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 21 30 L 21 22 L 29.8 26 Z fill #a6a6a6ff stroke #00000000 0 lcButt
+  text 38 27.6 font 1 14 Left Middle #ccccccff clip 38 10 222 32 "First"
+  rect 10 42 250 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 8.5 73.5 L 259.5 73.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 21 62 L 21 54 L 29.8 58 Z fill #a6a6a6ff stroke #00000000 0 lcButt
+  text 38 59.6 font 1 14 Left Middle #ccccccff clip 38 42 222 32 "Second"
+  pop-clip
+  text 280 22.1 font 1 14 Left Middle #b3b3b3ff clip 280 10 100 22 "0.0"
+
 === section-header-open
 layerDefault
   push-clip 10 10 250 100
