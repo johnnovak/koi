@@ -4406,16 +4406,6 @@ func findPrevWordStart(text: string, cursorPos: Natural): Natural =
   result = p
 
 # }}}
-# {{{ drawCursor()
-proc drawCursor(vg: NVGContext, x, y1, y2: float, color: Color, width: float) =
-  vg.beginPath()
-  vg.strokeColor(color)
-  vg.strokeWidth(width)
-  vg.moveTo(x+0.5, y1)
-  vg.lineTo(x+0.5, y2)
-  vg.stroke()
-
-# }}}
 # {{{ addTextCursor()
 proc addTextCursor(dl: var DrawList; x, y1, y2: float; color: Color;
                    width: float) =
@@ -5829,60 +5819,70 @@ proc textArea(
 
   # {{{ Draw widget
 
-  addDrawLayer(ui.currentLayer, vg):
-    vg.save()
+  # The scroll bar must be updated first as that changes the displayed rows
+  let
+    sbId    = hashId(lastIdString() & ":scrollBar")
+    sbStyle = if editing: s.scrollBarStyleEdit else: s.scrollBarStyleNormal
+
+    thumbSize = maxDisplayRows.float *
+                ((rows.len.float - maxDisplayRows) / rows.len)
+
+    scrollBar = updateVertScrollBar(
+      sbId,
+      x = (ox+w - s.scrollBarWidth), y = oy, w = s.scrollBarWidth, h = h,
+      startVal = 0, endVal = scrollBarEndVal,
+      ta.displayStartRow,
+      thumbSize = thumbSize, clickStep = 2, style = sbStyle
+    )
+
+  block:
+    alias(dl, currDrawList)
 
     let state = if   disabled: wsDisabled
                 elif isHot(id) and hasNoActiveItem(): wsHover
                 elif editing: wsActive
                 else: wsNormal
 
-    let (fillColor, _) = case state
-      of wsNormal:   (s.bgFillColor,         s.bgStrokeColor)
-      of wsHover:    (s.bgFillColorHover,    s.bgStrokeColorHover)
+    let (fillColor, textColor) =
+      case state
+      of wsNormal:   (s.bgFillColor,         s.textColor)
+      of wsHover:    (s.bgFillColorHover,    s.textColorHover)
       of wsActive,
          wsActiveHover,
          wsActiveDown,
-         wsDown:     (s.bgFillColorActive,   s.bgStrokeColorActive)
-      of wsDisabled: (s.bgFillColorDisabled, s.bgStrokeColorDisabled)
+         wsDown:     (s.bgFillColorActive,   s.textColorActive)
+      of wsDisabled: (s.bgFillColorDisabled, s.textColorDisabled)
 
-    var sw = s.bgStrokeWidth
-    var (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+    let sw = s.bgStrokeWidth
+    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
     # Draw text field background
     if drawWidget:
-      vg.beginPath()
-      vg.roundedRect(x, y, w, h, s.bgCornerRadius)
-      vg.fillColor(fillColor)
-      vg.fill()
+      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor)
 
     elif editing:
-      vg.beginPath()
-      vg.rect(
-        textBoxX, textBoxY + s.textPadVert,
-        textBoxW, textBoxH - s.textPadVert*2
-      )
-      vg.fillColor(fillColor)
-      vg.fill()
+      dl.addRect(textBoxX, textBoxY + s.textPadVert,
+                 textBoxW, textBoxH - s.textPadVert*2,
+                 cornerRadius=0, fillColor)
 
-    # Make scissor region slightly wider because of the cursor
-    vg.intersectScissor(textBoxX, textBoxY, textBoxW + TextRightPad, textBoxH)
+    # Make clip region slightly wider because of the cursor
+    dl.pushClip(textBoxX, textBoxY, textBoxW + TextRightPad, textBoxH)
 
-    setFont()
-    let rows = textBreakLines(text, textBoxW)
-
-    let sel = normaliseSelection(ta.selection)
+    let
+      font          = vg.findFont(s.textFontFace)
+      sel           = normaliseSelection(ta.selection)
+      textX         = textBoxX
+      cursorYAdjust = floor(lineHeight*0.77)
 
     var
-      textX = textBoxX
       textY = textStartY
-      cursorYAdjust = floor(lineHeight*0.77)
       numGlyphs: Natural
 
     let displayEndRow = displayEndRow()
 
     for rowIdx in ta.displayStartRow.int..displayEndRow:
       let row = rows[rowIdx]
+
       # Draw selection
       if editing:
         numGlyphs = calcGlypPosForRow(textX, textY, row)
@@ -5905,24 +5905,16 @@ proc textArea(
             else: -1
 
           if selStartX >= 0 and selEndX >= 0:
-            vg.beginPath()
-            vg.rect(selStartX, textY - cursorYAdjust, selEndX - selStartX,
-                    lineHeight)
-            vg.fillColor(s.selectionColor)
-            vg.fill()
+            let
+              selY     = textY - cursorYAdjust
+              selWidth = selEndX - selStartX
+
+            dl.addRect(selStartX, selY, selWidth, lineHeight,
+                       cornerRadius=0, s.selectionColor)
 
       # Draw text
-      let textColor = case state
-        of wsNormal:   s.textColor
-        of wsHover:    s.textColorHover
-        of wsActive,
-           wsActiveHover,
-           wsActiveDown,
-           wsDown:     s.textColorActive
-        of wsDisabled: s.textColorDisabled
-
-      vg.fillColor(textColor)
-      discard vg.text(textX, textY, text, row.startBytePos, row.endBytePos)
+      dl.addTextRow(textX, textY, text, row, font, s.textFontSize,
+                    haLeft, vaBaseline, textColor)
 
       # Draw cursor
       if editing:
@@ -5941,7 +5933,6 @@ proc textArea(
         elif rowIdx == rows.high and ta.cursorPos == text.runeLen:
           drawCursorAtEndOfLine = true
 
-
         if drawCursorAtEndOfLine:
           if numGlyphs > 0:
             cursorX = (glyphs[numGlyphs-1].maxX.float).some
@@ -5949,32 +5940,19 @@ proc textArea(
             cursorX = textX.some
 
         if cursorX.isSome:
-          drawCursor(vg, cursorX.get,
-                     textY - cursorYAdjust,
-                     textY - cursorYAdjust + lineHeight,
-                     s.cursorColor, s.cursorWidth)
+          let
+            cursorY1 = textY - cursorYAdjust
+            cursorY2 = cursorY1 + lineHeight
+
+          dl.addTextCursor(cursorX.get, cursorY1, cursorY2,
+                           s.cursorColor, s.cursorWidth)
 
       textY += lineHeight
 
-    vg.restore()
+    dl.popClip()
+    dl.addScrollBar(scrollBar, sbStyle)
 
   # }}}
-
-  # Scrollbar
-  let sbId = hashId(lastIdString() & ":scrollBar")
-
-  let sbStyle = if editing: s.scrollBarStyleEdit else: s.scrollBarStyleNormal
-
-  let thumbSize = maxDisplayRows.float *
-                  ((rows.len.float - maxDisplayRows) / rows.len)
-
-  vertScrollBar(
-    sbId,
-    x = (ox+w - s.scrollBarWidth), y = oy, w = s.scrollBarWidth, h = h,
-    startVal = 0, endVal = scrollBarEndVal,
-    ta.displayStartRow,
-    thumbSize = thumbSize, clickStep = 2, style = sbStyle
-  )
 
   if isHot(id):
     handleTooltip(id, tooltip)
