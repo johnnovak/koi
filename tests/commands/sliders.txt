@@ -2206,3 +2206,13 @@ layerDefault
   text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "80"
   rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
 
+=== slider-nan-entered
+layerDefault
+  rect 10 10 200 22 corner-radius 10 10 10 10 fill #b3b3b3ff stroke #00000000 0
+  push-clip 12 12 59 18
+  rect 13 13 194 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
+  pop-clip
+  text 110 22.1 font 1 14 Center Middle #ffffffff clip 10 10 200 22 "30"
+  rect 10 10 200 22 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
+  text 10 52.1 font 1 14 Left Middle #b3b3b3ff clip 10 40 200 22 "Value: 30.0"
+

@@ -1,5 +1,7 @@
 # Sliders and scroll bars
 
+import std/strformat
+
 import glfw
 import nanovg
 
@@ -205,12 +207,28 @@ proc sliderEditScenes() =
   shot("click-outside")
 
 # }}}
+# {{{ Entering "nan" as a slider value
+proc sliderNanScenes() =
+  var value = 30.0
+
+  proc ui() =
+    koi.horizSlider(10, 10, 200, 22, 0, 100, value)
+    koi.label(10, 40, 200, 22, fmt"Value: {value}")
+
+  uiScene("slider-nan", ui)
+  click(50, 20); frame()
+  typeText("nan")
+  key(keyEnter); frame(); frame()
+  shot("entered")
+
+# }}}
 # {{{ run*()
 proc run*() =
   valueScenes()
   sliderBarScenes()
   dragScenes()
   sliderEditScenes()
+  sliderNanScenes()
 
 # }}}
 

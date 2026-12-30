@@ -6348,8 +6348,9 @@ proc horizSlider(id:         ItemId,
     if ui.textFieldState.state == tfsDefault:
       value = try:
         let f = parseFloat(ss.valueText)
-        if startVal < endVal: clamp(f, startVal, endVal)
-        else:                 clamp(f, endVal, startVal)
+        if   f.isNaN:           value
+        elif startVal < endVal: clamp(f, startVal, endVal)
+        else:                   clamp(f, endVal, startVal)
       except: value
 
       value_out = value
