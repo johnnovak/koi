@@ -3015,102 +3015,40 @@ type
     state: WidgetState, style: RadioButtonsStyle
   )
 
-# {{{ DefaultRadioButtonDrawProc
-let DefaultRadioButtonDrawProc: RadioButtonsDrawProc =
-  proc (vg: NVGContext,
-        id: ItemId, x, y, w, h: float,
-        buttonIdx, numButtons: Natural, label: string,
-        state: WidgetState, style: RadioButtonsStyle) =
-
-    alias(s, style)
-
-    let (fillColor, strokeColor) =
-      case state
-      of wsNormal, wsDisabled:
-        (s.buttonFillColor, s.buttonStrokeColor)
-      of wsHover:
-        (s.buttonFillColorHover, s.buttonStrokeColorHover)
-      of wsDown, wsActiveDown:
-        (s.buttonFillColorDown, s.buttonStrokeColorDown)
-      of wsActive:
-        (s.buttonFillColorActive, s.buttonStrokeColorActive)
-      of wsActiveHover:
-        (s.buttonFillColorActiveHover, s.buttonStrokeColorActiveHover)
-
-    let sw = s.buttonStrokeWidth
-
-    vg.setFont(s.label.fontSize)
-
-    vg.fillColor(fillColor)
-    vg.strokeColor(strokeColor)
-    vg.strokeWidth(sw)
-    vg.beginPath()
-
-    let
-      first = (buttonIdx == 0)
-      last  = (buttonIdx == numButtons-1)
-
-    let cr = s.buttonCornerRadius
-    if   first: vg.roundedRect(x, y, w, h, cr, 0, 0, cr)
-    elif last:  vg.roundedRect(x, y, w, h, 0, cr, cr, 0)
-    else:       vg.rect(x, y, w, h)
-
-    vg.fill()
-    vg.stroke()
-
-    vg.drawLabel(x, y, w, h, label, state, s.label)
 # }}}
-# {{{ DefaultRadioButtonGridDrawProc
-let DefaultRadioButtonGridDrawProc: RadioButtonsDrawProc =
-  proc (vg: NVGContext,
-        id: ItemId, x, y, w, h: float,
-        buttonIdx, numButtons: Natural, label: string,
-        state: WidgetState, style: RadioButtonsStyle) =
+# {{{ addRadioButton()
+proc addRadioButton(dl: var DrawList; x, y, w, h: float;
+                    buttonIdx, numButtons: Natural; label: string;
+                    state: WidgetState, style: RadioButtonsStyle) =
 
-    alias(s, style)
+  alias(s, style)
 
-    let (x, y, w, h) = snapToGrid(x, y, w, h, s.buttonStrokeWidth)
+  let (fillColor, strokeColor) =
+    case state
+    of wsNormal, wsDisabled:
+      (s.buttonFillColor, s.buttonStrokeColor)
+    of wsHover:
+      (s.buttonFillColorHover, s.buttonStrokeColorHover)
+    of wsDown, wsActiveDown:
+      (s.buttonFillColorDown, s.buttonStrokeColorDown)
+    of wsActive:
+      (s.buttonFillColorActive, s.buttonStrokeColorActive)
+    of wsActiveHover:
+      (s.buttonFillColorActiveHover, s.buttonStrokeColorActiveHover)
 
-    let (fillColor, strokeColor) =
-      case state
-      of wsNormal, wsDisabled:
-        (s.buttonFillColor, s.buttonStrokeColor)
-      of wsHover:
-        (s.buttonFillColorHover, s.buttonStrokeColorHover)
-      of wsDown, wsActiveDown:
-        (s.buttonFillColorDown, s.buttonStrokeColorDown)
-      of wsActive:
-        (s.buttonFillColorActive, s.buttonStrokeColorActive)
-      of wsActiveHover:
-        (s.buttonFillColorActiveHover, s.buttonStrokeColorActiveHover)
+  let
+    first = (buttonIdx == 0)
+    last  = (buttonIdx == numButtons-1)
 
-    let sw = s.buttonStrokeWidth
+    sw = s.buttonStrokeWidth
+    cr = s.buttonCornerRadius
 
-    vg.setFont(s.label.fontSize)
+    cornerRadius = if   first: cornerRadius(cr, 0, 0, cr)
+                   elif last:  cornerRadius(0, cr, cr, 0)
+                   else:       cornerRadius(0)
 
-    vg.fillColor(fillColor)
-    vg.strokeColor(strokeColor)
-    vg.strokeWidth(sw)
-    vg.beginPath()
-
-    let bw = w - s.buttonPadHoriz
-    let bh = h - s.buttonPadVert
-
-    let
-      first = (buttonIdx == 0)
-      last  = (buttonIdx == numButtons-1)
-
-    let cr = s.buttonCornerRadius
-    if   first: vg.roundedRect(x, y, bw, bh, cr, 0, 0, cr)
-    elif last:  vg.roundedRect(x, y, bw, bh, 0, cr, cr, 0)
-    else:       vg.rect(x, y, bw, bh)
-
-    vg.fill()
-    vg.stroke()
-
-    vg.drawLabel(x, y, bw, bh, label, state, s.label)
-
-# }}}
+  dl.addRect(x, y, w, h, cornerRadius, fillColor, strokeColor, strokeWidth=sw)
+  dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
 # {{{ radioButtons()
@@ -3224,7 +3162,6 @@ proc radioButtons[T](
 
   let activeButtons = activeButtons_out
 
-  # Draw radio buttons
   proc buttonDrawState(i: Natural): WidgetState =
     let state = if   isHot(id) and hasNoActiveItem(): wsHover
                 elif isHot(id) and isActive(id): wsDown
@@ -3245,66 +3182,62 @@ proc radioButtons[T](
       else: wsNormal
 
 
-  addDrawLayer(ui.currentLayer, vg):
-    var x = x
-    var y = y
+  proc drawButton(i: Natural, x, y, w, h: float) =
+    let
+      label = labels[i]
+      state = buttonDrawState(i)
 
-    let drawProc = if
-      drawProc.isSome: drawProc.get
+    if drawProc.isSome:
+      addDrawLayer(ui.currentLayer, vg):
+        drawProc.get()(vg, id, x, y, w, h, buttonIdx=i, numButtons, label,
+                       state, style)
+
+    elif layout.kind == rblHoriz:
+      currDrawList.addRadioButton(x, y, w, h, buttonIdx=i, numButtons, label,
+                                  state, style)
     else:
-      case layout.kind
-      of rblHoriz: DefaultRadioButtonDrawProc
-      else:        DefaultRadioButtonGridDrawProc
+      # The padding is part of the grid cells
+      let (x, y, w, h) = snapToGrid(x, y, w, h, s.buttonStrokeWidth)
 
-    case layout.kind
-    of rblHoriz:
-      let bw = (w - (s.buttonPadHoriz * (numButtons-1))) / numButtons
-      for i, label in labels:
-        let
-          state = buttonDrawState(i)
-          last = (i == labels.len-1)
-          w = round(x + bw) - round(x)
+      let
+        bw = w - s.buttonPadHoriz
+        bh = h - s.buttonPadVert
 
-        drawProc(vg, id, round(x), y, w, h,
-                 buttonIdx=i, numButtons=labels.len, label,
-                 state, style)
+      currDrawList.addRadioButton(x, y, bw, bh, buttonIdx=i, numButtons, label,
+                                  state, style)
 
-        x += bw
-        if not last: x += s.buttonPadHoriz
+  # Draw radio buttons
+  case layout.kind
+  of rblHoriz:
+    let bw = (w - (s.buttonPadHoriz * (numButtons-1))) / numButtons
+    var bx = x
+    for i in 0..<numButtons:
+      let
+        buttonX = round(bx)
+        buttonW = round(bx + bw) - buttonX
 
-    of rblGridHoriz:
-      let startX = x
-      var itemsInRow = 0
-      for i, label in labels:
-        let state = buttonDrawState(i)
-        drawProc(vg, id, x, y, w, h,
-                 buttonIdx=i, numButtons=labels.len, label,
-                 state, style)
+      drawButton(i, buttonX, y, buttonW, h)
+      bx += bw + s.buttonPadHoriz
 
-        inc(itemsInRow)
-        if itemsInRow == layout.itemsPerRow:
-          y += h
-          x = startX
-          itemsInRow = 0
-        else:
-          x += w
+  of rblGridHoriz:
+    for i in 0..<numButtons:
+      let
+        row = i div layout.itemsPerRow
+        col = i mod layout.itemsPerRow
+        bx  = x + col*w
+        by  = y + row*h
 
-    of rblGridVert:
-      let startY = y
-      var itemsInColumn = 0
-      for i, label in labels:
-        let state = buttonDrawState(i)
-        drawProc(vg, id, x, y, w, h,
-                 buttonIdx=i, numButtons=labels.len, label,
-                 state, style)
+      drawButton(i, bx, by, w, h)
 
-        inc(itemsInColumn)
-        if itemsInColumn == layout.itemsPerColumn:
-          x += w
-          y = startY
-          itemsInColumn = 0
-        else:
-          y += h
+  of rblGridVert:
+    for i in 0..<numButtons:
+      let
+        row = i mod layout.itemsPerColumn
+        col = i div layout.itemsPerColumn
+        bx  = x + col*w
+        by  = y + row*h
+
+      drawButton(i, bx, by, w, h)
 
   if isHot(id):
     let tt = if hotButton >= 0 and hotButton <= tooltips.high:
