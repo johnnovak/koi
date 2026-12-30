@@ -821,9 +821,16 @@ proc textBreakLines*(text: string, maxWidth: float,
     glyphs[1] = glyphs[^1]
     # TODO using maxX as the next start pos might not be entirely accurate
     # we should use the x pos of the next glyph
-    discard g_nvgContext.textGlyphPositions(glyphs[1].maxX, 0, text,
-                                            startPos = textBytePos,
-                                            toOpenArray(glyphs, 2, glyphs.high))
+    let numGlyphs = g_nvgContext.textGlyphPositions(
+      glyphs[1].maxX, 0, text, startPos = textBytePos,
+      toOpenArray(glyphs, 2, glyphs.high)
+    )
+
+    # The end of the last rune is needed as well
+    let endPos = 2 + numGlyphs
+    if endPos <= glyphs.high:
+      glyphs[endPos].x = glyphs[endPos-1].maxX
+
   const
     NewLine = "\n".runeAt(0)
 
