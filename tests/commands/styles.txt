@@ -27,7 +27,7 @@ layerDefault
   push-clip 132 82 48 18
   rect 133 83 94 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   pop-clip
-  text 180 92.1 font 1 14 Center Middle #ffffffff clip 130 80 100 22 "50.000"
+  text 180 92.1 font 1 14 Center Middle #ffffffff clip 138 80 84 22 "50.000"
   rect 130 80 100 22 corner-radius 0 0 0 0 fill #00000000 stroke #000000ff 0
   push-clip 250 10 150 80
   rect 250 10 150 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
@@ -74,7 +74,7 @@ layerDefault
   push-clip 132 82 48 18
   rect 133 83 94 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   pop-clip
-  text 180 92.1 font 1 14 Center Middle #ffffffff clip 130 80 100 22 "50.000"
+  text 180 92.1 font 1 14 Center Middle #ffffffff clip 138 80 84 22 "50.000"
   rect 130 80 100 22 corner-radius 0 0 0 0 fill #00000000 stroke #000000ff 0
   push-clip 250 10 150 80
   rect 250 10 150 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0

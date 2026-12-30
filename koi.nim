@@ -6245,7 +6245,7 @@ with DefaultSliderStyle:
   label.colorHover  = white()
   label.colorDown   = white()
 
-  label.padHoriz    = 8.0
+  value.padHoriz    = 8.0
   value.align       = haCenter
   value.color       = white()
   value.colorHover  = white()
