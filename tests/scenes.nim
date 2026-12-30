@@ -1389,6 +1389,23 @@ proc layoutScenes() =
   vg.deleteImage(image)
 
 # }}}
+# {{{ Rendering more frames
+proc framesLeftScenes() =
+  var frames = 0
+
+  proc ui() =
+    koi.label(10, 10, 200, 22, fmt"{frames} more frames rendered")
+
+  uiScene("frames-left", ui)
+  while koi.shouldRenderNextFrame(): frame()
+
+  koi.setFramesLeft(3)
+  while koi.shouldRenderNextFrame():
+    frame()
+    inc(frames)
+  shot("normal")
+
+# }}}
 # {{{ UI state
 proc uiStateScenes() =
   var
@@ -1478,6 +1495,7 @@ proc runScenes() =
   miscScenes()
   defaultStyleScenes()
   layoutScenes()
+  framesLeftScenes()
   uiStateScenes()
   renderToImageScenes()
 

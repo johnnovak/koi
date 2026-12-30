@@ -573,7 +573,7 @@ proc setNextId*(id: string) =
 
 proc setFramesLeft*(n: Natural = 5) =
   alias(ui, g_uiState)
-  ui.framesLeft = 5
+  ui.framesLeft = n
 
 proc mouseInside*(x, y, w, h: float): bool =
   alias(ui, g_uiState)
