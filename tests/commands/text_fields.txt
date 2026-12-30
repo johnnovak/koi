@@ -402,8 +402,8 @@ layerDefault
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 15 10 137 22
-  rect 69 12 50 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
-  path M 119.5 12 L 119.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  rect 69 12 46.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 116 12 L 116 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "A three-headed monkey!"
   pop-clip
   rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -418,8 +418,8 @@ layerDefault
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
   push-clip 15 10 137 22
-  rect 69 12 50 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
-  path M 119.5 12 L 119.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  rect 69 12 46.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 116 12 L 116 30 fill #00000000 stroke #ffbe00ff 1 lcButt
   text 18 22.1 font 1 14 Left Middle #b3b3b3ff "A three-headed monkey!"
   pop-clip
   rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
@@ -434,7 +434,7 @@ layerDefault
 layerDefault
   rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 15 10 137 22
-  text 18 22.1 font 1 14 Left Middle #404040ff "Look behind you! A three-Xmonkey!"
+  text 18 22.1 font 1 14 Left Middle #404040ff "Look behind you! A three-X monkey!"
   pop-clip
   rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
   push-clip 15 40 137 22
