@@ -4998,7 +4998,8 @@ proc textField(
     # "Fall-through" into edit mode happens here
     var maxLen = MaxTextRuneLen.Natural.some
     if constraint.isSome and constraint.get.kind == tckString:
-      maxLen = min(constraint.get.maxLen.get, MaxTextRuneLen).Natural.some
+      maxLen = min(constraint.get.maxLen.get(MaxTextRuneLen),
+                   MaxTextRuneLen).Natural.some
 
     if ui.hasEvent and (not ui.eventHandled) and
        ui.currEvent.kind == ekKey and
@@ -5636,7 +5637,8 @@ proc textArea(
     # "Fall-through" into edit mode happens here
     var maxLen = MaxTextRuneLen.Natural.some
     if constraint.isSome:
-      maxLen = min(constraint.get.maxLen.get, MaxTextRuneLen).Natural.some
+      maxLen = min(constraint.get.maxLen.get(MaxTextRuneLen),
+                   MaxTextRuneLen).Natural.some
 
     if ui.hasEvent and (not ui.eventHandled) and
        ui.currEvent.kind == ekKey and
