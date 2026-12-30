@@ -99,10 +99,22 @@ proc imageLayoutScenes() =
   vg.deleteImage(image)
 
 # }}}
+# {{{ Auto-layout without parameters
+proc defaultLayoutScenes() =
+  proc ui() =
+    koi.label("Hello")
+    koi.label("there")
+
+  uiScene("default-layout", ui)
+  for _ in 1..3: frame()
+  shot("normal")
+
+# }}}
 # {{{ run*()
 proc run*() =
   layoutScenes()
   imageLayoutScenes()
+  defaultLayoutScenes()
 
 # }}}
 
