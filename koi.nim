@@ -5413,6 +5413,12 @@ proc textArea(
 
 
   proc getCursorPosAt(x, y: float): Natural =
+    # The space above the first visible row belongs to that row. The text is
+    # only scrolled if the mouse is dragged outside of the widget.
+    let
+      widgetY = textBoxY - s.textPadVert
+      y       = if y >= widgetY: max(y, textStartY - lineHeight) else: y
+
     let row = clamp(
       (floor((y - textStartY) / lineHeight) + ta.displayStartRow + 1).int,
       0, rows.high.int
