@@ -2,6 +2,7 @@
 
 import std/options
 import std/strformat
+import std/strutils
 
 import glfw
 
@@ -264,6 +265,28 @@ proc singleRowScenes() =
   typeText("X");          shot("type-after-drag")
 
 # }}}
+# {{{ Very long rows
+proc longRowScenes() =
+  var
+    area  = "i".repeat(5000)
+    style = getDefaultTextAreaStyle()
+
+  style.textFontSize = 1
+
+  proc ui() =
+    koi.textArea(10, 10, 5000, 80, area, style=style)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("textarea-long-row", ui)
+  click(150, 20)
+  wait(1)
+  key(keyEnd, {mkCtrl})
+  key(keyLeft, {mkShift}); shot("select-last-char")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -276,6 +299,7 @@ proc run*() =
   textAreaWheelScenes()
   wrapLastCharScenes()
   singleRowScenes()
+  longRowScenes()
 
 # }}}
 
