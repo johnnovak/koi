@@ -83,6 +83,8 @@ var
 
   testImage = NoImage
 
+  useLightTheme = false
+
 ############################################################
 
 proc createWindow(): Window =
@@ -115,12 +117,30 @@ proc loadData(vg: NVGContext) =
     quit "Could not load bold font.\n"
 
 
+proc setTheme(light: bool) =
+  let palette = if light: koi.getLightPalette() else: koi.getDarkPalette()
+
+  koi.setTheme(koi.makeTheme(palette))
+
+
 proc renderUI*() =
   koi.beginFrame()
 
+  # Theme switch
+  #
+  # It comes before the other widgets, so they use the new theme right away
+  let oldUseLightTheme = useLightTheme
+
+  koi.toggleButton(780, 620, 110, 22, useLightTheme, label = "Light theme",
+                   tooltip = "Switch between the dark and the light theme")
+
+  if useLightTheme != oldUseLightTheme:
+    setTheme(useLightTheme)
+
   vg.beginPath()
   vg.rect(0, 0, koi.winWidth(), koi.winHeight())
-  vg.fillColor(gray(0.3))
+  vg.fillColor(if useLightTheme: koi.getLightPalette().background
+               else: gray(0.3))
   vg.fill()
 
   let
@@ -133,7 +153,7 @@ proc renderUI*() =
 
   var labelStyle = getDefaultLabelStyle()
   labelStyle.fontSize      = 15.0
-  labelStyle.colors.normal = gray(0.8)
+  labelStyle.colors.normal = if useLightTheme: gray(0.2) else: gray(0.8)
 
 #  vg.scissor(0, 0, 630, 100)
 
