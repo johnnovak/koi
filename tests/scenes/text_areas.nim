@@ -309,8 +309,8 @@ proc macShortcutScenes() =
 
   uiScene("mac-shortcuts", ui)
   click(60, 40)
-  start(); key(keyKp4, Alt);     shot("previous-word")
-  start(); key(keyKp6, Alt);     shot("next-word")
+  start(); key(keyLeft, Alt);    shot("previous-word")
+  start(); key(keyRight, Alt);   shot("next-word")
   start(); key(keyA, Ctrl);      shot("line-start")
   start(); key(keyE, Ctrl);      shot("line-end")
   start(); key(keyA, CtrlShift); shot("select-to-line-start")
@@ -319,6 +319,9 @@ proc macShortcutScenes() =
   start(); key(keyEnd);          shot("text-end")
   start(); key(keyHome, Shift);  shot("select-to-text-start")
   start(); key(keyEnd, Shift);   shot("select-to-text-end")
+
+  # Option with the keypad types digits on macOS
+  start(); queueKey(keyKp4, Alt); typeText("4"); shot("keypad-digit")
 
   koi.setShortcuts(DefaultShortcutMode)
 
