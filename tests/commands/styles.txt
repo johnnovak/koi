@@ -92,7 +92,7 @@ layerDialog
   rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 160 200 30 corner-radius 7 7 0 0 fill #0000ffff stroke #00000000 0
-  text 170 176.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog"
+  text 170 176.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 170 160 180 30 "Dialog"
 
 === style-states-normal
 layerDefault
@@ -2468,7 +2468,7 @@ layerDialog
   rect 158 158 204 104 corner-radius 10 10 10 10 fill #5c290aff stroke #00000000 0
   rect 160 160 200 100 corner-radius 8 8 8 8 fill #0a1f5cff stroke #00000000 0
   rect 160 160 200 30 corner-radius 8 8 0 0 fill #330a5cff stroke #00000000 0
-  text 170 176.5 font 1 15 anchor start baseline middle #5c470aff "Dialog"
+  text 170 176.5 font 1 15 anchor start baseline middle #5c470aff clip 170 160 180 30 "Dialog"
 
 === style-popup-normal
 layerPopup

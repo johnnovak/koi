@@ -428,7 +428,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 110 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 141.5 L 399.5 141.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -482,7 +482,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 110 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 141.5 L 399.5 141.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -538,7 +538,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 10 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 41.5 L 399.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -594,7 +594,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 10 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 41.5 L 399.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -648,7 +648,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 10 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 41.5 L 399.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -708,7 +708,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 10 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 41.5 L 399.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -764,7 +764,7 @@ layerDialog
   rect 108 68 304 284 corner-radius 9 9 9 9 fill #ffffffff stroke #00000000 0
   rect 110 70 300 280 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 110 70 300 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog title"
+  text 120 86.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 120 70 280 30 "Dialog title"
   push-clip 120 110 280 180
   rect 120 -85 280 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
   path M 118.5 -53.5 L 399.5 -53.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
@@ -980,7 +980,7 @@ layerDialog
   rect 149.5 140.5 225 145 corner-radius 0 0 0 0 fill box 162 153 200 120 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 170 166.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog"
+  text 170 166.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 170 150 180 30 "Dialog"
   rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 175 190 90 22
   rect 177.5 192 28 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
@@ -996,7 +996,7 @@ layerDialog
   rect 149.5 140.5 225 145 corner-radius 0 0 0 0 fill box 162 153 200 120 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 170 166.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog"
+  text 170 166.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 170 150 180 30 "Dialog"
   rect 170 190 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 175 190 90 22
   text 178 202.1 font 1 14 anchor start baseline middle #404040ff "Text"
@@ -1009,7 +1009,7 @@ layerDialog
   rect 149.5 140.5 225 145 corner-radius 0 0 0 0 fill box 162 153 200 120 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 150 200 120 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 150 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 170 166.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog"
+  text 170 166.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 170 150 180 30 "Dialog"
   rect 170 190 100 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   push-clip 175 190 90 22
   path M 207 192 L 207 210 fill #00000000 stroke #ffbe00ff 1 lcButt
@@ -1112,7 +1112,7 @@ layerDialog
   rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
   rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
   rect 160 160 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
-  text 170 176.5 font 1 15 anchor start baseline middle #d9d9d9ff "Dialog"
+  text 170 176.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 170 160 180 30 "Dialog"
 layerPopup
   rect 10 210 400 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 210 222.1 font 1 14 anchor middle baseline middle #404040ff clip 18 210 384 22 "On the popup layer"
