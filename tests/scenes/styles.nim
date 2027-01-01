@@ -250,11 +250,8 @@ proc styleStateScenes() =
   view.scrollBarStyle = scrollBar
 
   var popup = getDefaultPopupStyle()
-  popup.bgCornerRadius = 9
-  popup.bgStrokeWidth  = 2
-  popup.bgFillColor    = stateColor(pPopup, wsNormal)
-  popup.bgStrokeColor  = stateColor(pPopupStroke, wsNormal)
-  popup.shadow.color   = stateColor(pShadow, wsNormal)
+  popup.box          = boxStyle(9, 2, pPopup, pPopupStroke)
+  popup.shadow.color = stateColor(pShadow, wsNormal)
 
   var dialog = getDefaultDialogStyle()
   dialog.cornerRadius        = 8

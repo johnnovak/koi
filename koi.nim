@@ -2111,22 +2111,21 @@ proc tooltipPost() =
 
 # {{{ Popup style
 type PopupStyle* = ref object
+  box*:             BoxStyle
+  shadow*:          ShadowStyle
   autoClose*:       bool
   autoCloseBorder*: float
-  bgCornerRadius*:  float
-  bgStrokeWidth*:   float
-  bgStrokeColor*:   Color
-  bgFillColor*:     Color
-  shadow*:          ShadowStyle
 
 var DefaultPopupStyle = PopupStyle(
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(gray(0.1)),
+    strokeColors: stateColors(black())
+  ),
+  shadow:          getDefaultShadowStyle(),
   autoClose:       true,
-  autoCloseBorder: 40,
-  bgCornerRadius:  5,
-  bgStrokeWidth:   0,
-  bgStrokeColor:   black(),
-  bgFillColor:     gray(0.1),
-  shadow:          getDefaultShadowStyle()
+  autoCloseBorder: 40.0
 )
 
 proc getDefaultPopupStyle*(): PopupStyle =
@@ -2202,11 +2201,9 @@ proc beginPopup*(w, h: float,
     dl.addShadow(x, y, w, h, s.shadow)
 
     # Draw background
-    let sw = s.bgStrokeWidth
-    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+    let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
-    dl.addRect(x, y, w, h, s.bgCornerRadius, s.bgFillColor, s.bgStrokeColor,
-               strokeWidth=sw)
+    dl.addBox(x, y, w, h, wsNormal, s.box)
 
   pushDrawOffset(
     DrawOffset(ox: x, oy: y)
