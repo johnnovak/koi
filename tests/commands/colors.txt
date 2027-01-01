@@ -22,40 +22,40 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #999999ff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #333333ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 248.5 153.5 23
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 261.55 font 1 13 anchor start baseline middle #ccccccff clip 38 250 143 21 "R"
-  text 181 261.55 font 0 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "255"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 38 261.55 font 1 13 anchor start baseline middle #ffffffff clip 38 250 143 21 "R"
+  text 181 261.55 font 1 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "255"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 268.5 77.5 23
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 281.55 font 1 13 anchor start baseline middle #ccccccff clip 38 270 143 21 "G"
-  text 181 281.55 font 0 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "127"
+  text 38 281.55 font 1 13 anchor start baseline middle #ffffffff clip 38 270 143 21 "G"
+  text 181 281.55 font 1 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "127"
   rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 288.5 16.5 23
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 301.55 font 1 13 anchor start baseline middle #ccccccff clip 38 290 143 21 "B"
-  text 181 301.55 font 0 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "25"
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 38 301.55 font 1 13 anchor start baseline middle #ffffffff clip 38 290 143 21 "B"
+  text 181 301.55 font 1 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "25"
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff7100ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 119.53 80.4 C 119.53 83.16 117.29 85.4 114.53 85.4 C 111.77 85.4 109.53 83.16 109.53 80.4 C 109.53 77.64 111.77 75.4 114.53 75.4 C 117.29 75.4 119.53 77.64 119.53 80.4 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -82,40 +82,40 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #999999ff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #333333ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 248.5 153.5 23
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 261.55 font 1 13 anchor start baseline middle #ccccccff clip 38 250 143 21 "R"
-  text 181 261.55 font 0 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "255"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 38 261.55 font 1 13 anchor start baseline middle #ffffffff clip 38 250 143 21 "R"
+  text 181 261.55 font 1 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "255"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 268.5 20.5 23
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 281.55 font 1 13 anchor start baseline middle #ccccccff clip 38 270 143 21 "G"
-  text 181 281.55 font 0 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "32"
+  text 38 281.55 font 1 13 anchor start baseline middle #ffffffff clip 38 270 143 21 "G"
+  text 181 281.55 font 1 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "32"
   rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 288.5 16.5 23
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 301.55 font 1 13 anchor start baseline middle #ccccccff clip 38 290 143 21 "B"
-  text 181 301.55 font 0 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "25"
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 38 301.55 font 1 13 anchor start baseline middle #ffffffff clip 38 290 143 21 "B"
+  text 181 301.55 font 1 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "25"
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff0800ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 119.53 80.4 C 119.53 83.16 117.29 85.4 114.53 85.4 C 111.77 85.4 109.53 83.16 109.53 80.4 C 109.53 77.64 111.77 75.4 114.53 75.4 C 117.29 75.4 119.53 77.64 119.53 80.4 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -142,40 +142,40 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #999999ff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #333333ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 248.5 105.5 23
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 261.55 font 1 13 anchor start baseline middle #ccccccff clip 38 250 143 21 "R"
-  text 181 261.55 font 0 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "174"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 38 261.55 font 1 13 anchor start baseline middle #ffffffff clip 38 250 143 21 "R"
+  text 181 261.55 font 1 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "174"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 268.5 53.5 23
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 281.55 font 1 13 anchor start baseline middle #ccccccff clip 38 270 143 21 "G"
-  text 181 281.55 font 0 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "86"
+  text 38 281.55 font 1 13 anchor start baseline middle #ffffffff clip 38 270 143 21 "G"
+  text 181 281.55 font 1 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "86"
   rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 288.5 51.5 23
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 301.55 font 1 13 anchor start baseline middle #ccccccff clip 38 290 143 21 "B"
-  text 181 301.55 font 0 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "83"
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 38 301.55 font 1 13 anchor start baseline middle #ffffffff clip 38 290 143 21 "B"
+  text 181 301.55 font 1 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "83"
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff0800ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 115 130 C 115 132.76 112.76 135 110 135 C 107.24 135 105 132.76 105 130 C 105 127.24 107.24 125 110 125 C 112.76 125 115 127.24 115 130 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -202,40 +202,40 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #999999ff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #333333ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #505050ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 248.5 105.5 23
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 261.55 font 1 13 anchor start baseline middle #ccccccff clip 38 250 143 21 "R"
-  text 181 261.55 font 0 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "174"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 38 261.55 font 1 13 anchor start baseline middle #ffffffff clip 38 250 143 21 "R"
+  text 181 261.55 font 1 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "174"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 268.5 53.5 23
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 281.55 font 1 13 anchor start baseline middle #ccccccff clip 38 270 143 21 "G"
-  text 181 281.55 font 0 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "86"
+  text 38 281.55 font 1 13 anchor start baseline middle #ffffffff clip 38 270 143 21 "G"
+  text 181 281.55 font 1 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "86"
   rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 288.5 51.5 23
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 301.55 font 1 13 anchor start baseline middle #ccccccff clip 38 290 143 21 "B"
-  text 181 301.55 font 0 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "83"
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 38 301.55 font 1 13 anchor start baseline middle #ffffffff clip 38 290 143 21 "B"
+  text 181 301.55 font 1 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "83"
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff0800ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 115 130 C 115 132.76 112.76 135 110 135 C 107.24 135 105 132.76 105 130 C 105 127.24 107.24 125 110 125 C 112.76 125 115 127.24 115 130 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -262,40 +262,40 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #737373ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #999999ff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #ffbf1aff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #333333ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 248.5 2.5 23
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 261.55 font 1 13 anchor start baseline middle #ccccccff clip 38 250 143 21 "H"
-  text 181 261.55 font 0 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "1"
-  rect 32.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 38 261.55 font 1 13 anchor start baseline middle #ffffffff clip 38 250 143 21 "H"
+  text 181 261.55 font 1 13 anchor end baseline middle #ffffffff clip 38 250 143 21 "1"
+  rect 32.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 31.5 268.5 80.5 23
-  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 281.55 font 1 13 anchor start baseline middle #ccccccff clip 38 270 143 21 "S"
-  text 181 281.55 font 0 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "52"
+  text 38 281.55 font 1 13 anchor start baseline middle #ffffffff clip 38 270 143 21 "S"
+  text 181 281.55 font 1 13 anchor end baseline middle #ffffffff clip 38 270 143 21 "52"
   rect 32.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 288.5 105.5 23
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 301.55 font 1 13 anchor start baseline middle #ccccccff clip 38 290 143 21 "V"
-  text 181 301.55 font 0 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "68"
-  rect 32.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 38 301.55 font 1 13 anchor start baseline middle #ffffffff clip 38 290 143 21 "V"
+  text 181 301.55 font 1 13 anchor end baseline middle #ffffffff clip 38 290 143 21 "68"
+  rect 32.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff0800ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 115 130 C 115 132.76 112.76 135 110 135 C 107.24 135 105 132.76 105 130 C 105 127.24 107.24 125 110 125 C 112.76 125 115 127.24 115 130 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -322,23 +322,23 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffbf1aff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "AE5653"
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "AE5653"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff0800ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 115 130 C 115 132.76 112.76 135 110 135 C 107.24 135 105 132.76 105 130 C 105 127.24 107.24 125 110 125 C 112.76 125 115 127.24 115 130 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -365,25 +365,25 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  rect 40.5 251.5 46.5 16 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
-  path M 87.5 251.5 L 87.5 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "AE5653"
+  rect 40.5 251.5 46.5 16 corner-radius 0 0 0 0 fill #ffa60066 stroke #00000000 0
+  path M 87.5 251.5 L 87.5 267.5 fill #00000000 stroke #ffa600ff 1 lcButt
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "AE5653"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 92.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "153"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff0800ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 115 130 C 115 132.76 112.76 135 110 135 C 107.24 135 105 132.76 105 130 C 105 127.24 107.24 125 110 125 C 112.76 125 115 127.24 115 130 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -421,40 +421,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 72.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "119"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "119"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 153.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "255"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "255"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 16.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "25"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "25"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #68ff00ff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 299.53 80.4 C 299.53 83.16 297.29 85.4 294.53 85.4 C 291.77 85.4 289.53 83.16 289.53 80.4 C 289.53 77.64 291.77 75.4 294.53 75.4 C 297.29 75.4 299.53 77.64 299.53 80.4 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -481,40 +481,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 16.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "25"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "25"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 106.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "176"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "176"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 153.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "255"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "255"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 299.53 80.4 C 299.53 83.16 297.29 85.4 294.53 85.4 C 291.77 85.4 289.53 83.16 289.53 80.4 C 289.53 77.64 291.77 75.4 294.53 75.4 C 297.29 75.4 299.53 77.64 299.53 80.4 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -541,40 +541,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 1.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "0"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "0"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 35.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "56"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "56"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 52.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "85"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "85"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 259.18 132 C 259.18 134.76 256.94 137 254.18 137 C 251.41 137 249.18 134.76 249.18 132 C 249.18 129.24 251.41 127 254.18 127 C 256.94 127 259.18 129.24 259.18 132 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -601,40 +601,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 119.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "197"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "197"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 141.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "235"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "235"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 153.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "255"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "255"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 335.1 142 C 335.1 144.76 332.86 147 330.1 147 C 327.34 147 325.1 144.76 325.1 142 C 325.1 139.24 327.34 137 330.1 137 C 332.86 137 335.1 139.24 335.1 142 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -661,40 +661,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 62.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "102"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "102"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 62.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "102"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "102"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 62.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "102"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "102"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 284 162.75 C 284 165.51 281.76 167.75 279 167.75 C 276.24 167.75 274 165.51 274 162.75 C 274 159.99 276.24 157.75 279 157.75 C 281.76 157.75 284 159.99 284 162.75 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -721,40 +721,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 1.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "0"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "0"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 101.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "168"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "168"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 153.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "255"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "255"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 294.25 71.25 C 294.25 74.01 292.01 76.25 289.25 76.25 C 286.49 76.25 284.25 74.01 284.25 71.25 C 284.25 68.49 286.49 66.25 289.25 66.25 C 292.01 66.25 294.25 68.49 294.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -781,40 +781,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 62.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "103"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "103"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 91.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "150"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "150"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 105.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "174"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "174"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 299 137 C 299 139.76 296.76 142 294 142 C 291.24 142 289 139.76 289 137 C 289 134.24 291.24 132 294 132 C 296.76 132 299 134.24 299 137 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -841,40 +841,40 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #737373ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #999999ff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #404040ff stroke #00000000 0
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #ffa600ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #333333ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #414141ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 248.5 62.5 23
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 261.55 font 1 13 anchor start baseline middle #ccccccff clip 218 250 143 21 "R"
-  text 361 261.55 font 0 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "103"
-  rect 212.5 249.5 153 21 corner-radius 4 4 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  text 218 261.55 font 1 13 anchor start baseline middle #ffffffff clip 218 250 143 21 "R"
+  text 361 261.55 font 1 13 anchor end baseline middle #ffffffff clip 218 250 143 21 "103"
+  rect 212.5 249.5 153 21 corner-radius 3 3 0 0 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #414141ff stroke #00000000 0
   push-clip 211.5 268.5 91.5 23
-  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 281.55 font 1 13 anchor start baseline middle #ccccccff clip 218 270 143 21 "G"
-  text 361 281.55 font 0 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "150"
+  text 218 281.55 font 1 13 anchor start baseline middle #ffffffff clip 218 270 143 21 "G"
+  text 361 281.55 font 1 13 anchor end baseline middle #ffffffff clip 218 270 143 21 "150"
   rect 212.5 269.5 153 21 corner-radius 0 0 0 0 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 288.5 105.5 23
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 301.55 font 1 13 anchor start baseline middle #ccccccff clip 218 290 143 21 "B"
-  text 361 301.55 font 0 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "174"
-  rect 212.5 289.5 153 21 corner-radius 0 0 4 4 fill #00000000 stroke #1a1a1aff 1
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  text 218 301.55 font 1 13 anchor start baseline middle #ffffffff clip 218 290 143 21 "B"
+  text 361 301.55 font 1 13 anchor end baseline middle #ffffffff clip 218 290 143 21 "174"
+  rect 212.5 289.5 153 21 corner-radius 0 0 3 3 fill #00000000 stroke #1a1a1aff 1
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00a8ffff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 299 137 C 299 139.76 296.76 142 294 142 C 291.24 142 289 139.76 289 137 C 289 134.24 291.24 132 294 132 C 296.76 132 299 134.24 299 137 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -901,23 +901,23 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #999999ff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #1a1a1aff 1
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #333333ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 20 corner-radius 3 3 3 3 fill #505050ff stroke #1a1a1aff 1
   push-clip 218 250 142 19
-  text 221 260.5 font 1 13 anchor start baseline middle #ccccccff "20C040"
+  text 221 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "20C040"
   pop-clip
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #00ff33ff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 287.83 105.34 C 287.83 108.1 285.59 110.34 282.83 110.34 C 280.07 110.34 277.83 108.1 277.83 105.34 C 277.83 102.58 280.07 100.34 282.83 100.34 C 285.59 100.34 287.83 102.58 287.83 105.34 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -944,23 +944,23 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #999999ff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #333333ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 218 250 142 19
-  text 221 260.5 font 1 13 anchor start baseline middle #ccccccff "C0201F"
+  text 221 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "C0201F"
   pop-clip
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 211.5 318.5 92.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "153"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #ff0100ff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 287.83 105.34 C 287.83 108.1 285.59 110.34 282.83 110.34 C 280.07 110.34 277.83 108.1 277.83 105.34 C 277.83 102.58 280.07 100.34 282.83 100.34 C 285.59 100.34 287.83 102.58 287.83 105.34 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -987,23 +987,23 @@ layerDefault
 layerPopup
   rect 196 39 188 319 corner-radius 0 0 0 0 fill box 200 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 199 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 213 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 238 232.1 font 1 13 anchor middle baseline middle #999999ff clip 213 220 50 22 "RGB"
-  rect 265 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 290 232.1 font 1 13 anchor middle baseline middle #999999ff clip 265 220 50 22 "HSV"
-  rect 317 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 342 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 317 220 50 22 "Hex"
-  rect 212.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 213 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 238 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 213 220 50 22 "RGB"
+  rect 265 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 290 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 265 220 50 22 "HSV"
+  rect 317 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 342 232.1 font 1 13 anchor middle baseline middle #333333ff clip 317 220 50 22 "Hex"
+  rect 212.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 218 250 142 19
-  text 221 260.5 font 1 13 anchor start baseline middle #ccccccff "C0201F"
+  text 221 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "C0201F"
   pop-clip
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #505050ff stroke #00000000 0
   push-clip 211.5 318.5 42.5 22
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #898989ff stroke #00000000 0
   pop-clip
-  text 218 331 font 1 13 anchor start baseline middle #ccccccff clip 218 320 143 20 "A"
-  text 361 331 font 0 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "69"
-  rect 212.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 218 331 font 1 13 anchor start baseline middle #ffffffff clip 218 320 143 20 "A"
+  text 361 331 font 1 13 anchor end baseline middle #ffffffff clip 218 320 143 20 "69"
+  rect 212.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 289.25 71.25 342.08 162.75 #ff0100ff #ffffffff stroke #00000000 0 lcButt
   path M 236.42 162.75 L 342.08 162.75 L 289.25 71.25 Z fill linear 236.42 162.75 315.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 287.83 105.34 C 287.83 108.1 285.59 110.34 282.83 110.34 C 280.07 110.34 277.83 108.1 277.83 105.34 C 277.83 102.58 280.07 100.34 282.83 100.34 C 285.59 100.34 287.83 102.58 287.83 105.34 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -1026,24 +1026,24 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  path M 94 251.5 L 94 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "#FF8000"
+  path M 94 251.5 L 94 267.5 fill #00000000 stroke #ffa600ff 1 lcButt
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "#FF8000"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 153.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff8000ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 114.25 71.25 C 114.25 74.01 112.01 76.25 109.25 76.25 C 106.49 76.25 104.25 74.01 104.25 71.25 C 104.25 68.49 106.49 66.25 109.25 66.25 C 112.01 66.25 114.25 68.49 114.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -1066,23 +1066,23 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #505050ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "FF8000"
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "FF8000"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 153.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff8000ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 114.25 71.25 C 114.25 74.01 112.01 76.25 109.25 76.25 C 106.49 76.25 104.25 74.01 104.25 71.25 C 104.25 68.49 106.49 66.25 109.25 66.25 C 112.01 66.25 114.25 68.49 114.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -1105,24 +1105,24 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  path M 55 251.5 L 55 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "zz"
+  path M 55 251.5 L 55 267.5 fill #00000000 stroke #ffa600ff 1 lcButt
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "zz"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 153.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff8000ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 114.25 71.25 C 114.25 74.01 112.01 76.25 109.25 76.25 C 106.49 76.25 104.25 74.01 104.25 71.25 C 104.25 68.49 106.49 66.25 109.25 66.25 C 112.01 66.25 114.25 68.49 114.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -1145,23 +1145,23 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #505050ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "FF8000"
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "FF8000"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 153.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff8000ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 114.25 71.25 C 114.25 74.01 112.01 76.25 109.25 76.25 C 106.49 76.25 104.25 74.01 104.25 71.25 C 104.25 68.49 106.49 66.25 109.25 66.25 C 112.01 66.25 114.25 68.49 114.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -1184,24 +1184,24 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  path M 56.5 251.5 L 56.5 267.5 fill #00000000 stroke #ffbe00ff 1 lcButt
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "12"
+  path M 56.5 251.5 L 56.5 267.5 fill #00000000 stroke #ffa600ff 1 lcButt
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "12"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 153.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff8000ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 114.25 71.25 C 114.25 74.01 112.01 76.25 109.25 76.25 C 106.49 76.25 104.25 74.01 104.25 71.25 C 104.25 68.49 106.49 66.25 109.25 66.25 C 112.01 66.25 114.25 68.49 114.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt
@@ -1224,23 +1224,23 @@ layerDefault
 layerPopup
   rect 16 39 188 319 corner-radius 0 0 0 0 fill box 20 43 180 311 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
-  rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
-  text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
-  text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
-  text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
-  rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #4d4d4dff stroke #1a1a1aff 1
+  rect 33 220 50 22 corner-radius 3 0 0 3 fill #414141ff stroke #000000ff 0
+  text 58 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 33 220 50 22 "RGB"
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #414141ff stroke #000000ff 0
+  text 110 232.1 font 1 13 anchor middle baseline middle #b3b3b3ff clip 85 220 50 22 "HSV"
+  rect 137 220 50 22 corner-radius 0 3 3 0 fill #ffa600ff stroke #000000ff 0
+  text 162 232.1 font 1 13 anchor middle baseline middle #333333ff clip 137 220 50 22 "Hex"
+  rect 32.5 249.5 153 20 corner-radius 3 3 3 3 fill #505050ff stroke #1a1a1aff 1
   push-clip 38 250 142 19
-  text 41 260.5 font 1 13 anchor start baseline middle #ccccccff "FF8000"
+  text 41 260.5 font 1 13 anchor start baseline middle #b3b3b3ff "FF8000"
   pop-clip
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #414141ff stroke #00000000 0
   push-clip 31.5 318.5 153.5 22
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #737373ff stroke #00000000 0
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #7a7a7aff stroke #00000000 0
   pop-clip
-  text 38 331 font 1 13 anchor start baseline middle #ccccccff clip 38 320 143 20 "A"
-  text 181 331 font 0 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
-  rect 32.5 319.5 153 20 corner-radius 4 4 4 4 fill #00000000 stroke #1a1a1aff 1
+  text 38 331 font 1 13 anchor start baseline middle #ffffffff clip 38 320 143 20 "A"
+  text 181 331 font 1 13 anchor end baseline middle #ffffffff clip 38 320 143 20 "255"
+  rect 32.5 319.5 153 20 corner-radius 3 3 3 3 fill #00000000 stroke #1a1a1aff 1
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 109.25 71.25 162.08 162.75 #ff8000ff #ffffffff stroke #00000000 0 lcButt
   path M 56.42 162.75 L 162.08 162.75 L 109.25 71.25 Z fill linear 56.42 162.75 135.66 117 #000000ff #00000000 stroke #00000000 0 lcButt
   path M 114.25 71.25 C 114.25 74.01 112.01 76.25 109.25 76.25 C 106.49 76.25 104.25 74.01 104.25 71.25 C 104.25 68.49 106.49 66.25 109.25 66.25 C 112.01 66.25 114.25 68.49 114.25 71.25 Z fill #00000000 stroke #000000cc 1 lcButt

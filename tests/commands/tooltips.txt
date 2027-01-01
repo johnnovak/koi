@@ -1,9 +1,9 @@
 === tooltip-short
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Short"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "Short"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Long"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Long"
   text 10 112.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 100 200 22 "Underneath"
 layerTooltip
   rect 9 39 108 48 corner-radius 0 0 0 0 fill box 13 43 100 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
@@ -13,9 +13,9 @@ layerTooltip
 === tooltip-long
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Short"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "Short"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Long"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Long"
   text 10 112.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 100 200 22 "Underneath"
 layerTooltip
   rect 9 69 308 244 corner-radius 0 0 0 0 fill box 13 73 300 236 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
@@ -35,9 +35,9 @@ layerTooltip
 === tooltip-fading
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Short"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "Short"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Long"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Long"
   text 10 112.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 100 200 22 "Underneath"
 layerTooltip
   rect 19 53 308 244 corner-radius 0 0 0 0 fill box 23 57 300 236 corner-radius 8 feather 8 #00000033 #00000000 stroke #00000000 0
@@ -57,7 +57,7 @@ layerTooltip
 === tooltip-newline-shown
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Newline"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "Newline"
 layerTooltip
   rect 9 39 308 106 corner-radius 0 0 0 0 fill box 13 43 300 98 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 42 300 98 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
@@ -68,23 +68,23 @@ layerTooltip
 === tooltip-timing-delay
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 
 === tooltip-timing-delay-restarted
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 
 === tooltip-timing-shown
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 19 39 101 48 corner-radius 0 0 0 0 fill box 23 43 93 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 22 42 93 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
@@ -93,9 +93,9 @@ layerTooltip
 === tooltip-timing-fade-out-delay
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 189 219 101 48 corner-radius 0 0 0 0 fill box 193 223 93 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 192 222 93 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
@@ -104,9 +104,9 @@ layerTooltip
 === tooltip-timing-other-widget
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 9 69 120 48 corner-radius 0 0 0 0 fill box 13 73 112 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 72 112 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
@@ -115,16 +115,16 @@ layerTooltip
 === tooltip-timing-hidden-by-press
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
-  rect 10 40 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 
 === tooltip-timing-fading
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 189 219 101 48 corner-radius 0 0 0 0 fill box 193 223 93 40 corner-radius 8 feather 8 #00000033 #00000000 stroke #00000000 0
   rect 192 222 93 40 corner-radius 5 5 5 5 fill #1a1a1a70 stroke #00000000 0
@@ -133,16 +133,16 @@ layerTooltip
 === tooltip-timing-faded
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 
 === tooltip-due-left
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #333333ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #333333ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 289 219 120 48 corner-radius 0 0 0 0 fill box 293 223 112 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 292 222 112 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
