@@ -131,11 +131,8 @@ a layer, commands are drawn in the order they were added.
 - Text, path elements, and custom drawing procs are stored in separate buffers
   of the list. Commands refer to them by position.
 - Lists keep their memory between frames.
-- Commands have their own types for colours, fonts, images, and alignment. Only
-  `koi/renderer/nanovg.nim` knows about NanoVG: it draws the commands, and has
-  converters for the NanoVG types that the rest of Koi uses.
-- The renderer sets all the NanoVG state a command needs, and doesn't rely on
-  what was drawn before it.
+- Commands have their own types for colours, fonts, images, and alignment, so
+  they don't depend on the graphics API.
 - Clips are push and pop commands. They only affect drawing, not hit testing.
 
 ### Fills
@@ -203,6 +200,46 @@ all to a single path.
 
 NanoVG's state isn't saved and restored around custom drawing, so an app can
 open a clip in one closure and close it in another.
+
+### The renderer
+
+The renderer turns the commands into calls to a graphics API. The only one is
+`koi/renderer/nanovg.nim`, which uses NanoVG. `endFrame` calls its `draw` proc
+for the draw list of each layer:
+
+```nim
+proc draw*(dl: DrawList, vg: NVGContext)
+```
+
+It goes through the commands in order, and knows nothing about widgets, styles,
+or layers:
+
+- **Rectangles, paths, and text** become the matching NanoVG calls. The renderer
+  sets all the NanoVG state a command needs, and doesn't rely on what was drawn
+  before it.
+- **Holes in paths** have to be found by the renderer, because NanoVG doesn't
+  work them out from the order of the points. It compares the direction of each
+  subpath with that of the largest one.
+- **Clips** use NanoVG's state stack: a push saves the state and intersects the
+  scissor rectangle, and a pop restores it.
+- **Custom commands** just call the closure.
+
+The module also has converters from NanoVG's colours, fonts, and alignments to
+the types used in commands, as the styles and the public API still use NanoVG's.
+Font and image IDs are only handles that the renderer knows how to interpret.
+
+To support another graphics API, write another module like this one. The draw
+commands and the mid-level primitives can stay the same, but some other parts of
+Koi still use NanoVG directly:
+
+- measuring text, which the layout and the text fields need
+- starting and ending the frame, and creating the checkered image of the colour
+  swatches
+- fonts and images, which the app loads with NanoVG
+- custom drawing, which gets the NanoVG context
+- the types in the styles and the public API
+
+See [cpp-port.md](cpp-port.md) for ideas about a future renderer.
 
 ## Styles
 
