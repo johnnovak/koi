@@ -25,8 +25,8 @@ proc buttonScenes() =
 
   var labelRight = getDefaultLabelStyle()
 
-  labelRight.align = haRight
-  labelRight.color = white()
+  labelRight.align         = haRight
+  labelRight.colors.normal = white()
 
   var labelMulti = getDefaultLabelStyle()
 

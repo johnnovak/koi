@@ -1814,6 +1814,56 @@ proc nextLayoutColumn*() =
 
 # {{{ Widgets
 
+# {{{ Common styles
+
+# {{{ StateColors*
+#
+# The colours of a part of a widget in each `WidgetState`
+type StateColors* = object
+  normal*:      Color
+  hover*:       Color
+  down*:        Color
+  active*:      Color
+  activeHover*: Color
+  activeDown*:  Color
+  disabled*:    Color
+
+# }}}
+# {{{ stateColors*()
+func stateColors*(normal:      Color,
+                  hover:       Color = normal,
+                  down:        Color = hover,
+                  active:      Color = normal,
+                  activeHover: Color = active,
+                  activeDown:  Color = down,
+                  disabled:    Color = normal): StateColors =
+
+  # The colours that aren't given default to a similar state
+  StateColors(
+    normal:      normal,
+    hover:       hover,
+    down:        down,
+    active:      active,
+    activeHover: activeHover,
+    activeDown:  activeDown,
+    disabled:    disabled
+  )
+
+# }}}
+# {{{ forState*()
+func forState*(colors: StateColors, state: WidgetState): Color =
+  case state
+  of wsNormal:      colors.normal
+  of wsHover:       colors.hover
+  of wsDown:        colors.down
+  of wsActive:      colors.active
+  of wsActiveHover: colors.activeHover
+  of wsActiveDown:  colors.activeDown
+  of wsDisabled:    colors.disabled
+
+# }}}
+
+# }}}
 # {{{ Shadow
 
 # {{{ Shadow style
@@ -2166,34 +2216,25 @@ proc endPopup*() =
 # {{{ Label style
 #
 type LabelStyle* = ref object
-  fontSize*:         float
-  fontFace*:         string
-  vertAlignFactor*:  float
-  padHoriz*:         float
-  align*:            HorizontalAlign
-  multiLine*:        bool
-  lineHeight*:       float
-  color*:            Color
-  colorHover*:       Color
-  colorDown*:        Color
-  colorActive*:      Color
-  colorActiveHover*: Color
-  colorDisabled*:    Color
+  fontSize*:        float
+  fontFace*:        string
+  vertAlignFactor*: float
+  padHoriz*:        float
+  align*:           HorizontalAlign
+  multiLine*:       bool
+  lineHeight*:      float
+  colors*:          StateColors
 
 var DefaultLabelStyle = LabelStyle(
-  fontSize:         14.0,
-  fontFace:         "sans-bold",
-  vertAlignFactor:  0.55,
-  padHoriz:         0.0,
-  align:            haLeft,
-  multiLine:        false,
-  lineHeight:       1.4,
-  color:            gray(0.7),
-  colorHover:       gray(0.7),
-  colorDown:        gray(0.7),
-  colorActive:      white(),
-  colorActiveHover: white(),
-  colorDisabled:    gray(0.7, 0.5)
+  fontSize:        14.0,
+  fontFace:        "sans-bold",
+  vertAlignFactor: 0.55,
+  padHoriz:        0.0,
+  align:           haLeft,
+  multiLine:       false,
+  lineHeight:      1.4,
+  colors:          stateColors(normal=gray(0.7), active=white(),
+                               disabled=gray(0.7, 0.5))
 )
 
 proc getDefaultLabelStyle*(): LabelStyle =
@@ -2262,18 +2303,10 @@ proc addLabel(dl: var DrawList; x, y, w, h: float; label: string;
 
   let ty = y + h*s.vertAlignFactor
 
-  let color = case state
-              of wsNormal:      s.color
-              of wsHover:       s.colorHover
-              of wsDown:        s.colorDown
-              of wsActive:      s.colorActive
-              of wsActiveHover: s.colorActiveHover
-              of wsActiveDown:  s.colorDown
-              of wsDisabled:    s.colorDisabled
-
   let
-    font = g_nvgContext.findFont(s.fontFace)
-    clip = rect(textBoxX, textBoxY, textBoxW, textBoxH).some
+    color = s.colors.forState(state)
+    font  = g_nvgContext.findFont(s.fontFace)
+    clip  = rect(textBoxX, textBoxY, textBoxW, textBoxH).some
 
   if s.multiLine:
     # The text is aligned inside the box, so always pass in the left edge
@@ -2383,12 +2416,9 @@ var DefaultButtonStyle = ButtonStyle(
 )
 
 with DefaultButtonStyle.label:
-  align         = haCenter
-  padHoriz      = 8.0
-  color         = gray(0.25)
-  colorHover    = gray(0.25)
-  colorDown     = gray(0.25)
-  colorDisabled = gray(0.25).withAlpha(0.7)
+  align    = haCenter
+  padHoriz = 8.0
+  colors   = stateColors(gray(0.25), disabled=gray(0.25, 0.7))
 
 
 proc getDefaultButtonStyle*(): ButtonStyle =
@@ -2559,20 +2589,14 @@ var DefaultToggleButtonStyle = ToggleButtonStyle(
 )
 
 with DefaultToggleButtonStyle.label:
-  align         = haCenter
-  padHoriz      = 8.0
-  color         = gray(0.25)
-  colorHover    = gray(0.25)
-  colorDown     = gray(0.25)
-  colorDisabled = gray(0.25).withAlpha(0.7)
+  align    = haCenter
+  padHoriz = 8.0
+  colors   = stateColors(gray(0.25), disabled=gray(0.25, 0.7))
 
 with DefaultToggleButtonStyle.labelActive:
-  align         = haCenter
-  padHoriz      = 8.0
-  color         = gray(1.00)
-  colorHover    = gray(1.00)
-  colorDown     = gray(1.00)
-  colorDisabled = gray(1.00).withAlpha(0.7)
+  align    = haCenter
+  padHoriz = 8.0
+  colors   = stateColors(white(), disabled=white(0.7))
 
 
 proc getDefaultToggleButtonStyle*(): ToggleButtonStyle =
@@ -2772,12 +2796,8 @@ var DefaultCheckBoxStyle = CheckBoxStyle(
 )
 
 with DefaultCheckBoxStyle.icon:
-  align            = haCenter
-  color            = gray(0.25)
-  colorHover       = gray(0.25)
-  colorDown        = gray(0.25)
-  colorActive      = gray(0.25)
-  colorActiveHover = gray(0.25)
+  align  = haCenter
+  colors = stateColors(gray(0.25), disabled=gray(0.7, 0.5))
 
 proc getDefaultCheckBoxStyle*(): CheckBoxStyle =
   DefaultCheckBoxStyle.deepCopy
@@ -2966,14 +2986,9 @@ var DefaultRadioButtonsStyle = RadioButtonsStyle(
 )
 
 with DefaultRadioButtonsStyle.label:
-  align            = haCenter
-  padHoriz         = 8.0
-  color            = gray(0.25)
-  colorHover       = gray(0.25)
-  colorDown        = gray(0.25)
-  colorActive      = gray(0.25)
-  colorActiveHover = gray(0.25)
-  colorDisabled    = gray(0.7)
+  align    = haCenter
+  padHoriz = 8.0
+  colors   = stateColors(gray(0.25), disabled=gray(0.7))
 
 proc getDefaultRadioButtonsStyle*(): RadioButtonsStyle =
   DefaultRadioButtonsStyle.deepCopy
@@ -4093,14 +4108,11 @@ with DefaultDropDownStyle:
 
 
 with DefaultDropDownStyle:
-  label.padHoriz    = 8.0
-  label.color       = gray(0.25)
-  label.colorHover  = gray(0.25)
-  label.colorDown   = gray(0.25) # TODO
+  label.padHoriz = 8.0
+  label.colors   = stateColors(gray(0.25), disabled=gray(0.7, 0.5))
 
-  item.padHoriz     = 0.0
-  item.color        = gray(0.7)
-  item.colorHover   = gray(0.25)
+  item.padHoriz = 0.0
+  item.colors   = stateColors(gray(0.7), hover=gray(0.25))
 
 proc getDefaultDropDownStyle*(): DropDownStyle =
   DefaultDropDownStyle.deepCopy
@@ -6280,17 +6292,13 @@ var DefaultSliderStyle = SliderStyle(
 )
 
 with DefaultSliderStyle:
-  label.padHoriz    = 8.0
-  label.align       = haLeft
-  label.color       = white()
-  label.colorHover  = white()
-  label.colorDown   = white()
+  label.padHoriz = 8.0
+  label.align    = haLeft
+  label.colors   = stateColors(white())
 
-  value.padHoriz    = 8.0
-  value.align       = haCenter
-  value.color       = white()
-  value.colorHover  = white()
-  value.colorDown   = white()
+  value.padHoriz = 8.0
+  value.align    = haCenter
+  value.colors   = stateColors(white())
 
 proc getDefaultSliderStyle*(): SliderStyle =
   DefaultSliderStyle.deepCopy
@@ -6734,15 +6742,11 @@ var ColorPickerRadioButtonStyle = RadioButtonsStyle(
 )
 
 with ColorPickerRadioButtonStyle.label:
-  fontSize         = 13.0
-  fontFace         = "sans-bold"
-  padHoriz         = 0.0
-  align            = haCenter
-  color            = gray(0.6)
-  colorHover       = gray(0.6)
-  colorDown        = gray(0.8)
-  colorActive      = white()
-  colorActiveHover = white()
+  fontSize = 13.0
+  fontFace = "sans-bold"
+  padHoriz = 0.0
+  align    = haCenter
+  colors   = stateColors(gray(0.6), down=gray(0.8), active=white())
 
 
 var ColorPickerSliderStyle = SliderStyle(
@@ -6766,21 +6770,17 @@ var ColorPickerSliderStyle = SliderStyle(
 )
 
 with ColorPickerSliderStyle:
-  label.padHoriz    = 5.0
-  label.fontSize    = 13.0
-  label.fontFace    = "sans-bold"
-  label.align       = haLeft
-  label.color       = gray(0.8)
-  label.colorHover  = gray(0.9)
-  label.colorDown   = gray(0.8)
+  label.padHoriz = 5.0
+  label.fontSize = 13.0
+  label.fontFace = "sans-bold"
+  label.align    = haLeft
+  label.colors   = stateColors(gray(0.8), hover=gray(0.9), down=gray(0.8))
 
-  value.padHoriz    = 5.0
-  value.fontSize    = 13.0
-  value.fontFace    = "sans"
-  value.align       = haRight
-  value.color       = white()
-  value.colorHover  = white()
-  value.colorDown   = white()
+  value.padHoriz = 5.0
+  value.fontSize = 13.0
+  value.fontFace = "sans"
+  value.align    = haRight
+  value.colors   = stateColors(white())
 
 
 var ColorPickerTextFieldStyle = TextFieldStyle(
@@ -7345,7 +7345,7 @@ var DefaultSectionHeaderStyle = SectionHeaderStyle(
 )
 
 with DefaultSectionHeaderStyle.label:
-  color = gray(0.8)
+  colors = stateColors(gray(0.8))
 
 proc getDefaultSectionHeaderStyle*(): SectionHeaderStyle =
   DefaultSectionHeaderStyle.deepCopy
@@ -7369,7 +7369,7 @@ var DefaultSubSectionHeaderStyle = SectionHeaderStyle(
 )
 
 with DefaultSubSectionHeaderStyle.label:
-  color = gray(0.9)
+  colors = stateColors(gray(0.9))
 
 proc getDefaultSubSectionHeaderStyle*(): SectionHeaderStyle =
   DefaultSubSectionHeaderStyle.deepCopy
