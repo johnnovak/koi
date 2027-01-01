@@ -17,6 +17,11 @@ Condensed brainstorming notes from December 2026. These are ideas, not commitmen
 - Commands are plain data and fully resolved, with no closures, style
   references or UI state lookups. A command minus its position is then most of
   a cache key.
+- Commands are generic primitives: rectangles, paths, text, and clips. Anything
+  more specific, such as shadows and the colour wheel, is built from them, so a
+  renderer doesn't have to know about it.
+- Paths and fills follow SVG, not NanoVG: the order of the points decides what
+  is a hole, and fills are colours or gradients.
 - NanoVG types should stay out of commands where practical. `Paint` (used by
   `image()` and the colour swatch) is the known exception to replace.
 - Text dumps of command lists can check the port against the Nim original.
@@ -34,7 +39,9 @@ Condensed brainstorming notes from December 2026. These are ideas, not commitmen
 - **Rounded rects:** render once with a small vector library, then blit.
   Caching corner masks by radius and stroke width, tinting them when drawing
   and filling the rest with solid spans avoids an entry per size and colour.
-- **Shadows:** same approach, with blurred corner and edge masks.
+- **Box gradients** (shadows): same approach, with blurred corner and edge masks.
+- **Paths:** the cache key has to include the path elements, relative to the
+  position of the path.
 - **Colour picker:** cache the whole thing, or just re-render it, as it's small
   and rarely used. If split up: the ring depends on size, the triangle also on
   hue, and the markers are cheap.
