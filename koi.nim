@@ -3890,80 +3890,74 @@ template vertScrollBar*(x, y, w, h: float,
 
 # {{{ DropDown style
 
+type DropDownItemStyle* = ref object
+  box*:   BoxStyle    # only drawn for the hovered item
+  label*: LabelStyle
+
+type DropDownItemListStyle* = ref object
+  box*:            BoxStyle
+  align*:          HorizontalAlign
+  padHoriz*:       float
+  padVert*:        float
+  item*:           DropDownItemStyle
+  shadow*:         ShadowStyle
+  scrollBarWidth*: float
+  scrollBar*:      ScrollBarStyle
+
 type DropDownStyle* = ref object
-  buttonCornerRadius*:        float
-  buttonStrokeWidth*:         float
-  buttonStrokeColor*:         Color
-  buttonStrokeColorHover*:    Color
-  buttonStrokeColorDown*:     Color
-  buttonStrokeColorDisabled*: Color
-  buttonFillColor*:           Color
-  buttonFillColorHover*:      Color
-  buttonFillColorDown*:       Color
-  buttonFillColorDisabled*:   Color
-
-  label*:                     LabelStyle
-  itemListAlign*:             HorizontalAlign
-  itemListPadHoriz*:          float
-  itemListPadVert*:           float
-  itemListCornerRadius*:      float
-  itemListStrokeWidth*:       float
-  itemListStrokeColor*:       Color
-  itemListFillColor*:         Color
-  item*:                      LabelStyle
-  itemBgFillColorHover*:      Color
-
-  shadow*:                    ShadowStyle
-
-  scrollBarWidth*:            float
-  scrollBarStyle*:            ScrollBarStyle
-
+  box*:      BoxStyle
+  label*:    LabelStyle
+  itemList*: DropDownItemListStyle
 
 var DefaultDropDownStyle = DropDownStyle(
-  buttonCornerRadius:        5.0,
-  buttonStrokeWidth:         0.0,
-  buttonStrokeColor:         black(),
-  buttonStrokeColorHover:    black(),
-  buttonStrokeColorDown:     black(),
-  buttonStrokeColorDisabled: black(),
-  buttonFillColor:           gray(0.6),
-  buttonFillColorHover:      gray(0.7),
-  buttonFillColorDown:       gray(0.6),
-  buttonFillColorDisabled:   gray(0.23),
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=gray(0.6), disabled=gray(0.23)),
+    strokeColors: stateColors(black())
+  ),
+  label: getDefaultLabelStyle(),
 
-  label:                     getDefaultLabelStyle(),
+  itemList: DropDownItemListStyle(
+    box: BoxStyle(
+      cornerRadius: 5.0,
+      strokeWidth:  0.0,
+      fillColors:   stateColors(gray(0.25)),
+      strokeColors: stateColors(black())
+    ),
+    align:    haCenter,
+    padHoriz: 7.0,
+    padVert:  7.0,
 
-  itemListAlign:             haCenter,
-  itemListPadHoriz:          7.0,
-  itemListPadVert:           7.0,
-  itemListCornerRadius:      5.0,
-  itemListStrokeWidth:       0.0,
-  itemListStrokeColor:       black(),
-  itemListFillColor:         gray(0.25),
-  item:                      getDefaultLabelStyle(),
-  itemBgFillColorHover:      HighlightColor,
-
-  shadow:                    getDefaultShadowStyle(),
-
-  scrollBarWidth:            12.0
+    item: DropDownItemStyle(
+      box: BoxStyle(
+        cornerRadius: 0.0,
+        strokeWidth:  0.0,
+        fillColors:   stateColors(HighlightColor)
+      ),
+      label: getDefaultLabelStyle()
+    ),
+    shadow:         getDefaultShadowStyle(),
+    scrollBarWidth: 12.0,
+    scrollBar:      getDefaultScrollBarStyle()
+  )
 )
-
-with DefaultDropDownStyle:
-  scrollBarStyle = getDefaultScrollBarStyle()
-  with scrollBarStyle:
-    track.cornerRadius = 3.0
-    track.fillColors   = stateColors(black(0))
-    thumb.cornerRadius = 3.0
-    thumb.fillColors   = stateColors(normal=white(0.4), hover=white(0.43),
-                                     down=white(0.35))
-
 
 with DefaultDropDownStyle:
   label.padHoriz = 8.0
   label.colors   = stateColors(gray(0.25), disabled=gray(0.7, 0.5))
 
-  item.padHoriz = 0.0
-  item.colors   = stateColors(gray(0.7), hover=gray(0.25))
+  with itemList:
+    item.label.padHoriz = 0.0
+    item.label.colors   = stateColors(gray(0.7), hover=gray(0.25))
+
+    with scrollBar:
+      track.cornerRadius = 3.0
+      track.fillColors   = stateColors(black(0))
+      thumb.cornerRadius = 3.0
+      thumb.fillColors   = stateColors(normal=white(0.4), hover=white(0.43),
+                                       down=white(0.35))
 
 proc getDefaultDropDownStyle*(): DropDownStyle =
   DefaultDropDownStyle.deepCopy
@@ -3989,6 +3983,7 @@ proc dropDown[T](id:               ItemId,
 
   alias(ui, g_uiState)
   alias(s, style)
+  alias(ls, style.itemList)
 
   let (x, y) = addDrawOffset(x, y)
 
@@ -4033,18 +4028,18 @@ proc dropDown[T](id:               ItemId,
     # Calculate the position of the box around the drop-down items
     var maxItemWidth = 0.0
 
-    g_nvgContext.setFont(s.item.fontSize, name=s.item.fontFace)
+    g_nvgContext.setFont(ls.item.label.fontSize, name=ls.item.label.fontFace)
 
     for i in items:
       let tw = g_nvgContext.textWidth(i)
       maxItemWidth = max(tw, maxItemWidth)
 
-    itemListW = max(maxItemWidth + s.itemListPadHoriz*2, w)
-    let fullItemListH = float(items.len) * itemHeight + s.itemListPadVert*2
+    itemListW = max(maxItemWidth + ls.padHoriz*2, w)
+    let fullItemListH = float(items.len) * itemHeight + ls.padVert*2
 
     (itemListX, itemListY) = fitRectWithinWindow(itemListW, fullItemListH,
                                                  x, y, w, h,
-                                                 s.itemListAlign)
+                                                 ls.align)
 
     # Crop item list to the window
     let fullyFitsBelow = y+h + fullItemListH + WindowEdgePad <= ui.winHeight
@@ -4061,12 +4056,12 @@ proc dropDown[T](id:               ItemId,
     else:
       func calcMaxDisplayItems(spaceY: float): Natural =
         max(
-          floor((spaceY - WindowEdgePad - s.itemListPadVert*2) / itemHeight),
+          floor((spaceY - WindowEdgePad - ls.padVert*2) / itemHeight),
           0
         ).Natural
 
       func calcItemListH(numItems: Natural): float =
-        numItems * itemHeight + s.itemListPadVert*2
+        numItems * itemHeight + ls.padVert*2
 
       let maxDownwardSpace = ui.winHeight - (y+h)
       let maxUpwardSpace = y
@@ -4082,14 +4077,14 @@ proc dropDown[T](id:               ItemId,
 
     scrollBarVisible = maxDisplayItems < items.len
     if scrollBarVisible:
-      itemListW += s.scrollBarWidth
+      itemListW += ls.scrollBarWidth
       let (x, _) = fitRectWithinWindow(itemListW, fullItemListH,
                                        x, y, w, h,
-                                       s.itemListAlign)
+                                       ls.align)
       itemListX = x
 
     let (itemListX, itemListY, itemListW, itemListH) = snapToGrid(
-      itemListX, itemListY, itemListW, itemListH, s.itemListStrokeWidth
+      itemListX, itemListY, itemListW, itemListH, ls.box.strokeWidth
     )
 
     # Handle scrollwheel
@@ -4116,10 +4111,10 @@ proc dropDown[T](id:               ItemId,
 
     if insideItemList:
       if not scrollBarVisible or
-        (scrollBarVisible and ui.mx < itemListX + itemListW - s.scrollBarWidth):
+         ui.mx < itemListX + itemListW - ls.scrollBarWidth:
         # The bottom padding belongs to the last displayed item
         hoverItem = min(
-          ((ui.my - itemListY - s.itemListPadVert) / itemHeight).int,
+          ((ui.my - itemListY - ls.padVert) / itemHeight).int,
           maxDisplayItems-1
         ) + ds.displayStartItem.Natural
 
@@ -4151,22 +4146,9 @@ proc dropDown[T](id:               ItemId,
   block:
     alias(dl, currDrawList)
 
-    let sw = s.buttonStrokeWidth
-    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+    let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
-    let (fillColor, strokeColor) =
-      case state
-      of wsNormal, wsActive, wsActiveHover:
-        (s.buttonFillColor, s.buttonStrokeColor)
-      of wsHover:
-        (s.buttonFillColorHover, s.buttonStrokeColorHover)
-      of wsDown, wsActiveDown:
-        (s.buttonFillColorDown, s.buttonStrokeColorDown)
-      of wsDisabled:
-        (s.buttonFillColorDisabled, s.buttonStrokeColorDisabled)
-
-    dl.addRect(x, y, w, h, s.buttonCornerRadius, fillColor, strokeColor,
-               strokeWidth=sw)
+    dl.addBox(x, y, w, h, state, s.box)
 
     let itemText = items[ord(selectedItem)]
 
@@ -4197,46 +4179,44 @@ proc dropDown[T](id:               ItemId,
 
       scrollBar = updateVertScrollBar(
         sbId,
-        x = (itemListX + itemListW - s.scrollBarWidth) - offs.ox,
+        x = (itemListX + itemListW - ls.scrollBarWidth) - offs.ox,
         y = itemListY - offs.oy,
-        w = s.scrollBarWidth, h = itemListH,
+        w = ls.scrollBarWidth, h = itemListH,
         startVal = 0, endVal = endVal,
         ds.displayStartItem,
         thumbSize = thumbSize, clickStep = 2,
-        style = s.scrollBarStyle
+        style = ls.scrollBar
       )
 
       ui.hotItem       = oldHotItem
       ui.activeItem    = oldActiveItem
       ui.focusCaptured = oldFocusCaptured
 
-    dl.addShadow(itemListX, itemListY, itemListW, itemListH, s.shadow)
+    dl.addShadow(itemListX, itemListY, itemListW, itemListH, ls.shadow)
 
     # Draw item list box
-    dl.addRect(itemListX, itemListY, itemListW, itemListH,
-               s.itemListCornerRadius, s.itemListFillColor,
-               s.itemListStrokeColor, s.itemListStrokeWidth)
+    dl.addBox(itemListX, itemListY, itemListW, itemListH, wsNormal,
+              ls.box)
 
     # Draw items
     let
-      ix    = itemListX + s.itemListPadHoriz
+      ix    = itemListX + ls.padHoriz
       start = ds.displayStartItem.Natural
 
-    var iy = itemListY + s.itemListPadVert
+    var iy = itemListY + ls.padVert
 
     for i in start..<(start + maxDisplayItems):
       let state = if i == hoverItem: wsHover else: wsNormal
 
       if state == wsHover:
-        dl.addRect(itemListX, iy, itemListW, h, cornerRadius=0,
-                   s.itemBgFillColorHover)
+        dl.addBox(itemListX, iy, itemListW, h, state, ls.item.box)
 
-      dl.addLabel(ix, iy, itemListW, h, items[i], state, s.item)
+      dl.addLabel(ix, iy, itemListW, h, items[i], state, ls.item.label)
 
       iy += itemHeight
 
     if scrollBarVisible:
-      dl.addScrollBar(scrollBar, s.scrollBarStyle)
+      dl.addScrollBar(scrollBar, ls.scrollBar)
 
   if isHot(id):
     handleTooltip(id, tooltip)
