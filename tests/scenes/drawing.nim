@@ -136,6 +136,55 @@ proc miscScenes() =
   koi.closePopup()
 
 # }}}
+# {{{ Clip areas
+proc clipScenes() =
+  var text = "Text field that is cut off"
+
+  proc fillAll(c: Color) =
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.beginPath()
+      vg.rect(0, 0, 1000, 1000)
+      vg.fillColor(c)
+      vg.fill()
+
+  proc ui() =
+    koi.beginView(hashId("outer"), 20, 20, 300, 200)
+    fillAll(blue(0.3))
+
+    # Custom drawing code can open a clip area in one call and close it in
+    # another. This applies to everything between them.
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.save()
+      vg.intersectScissor(40, 40, 200, 140)
+
+    fillAll(green(0.3))
+    koi.label(10, 25, 250, 22, "Label that is cut off on the left")
+    discard koi.button(160, 50, 110, 22, "Button")
+    koi.textField(160, 80, 110, 22, text)
+
+    koi.beginView(hashId("inner"), 10, 110, 100, 200)
+    fillAll(red(0.3))
+    discard koi.button(40, 10, 110, 22, "Inner view")
+    koi.endView()
+
+    koi.beginView(hashId("outside"), 350, 110, 100, 50)
+    fillAll(red())
+    koi.endView()
+
+    discard koi.button(120, 145, 110, 22, "Button")
+
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.restore()
+
+    discard koi.button(240, 145, 110, 22, "Cut by the view")
+    koi.endView()
+
+    discard koi.button(240, 200, 110, 22, "After the view")
+
+  uiScene("clip", ui)
+  shot("split")
+
+# }}}
 # {{{ Paths and fills
 proc drawListScenes() =
   # Draws with a separate draw list, as the ones of the layers are private
@@ -257,6 +306,7 @@ proc renderToImageScenes() =
 proc run*() =
   customDrawScenes()
   miscScenes()
+  clipScenes()
   drawListScenes()
   renderToImageScenes()
 

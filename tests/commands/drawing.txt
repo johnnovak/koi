@@ -186,6 +186,36 @@ layerDefault
 layerGlobalOverlay
   custom
 
+=== clip-split
+layerDefault
+  push-clip 20 20 300 200
+  custom
+  custom
+  custom
+  text 30 57.1 font 1 14 Left Middle #b3b3b3ff clip 30 45 250 22 "Label that is cut off on the left"
+  rect 180 70 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 235 82.1 font 1 14 Center Middle #404040ff clip 188 70 94 22 "Button"
+  rect 180 100 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 185 100 100 22
+  text 188 112.1 font 1 14 Left Middle #404040ff "Text field that is cut off"
+  pop-clip
+  push-clip 30 130 100 200
+  custom
+  rect 70 140 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 125 152.1 font 1 14 Center Middle #404040ff clip 78 140 94 22 "Inner view"
+  pop-clip
+  push-clip 370 130 100 50
+  custom
+  pop-clip
+  rect 140 165 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 195 177.1 font 1 14 Center Middle #404040ff clip 148 165 94 22 "Button"
+  custom
+  rect 260 165 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 315 177.1 font 1 14 Center Middle #404040ff clip 268 165 94 22 "Cut by the view"
+  pop-clip
+  rect 240 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 295 212.1 font 1 14 Center Middle #404040ff clip 248 200 94 22 "After the view"
+
 === draw-list-paths
 layerDefault
   custom
