@@ -22,14 +22,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -102,14 +102,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -182,14 +182,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -262,14 +262,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -342,14 +342,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -422,14 +422,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -502,14 +502,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -582,14 +582,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "Off"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -662,14 +662,14 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "-"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -742,7 +742,7 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #ffbf1aff stroke #000000ff 0
   text 21 132.1 font 1 14 anchor middle baseline middle #333333ff clip 10 120 22 22 "\xE2\x88\x9A"
@@ -750,7 +750,7 @@ layerDefault
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "X"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -823,7 +823,7 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 21 132.1 font 1 14 anchor middle baseline middle #333333ff clip 10 120 22 22 "\xE2\x88\x9A"
@@ -831,7 +831,7 @@ layerDefault
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "X"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -904,7 +904,7 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 21 132.1 font 1 14 anchor middle baseline middle #333333ff clip 10 120 22 22 "\xE2\x88\x9A"
@@ -912,7 +912,7 @@ layerDefault
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "X"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -985,7 +985,7 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 21 132.1 font 1 14 anchor middle baseline middle #333333ff clip 10 120 22 22 "\xE2\x88\x9A"
@@ -993,7 +993,7 @@ layerDefault
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "X"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -1066,7 +1066,7 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 21 132.1 font 1 14 anchor middle baseline middle #333333ff clip 10 120 22 22 "\xE2\x88\x9A"
@@ -1074,7 +1074,7 @@ layerDefault
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "X"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"
@@ -1147,7 +1147,7 @@ layerDefault
   text 65 92.1 font 1 14 anchor middle baseline middle #333333ff clip 18 80 94 22 "On"
   rect 130 80 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 185 92.1 font 1 14 anchor middle baseline middle #333333ff clip 138 80 94 22 "On"
-  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 0
   text 305 92.1 font 1 14 anchor middle baseline middle #333333b3 clip 258 80 94 22 "Disabled"
   rect 10 120 22 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
   text 21 132.1 font 1 14 anchor middle baseline middle #333333ff clip 10 120 22 22 "\xE2\x88\x9A"
@@ -1155,7 +1155,7 @@ layerDefault
   text 51.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 40 120 23 23 "X"
   rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 1
   text 81.5 132.65 font 1 14 anchor middle baseline middle #333333ff clip 70 120 23 23 "X"
-  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 1
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #ffa60080 stroke #00000080 1
   text 111.5 132.65 font 1 14 anchor middle baseline middle #333333b3 clip 100 120 23 23 "X"
   rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
   text 42.5 173.2 font 1 14 anchor middle baseline middle #333333ff clip 18 160 49 24 "One"

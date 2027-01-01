@@ -142,13 +142,14 @@ proc stateColor(part: Part, state: WidgetState): Color =
 # {{{ stateColors()
 proc stateColors(part: Part): StateColors =
   StateColors(
-    normal:      stateColor(part, wsNormal),
-    hover:       stateColor(part, wsHover),
-    down:        stateColor(part, wsDown),
-    active:      stateColor(part, wsActive),
-    activeHover: stateColor(part, wsActiveHover),
-    activeDown:  stateColor(part, wsActiveDown),
-    disabled:    stateColor(part, wsDisabled)
+    normal:         stateColor(part, wsNormal),
+    hover:          stateColor(part, wsHover),
+    down:           stateColor(part, wsDown),
+    active:         stateColor(part, wsActive),
+    activeHover:    stateColor(part, wsActiveHover),
+    activeDown:     stateColor(part, wsActiveDown),
+    disabled:       stateColor(part, wsDisabled),
+    activeDisabled: stateColor(part, wsActiveDisabled)
   )
 
 # }}}
