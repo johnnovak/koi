@@ -147,7 +147,7 @@ proc stateColors(part: Part): StateColors =
     down:        stateColor(part, wsDown),
     active:      stateColor(part, wsActive),
     activeHover: stateColor(part, wsActiveHover),
-    activeDown:  stateColor(part, wsDown),
+    activeDown:  stateColor(part, wsActiveDown),
     disabled:    stateColor(part, wsDisabled)
   )
 

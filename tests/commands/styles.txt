@@ -101,7 +101,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -186,7 +186,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #8a0f0fff stroke #8a3d0fff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #8a6b0fff clip 18 40 85 23 "Button"
@@ -271,7 +271,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #b81414ff stroke #b85214ff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #b88f14ff clip 18 40 85 23 "Button"
@@ -356,7 +356,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -441,14 +441,14 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
   rect 119.5 39.5 101 23 corner-radius 3 3 3 3 fill #f5a3a3ff stroke #f5c2a3ff 1
   text 170.5 52.65 font 1 14 anchor middle baseline middle #f5e0a3ff clip 128 40 85 23 "Disabled"
-  rect 10 70 100 22 corner-radius 4 4 4 4 fill #b81414ff stroke #b85214ff 2
-  text 60 82.1 font 1 14 anchor middle baseline middle #b88f14ff clip 18 70 84 22 "On"
+  rect 10 70 100 22 corner-radius 4 4 4 4 fill #f07575ff stroke #f0a375ff 2
+  text 60 82.1 font 1 14 anchor middle baseline middle #f0d175ff clip 18 70 84 22 "On"
   rect 120 70 100 22 corner-radius 4 4 4 4 fill #f5a3a3ff stroke #f5c2a3ff 2
   text 170 82.1 font 1 14 anchor middle baseline middle #f5e0a3ff clip 128 70 84 22 "Disabled"
   rect 9.5 99.5 23 23 corner-radius 5 5 5 5 fill #e61a1aff stroke #e6661aff 1
@@ -526,7 +526,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -604,7 +604,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -682,7 +682,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -767,7 +767,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -777,8 +777,8 @@ layerDefault
   text 60 82.1 font 1 14 anchor middle baseline middle #e6b31aff clip 18 70 84 22 "On"
   rect 120 70 100 22 corner-radius 4 4 4 4 fill #f5a3a3ff stroke #f5c2a3ff 2
   text 170 82.1 font 1 14 anchor middle baseline middle #f5e0a3ff clip 128 70 84 22 "Disabled"
-  rect 9.5 99.5 23 23 corner-radius 5 5 5 5 fill #b81414ff stroke #b85214ff 1
-  text 21.5 112.65 font 1 14 anchor middle baseline middle #a3b814ff clip 10 100 23 23 "X"
+  rect 9.5 99.5 23 23 corner-radius 5 5 5 5 fill #f07575ff stroke #f0a375ff 1
+  text 21.5 112.65 font 1 14 anchor middle baseline middle #e0f075ff clip 10 100 23 23 "X"
   rect 39.5 99.5 23 23 corner-radius 5 5 5 5 fill #5c0a0aff stroke #5c290aff 1
   text 51.5 112.65 font 1 14 anchor middle baseline middle #525c0aff clip 40 100 23 23 "-"
   rect 119.5 99.5 23 23 corner-radius 5 5 5 5 fill #f5a3a3ff stroke #f5c2a3ff 1
@@ -852,7 +852,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -930,7 +930,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1008,7 +1008,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1093,7 +1093,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1178,7 +1178,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1263,7 +1263,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1279,8 +1279,8 @@ layerDefault
   text 51.5 112.65 font 1 14 anchor middle baseline middle #525c0aff clip 40 100 23 23 "-"
   rect 119.5 99.5 23 23 corner-radius 5 5 5 5 fill #f5a3a3ff stroke #f5c2a3ff 1
   text 131.5 112.65 font 1 14 anchor middle baseline middle #ebf5a3ff clip 120 100 23 23 "X"
-  rect 10 130 48 22 corner-radius 6 0 0 6 fill #b81414ff stroke #b85214ff 2
-  text 34 142.1 font 1 14 anchor middle baseline middle #b88f14ff clip 18 130 32 22 "One"
+  rect 10 130 48 22 corner-radius 6 0 0 6 fill #f07575ff stroke #f0a375ff 2
+  text 34 142.1 font 1 14 anchor middle baseline middle #f0d175ff clip 18 130 32 22 "One"
   rect 63 130 47 22 corner-radius 0 6 6 0 fill #5c0a0aff stroke #5c290aff 2
   text 86.5 142.1 font 1 14 anchor middle baseline middle #5c470aff clip 71 130 31 22 "Two"
   rect 120 130 45 19 corner-radius 6 0 0 6 fill #e61a1aff stroke #e6661aff 2
@@ -1348,7 +1348,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1433,7 +1433,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1518,7 +1518,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1603,7 +1603,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1688,7 +1688,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1773,7 +1773,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1863,7 +1863,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -1954,7 +1954,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -2039,7 +2039,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -2126,7 +2126,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -2211,7 +2211,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -2300,7 +2300,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
@@ -2385,7 +2385,7 @@ layerDefault
   text 150 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 150 10 70 22 "wsDown"
   text 220 22.1 font 1 14 anchor start baseline middle #e6b31aff clip 220 10 70 22 "wsActive"
   text 290 22.1 font 1 14 anchor start baseline middle #ebc247ff clip 290 10 70 22 "wsActiveHover"
-  text 360 22.1 font 1 14 anchor start baseline middle #b88f14ff clip 360 10 70 22 "wsActiveDown"
+  text 360 22.1 font 1 14 anchor start baseline middle #f0d175ff clip 360 10 70 22 "wsActiveDown"
   text 430 22.1 font 1 14 anchor start baseline middle #f5e0a3ff clip 430 10 70 22 "wsDisabled"
   rect 9.5 39.5 101 23 corner-radius 3 3 3 3 fill #5c0a0aff stroke #5c290aff 1
   text 60.5 52.65 font 1 14 anchor middle baseline middle #5c470aff clip 18 40 85 23 "Button"
