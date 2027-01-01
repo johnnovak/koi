@@ -65,7 +65,7 @@ proc defaultStyleScenes() =
     s.triangleColor = green()
 
   change(getDefaultScrollViewStyle, setDefaultScrollViewStyle):
-    s.vertScrollBarWidth = 30
+    s.scrollBarWidth = 30
 
   change(getDefaultDialogStyle, setDefaultDialogStyle):
     s.titleBarBgFillColor = blue()

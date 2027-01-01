@@ -7528,12 +7528,12 @@ template subSectionHeader*(
 # {{{ ScrollView style
 
 type ScrollViewStyle* = ref object
-  vertScrollBarWidth*:     float
+  scrollBarWidth*:         float
   scrollBarStyle*:         ScrollBarStyle
   scrollWheelSensitivity*: float
 
 var DefaultScrollViewStyle = ScrollViewStyle(
-  vertScrollBarWidth:     12.0,
+  scrollBarWidth:         12.0,
   scrollWheelSensitivity: if defined(macosx): 10.0 else: 40.0
 )
 
@@ -7677,9 +7677,9 @@ proc endScrollView*(height: float = -1.0) =
 
     vertScrollBar(
       sbId,
-      x = (ss.x + ss.w - ss.style.vertScrollBarWidth) - offs.ox,
+      x = (ss.x + ss.w - ss.style.scrollBarWidth) - offs.ox,
       y = ss.y - offs.oy,
-      w = ss.style.vertScrollBarWidth, h = visibleHeight,
+      w = ss.style.scrollBarWidth, h = visibleHeight,
       startVal = 0, endVal = endVal,
       viewStartY,
       thumbSize = thumbSize, clickStep = 20,
