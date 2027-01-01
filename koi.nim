@@ -6251,9 +6251,9 @@ type SliderStyle* = ref object
   valuePrecision*:        Natural
   valueSuffix*:           string
   valueCornerRadius*:     float
-  sliderColor*:           Color
-  sliderColorHover*:      Color
-  sliderColorDown*:       Color
+  sliderFillColor*:       Color
+  sliderFillColorHover*:  Color
+  sliderFillColorDown*:   Color
   label*:                 LabelStyle
   value*:                 LabelStyle
   cursorFollowsValue*:    bool
@@ -6271,9 +6271,9 @@ var DefaultSliderStyle = SliderStyle(
   valuePrecision:        3,
   valueSuffix:           "",
   valueCornerRadius:     8.0,
-  sliderColor:           gray(0.25),
-  sliderColorHover:      gray(0.25),
-  sliderColorDown:       gray(0.25),
+  sliderFillColor:       gray(0.25),
+  sliderFillColorHover:  gray(0.25),
+  sliderFillColorDown:   gray(0.25),
   label:                 getDefaultLabelStyle(),
   value:                 getDefaultLabelStyle(),
   cursorFollowsValue:    true
@@ -6307,16 +6307,16 @@ func getSliderColors(state: WidgetState, style: SliderStyle): auto =
   of wsHover:
     (track:       s.trackFillColorHover,
      trackStroke: s.trackStrokeColorHover,
-     slider:      s.sliderColorHover)
+     slider:      s.sliderFillColorHover)
 
   of wsDown, wsActiveDown:
     (track:       s.trackFillColorDown,
      trackStroke: s.trackStrokeColorDown,
-     slider:      s.sliderColorDown)
+     slider:      s.sliderFillColorDown)
   else:
     (track:       s.trackFillColor,
      trackStroke: s.trackStrokeColor,
-     slider:      s.sliderColor)
+     slider:      s.sliderFillColor)
 
 # }}}
 # {{{ horizSlider()
@@ -6755,9 +6755,9 @@ var ColorPickerSliderStyle = SliderStyle(
   trackFillColor:        gray(0.25),
   trackFillColorHover:   gray(0.30),
   trackFillColorDown:    gray(0.25),
-  sliderColor:           gray(0.45),
-  sliderColorHover:      gray(0.55),
-  sliderColorDown:       gray(0.45),
+  sliderFillColor:       gray(0.45),
+  sliderFillColorHover:  gray(0.55),
+  sliderFillColorDown:   gray(0.45),
   label:                 getDefaultLabelStyle(),
   value:                 getDefaultLabelStyle(),
   valuePrecision:        0,
