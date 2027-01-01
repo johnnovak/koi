@@ -21,6 +21,10 @@ type
   CornerRadius* = object
     topLeft*, topRight*, bottomRight*, bottomLeft*: float32
 
+  # `Rect` for the commands, which only use float32
+  Rect32* = object
+    x*, y*, w*, h*: float32
+
   FillKind* = enum
     fkColor,
     fkPaint    # NanoVG paint, such as an image
@@ -44,7 +48,8 @@ type
     start*, len*: int32
 
   DrawCmd* = object
-    x*, y*, w*, h*:   float32
+    # For text, only `x` and `y` are used, as the anchor point
+    rect*:            Rect32
 
     case kind*: DrawCmdKind
     of dcRect:
@@ -60,9 +65,7 @@ type
       horizAlign*:    HorizontalAlign
       vertAlign*:     VerticalAlign
       textColor*:     Color
-      hasClip*:       bool
-      clipX*, clipY*: float32
-      clipW*, clipH*: float32
+      clip*:          Option[Rect32]
 
     of dcCustom:
       procIdx*: int32   # index into the list's `procs`
@@ -87,6 +90,10 @@ proc clear*(dl: var DrawList) =
 
 # }}}
 
+# {{{ toRect32()
+converter toRect32(r: Rect): Rect32 = Rect32(x: r.x, y: r.y, w: r.w, h: r.h)
+
+# }}}
 # {{{ Fills
 func colorFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
 
@@ -106,7 +113,7 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
   # it's fully transparent, and the stroke if its width is zero.
   dl.cmds.add(DrawCmd(
     kind: dcRect,
-    x: x, y: y, w: w, h: h,
+    rect:         rect(x, y, w, h),
     cornerRadius: cornerRadius,
     fill:         fill,
     strokeColor:  strokeColor,
@@ -145,20 +152,16 @@ proc addText*(dl: var DrawList, x, y: float, text: openArray[char],
   # Draws a single line of text
   if text.len == 0: return
 
-  let c = clip.get(Rect())
-
   dl.cmds.add(DrawCmd(
     kind:       dcText,
-    x:          x,
-    y:          y,
+    rect:       rect(x, y, 0, 0),
     text:       dl.addTextSlice(text),
     font:       font,
     fontSize:   fontSize,
     horizAlign: horizAlign,
     vertAlign:  vertAlign,
     textColor:  color,
-    hasClip:    clip.isSome,
-    clipX: c.x, clipY: c.y, clipW: c.w, clipH: c.h
+    clip:       clip.map(toRect32)
   ))
 
 # }}}
@@ -179,11 +182,13 @@ proc setFill(vg: NVGContext, fill: Fill) =
 # }}}
 # {{{ drawRect()
 proc drawRect(cmd: DrawCmd, vg: NVGContext) =
-  let r = cmd.cornerRadius
+  let
+    r  = cmd.rect
+    cr = cmd.cornerRadius
 
   vg.beginPath()
-  vg.roundedRect(cmd.x, cmd.y, cmd.w, cmd.h,
-                 r.topLeft, r.topRight, r.bottomRight, r.bottomLeft)
+  vg.roundedRect(r.x, r.y, r.w, r.h,
+                 cr.topLeft, cr.topRight, cr.bottomRight, cr.bottomLeft)
 
   if cmd.fill.isVisible:
     vg.setFill(cmd.fill)
@@ -198,9 +203,11 @@ proc drawRect(cmd: DrawCmd, vg: NVGContext) =
 # }}}
 # {{{ drawText()
 proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
-  if cmd.hasClip:
+  if cmd.clip.isSome:
+    let c = cmd.clip.get
+
     vg.save()
-    vg.intersectScissor(cmd.clipX, cmd.clipY, cmd.clipW, cmd.clipH)
+    vg.intersectScissor(c.x, c.y, c.w, c.h)
 
   vg.fontFace(cmd.font)
   vg.fontSize(cmd.fontSize)
@@ -208,13 +215,15 @@ proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
   vg.fillColor(cmd.textColor)
 
   let
+    r = cmd.rect
+
     # Both inclusive
     startPos = cmd.text.start
     endPos   = cmd.text.start + cmd.text.len - 1
 
-  discard vg.text(cmd.x, cmd.y, dl.textBuffer, startPos, endPos)
+  discard vg.text(r.x, r.y, dl.textBuffer, startPos, endPos)
 
-  if cmd.hasClip:
+  if cmd.clip.isSome:
     vg.restore()
 
 # }}}
