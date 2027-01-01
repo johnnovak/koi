@@ -18,8 +18,8 @@ import rect
 type
   DrawProc* = proc (vg: NVGContext)
 
-  # Radius of the top left, top right, bottom right, and bottom left corners
-  CornerRadius* = array[4, float32]
+  CornerRadius* = object
+    topLeft*, topRight*, bottomRight*, bottomLeft*: float32
 
   FillKind* = enum
     fkColor,
@@ -90,11 +90,8 @@ func isVisible(fill: Fill): bool = fill.kind != fkColor or fill.color.a > 0
 
 # }}}
 # {{{ addRect*()
-func cornerRadius*(topLeft, topRight,
-                   bottomRight, bottomLeft: float): CornerRadius =
-  [topLeft.float32, topRight.float32, bottomRight.float32, bottomLeft.float32]
-
-func cornerRadius*(r: float): CornerRadius = cornerRadius(r, r, r, r)
+func cornerRadius*(r: float): CornerRadius =
+  CornerRadius(topLeft: r, topRight: r, bottomRight: r, bottomLeft: r)
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: CornerRadius, fill: Fill,
@@ -179,7 +176,8 @@ proc drawRect(cmd: DrawCmd, vg: NVGContext) =
   let r = cmd.cornerRadius
 
   vg.beginPath()
-  vg.roundedRect(cmd.x, cmd.y, cmd.w, cmd.h, r[0], r[1], r[2], r[3])
+  vg.roundedRect(cmd.x, cmd.y, cmd.w, cmd.h,
+                 r.topLeft, r.topRight, r.bottomRight, r.bottomLeft)
 
   if cmd.fill.isVisible:
     vg.setFill(cmd.fill)
