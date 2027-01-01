@@ -35,10 +35,11 @@ type
 
   DrawCmdKind* = enum
     dcRect,
-    dcText,
-    dcCustom
+    dcText,        # single line
+    dcCustom       # arbitrary NanoVG calls
 
-  # Part of the list's text buffer
+  # The text of a command, as a byte range in the list's `textBuffer`. Storing
+  # a string in every command would need an allocation for each.
   TextSlice* = object
     start*, len*: int32
 
@@ -67,8 +68,13 @@ type
       procIdx*: int32   # index into the list's `procs`
 
   DrawList* = object
-    cmds:       seq[DrawCmd]
+    cmds:       seq[DrawCmd]    # in drawing order
+
+    # The text of all commands, one after the other without separators. Each
+    # command finds its own part with its `TextSlice`.
     textBuffer: string
+
+    # Referred to by index from the commands
     procs:      seq[DrawProc]
 
 # }}}
