@@ -10,16 +10,17 @@ every frame; the widget handles its input, updates the app's data, and draws
 itself. There's no widget tree, and the app never has to synchronise its data
 with the UI.
 
-| File                 | Contents                                               |
-|----------------------|--------------------------------------------------------|
-| `koi.nim`            | Everything not listed below, including all the widgets |
-| `koi/drawlist.nim`   | Draw commands: storing and drawing them                |
-| `koi/shapes.nim`     | Mid-level primitives made of several draw commands     |
-| `koi/ringbuffer.nim` | Queue used for the input events                        |
-| `koi/rect.nim`       | Rectangle type                                         |
-| `koi/utils.nim`      | Small helpers such as `alias` and `lerp`               |
-| `koi/deps/with.nim`  | The `with` macro                                       |
-| `koi/glad`           | OpenGL loader                                          |
+| File                     | Contents                                               |
+|--------------------------|--------------------------------------------------------|
+| `koi.nim`                | Everything not listed below, including all the widgets |
+| `koi/drawlist.nim`       | Draw commands and the lists that store them            |
+| `koi/shapes.nim`         | Mid-level primitives made of several draw commands     |
+| `koi/nanovgrenderer.nim` | Draws the commands with NanoVG                         |
+| `koi/ringbuffer.nim`     | Queue used for the input events                        |
+| `koi/rect.nim`           | Rectangle type                                         |
+| `koi/utils.nim`          | Small helpers such as `alias` and `lerp`               |
+| `koi/deps/with.nim`      | The `with` macro                                       |
+| `koi/glad`               | OpenGL loader                                          |
 
 Koi uses GLFW for the window and input, and NanoVG for drawing. The UI state is
 in a single global object, `g_uiState`.
