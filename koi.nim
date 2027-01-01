@@ -1835,9 +1835,10 @@ func stateColors*(normal:      Color,
                   active:      Color = normal,
                   activeHover: Color = active,
                   activeDown:  Color = down,
-                  disabled:    Color = normal): StateColors =
+                  disabled:    Color = normal.scaleAlpha(0.5)): StateColors =
 
-  # The colours that aren't given default to a similar state
+  # The colours that aren't given default to a similar state. Disabled widgets
+  # are half-transparent.
   StateColors(
     normal:      normal,
     hover:       hover,
@@ -2026,8 +2027,7 @@ func widgetFills(p: Palette): StateColors =
   # Buttons, and everything else you can click on
   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
               down=p.pressedColor, active=p.accent,
-              activeHover=p.hoverColor(p.accent),
-              disabled=p.widget.withAlpha(0.5))
+              activeHover=p.hoverColor(p.accent))
 
 # }}}
 # {{{ widgetTexts()
@@ -2048,8 +2048,7 @@ func widgetTexts(p: Palette): StateColors =
 func fieldFills(p: Palette): StateColors =
   # Text fields and text areas, which are active while they're being edited
   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
-              active=p.widgetTone(0.2),
-              disabled=p.widget.withAlpha(0.5))
+              active=p.widgetTone(0.2))
 
 # }}}
 # {{{ fieldTexts()
@@ -2206,8 +2205,7 @@ proc makeLabelStyle(p: Palette): LabelStyle =
     align:           haLeft,
     multiLine:       false,
     lineHeight:      1.4,
-    colors:          stateColors(normal=p.text, active=p.strongText,
-                                 disabled=p.text.withAlpha(0.5))
+    colors:          stateColors(normal=p.text, active=p.strongText)
   )
 
 var DefaultLabelStyle = makeLabelStyle(getDarkPalette())
