@@ -799,8 +799,7 @@ const TextBreakRunes = @[
 proc textBreakLines*(text: string, maxWidth: float,
                      maxRows: int = -1): seq[TextRow] =
 
-  # TODO use global expandable array
-  var glyphs: array[1024, GlyphPosition]
+  var glyphs {.noinit.}: array[1024, GlyphPosition]
   result = newSeq[TextRow]()
 
   if text == "":
@@ -816,7 +815,12 @@ proc textBreakLines*(text: string, maxWidth: float,
 
   let textLen = text.runeLen
 
-  proc fillGlyphsBuffer(textPos, textBytePos: Natural) =
+  # These are read before the buffer is filled for the first time
+  for i in [0, glyphs.high-1, glyphs.high]:
+    glyphs[i] = GlyphPosition()
+
+  # Not a proc, as that would move the buffer to the heap and clear it
+  template fillGlyphsBuffer(textPos, textBytePos: Natural) =
     glyphs[0] = glyphs[^2]
     glyphs[1] = glyphs[^1]
     # TODO using maxX as the next start pos might not be entirely accurate
