@@ -1875,16 +1875,18 @@ type BoxStyle* = ref object
 # }}}
 # {{{ addBox()
 proc addBox(dl: var DrawList; x, y, w, h: float; cornerRadius: CornerRadius;
-            state: WidgetState, style: BoxStyle) =
+            state: WidgetState, style: BoxStyle, alpha: float = 1.0) =
   alias(s, style)
 
-  dl.addRect(x, y, w, h, cornerRadius, s.fillColors.forState(state),
-             s.strokeColors.forState(state), s.strokeWidth)
+  dl.addRect(x, y, w, h, cornerRadius,
+             fill=s.fillColors.forState(state).scaleAlpha(alpha),
+             strokeColor=s.strokeColors.forState(state).scaleAlpha(alpha),
+             s.strokeWidth)
 
 proc addBox(dl: var DrawList; x, y, w, h: float;
-            state: WidgetState, style: BoxStyle) =
+            state: WidgetState, style: BoxStyle, alpha: float = 1.0) =
 
-  dl.addBox(x, y, w, h, cornerRadius(style.cornerRadius), state, style)
+  dl.addBox(x, y, w, h, cornerRadius(style.cornerRadius), state, style, alpha)
 
 # }}}
 
@@ -3347,52 +3349,36 @@ template multiRadioButtons*[E: enum](
 # {{{ ScrollBar style
 
 type ScrollBarStyle* = ref object
-  trackCornerRadius*:      float
-  trackStrokeWidth*:       float
-  trackStrokeColor*:       Color
-  trackStrokeColorHover*:  Color
-  trackStrokeColorDown*:   Color
-  trackFillColor*:         Color
-  trackFillColorHover*:    Color
-  trackFillColorDown*:     Color
-  thumbCornerRadius*:      float
-  thumbPad*:               float
-  thumbMinSize*:           float
-  thumbStrokeWidth*:       float
-  thumbStrokeColor*:       Color
-  thumbStrokeColorHover*:  Color
-  thumbStrokeColorDown*:   Color
-  thumbFillColor*:         Color
-  thumbFillColorHover*:    Color
-  thumbFillColorDown*:     Color
-  autoFade*:               bool
-  autoFadeStartAlpha*:     float
-  autoFadeEndAlpha*:       float
-  autoFadeDistance*:       float
+  track*:              BoxStyle
+  thumb*:              BoxStyle
+  thumbPad*:           float
+  thumbMinSize*:       float
+  autoFade*:           bool
+  autoFadeStartAlpha*: float
+  autoFadeEndAlpha*:   float
+  autoFadeDistance*:   float
 
 var DefaultScrollBarStyle = ScrollBarStyle(
-  trackCornerRadius:     5.0,
-  trackStrokeWidth:      0.0,
-  trackStrokeColor:      black(),
-  trackStrokeColorHover: black(),
-  trackStrokeColorDown:  black(),
-  trackFillColor:        gray(0.6),
-  trackFillColorHover:   gray(0.7),
-  trackFillColorDown:    gray(0.6),
-  thumbCornerRadius:     5.0,
-  thumbPad:              3.0,
-  thumbMinSize:          10.0,
-  thumbStrokeWidth:      0.0,
-  thumbStrokeColor:      black(),
-  thumbStrokeColorHover: black(),
-  thumbStrokeColorDown:  black(),
-  thumbFillColor:        gray(0.25),
-  thumbFillColorHover:   gray(0.35),
-  thumbFillColorDown:    HighlightColor,
-  autoFade:              false,
-  autoFadeStartAlpha:    0.5,
-  autoFadeEndAlpha:      1.0,
-  autoFadeDistance:      60.0
+  track: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=gray(0.6)),
+    strokeColors: stateColors(black())
+  ),
+  thumb: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.25), hover=gray(0.35),
+                              down=HighlightColor),
+    strokeColors: stateColors(black())
+  ),
+  thumbPad:           3.0,
+  thumbMinSize:       10.0,
+  autoFade:           false,
+  autoFadeStartAlpha: 0.5,
+  autoFadeEndAlpha:   1.0,
+  autoFadeDistance:   60.0
 )
 
 proc getDefaultScrollBarStyle*(): ScrollBarStyle =
@@ -3435,39 +3421,18 @@ proc addScrollBar(dl: var DrawList; p: ScrollBarDrawParams;
 
   if p.alpha <= 0: return
 
-  let (trackFillColor, trackStrokeColor,
-       thumbFillColor, thumbStrokeColor) =
-    case p.state
-    of wsHover:
-      (s.trackFillColorHover, s.trackStrokeColorHover,
-       s.thumbFillColorHover, s.thumbStrokeColorHover)
-    of wsDown, wsActiveDown:
-      (s.trackFillColorDown, s.trackStrokeColorDown,
-       s.thumbFillColorDown, s.thumbStrokeColorDown)
-    else:
-      (s.trackFillColor, s.trackStrokeColor,
-       s.thumbFillColor, s.thumbStrokeColor)
-
   # Draw track
-  var sw = s.trackStrokeWidth
-  var (x, y, w, h) = snapToGrid(p.x, p.y, p.w, p.h, sw)
+  var (x, y, w, h) = snapToGrid(p.x, p.y, p.w, p.h, s.track.strokeWidth)
 
-  dl.addRect(x, y, w, h, s.trackCornerRadius,
-             fill=trackFillColor.scaleAlpha(p.alpha),
-             strokeColor=trackStrokeColor.scaleAlpha(p.alpha),
-             strokeWidth=sw)
+  dl.addBox(x, y, w, h, p.state, s.track, p.alpha)
 
   # Draw thumb
-  sw = s.thumbStrokeWidth
-  (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+  (x, y, w, h) = snapToGrid(x, y, w, h, s.thumb.strokeWidth)
 
   let (thumbX, thumbY) = if p.horiz: (p.thumbPos, y + s.thumbPad)
                          else:       (x + s.thumbPad, p.thumbPos)
 
-  dl.addRect(thumbX, thumbY, p.thumbW, p.thumbH, s.thumbCornerRadius,
-             fill=thumbFillColor.scaleAlpha(p.alpha),
-             strokeColor=thumbStrokeColor.scaleAlpha(p.alpha),
-             strokeWidth=sw)
+  dl.addBox(thumbX, thumbY, p.thumbW, p.thumbH, p.state, s.thumb, p.alpha)
 
 # }}}
 # {{{ updateHorizScrollBar()
@@ -3986,14 +3951,11 @@ var DefaultDropDownStyle = DropDownStyle(
 with DefaultDropDownStyle:
   scrollBarStyle = getDefaultScrollBarStyle()
   with scrollBarStyle:
-    trackCornerRadius   = 3.0
-    trackFillColor      = gray(0, 0)
-    trackFillColorHover = gray(0, 0)
-    trackFillColorDown  = gray(0, 0)
-    thumbCornerRadius   = 3.0
-    thumbFillColor      = white().withAlpha(0.4)
-    thumbFillColorHover = white().withAlpha(0.43)
-    thumbFillColorDown  = white().withAlpha(0.35)
+    track.cornerRadius = 3.0
+    track.fillColors   = stateColors(black(0))
+    thumb.cornerRadius = 3.0
+    thumb.fillColors   = stateColors(normal=white(0.4), hover=white(0.43),
+                                     down=white(0.35))
 
 
 with DefaultDropDownStyle:
@@ -5381,20 +5343,16 @@ var DefaultTextAreaStyle = TextAreaStyle(
 with DefaultTextAreaStyle:
   scrollBarStyleNormal = getDefaultScrollBarStyle()
   with scrollBarStyleNormal:
-    trackCornerRadius   = 3.0
-    trackFillColor      = gray(0, 0)
-    trackFillColorHover = gray(0, 0)
-    trackFillColorDown  = gray(0, 0)
-    thumbCornerRadius   = 3.0
-    thumbFillColor      = gray(0, 0.4)
-    thumbFillColorHover = gray(0, 0.43)
-    thumbFillColorDown  = gray(0, 0.35)
+    track.cornerRadius = 3.0
+    track.fillColors   = stateColors(black(0))
+    thumb.cornerRadius = 3.0
+    thumb.fillColors   = stateColors(normal=black(0.4), hover=black(0.43),
+                                     down=black(0.35))
 
   scrollBarStyleEdit = scrollBarStyleNormal.deepCopy
   with scrollBarStyleEdit:
-    thumbFillColor      = white().withAlpha(0.4)
-    thumbFillColorHover = white().withAlpha(0.43)
-    thumbFillColorDown  = white().withAlpha(0.35)
+    thumb.fillColors = stateColors(normal=white(0.4), hover=white(0.43),
+                                   down=white(0.35))
 
 proc getDefaultTextAreaStyle*(): TextAreaStyle =
   DefaultTextAreaStyle.deepCopy
@@ -7425,18 +7383,16 @@ var DefaultScrollViewStyle = ScrollViewStyle(
 DefaultScrollViewStyle.scrollBarStyle = getDefaultScrollBarStyle()
 
 with DefaultScrollViewStyle.scrollBarStyle:
-  trackCornerRadius   = 6.0
-  trackFillColor      = gray(0, 0)
-  trackFillColorHover = gray(0, 0.15)
-  trackFillColorDown  = gray(0, 0.15)
-  thumbCornerRadius   = 3.0
-  thumbFillColor      = gray(0.52)
-  thumbFillColorHover = gray(0.55)
-  thumbFillColorDown  = gray(0.50)
-  autoFade            = true
-  autoFadeStartAlpha  = 0.3
-  autoFadeEndAlpha    = 1.0
-  autoFadeDistance    = 60.0
+  track.cornerRadius = 6.0
+  track.fillColors   = stateColors(normal=black(0), hover=black(0.15))
+  thumb.cornerRadius = 3.0
+  thumb.fillColors   = stateColors(normal=gray(0.52), hover=gray(0.55),
+                                   down=gray(0.50))
+
+  autoFade           = true
+  autoFadeStartAlpha = 0.3
+  autoFadeEndAlpha   = 1.0
+  autoFadeDistance   = 60.0
 
 proc getDefaultScrollViewStyle*(): ScrollViewStyle =
   DefaultScrollViewStyle.deepCopy
