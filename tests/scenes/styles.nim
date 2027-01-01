@@ -402,6 +402,32 @@ proc tooltipStyleScene() =
   setDefaultTooltipStyle(oldStyle)
 
 # }}}
+# {{{ textPaddingStyleScene()
+proc textPaddingStyleScene() =
+  var field = getDefaultTextFieldStyle()
+  field.cursorWidth          = 3
+  field.cursorPadVert        = 6
+  field.selectionPadVert     = 9
+  field.text.vertAlignFactor = 0.8
+
+  var area = getDefaultTextAreaStyle()
+  area.textPadTop = 15
+
+  var
+    text  = "Text"
+    lines = "One\nTwo\nThree\nFour\nFive"
+
+  proc ui() =
+    koi.textField(10, 10, 100, 40, text, style=field)
+    koi.textArea(10, 60, 100, 80, lines, style=area)
+
+  uiScene("style-text-padding", ui)
+  click(20, 30);  shot("field")
+  key(keyEscape); frame()
+  # Clicking on the second row moves the cursor there
+  click(20, 105); shot("area")
+
+# }}}
 # {{{ colorStyleScene()
 proc colorStyleScene() =
   var style = getDefaultColorStyle()
@@ -452,6 +478,7 @@ proc run*() =
   defaultStyleScenes()
   styleStateScenes()
   tooltipStyleScene()
+  textPaddingStyleScene()
   colorStyleScene()
 
 # }}}

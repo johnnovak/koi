@@ -4674,12 +4674,14 @@ type
 # {{{ TextField style
 
 type TextFieldStyle* = ref object
-  box*:            BoxStyle
-  text*:           LabelStyle    # always left-aligned and in a single line
-  textPadVert*:    float
-  cursorWidth*:    float
-  cursorColor*:    Color
-  selectionColor*: Color
+  box*:              BoxStyle
+  text*:             LabelStyle    # always left-aligned and in a single line
+  textPadVert*:      float
+  cursorWidth*:      float
+  cursorPadVert*:    float
+  cursorColor*:      Color
+  selectionPadVert*: float
+  selectionColor*:   Color
 
 var DefaultTextFieldStyle = TextFieldStyle(
   box: BoxStyle(
@@ -4689,11 +4691,13 @@ var DefaultTextFieldStyle = TextFieldStyle(
                               active=gray(0.25), disabled=gray(0.23)),
     strokeColors: stateColors(black())
   ),
-  text:           getDefaultLabelStyle(),
-  textPadVert:    2.0,
-  cursorColor:    rgb(255, 190, 0),
-  cursorWidth:    1.0,
-  selectionColor: rgba(200, 130, 0, 100)
+  text:             getDefaultLabelStyle(),
+  textPadVert:      2.0,
+  cursorColor:      rgb(255, 190, 0),
+  cursorPadVert:    2.0,
+  cursorWidth:      1.0,
+  selectionPadVert: 2.0,
+  selectionColor:   rgba(200, 130, 0, 100)
 )
 
 with DefaultTextFieldStyle.text:
@@ -5149,7 +5153,7 @@ proc textField(
                                        glyphs[tf.displayStartPos].x
 
           selWidth = selEndX - selStartX
-          selYPad  = 2
+          selYPad  = s.selectionPadVert
 
         dl.addRect(selStartX, y+selYPad, selWidth, h-selYPad*2,
                    cornerRadius=0, s.selectionColor)
@@ -5157,13 +5161,14 @@ proc textField(
       # Draw cursor
       let cursorX = getCursorXPos()
 
-      dl.addTextCursor(cursorX, y+2, y+h-2, s.cursorColor, s.cursorWidth)
+      dl.addTextCursor(cursorX, y + s.cursorPadVert, y + h - s.cursorPadVert,
+                       s.cursorColor, s.cursorWidth)
 
     # Draw text, scrolled into view when editing
     let
       font        = g_nvgContext.findFont(s.text.fontFace)
       textX       = if editing: tf.displayStartX else: textBoxX
-      textY       = y + h*TextVertAlignFactor
+      textY       = y + h*s.text.vertAlignFactor
       displayText = if editing: text.runeSubStr(tf.displayStartPos) else: text
 
     dl.addText(textX, textY, displayText, font, s.text.fontSize,
@@ -5254,6 +5259,7 @@ type TextAreaStyle* = ref object
   box*:             BoxStyle
   text*:            LabelStyle    # always left-aligned
   textPadVert*:     float
+  textPadTop*:      float         # extra space above the first row
   cursorWidth*:     float
   cursorColor*:     Color
   selectionColor*:  Color
@@ -5271,6 +5277,7 @@ var DefaultTextAreaStyle = TextAreaStyle(
   ),
   text:            getDefaultLabelStyle(),
   textPadVert:     2.0,
+  textPadTop:      0.0,
   cursorColor:     rgb(255, 190, 0),
   cursorWidth:     1.0,
   selectionColor:  rgba(200, 130, 0, 100),
@@ -5366,10 +5373,10 @@ proc textArea(
   var (_, _, lineHeight) = vg.textMetrics()
   lineHeight = floor(lineHeight * s.text.lineHeight)
 
-  # TODO make these style params?
-  let textStartY = floor(textBoxY + lineHeight * 1.1)
+  # The baseline of the first row
+  let textStartY = floor(textBoxY + s.textPadTop + lineHeight * 1.1)
 
-  var maxDisplayRows = (textBoxH / lineHeight).int
+  var maxDisplayRows = ((textBoxH - s.textPadTop) / lineHeight).int
 
   alias(glyphs, g_glyphs)
 
@@ -5794,7 +5801,7 @@ proc textArea(
   let editing = ta.activeItem == id
 
   # Update state vars
-  maxDisplayRows = (textBoxH / lineHeight).int
+  maxDisplayRows = ((textBoxH - s.textPadTop) / lineHeight).int
 
   var currRow = rows.high
   for rowIdx, row in rows:

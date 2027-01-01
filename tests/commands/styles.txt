@@ -2656,6 +2656,39 @@ layerTooltip
   text 32 80.48 font 1 18 anchor start baseline middle #5c470aff "with more "
   text 32 102.08 font 1 18 anchor start baseline middle #5c470aff "than one row"
 
+=== style-text-padding-field
+layerDefault
+  rect 10 10 100 40 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 15 10 90 40
+  rect 17.5 19 28 22 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 46 16 L 46 44 fill #00000000 stroke #ffbe00ff 3 lcButt
+  text 18 42 font 1 14 anchor start baseline middle #b3b3b3ff "Text"
+  pop-clip
+  rect 10 60 100 80 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 18 62 94 76
+  text 18 97 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  text 18 116 font 1 14 anchor start baseline alphabetic #404040ff "Two\x0A"
+  text 18 135 font 1 14 anchor start baseline alphabetic #404040ff "Three\x0A"
+  pop-clip
+  rect 98 60 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 101 63 6 44.4 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== style-text-padding-area
+layerDefault
+  rect 10 10 100 40 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 15 10 90 40
+  text 18 42 font 1 14 anchor start baseline middle #404040ff "Text"
+  pop-clip
+  rect 10 60 100 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 62 94 76
+  text 18 97 font 1 14 anchor start baseline alphabetic #b3b3b3ff "One\x0A"
+  text 18 116 font 1 14 anchor start baseline alphabetic #b3b3b3ff "Two\x0A"
+  path M 18.5 102 L 18.5 121 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 135 font 1 14 anchor start baseline alphabetic #b3b3b3ff "Three\x0A"
+  pop-clip
+  rect 98 60 12 80 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 101 63 6 44.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
 === style-color-hover
 layerDefault
   rect 20 20 50.5 22 corner-radius 3 0 0 3 fill #ff801aff stroke #00000000 0
