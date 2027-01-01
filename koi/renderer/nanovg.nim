@@ -16,8 +16,8 @@ import ../drawlist
 
 # The rest of Koi still uses NanoVG's types, so this is how they end up in the
 # commands
-converter toDrawColor*(c: Color): DrawColor =
-  DrawColor(r: c.r, g: c.g, b: c.b, a: c.a)
+converter toColor*(c: nvg.Color): drawlist.Color =
+  drawlist.Color(r: c.r, g: c.g, b: c.b, a: c.a)
 
 converter toFontId*(font: Font): FontId = FontId(font)
 
@@ -37,10 +37,11 @@ converter toTextBaseline*(align: VerticalAlign): TextBaseline =
   of vaBottom:   tbBottom
 
 # Converters can't be chained, so this is for using NanoVG colours as fills
-converter toFill*(c: Color): Fill = c.toDrawColor.toFill
+converter toFill*(c: nvg.Color): Fill = c.toColor.toFill
 
 # The other way around, for the NanoVG calls below
-converter toColor(c: DrawColor): Color = Color(r: c.r, g: c.g, b: c.b, a: c.a)
+converter toColor(c: drawlist.Color): nvg.Color =
+  nvg.Color(r: c.r, g: c.g, b: c.b, a: c.a)
 
 # }}}
 # {{{ setFill()

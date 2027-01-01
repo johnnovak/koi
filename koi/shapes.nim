@@ -13,7 +13,7 @@ import drawlist
 
 # {{{ addLine*()
 proc addLine*(dl: var DrawList, x1, y1, x2, y2: float,
-              color: DrawColor, width: float = 1.0, cap: LineCap = lcButt) =
+              color: Color, width: float = 1.0, cap: LineCap = lcButt) =
   dl.beginPath()
   dl.moveTo(x1, y1)
   dl.lineTo(x2, y2)
@@ -33,7 +33,7 @@ proc addTriangle*(dl: var DrawList, x1, y1, x2, y2, x3, y3: float,
 # }}}
 # {{{ addCircle*()
 proc addCircle*(dl: var DrawList, cx, cy, r: float, fill: Fill,
-                strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0) =
+                strokeColor: Color = Color(), strokeWidth: float = 0) =
   dl.beginPath()
   dl.arc(cx, cy, r, 0, 2*PI)
   dl.closePath()
@@ -42,14 +42,14 @@ proc addCircle*(dl: var DrawList, cx, cy, r: float, fill: Fill,
 # }}}
 # {{{ addShadow*()
 proc addShadow*(dl: var DrawList, x, y, w, h: float,
-                cornerRadius, feather: float, color: DrawColor) =
+                cornerRadius, feather: float, color: Color) =
   # Draws a rounded rectangle with blurred edges
   let
     # Half of the blur is outside of the rectangle
     blur = feather*0.5
 
     fill = boxGradient(x, y, w, h, cornerRadius, feather,
-                       innerColor=color, outerColor=DrawColor())
+                       innerColor=color, outerColor=Color())
 
   dl.addRect(x - blur, y - blur, w + blur*2, h + blur*2,
              CornerRadius(), fill)

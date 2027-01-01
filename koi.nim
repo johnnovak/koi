@@ -15,7 +15,7 @@ import glfw
 import nanovg
 
 import koi/deps/with
-import koi/drawlist
+import koi/drawlist except Color   # clashes with NanoVG's
 import koi/glad/gl
 import koi/rect
 import koi/renderer/nanovg as renderer

@@ -18,7 +18,7 @@ proc layoutScenes() =
     image = vg.createImageRGBA(2, 1, {ifNearest, ifRepeatX}, pixels)
     paint = vg.imagePattern(0, 0, 20, 20, 0, image, 1.0)
 
-  proc customItem(color: Color) =
+  proc customItem(color: nanovg.Color) =
     koi.nextItemHeight(10)
     koi.autoLayoutPre()
 
