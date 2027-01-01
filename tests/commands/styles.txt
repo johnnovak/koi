@@ -2980,3 +2980,14 @@ layerDefault
   rect 98 100 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 101 103 6 21.6 corner-radius 3 3 3 3 fill #ffffff59 stroke #000000ff 0
 
+=== disabled-clicked
+layerDefault
+  rect 10 10 49 22 corner-radius 5 0 0 5 fill #99999980 stroke #00000080 0
+  text 34.5 22.1 font 1 14 anchor middle baseline middle #333333b3 clip 18 10 33 22 "One"
+  rect 62 10 48 22 corner-radius 0 5 5 0 fill #ffa60080 stroke #00000080 0
+  text 86 22.1 font 1 14 anchor middle baseline middle #333333b3 clip 70 10 32 22 "Two"
+  rect 130 10 49 22 corner-radius 5 0 0 5 fill #ffa60080 stroke #00000080 0
+  text 154.5 22.1 font 1 14 anchor middle baseline middle #333333b3 clip 138 10 33 22 "One"
+  rect 182 10 48 22 corner-radius 0 5 5 0 fill #ffa60080 stroke #00000080 0
+  text 206 22.1 font 1 14 anchor middle baseline middle #333333b3 clip 190 10 32 22 "Two"
+

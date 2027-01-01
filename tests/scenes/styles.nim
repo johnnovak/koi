@@ -620,6 +620,30 @@ proc transparentThemeScene() =
   setTheme(oldTheme)
 
 # }}}
+# {{{ disabledScene()
+#
+# Clicking on disabled widgets must not change their values
+proc disabledScene() =
+  const Labels = @["One", "Two"]
+
+  var
+    idx  = 1
+    idxs = @[0, 1]
+
+  proc ui() =
+    koi.radioButtons(10, 10, 100, 22, Labels, idx, disabled=true)
+    koi.multiRadioButtons(130, 10, 100, 22, Labels, idxs, disabled=true)
+
+  uiScene("disabled", ui)
+  for (x, y) in [(20.0, 20.0), (140.0, 20.0)]:
+    click(x, y); frame()
+
+  shot("clicked")
+
+  doAssert idx  == 1
+  doAssert idxs == @[0, 1]
+
+# }}}
 # {{{ run*()
 proc run*() =
   defaultStyleScenes()
@@ -630,6 +654,7 @@ proc run*() =
   checkTextColor()
   themeScene()
   transparentThemeScene()
+  disabledScene()
 
 # }}}
 
