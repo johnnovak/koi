@@ -17,6 +17,7 @@ import nanovg
 import koi/deps/with
 import koi/drawlist
 import koi/glad/gl
+import koi/nanovgrenderer
 import koi/rect
 import koi/ringbuffer
 import koi/shapes

@@ -10,6 +10,7 @@ import ../harness
 import common
 import koi
 import koi/drawlist
+import koi/nanovgrenderer
 
 # {{{ Custom drawing
 proc customDrawScenes() =
