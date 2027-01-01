@@ -2475,3 +2475,14 @@ layerPopup
   rect 97 119 108 58 corner-radius 0 0 0 0 fill box 101 123 100 50 corner-radius 8 feather 8 #5c0a47ff #00000000 stroke #00000000 0
   rect 100 122 100 50 corner-radius 9 9 9 9 fill #0a1f5cff stroke #140a5cff 2
 
+=== style-tooltip-normal
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Button"
+layerTooltip
+  rect 9 39 158 83 corner-radius 0 0 0 0 fill box 13 43 150 75 corner-radius 8 feather 8 #5c0a47ff #00000000 stroke #00000000 0
+  rect 12 42 150 75 corner-radius 3 3 3 3 fill #0a1f5cff stroke #140a5cff 2
+  text 32 58.88 font 1 18 anchor start baseline middle #5c470aff "A tooltip "
+  text 32 80.48 font 1 18 anchor start baseline middle #5c470aff "with more "
+  text 32 102.08 font 1 18 anchor start baseline middle #5c470aff "than one row"
+

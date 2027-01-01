@@ -2098,6 +2098,38 @@ proc label*(labelText: string,
 # }}}
 # {{{ Tooltip
 
+# {{{ Tooltip style
+type TooltipStyle* = ref object
+  box*:      BoxStyle
+  label*:    LabelStyle    # always left-aligned, uses `padHoriz` below
+  shadow*:   ShadowStyle
+  padHoriz*: float
+  padVert*:  float
+  maxWidth*: float
+
+var DefaultTooltipStyle = TooltipStyle(
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(gray(0.1, 0.88))
+  ),
+  label:    getDefaultLabelStyle(),
+  shadow:   getDefaultShadowStyle(),
+  padHoriz: 10.0,
+  padVert:  10.0,
+  maxWidth: 300.0
+)
+
+with DefaultTooltipStyle.label:
+  colors = stateColors(white(0.9))
+
+proc getDefaultTooltipStyle*(): TooltipStyle =
+  DefaultTooltipStyle.deepCopy
+
+proc setDefaultTooltipStyle*(style: TooltipStyle) =
+  DefaultTooltipStyle = style.deepCopy
+
+# }}}
 # {{{ handleTooltip*()
 
 proc handleTooltip*(id: ItemId, tooltip: string) =
@@ -2140,48 +2172,43 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
 # {{{ drawTooltip()
 
 proc drawTooltip(x, y: float, text: string, alpha: float = 1.0) =
-  # TODO make visual parameters configurable
   alias(vg, g_nvgContext)
   alias(dl, g_drawLayers[layerTooltip])
+  alias(s, DefaultTooltipStyle)
+
+  vg.setFont(s.label.fontSize, name=s.label.fontFace)
 
   let
-    font       = vg.findFont("sans-bold")
-    fontSize   = 14.0
-    lineHeight = 1.4
-    padX       = 10.0
-    padY       = 10.0
+    rows      = textBreakLines(text, s.maxWidth - s.padHoriz*2)
+    rowHeight = s.label.fontSize * s.label.lineHeight
 
-  var w = 300.0
+    w = if rows.len == 1: vg.textWidth(text) + s.padHoriz*2
+        else:             s.maxWidth
 
-  vg.setFont(fontSize, "sans-bold")
-
-  let rows = textBreakLines(text, w-padX*2)
-  let h = fontSize * lineHeight * rows.len + padY*2
-
-  if rows.len == 1:
-    w = vg.textWidth(text) + padX*2
+    h = rows.len * rowHeight + s.padVert*2
 
   let (xo, yo) = fitRectWithinWindow(w, h, x-8, y-8, 30, 30, haLeft)
 
   block:
-    let (x, y, w, h) = snapToGrid(xo, yo, w, h)
+    let (x, y, w, h) = snapToGrid(xo, yo, w, h, s.box.strokeWidth)
 
-    dl.addShadow(x, y, w, h, DefaultShadowStyle, alpha)
+    dl.addShadow(x, y, w, h, s.shadow, alpha)
 
     # Draw tooltip background
-    let bgColor = gray(0.1, 0.88).scaleAlpha(alpha)
-    dl.addRect(x, y, w, h, cornerRadius=5, fill=bgColor)
+    dl.addBox(x, y, w, h, wsNormal, s.box, alpha)
 
     # Draw text
-    let textColor = white(0.9).scaleAlpha(alpha)
+    let
+      font  = vg.findFont(s.label.fontFace)
+      color = s.label.colors.normal.scaleAlpha(alpha)
+      tx    = x + s.padHoriz
 
-    let tx = x + padX
-    var ty = y + padY + fontSize * lineHeight * 0.55 # TODO hacky
+    var ty = y + s.padVert + rowHeight * s.label.vertAlignFactor
 
     for row in rows:
-      dl.addTextRow(tx, ty, text, row, font, fontSize,
-                    haLeft, vaMiddle, textColor)
-      ty += fontSize * lineHeight
+      dl.addTextRow(tx, ty, text, row, font, s.label.fontSize,
+                    haLeft, vaMiddle, color)
+      ty += rowHeight
 
 # }}}
 # {{{ tooltipPost()
