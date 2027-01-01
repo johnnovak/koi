@@ -790,6 +790,60 @@ proc scrollViewScenes() =
   release()
 
 # }}}
+# {{{ Section headers
+proc sectionHeaderScenes() =
+  const ViewId = 1234
+
+  var
+    open1 = false
+    open2 = false
+    subs: array[4, bool]
+
+  proc ui() =
+    koi.beginScrollView(ViewId, x=10, y=10, w=250, h=100)
+
+    var ap = DefaultAutoLayoutParams
+    ap.itemsPerRow = 1
+    ap.rowWidth    = 250
+    initAutoLayout(ap)
+
+    if koi.sectionHeader("First", open1):
+      if koi.subSectionHeader("Sub 1", subs[0]): koi.label("Label 1")
+      if koi.subSectionHeader("Sub 2", subs[1]): koi.label("Label 2")
+
+    if koi.sectionHeader("Second", open2):
+      if koi.subSectionHeader("Sub 3", subs[2]): koi.label("Label 3")
+      if koi.subSectionHeader("Sub 4", subs[3]): koi.label("Label 4")
+
+    koi.endScrollView()
+
+    koi.label(280, 10, 100, 22, fmt"{koi.getScrollViewStartY(ViewId):.1f}")
+
+  uiScene("section-header", ui)
+  shot("closed")
+  click(50, 25);          shot("open")
+  click(50, 55);          shot("sub-open")
+  click(50, 25);          shot("closed-again")
+
+  # Ctrl opens all sub-headers of the section
+  holdKey(keyLeftControl)
+  moveTo(50, 60)
+  press({mkCtrl})
+  release({mkCtrl})
+  releaseKey(keyLeftControl); frame()
+  shot("all-open")
+
+  koi.setScrollViewStartY(ViewId, 40);   shot("start-y")
+  koi.setScrollViewStartY(ViewId, 1000); shot("start-y-too-large")
+
+  # Scroll bar of the view
+  koi.setScrollViewStartY(ViewId, 0)
+  moveTo(255, 105); press()
+  for _ in 1..3: wait(0.4)
+  shot("track-click")
+  release()
+
+# }}}
 # {{{ Colour picker
 proc colorScenes() =
   var
@@ -825,6 +879,74 @@ proc colorScenes() =
   shot("hex")
   click(80, y+223);   frame()
   shot("hex-edit")
+
+# }}}
+# {{{ Colour picker editing
+proc colorEditScenes() =
+  var
+    c1 = rgba(1.0, 0.5, 0.1, 0.6)
+    c2 = rgb(0.1, 0.4, 0.9)
+
+  proc ui() =
+    koi.color(200, 20, 100, 22, c1)
+    koi.color(310, 20, 100, 22, c2)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("color-copy", ui)
+  moveTo(220, 30); key(keyC, {mkCtrl})
+  moveTo(330, 30); key(keyV, {mkCtrl})
+  shot("pasted")
+
+  c2 = rgb(0.1, 0.4, 0.9)
+
+  uiScene("color-edit", ui)
+  click(220, 30); frame()
+
+  # The top left corner of the popup, which is at another place if it doesn't
+  # fit below the button
+  let (x, y) = koi.fitRectWithinWindow(w=180, h=311, ax=199, ay=20, aw=102,
+                                       ah=22, haLeft)
+
+  # The centre of the colour wheel
+  let
+    cx = x + 90
+    cy = y + 90
+
+  moveTo(cx - 70, cy); press()
+  moveTo(cx + 10, cy - 100); shot("wheel-drag-outside")
+  moveTo(cx + 80, cy + 30);  shot("wheel-drag-right")
+  release()
+
+  moveTo(cx, cy); press()
+  moveTo(cx - 100, cy);      shot("triangle-drag-left")
+  moveTo(cx + 100, cy + 10); shot("triangle-drag-right")
+  moveTo(cx - 10, cy + 100); shot("triangle-drag-below")
+  moveTo(cx, cy - 150);      shot("triangle-drag-above")
+  moveTo(cx + 5, cy + 5);    shot("triangle-drag-inside")
+  release()
+
+  # The button doesn't do anything outside of the wheel and the triangle
+  moveTo(x + 20, y + 20); press()
+  moveTo(cx, cy);            shot("drag-from-corner")
+  release()
+
+  # Hex mode
+  click(x + 140, y + 189); frame(); frame()
+  click(x + 60, y + 217);  frame()
+  key(keyA, {mkCtrl})
+  typeText("20c040")
+  key(keyEnter); frame();    shot("hex-entered")
+
+  moveTo(cx - 70, cy); press(); frame()
+  shot("hex-wheel-drag")
+  release()
+
+  moveTo(x + 100, y + 287); press()
+  moveTo(x + 50, y + 287);   shot("hex-alpha-drag")
+  release()
+
+  koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
 # {{{ Dialog
@@ -902,6 +1024,78 @@ proc tooltipScenes() =
   wait(0.2)
   wait(0.2)
   shot("fading")
+
+# }}}
+# {{{ Tooltip timing
+proc tooltipTimingScenes() =
+  proc ui() =
+    discard koi.button(10, 10, 110, 22, "First", tooltip="First tooltip")
+    discard koi.button(10, 40, 110, 22, "Second", tooltip="Second tooltip")
+
+  uiScene("tooltip-timing", ui)
+  moveTo(20, 20)
+  wait(0.3);                shot("delay")
+  # Moving the cursor restarts the delay
+  moveTo(30, 20)
+  wait(0.3);                shot("delay-restarted")
+  wait(0.2); frame();       shot("shown")
+  moveTo(200, 200);         shot("fade-out-delay")
+  # There's no delay if another tooltip is still visible
+  moveTo(20, 50); frame();  shot("other-widget")
+  press();                  shot("hidden-by-press")
+  release()
+
+  moveTo(20, 20)
+  wait(0.5); frame()
+  moveTo(200, 200)
+  wait(0.2); wait(0.2);     shot("fading")
+  wait(0.3);                shot("faded")
+
+# }}}
+# {{{ Popups
+proc popupScenes() =
+  var
+    isOpen = false
+    value  = 30.0
+
+  var style = getDefaultPopupStyle()
+
+  style.autoClose       = false
+  style.autoCloseBorder = 10.0
+
+  proc ui() =
+    if koi.button(10, 10, 110, 22, "Open popup"): isOpen = true
+    if isOpen:
+      if koi.beginPopup(150, 100, 10, 10, 110, 22, style=style):
+        koi.label(10, 10, 100, 22, "In popup")
+        koi.horizSlider(10, 40, 130, 22, 0, 100, value)
+        koi.endPopup()
+      else: isOpen = false
+
+    discard koi.button(200, 10, 110, 22, "Behind", tooltip="Tooltip")
+
+  proc open() =
+    click(20, 28); frame()
+
+  uiScene("popup", ui)
+  open()
+  moveTo(300, 300); frame();     shot("moved-away")
+  press(); release();            shot("click-outside")
+
+  open()
+  key(keyEscape); frame();       shot("escape")
+
+  style.autoClose = true
+  open()
+  moveTo(80, 50);                shot("inside")
+  moveTo(167, 50); frame();      shot("auto-close-border")
+  moveTo(175, 50); frame();      shot("auto-closed")
+
+  # Dragging outside of the popup keeps it open
+  open()
+  moveTo(40, 82); press()
+  moveTo(200, 20); frame();      shot("drag-outside")
+  release()
 
 # }}}
 # {{{ Images, views, popups, custom drawing
@@ -984,9 +1178,13 @@ proc runScenes() =
   constraintScenes()
   textAreaEditScenes()
   scrollViewScenes()
+  sectionHeaderScenes()
   colorScenes()
+  colorEditScenes()
   dialogScenes()
   tooltipScenes()
+  tooltipTimingScenes()
+  popupScenes()
   miscScenes()
 
 # }}}
