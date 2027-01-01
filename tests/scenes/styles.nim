@@ -162,22 +162,6 @@ proc boxStyle(cornerRadius, strokeWidth: float, fill, stroke: Part): BoxStyle =
   )
 
 # }}}
-# {{{ setColors()
-template setColors(s, field: untyped, part: Part) =
-  s.field = stateColor(part, wsNormal)
-
-  when compiles(s.`field Hover`):
-    s.`field Hover` = stateColor(part, wsHover)
-  when compiles(s.`field Down`):
-    s.`field Down` = stateColor(part, wsDown)
-  when compiles(s.`field Active`):
-    s.`field Active` = stateColor(part, wsActive)
-  when compiles(s.`field ActiveHover`):
-    s.`field ActiveHover` = stateColor(part, wsActiveHover)
-  when compiles(s.`field Disabled`):
-    s.`field Disabled` = stateColor(part, wsDisabled)
-
-# }}}
 # {{{ styleStateScenes()
 proc styleStateScenes() =
   # Every part and state of the widgets has a different colour, and every part
@@ -247,7 +231,7 @@ proc styleStateScenes() =
   header.label.colors   = stateColors(pText)
 
   var view = getDefaultScrollViewStyle()
-  view.scrollBarStyle = scrollBar
+  view.scrollBar = scrollBar
 
   var popup = getDefaultPopupStyle()
   popup.box          = boxStyle(9, 2, pPopup, pPopupStroke)
