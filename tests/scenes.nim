@@ -159,6 +159,62 @@ proc buttonScenes() =
   click(400, 210);  shot("radio-custom")
 
 # }}}
+# {{{ Custom drawing
+proc customDrawScenes() =
+  proc drawState(vg: NVGContext, x, y, w, h: float, state: WidgetState) =
+    vg.beginPath()
+    vg.rect(x, y, w, h)
+    vg.fillColor(hsl(0.1 * state.ord.float, 0.6, 0.5))
+    vg.fill()
+
+  proc drawText(vg: NVGContext, x, y: float, text: string) =
+    vg.setFont(14, horizAlign=haLeft)
+    vg.fillColor(white())
+    discard vg.text(x, y, text)
+
+  let drawButton: ButtonDrawProc =
+    proc (vg: NVGContext, id: ItemId, x, y, w, h: float, label: string,
+          state: WidgetState, style: ButtonStyle) =
+      vg.drawState(x, y, w, h, state)
+      vg.drawText(x+5, y + h*0.5, label)
+
+  let drawToggleButton: ToggleButtonDrawProc =
+    proc (vg: NVGContext, id: ItemId, x, y, w, h: float, label: string,
+          state: WidgetState, style: ToggleButtonStyle) =
+      vg.drawState(x, y, w, h, state)
+      vg.drawText(x+5, y + h*0.5, label)
+
+  let drawCheckBox: CheckBoxDrawProc =
+    proc (vg: NVGContext, id: ItemId, x, y, w: float, checked: bool,
+          state: WidgetState, style: CheckBoxStyle) =
+      vg.drawState(x, y, w, w, state)
+      vg.drawText(x+5, y + w*0.5, if checked: "+" else: "-")
+
+  var
+    toggle = false
+    check  = false
+
+  proc ui() =
+    discard koi.button(10, 10, 100, 22, "Button", drawProc=drawButton.some)
+
+    koi.toggleButton(10, 40, 100, 22, toggle, "Off", "On",
+                     drawProc=drawToggleButton.some)
+
+    koi.checkBox(10, 70, 22, check, drawProc=drawCheckBox.some)
+
+  uiScene("custom-draw", ui)
+  shot("normal")
+  moveTo(20, 20); shot("button-hover")
+  press();        shot("button-down")
+  release()
+  moveTo(20, 50); shot("toggle-hover")
+  press();        shot("toggle-down")
+  release();      shot("toggle-on")
+  moveTo(20, 80)
+  press();        shot("checkbox-down")
+  release();      shot("checkbox-on")
+
+# }}}
 # {{{ Sliders & scroll bars
 proc valueScenes() =
   var
@@ -578,6 +634,7 @@ proc miscScenes() =
 
 proc runScenes() =
   buttonScenes()
+  customDrawScenes()
   valueScenes()
   sliderBarScenes()
   dropDownScenes()
