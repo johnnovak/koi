@@ -275,7 +275,7 @@ type
 type WidgetState* = enum
   wsNormal, wsHover, wsDown,
   wsActive, wsActiveHover, wsActiveDown,
-  wsDisabled
+  wsDisabled, wsActiveDisabled
 
 # }}}
 # {{{ WidgetGrouping
@@ -1819,47 +1819,52 @@ proc nextLayoutColumn*() =
 #
 # The colours of a part of a widget in each `WidgetState`
 type StateColors* = object
-  normal*:      Color
-  hover*:       Color
-  down*:        Color
-  active*:      Color
-  activeHover*: Color
-  activeDown*:  Color
-  disabled*:    Color
+  normal*:         Color
+  hover*:          Color
+  down*:           Color
+  active*:         Color
+  activeHover*:    Color
+  activeDown*:     Color
+  disabled*:       Color
+  activeDisabled*: Color
 
 # }}}
 # {{{ stateColors*()
-func stateColors*(normal:      Color,
-                  hover:       Color = normal,
-                  down:        Color = hover,
-                  active:      Color = normal,
-                  activeHover: Color = active,
-                  activeDown:  Color = down,
-                  disabled:    Color = normal.scaleAlpha(0.5)): StateColors =
+func stateColors*(normal:         Color,
+                  hover:          Color = normal,
+                  down:           Color = hover,
+                  active:         Color = normal,
+                  activeHover:    Color = active,
+                  activeDown:     Color = down,
+                  disabled:       Color = normal.scaleAlpha(0.5),
+                  activeDisabled: Color = active.scaleAlpha(0.5)
+                 ): StateColors =
 
   # The colours that aren't given default to a similar state. Disabled widgets
   # are half-transparent.
   StateColors(
-    normal:      normal,
-    hover:       hover,
-    down:        down,
-    active:      active,
-    activeHover: activeHover,
-    activeDown:  activeDown,
-    disabled:    disabled
+    normal:         normal,
+    hover:          hover,
+    down:           down,
+    active:         active,
+    activeHover:    activeHover,
+    activeDown:     activeDown,
+    disabled:       disabled,
+    activeDisabled: activeDisabled
   )
 
 # }}}
 # {{{ forState*()
 func forState*(colors: StateColors, state: WidgetState): Color =
   case state
-  of wsNormal:      colors.normal
-  of wsHover:       colors.hover
-  of wsDown:        colors.down
-  of wsActive:      colors.active
-  of wsActiveHover: colors.activeHover
-  of wsActiveDown:  colors.activeDown
-  of wsDisabled:    colors.disabled
+  of wsNormal:         colors.normal
+  of wsHover:          colors.hover
+  of wsDown:           colors.down
+  of wsActive:         colors.active
+  of wsActiveHover:    colors.activeHover
+  of wsActiveDown:     colors.activeDown
+  of wsDisabled:       colors.disabled
+  of wsActiveDisabled: colors.activeDisabled
 
 # }}}
 # {{{ Palette*
@@ -2045,7 +2050,8 @@ func widgetTexts(p: Palette): StateColors =
   stateColors(normal=normal, hover=p.textOn(fills.hover),
               down=p.textOn(fills.down), active=active,
               activeHover=p.textOn(fills.activeHover),
-              disabled=normal.withAlpha(0.7))
+              disabled=normal.withAlpha(0.7),
+              activeDisabled=active.withAlpha(0.7))
 
 # }}}
 # {{{ fieldFills()
@@ -2898,7 +2904,8 @@ proc toggleButton(
 
   active_out = active
 
-  let state = if disabled: wsDisabled
+  let state = if disabled:
+                if active: wsActiveDisabled else: wsDisabled
               elif isHot(id) and hasNoActiveItem():
                 if active: wsActiveHover else: wsHover
               elif isHot(id) and isActive(id):
@@ -3058,7 +3065,8 @@ proc checkBox(id:          ItemId,
 
   checked_out = checked
 
-  let state = if disabled: wsDisabled
+  let state = if disabled:
+                if checked: wsActiveDisabled else: wsDisabled
               elif isHot(id) and hasNoActiveItem():
                 if checked: wsActiveHover else: wsHover
               elif isHot(id) and isActive(id):
