@@ -4522,7 +4522,9 @@ const MaxGlyphs = 4096
 # their whole text, and text areas one row at a time, all into this buffer. So
 # always measure first, then read the positions straight away. Nothing is kept
 # for the next widget or frame.
-var g_glyphs: array[MaxGlyphs, GlyphPosition]
+#
+# It only grows if a single row of a text area has more characters than this.
+var g_glyphs = newSeq[GlyphPosition](MaxGlyphs)
 
 # }}}
 # {{{ addTextCursor()
@@ -5552,6 +5554,10 @@ proc textArea(
   proc exitEditMode() = textAreaExitEditMode(id, ta)
 
   proc calcGlypPosForRow(x, y: float, row: TextRow): Natural =
+    let rowLen = row.endPos - row.startPos + 1
+    if rowLen > glyphs.len:
+      glyphs.setLen(rowLen)
+
     setFont()
     return vg.textGlyphPositions(x, y, text, row.startBytePos, row.endBytePos,
                                  glyphs)
