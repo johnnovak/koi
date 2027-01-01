@@ -367,10 +367,44 @@ proc styleStateScenes() =
 # }}}
 
 # }}}
+# {{{ Style parts
+
+# {{{ tooltipStyleScene()
+proc tooltipStyleScene() =
+  let oldStyle = getDefaultTooltipStyle()
+
+  var style = getDefaultTooltipStyle()
+  style.box          = boxStyle(3, 2, pPopup, pPopupStroke)
+  style.label.colors = stateColors(pText)
+  style.shadow.color = stateColor(pShadow, wsNormal)
+  style.padHoriz     = 20
+  style.padVert      = 5
+  style.maxWidth     = 150
+
+  style.label.fontSize   = 18
+  style.label.lineHeight = 1.2
+
+  setDefaultTooltipStyle(style)
+
+  proc ui() =
+    discard koi.button(10, 10, 110, 22, "Button",
+                       tooltip="A tooltip with more than one row")
+
+  uiScene("style-tooltip", ui)
+  moveTo(20, 20)
+  wait(0.1); wait(0.5); frame()
+  shot("normal")
+
+  setDefaultTooltipStyle(oldStyle)
+
+# }}}
+
+# }}}
 # {{{ run*()
 proc run*() =
   defaultStyleScenes()
   styleStateScenes()
+  tooltipStyleScene()
 
 # }}}
 
