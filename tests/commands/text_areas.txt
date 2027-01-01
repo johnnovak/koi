@@ -767,6 +767,31 @@ layerDefault
   rect 98 10 12 20 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
   rect 101 17 6 10 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
 
+=== textarea-click-above-text-scrolled
+layerDefault
+  rect 10 10 180 130 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  push-clip 18 12 174 126
+  text 18 72 font 1 14 anchor start baseline alphabetic #404040ff "Deckard.\x0A"
+  text 18 91 font 1 14 anchor start baseline alphabetic #404040ff "\x0A"
+  text 18 110 font 1 14 anchor start baseline alphabetic #404040ff "Surprised\xE2\x80\x94it always "
+  text 18 129 font 1 14 anchor start baseline alphabetic #404040ff "surprised him to find "
+  pop-clip
+  rect 178 10 12 130 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 45.63 6 26.11 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== textarea-click-above-text-clicked
+layerDefault
+  rect 10 10 180 130 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 174 126
+  text 18 72 font 1 14 anchor start baseline alphabetic #b3b3b3ff "Deckard.\x0A"
+  path M 49.5 58 L 49.5 77 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 91 font 1 14 anchor start baseline alphabetic #b3b3b3ff "\x0A"
+  text 18 110 font 1 14 anchor start baseline alphabetic #b3b3b3ff "Surprised\xE2\x80\x94it always "
+  text 18 129 font 1 14 anchor start baseline alphabetic #b3b3b3ff "surprised him to find "
+  pop-clip
+  rect 178 10 12 130 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 45.63 6 26.11 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
 === mac-shortcuts-previous-word
 layerDefault
   rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0

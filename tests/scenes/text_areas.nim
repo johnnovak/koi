@@ -302,6 +302,22 @@ proc shortTextAreaScene() =
   key(keyEscape)
 
 # }}}
+# {{{ Clicking above the first row
+proc clickAboveTextScenes() =
+  var
+    area  = LongText
+    style = getDefaultTextAreaStyle()
+
+  style.textPadTop = 40
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 130, area, style=style)
+
+  uiScene("textarea-click-above-text", ui)
+  moveTo(50, 80); scroll(-5); shot("scrolled")
+  click(50, 15);              shot("clicked")
+
+# }}}
 # {{{ Shortcuts on macOS
 proc macShortcutScenes() =
   const
@@ -355,6 +371,7 @@ proc run*() =
   singleRowScenes()
   longRowScenes()
   shortTextAreaScene()
+  clickAboveTextScenes()
   macShortcutScenes()
 
 # }}}
