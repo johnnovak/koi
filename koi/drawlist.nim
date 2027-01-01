@@ -95,9 +95,9 @@ converter toRect32(r: Rect): Rect32 = Rect32(x: r.x, y: r.y, w: r.w, h: r.h)
 
 # }}}
 # {{{ Fills
-func colorFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
+converter toFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
 
-func paintFill*(paint: Paint): Fill = Fill(kind: fkPaint, paint: paint)
+converter toFill*(paint: Paint): Fill = Fill(kind: fkPaint, paint: paint)
 
 func isVisible(fill: Fill): bool = fill.kind != fkColor or fill.color.a > 0
 
@@ -121,17 +121,10 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
   ))
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
-              cornerRadius: CornerRadius, fillColor: Color,
+              cornerRadius: float, fill: Fill,
               strokeColor: Color = Color(), strokeWidth: float = 0) =
 
-  dl.addRect(x, y, w, h, cornerRadius, colorFill(fillColor),
-             strokeColor, strokeWidth)
-
-proc addRect*(dl: var DrawList, x, y, w, h: float,
-              cornerRadius: float, fillColor: Color,
-              strokeColor: Color = Color(), strokeWidth: float = 0) =
-
-  dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fillColor,
+  dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fill,
              strokeColor, strokeWidth)
 
 # }}}

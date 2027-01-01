@@ -2380,7 +2380,7 @@ proc image*(x, y, w, h: float, paint: Paint) =
   let (xo, yo) = addDrawOffset(x, y)
   let (x, y, w, h) = snapToGrid(xo, yo, w, h)
 
-  currDrawList.addRect(x, y, w, h, cornerRadius(0), paintFill(paint))
+  currDrawList.addRect(x, y, w, h, cornerRadius=0, fill=paint)
 
 
 proc image*(paint: Paint) =
