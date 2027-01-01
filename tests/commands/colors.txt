@@ -264,7 +264,7 @@ layerPopup
   rect 19 42 180 311 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
   rect 33 220 50 22 corner-radius 4 0 0 4 fill #404040ff stroke #000000ff 0
   text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
-  rect 85 220 50 22 corner-radius 0 0 0 0 fill #737373ff stroke #00000000 0
+  rect 85 220 50 22 corner-radius 0 0 0 0 fill #737373ff stroke #000000ff 0
   text 110 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 85 220 50 22 "HSV"
   rect 137 220 50 22 corner-radius 0 4 4 0 fill #404040ff stroke #000000ff 0
   text 162 232.1 font 1 13 anchor middle baseline middle #999999ff clip 137 220 50 22 "Hex"
@@ -326,7 +326,7 @@ layerPopup
   text 58 232.1 font 1 13 anchor middle baseline middle #999999ff clip 33 220 50 22 "RGB"
   rect 85 220 50 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
   text 110 232.1 font 1 13 anchor middle baseline middle #999999ff clip 85 220 50 22 "HSV"
-  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #00000000 0
+  rect 137 220 50 22 corner-radius 0 4 4 0 fill #737373ff stroke #000000ff 0
   text 162 232.1 font 1 13 anchor middle baseline middle #ffffffff clip 137 220 50 22 "Hex"
   rect 32.5 249.5 153 20 corner-radius 4 4 4 4 fill #404040ff stroke #1a1a1aff 1
   push-clip 38 250 142 19

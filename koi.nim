@@ -6644,20 +6644,21 @@ var
 
 # {{{ Color style
 var ColorPickerRadioButtonStyle = RadioButtonsStyle(
-  buttonPadHoriz:             2.0,
-  buttonPadVert:              3.0,
-  buttonCornerRadius:         4.0,
-  buttonStrokeWidth:          0.0,
-  buttonStrokeColor:          black(),
-  buttonStrokeColorHover:     black(),
-  buttonStrokeColorDown:      black(),
-  buttonStrokeColorActive:    black(),
-  buttonFillColor:            gray(0.25),
-  buttonFillColorHover:       gray(0.25),
-  buttonFillColorDown:        gray(0.45),
-  buttonFillColorActive:      gray(0.45),
-  buttonFillColorActiveHover: gray(0.45),
-  label:                      getDefaultLabelStyle()
+  buttonPadHoriz:               2.0,
+  buttonPadVert:                3.0,
+  buttonCornerRadius:           4.0,
+  buttonStrokeWidth:            0.0,
+  buttonStrokeColor:            black(),
+  buttonStrokeColorHover:       black(),
+  buttonStrokeColorDown:        black(),
+  buttonStrokeColorActive:      black(),
+  buttonStrokeColorActiveHover: black(),
+  buttonFillColor:              gray(0.25),
+  buttonFillColorHover:         gray(0.25),
+  buttonFillColorDown:          gray(0.45),
+  buttonFillColorActive:        gray(0.45),
+  buttonFillColorActiveHover:   gray(0.45),
+  label:                        getDefaultLabelStyle()
 )
 
 with ColorPickerRadioButtonStyle.label:
