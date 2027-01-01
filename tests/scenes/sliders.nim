@@ -40,9 +40,9 @@ proc valueScenes() =
 
   var sbs = getDefaultScrollBarStyle()
 
-  sbs.trackStrokeWidth = 1.0
-  sbs.thumbStrokeWidth = 2.0
-  sbs.thumbStrokeColor = white()
+  sbs.track.strokeWidth         = 1.0
+  sbs.thumb.strokeWidth         = 2.0
+  sbs.thumb.strokeColors.normal = white()
 
   var fade = getDefaultScrollBarStyle()
   fade.autoFade = true

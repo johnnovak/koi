@@ -45,7 +45,7 @@ proc defaultStyleScenes() =
     s.box.cornerRadius = 0
 
   change(getDefaultScrollBarStyle, setDefaultScrollBarStyle):
-    s.trackCornerRadius = 0
+    s.track.cornerRadius = 0
 
   change(getDefaultDropDownStyle, setDefaultDropDownStyle):
     s.buttonCornerRadius = 0
@@ -207,14 +207,8 @@ proc styleStateScenes() =
   radio.label.colors = stateColors(pText)
 
   var scrollBar = getDefaultScrollBarStyle()
-  scrollBar.trackCornerRadius = 7
-  scrollBar.trackStrokeWidth  = 1
-  scrollBar.thumbCornerRadius = 4
-  scrollBar.thumbStrokeWidth  = 2
-  setColors(scrollBar, trackFillColor, pTrack)
-  setColors(scrollBar, trackStrokeColor, pTrackStroke)
-  setColors(scrollBar, thumbFillColor, pThumb)
-  setColors(scrollBar, thumbStrokeColor, pThumbStroke)
+  scrollBar.track = boxStyle(7, 1, pTrack, pTrackStroke)
+  scrollBar.thumb = boxStyle(4, 2, pThumb, pThumbStroke)
 
   var slider = getDefaultSliderStyle()
   slider.trackCornerRadius = 8
@@ -259,7 +253,7 @@ proc styleStateScenes() =
   setColors(area, bgFillColor, pFill)
   setColors(area, bgStrokeColor, pStroke)
   setColors(area, textColor, pText)
-  setColors(area.scrollBarStyleEdit, thumbFillColor, pCursor)
+  area.scrollBarStyleEdit.thumb.fillColors = stateColors(pCursor)
 
   var header = getDefaultSectionHeaderStyle()
   header.bgFillColor    = stateColor(pHeader, wsNormal)
