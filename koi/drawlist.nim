@@ -201,7 +201,7 @@ converter toFill*(color: DrawColor): Fill = Fill(kind: fkColor, color: color)
 func linearGradient*(x1, y1, x2, y2: float,
                      startColor, endColor: DrawColor): Fill =
   Fill(
-    kind: fkLinearGradient,
+    kind:       fkLinearGradient,
     startPoint: point(x1, y1),
     endPoint:   point(x2, y2),
     startColor: startColor,
@@ -211,7 +211,7 @@ func linearGradient*(x1, y1, x2, y2: float,
 func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
                   innerColor, outerColor: DrawColor): Fill =
   Fill(
-    kind: fkBoxGradient,
+    kind:       fkBoxGradient,
     boxRect:    rect(x, y, w, h),
     boxRadius:  cornerRadius,
     boxFeather: max(feather, 1),
@@ -222,7 +222,7 @@ func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
 func imageFill*(image: ImageId, x, y, w, h: float,
                 angle: float = 0, alpha: float = 1): Fill =
   Fill(
-    kind: fkImage,
+    kind:       fkImage,
     image:      image,
     imageRect:  rect(x, y, w, h),
     imageAngle: angle,
@@ -298,7 +298,7 @@ proc bezierTo*(dl: var DrawList, c1x, c1y, c2x, c2y, x, y: float) =
   assert dl.hasCurrentPoint, "call moveTo or arc first"
 
   dl.pathElements.add(PathElement(
-    kind: peBezierTo,
+    kind:     peBezierTo,
     control1: point(c1x, c1y),
     control2: point(c2x, c2y),
     endPoint: point(x, y)
