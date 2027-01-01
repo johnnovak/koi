@@ -3218,6 +3218,7 @@ proc radioButtons[T](
   labels:            seq[string],
   activeButtons_out: var seq[T],
   tooltips:          seq[string] = @[],
+  disabled:          bool = false,
   multiselect:       bool = false,
   allowNoSelection:  bool = false,
   layout:            RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
@@ -3252,7 +3253,7 @@ proc radioButtons[T](
 
   proc setHotAndActive() =
     setHot(id)
-    if ui.mbLeftDown and hasNoActiveItem():
+    if not disabled and ui.mbLeftDown and hasNoActiveItem():
       setActive(id)
       rs.activeItem = hotButton
 
@@ -3329,7 +3330,10 @@ proc radioButtons[T](
                 elif isHot(id) and isActive(id): wsDown
                 else: wsNormal
 
-    if T(i) in activeButtons:
+    if disabled:
+      if T(i) in activeButtons: wsActiveDisabled else: wsDisabled
+
+    elif T(i) in activeButtons:
       if hotButton == i:
         if   state == wsHover: wsActiveHover
         elif state == wsDown:  wsActiveDown
@@ -3416,6 +3420,7 @@ template radioButtons*[T](
   labels:       seq[string],
   activeButton: var T,
   tooltips:     seq[string] = @[],
+  disabled:     bool = false,
   layout:       RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:     Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:        RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3425,7 +3430,7 @@ template radioButtons*[T](
 
   var activeButtons = @[activeButton]
 
-  radioButtons(id, x, y, w, h, labels, activeButtons, tooltips,
+  radioButtons(id, x, y, w, h, labels, activeButtons, tooltips, disabled,
                multiselect=false, allowNoSelection=false, layout,
                drawProc, style)
 
@@ -3436,6 +3441,7 @@ template radioButtons*[T](
   labels:       seq[string],
   activeButton: var T,
   tooltips:     seq[string] = @[],
+  disabled:     bool = false,
   layout:       RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:     Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:        RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3450,7 +3456,7 @@ template radioButtons*[T](
   radioButtons(id,
                g_uiState.autoLayoutState.x, autoLayoutNextY(),
                autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-               labels, activeButtons, tooltips, multiselect=false,
+               labels, activeButtons, tooltips, disabled, multiselect=false,
                allowNoSelection=false, layout, drawProc, style)
 
   activeButton = activeButtons[0]
@@ -3464,6 +3470,7 @@ template radioButtons*[E: enum](
   x, y, w, h:   float,
   activeButton: var E,
   tooltips:     seq[string] = @[],
+  disabled:     bool = false,
   layout:       RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:     Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:        RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3475,7 +3482,7 @@ template radioButtons*[E: enum](
 
   var activeButtons = @[activeButton]
 
-  radioButtons(id, x, y, w, h, labels, activeButtons, tooltips,
+  radioButtons(id, x, y, w, h, labels, activeButtons, tooltips, disabled,
                multiselect=false, allowNoSelection=false, layout,
                drawProc, style)
 
@@ -3485,6 +3492,7 @@ template radioButtons*[E: enum](
 template radioButtons*[E: enum](
   activeButton: var E,
   tooltips:     seq[string] = @[],
+  disabled:     bool = false,
   layout:       RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:     Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:        RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3501,7 +3509,7 @@ template radioButtons*[E: enum](
   radioButtons(id,
                g_uiState.autoLayoutState.x, autoLayoutNextY(),
                autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-               labels, activeButtons, tooltips, multiselect=false,
+               labels, activeButtons, tooltips, disabled, multiselect=false,
                allowNoSelection=false, layout, drawProc, style)
 
   activeButton = activeButtons[0]
@@ -3517,6 +3525,7 @@ template multiRadioButtons*[T](
   activeButtons:    var seq[T],
   allowNoSelection: bool = false,
   tooltips:         seq[string] = @[],
+  disabled:         bool = false,
   layout:           RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:         Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:            RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3524,7 +3533,7 @@ template multiRadioButtons*[T](
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  radioButtons(id, x, y, w, h, labels, activeButtons, tooltips,
+  radioButtons(id, x, y, w, h, labels, activeButtons, tooltips, disabled,
                multiselect=true, allowNoSelection, layout, drawProc, style)
 
 
@@ -3533,6 +3542,7 @@ template multiRadioButtons*[T](
   activeButtons:    var seq[T],
   allowNoSelection: bool = false,
   tooltips:         seq[string] = @[],
+  disabled:         bool = false,
   layout:           RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:         Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:            RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3545,7 +3555,7 @@ template multiRadioButtons*[T](
   radioButtons(id,
                g_uiState.autoLayoutState.x, autoLayoutNextY(),
                autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-               labels, activeButtons, tooltips, multiselect=true,
+               labels, activeButtons, tooltips, disabled, multiselect=true,
                allowNoSelection, layout, drawProc, style)
 
   autoLayoutPost()
@@ -3558,6 +3568,7 @@ template multiRadioButtons*[E: enum](
   activeButtons:    var set[E],
   allowNoSelection: bool = false,
   tooltips:         seq[string] = @[],
+  disabled:         bool = false,
   layout:           RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:         Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:            RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3569,7 +3580,7 @@ template multiRadioButtons*[E: enum](
 
   var activeButtonsSeq = activeButtons.toSeq
 
-  radioButtons(id, x, y, w, h, labels, activeButtonsSeq, tooltips,
+  radioButtons(id, x, y, w, h, labels, activeButtonsSeq, tooltips, disabled,
                multiselect=true, allowNoSelection, layout, drawProc, style)
 
   activeButtons = activeButtonsSeq.toSet
@@ -3579,6 +3590,7 @@ template multiRadioButtons*[E: enum](
   activeButtons:    var set[E],
   allowNoSelection: bool = false,
   tooltips:         seq[string] = @[],
+  disabled:         bool = false,
   layout:           RadioButtonsLayout = RadioButtonsLayout(kind: rblHoriz),
   drawProc:         Option[RadioButtonsDrawProc] = RadioButtonsDrawProc.none,
   style:            RadioButtonsStyle = DefaultRadioButtonsStyle
@@ -3595,7 +3607,7 @@ template multiRadioButtons*[E: enum](
   radioButtons(id,
                g_uiState.autoLayoutState.x, autoLayoutNextY(),
                autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-               labels, activeButtonsSeq, tooltips, multiselect=true,
+               labels, activeButtonsSeq, tooltips, disabled, multiselect=true,
                allowNoSelection, layout, drawProc, style)
 
   activeButtons = activeButtonsSeq.toSet
