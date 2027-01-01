@@ -24,7 +24,6 @@
 - Global expandable arrays
 
 - Value stepper widget
-- Proper tooltip sizing/formatting (requires multi-line wrapping...)
 - Scroll wheel support (where it makes sense)
 
 - Re-use code between widgets
