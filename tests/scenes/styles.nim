@@ -69,7 +69,7 @@ proc defaultStyleScenes() =
     s.scrollBarWidth = 30
 
   change(getDefaultDialogStyle, setDefaultDialogStyle):
-    s.titleBarBgFillColor = blue()
+    s.titleBar.box.fillColors.normal = blue()
 
   var
     on     = true
@@ -238,15 +238,15 @@ proc styleStateScenes() =
   popup.shadow.color = stateColor(pShadow, wsNormal)
 
   var dialog = getDefaultDialogStyle()
-  dialog.box.cornerRadius    = 8
-  dialog.box.fillColors      = stateColors(pPopup)
-  dialog.outerStrokeWidth    = 3
-  dialog.outerStrokeColor    = stateColor(pPopupStroke, wsNormal)
-  dialog.innerStrokeWidth    = 2
-  dialog.innerStrokeColor    = stateColor(pStroke, wsNormal)
-  dialog.titleBarBgFillColor = stateColor(pHeader, wsNormal)
-  dialog.titleBarTextColor   = stateColor(pText, wsNormal)
-  dialog.shadow.color        = stateColor(pShadow, wsNormal)
+  dialog.box.cornerRadius        = 8
+  dialog.box.fillColors          = stateColors(pPopup)
+  dialog.outerStrokeWidth        = 3
+  dialog.outerStrokeColor        = stateColor(pPopupStroke, wsNormal)
+  dialog.innerStrokeWidth        = 2
+  dialog.innerStrokeColor        = stateColor(pStroke, wsNormal)
+  dialog.titleBar.box.fillColors = stateColors(pHeader)
+  dialog.titleBar.label.colors   = stateColors(pText)
+  dialog.shadow.color            = stateColor(pShadow, wsNormal)
 
   # }}}
 

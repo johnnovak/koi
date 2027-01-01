@@ -7484,16 +7484,20 @@ proc endScrollView*(height: float = -1.0) =
 # {{{ Dialog
 
 # {{{ Dialog style
+type DialogTitleBarStyle* = ref object
+  enabled*: bool
+  box*:     BoxStyle    # uses the corner radius of the dialog's box
+  height*:  float
+  label*:   LabelStyle
+
 type DialogStyle* = ref object
-  box*:                 BoxStyle
-  outerStrokeWidth*:    float
-  outerStrokeColor*:    Color
-  innerStrokeWidth*:    float
-  innerStrokeColor*:    Color
-  drawTitleBar*:        bool
-  titleBarBgFillColor*: Color
-  titleBarTextColor*:   Color
-  shadow*:              ShadowStyle
+  box*:              BoxStyle
+  outerStrokeWidth*: float
+  outerStrokeColor*: Color
+  innerStrokeWidth*: float
+  innerStrokeColor*: Color
+  titleBar*:         DialogTitleBarStyle
+  shadow*:           ShadowStyle
 
 var DefaultDialogStyle = DialogStyle(
   box: BoxStyle(
@@ -7502,13 +7506,16 @@ var DefaultDialogStyle = DialogStyle(
     fillColors:   stateColors(gray(0.2)),
     strokeColors: stateColors(black())
   ),
-  outerStrokeWidth:    0.0,
-  outerStrokeColor:    black(),
-  innerStrokeWidth:    0.0,
-  innerStrokeColor:    white(),
-  drawTitleBar:        true,
-  titleBarBgFillColor: gray(0.05),
-  titleBarTextColor:   gray(0.85),
+  outerStrokeWidth: 0.0,
+  outerStrokeColor: black(),
+  innerStrokeWidth: 0.0,
+  innerStrokeColor: white(),
+  titleBar: DialogTitleBarStyle(
+    enabled: true,
+    box:     BoxStyle(fillColors: stateColors(gray(0.05))),
+    height:  30.0,
+    label:   getDefaultLabelStyle()
+  ),
   shadow: ShadowStyle(
     enabled:      true,
     cornerRadius: 12.0,
@@ -7520,6 +7527,11 @@ var DefaultDialogStyle = DialogStyle(
     color:        black(0.4)
   )
 )
+
+with DefaultDialogStyle.titleBar.label:
+  fontSize = 15.0
+  padHoriz = 10.0
+  colors   = stateColors(gray(0.85))
 
 proc getDefaultDialogStyle*(): DialogStyle =
   DefaultDialogStyle.deepCopy
@@ -7549,8 +7561,6 @@ proc beginDialog*(w, h: float, title: string,
 
   # Draw dialog window
   block:
-    const TitleBarHeight = 30.0
-
     alias(dl, g_drawLayers[layerDialog])
 
     let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
@@ -7578,19 +7588,13 @@ proc beginDialog*(w, h: float, title: string,
     dl.addRect(x, y, w, h, cornerRadius=cr, s.box.fillColors.normal)
 
     # Title bar
-    if s.drawTitleBar:
-      dl.addRect(x, y, w, TitleBarHeight,
-                 CornerRadius(topLeft: cr, topRight: cr),
-                 s.titleBarBgFillColor)
+    if s.titleBar.enabled:
+      dl.addBox(x, y, w, s.titleBar.height,
+                CornerRadius(topLeft: cr, topRight: cr), wsNormal,
+                s.titleBar.box)
 
-      # TODO use label
-      let
-        font  = g_nvgContext.findFont("sans-bold")
-        textX = x + 10.0
-        textY = y + TitleBarHeight * TextVertAlignFactor
-
-      dl.addText(textX, textY, title, font, fontSize=15.0,
-                 haLeft, vaMiddle, s.titleBarTextColor)
+      dl.addLabel(x, y, w, s.titleBar.height, title, wsNormal,
+                  s.titleBar.label)
 
     # Outline, drawn last so the title bar doesn't cover it
     if s.box.strokeWidth > 0:
