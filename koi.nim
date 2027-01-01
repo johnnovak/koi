@@ -4042,7 +4042,7 @@ type DropDownStyle* = ref object
   itemListStrokeColor*:       Color
   itemListFillColor*:         Color
   item*:                      LabelStyle
-  itemBackgroundColorHover*:  Color
+  itemBgFillColorHover*:      Color
 
   shadow*:                    ShadowStyle
 
@@ -4072,7 +4072,7 @@ var DefaultDropDownStyle = DropDownStyle(
   itemListStrokeColor:       black(),
   itemListFillColor:         gray(0.25),
   item:                      getDefaultLabelStyle(),
-  itemBackgroundColorHover:  HighlightColor,
+  itemBgFillColorHover:      HighlightColor,
 
   shadow:                    getDefaultShadowStyle(),
 
@@ -4367,7 +4367,7 @@ proc dropDown[T](id:               ItemId,
 
       if state == wsHover:
         dl.addRect(itemListX, iy, itemListW, h, cornerRadius=0,
-                   s.itemBackgroundColorHover)
+                   s.itemBgFillColorHover)
 
       dl.addLabel(ix, iy, itemListW, h, items[i], state, s.item)
 
