@@ -7701,27 +7701,27 @@ proc endScrollView*(height: float = -1.0) =
 
 # {{{ Dialog style
 type DialogStyle* = ref object
-  cornerRadius*:       float
-  bgFillColor*:        Color
-  drawTitleBar*:       bool
-  titleBarBgColor*:    Color
-  titleBarTextColor*:  Color
-  outerBorderColor*:   Color
-  innerBorderColor*:   Color
-  outerBorderWidth*:   float
-  innerBorderWidth*:   float
-  shadow*:             ShadowStyle
+  cornerRadius*:        float
+  bgFillColor*:         Color
+  drawTitleBar*:        bool
+  titleBarBgFillColor*: Color
+  titleBarTextColor*:   Color
+  outerBorderColor*:    Color
+  innerBorderColor*:    Color
+  outerBorderWidth*:    float
+  innerBorderWidth*:    float
+  shadow*:              ShadowStyle
 
 var DefaultDialogStyle = DialogStyle(
-  cornerRadius:      7.0,
-  bgFillColor:       gray(0.2),
-  drawTitleBar:      true,
-  titleBarBgColor:   gray(0.05),
-  titleBarTextColor: gray(0.85),
-  outerBorderColor:  black(),
-  innerBorderColor:  white(),
-  outerBorderWidth:  0.0,
-  innerBorderWidth:  0.0
+  cornerRadius:        7.0,
+  bgFillColor:         gray(0.2),
+  drawTitleBar:        true,
+  titleBarBgFillColor: gray(0.05),
+  titleBarTextColor:   gray(0.85),
+  outerBorderColor:    black(),
+  innerBorderColor:    white(),
+  outerBorderWidth:    0.0,
+  innerBorderWidth:    0.0
 )
 
 DefaultDialogStyle.shadow = ShadowStyle(
@@ -7796,7 +7796,7 @@ proc beginDialog*(w, h: float, title: string,
 
       dl.addRect(x, y, w, TitleBarHeight,
                  CornerRadius(topLeft: cr, topRight: cr),
-                 s.titleBarBgColor)
+                 s.titleBarBgFillColor)
 
       # TODO use label
       let
