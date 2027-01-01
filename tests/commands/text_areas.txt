@@ -748,6 +748,25 @@ layerDefault
   path M 2518 13 L 2518 14 fill #00000000 stroke #ffbe00ff 1 lcButt
   pop-clip
 
+=== short-textarea-normal
+layerDefault
+  rect 10 10 100 20 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 18 12 94 16
+  text 18 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 98 10 12 20 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 101 13 6 10 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== short-textarea-last-row
+layerDefault
+  rect 10 10 100 20 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  push-clip 18 12 94 16
+  text 18 32 font 1 14 anchor start baseline alphabetic #b3b3b3ff "Three"
+  path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 98 10 12 20 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 101 17 6 10 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
 === mac-shortcuts-previous-word
 layerDefault
   rect 10 10 180 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0

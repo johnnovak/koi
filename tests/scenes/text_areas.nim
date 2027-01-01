@@ -287,6 +287,21 @@ proc longRowScenes() =
   koi.setShortcuts(DefaultShortcutMode)
 
 # }}}
+# {{{ Text areas with no room for a row
+proc shortTextAreaScene() =
+  var text = "One\nTwo\nThree"
+
+  proc ui() =
+    koi.textArea(10, 10, 100, 20, text)
+
+  uiScene("short-textarea", ui)
+  shot("normal")
+  click(20, 20)
+  key(keyDown); key(keyDown)
+  shot("last-row")
+  key(keyEscape)
+
+# }}}
 # {{{ Shortcuts on macOS
 proc macShortcutScenes() =
   const
@@ -339,6 +354,7 @@ proc run*() =
   wrapLastCharScenes()
   singleRowScenes()
   longRowScenes()
+  shortTextAreaScene()
   macShortcutScenes()
 
 # }}}
