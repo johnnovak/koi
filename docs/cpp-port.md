@@ -44,11 +44,14 @@ Condensed brainstorming notes from December 2026. These are ideas, not commitmen
 - **Colour picker:** cache the whole thing, or just re-render it, as it's small
   and rarely used. If split up: the ring depends on size, the triangle also on
   hue, and the markers are cheap.
+- **Clips:** cache the unclipped shapes, and clip when blitting them, with
+  `glScissor` or by trimming the rectangles. The clip area isn't part of the
+  cache key.
 - **Custom drawing:** an optional cache key per command would allow choosing
   between caching and re-rendering.
 - **Unchanged areas:** hash the commands touching each screen tile and redraw
-  only tiles whose hash changed. Custom commands need a key, or must always
-  count as changed.
+  only tiles whose hash changed. The hash has to include the current clip area.
+  Custom commands need a key, or must always count as changed.
 
 ## Things to solve
 
