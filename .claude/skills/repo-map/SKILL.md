@@ -28,7 +28,7 @@ Order of the file:
 5. Widgets: common styles, Palette formulas, Boxes, Shadow, Label, Tooltip,
    Popup, Image, Button, ToggleButton, CheckBox, RadioButtons, ScrollBar,
    DropDown, common text functions, TextField, TextArea, Slider, Color, View,
-   SectionHeader, ScrollView, Dialog, Menu
+   SectionHeader, ScrollView, Dialog, then the themes, Menu (commented out)
 6. General: `init`, `deinit`, `beginFrame`, `endFrame`,
    `shouldRenderNextFrame`, scale
 
