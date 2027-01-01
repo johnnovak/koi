@@ -10,17 +10,17 @@ every frame; the widget handles its input, updates the app's data, and draws
 itself. There's no widget tree, and the app never has to synchronise its data
 with the UI.
 
-| File                     | Contents                                               |
-|--------------------------|--------------------------------------------------------|
-| `koi.nim`                | Everything not listed below, including all the widgets |
-| `koi/drawlist.nim`       | Draw commands and the lists that store them            |
-| `koi/shapes.nim`         | Mid-level primitives made of several draw commands     |
-| `koi/nanovgrenderer.nim` | Draws the commands with NanoVG                         |
-| `koi/ringbuffer.nim`     | Queue used for the input events                        |
-| `koi/rect.nim`           | Rectangle type                                         |
-| `koi/utils.nim`          | Small helpers such as `alias` and `lerp`               |
-| `koi/deps/with.nim`      | The `with` macro                                       |
-| `koi/glad`               | OpenGL loader                                          |
+| File                      | Contents                                               |
+|---------------------------|--------------------------------------------------------|
+| `koi.nim`                 | Everything not listed below, including all the widgets |
+| `koi/drawlist.nim`        | Draw commands and the lists that store them            |
+| `koi/shapes.nim`          | Mid-level primitives made of several draw commands     |
+| `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                         |
+| `koi/ringbuffer.nim`      | Queue used for the input events                        |
+| `koi/rect.nim`            | Rectangle type                                         |
+| `koi/utils.nim`           | Small helpers such as `alias` and `lerp`               |
+| `koi/deps/with.nim`       | The `with` macro                                       |
+| `koi/glad`                | OpenGL loader                                          |
 
 Koi uses GLFW for the window and input, and NanoVG for drawing. The UI state is
 in a single global object, `g_uiState`.
@@ -132,7 +132,7 @@ a layer, commands are drawn in the order they were added.
   of the list. Commands refer to them by position.
 - Lists keep their memory between frames.
 - Commands have their own types for colours, fonts, images, and alignment. Only
-  `koi/nanovgrenderer.nim` knows about NanoVG: it draws the commands, and has
+  `koi/renderer/nanovg.nim` knows about NanoVG: it draws the commands, and has
   converters for the NanoVG types that the rest of Koi uses.
 - The renderer sets all the NanoVG state a command needs, and doesn't rely on
   what was drawn before it.
