@@ -1862,6 +1862,31 @@ func forState*(colors: StateColors, state: WidgetState): Color =
   of wsDisabled:    colors.disabled
 
 # }}}
+# {{{ BoxStyle*
+#
+# A rectangle with a fill and a stroke, such as the background of a widget.
+# Widgets without states only use the `normal` colours.
+type BoxStyle* = ref object
+  cornerRadius*: float
+  strokeWidth*:  float
+  fillColors*:   StateColors
+  strokeColors*: StateColors
+
+# }}}
+# {{{ addBox()
+proc addBox(dl: var DrawList; x, y, w, h: float; cornerRadius: CornerRadius;
+            state: WidgetState, style: BoxStyle) =
+  alias(s, style)
+
+  dl.addRect(x, y, w, h, cornerRadius, s.fillColors.forState(state),
+             s.strokeColors.forState(state), s.strokeWidth)
+
+proc addBox(dl: var DrawList; x, y, w, h: float;
+            state: WidgetState, style: BoxStyle) =
+
+  dl.addBox(x, y, w, h, cornerRadius(style.cornerRadius), state, style)
+
+# }}}
 
 # }}}
 # {{{ Shadow
@@ -2389,30 +2414,18 @@ proc image*(paint: Paint) =
 # {{{ Button style
 
 type ButtonStyle* = ref object
-  cornerRadius*:        float
-  strokeWidth*:         float
-  strokeColor*:         Color
-  strokeColorHover*:    Color
-  strokeColorDown*:     Color
-  strokeColorDisabled*: Color
-  fillColor*:           Color
-  fillColorHover*:      Color
-  fillColorDown*:       Color
-  fillColorDisabled*:   Color
-  label*:               LabelStyle
+  box*:   BoxStyle
+  label*: LabelStyle
 
 var DefaultButtonStyle = ButtonStyle(
-  cornerRadius:        5.0,
-  strokeWidth:         0.0,
-  strokeColor:         black(),
-  strokeColorHover:    black(),
-  strokeColorDown:     black(),
-  strokeColorDisabled: black(),
-  fillColor:           gray(0.6),
-  fillColorHover:      gray(0.7),
-  fillColorDown:       HighlightColor,
-  fillColorDisabled:   gray(0.6).withAlpha(0.5),
-  label:               getDefaultLabelStyle()
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=HighlightColor, disabled=gray(0.6, 0.5)),
+    strokeColors: stateColors(black())
+  ),
+  label: getDefaultLabelStyle()
 )
 
 with DefaultButtonStyle.label:
@@ -2441,22 +2454,9 @@ proc addButton(dl: var DrawList; x, y, w, h: float; label: string;
 
   alias(s, style)
 
-  let sw = s.strokeWidth
-  let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+  let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
-  let (fillColor, strokeColor) =
-    case state
-    of wsNormal, wsActive, wsActiveHover:
-      (s.fillColor, s.strokeColor)
-    of wsHover:
-      (s.fillColorHover, s.strokeColorHover)
-    of wsDown, wsActiveDown:
-      (s.fillColorDown, s.strokeColorDown)
-    of wsDisabled:
-      (s.fillColorDisabled, s.strokeColorDisabled)
-
-  dl.addRect(x, y, w, h, s.cornerRadius, fillColor, strokeColor,
-             strokeWidth=sw)
+  dl.addBox(x, y, w, h, state, s.box)
   dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
@@ -2552,51 +2552,27 @@ template button*(label:    string,
 # {{{ ToggleButton style
 
 type ToggleButtonStyle* = ref object
-  cornerRadius*:           float
-  strokeWidth*:            float
-  strokeColor*:            Color
-  strokeColorHover*:       Color
-  strokeColorDown*:        Color
-  strokeColorActive*:      Color
-  strokeColorActiveHover*: Color
-  strokeColorDisabled*:    Color
-  fillColor*:              Color
-  fillColorHover*:         Color
-  fillColorDown*:          Color
-  fillColorActive*:        Color
-  fillColorActiveHover*:   Color
-  fillColorDisabled*:      Color
-  label*:                  LabelStyle
-  labelActive*:            LabelStyle
+  box*:   BoxStyle
+  label*: LabelStyle
 
 var DefaultToggleButtonStyle = ToggleButtonStyle(
-  cornerRadius:           5.0,
-  strokeWidth:            0.0,
-  strokeColor:            black(),
-  strokeColorHover:       black(),
-  strokeColorDown:        black(),
-  strokeColorActive:      black(),
-  strokeColorActiveHover: black(),
-  strokeColorDisabled:    black(),
-  fillColor:              gray(0.6),
-  fillColorHover:         gray(0.7),
-  fillColorDown:          gray(0.35),
-  fillColorActive:        gray(0.25),
-  fillColorActiveHover:   gray(0.27),
-  fillColorDisabled:      gray(0.6).withAlpha(0.5),
-  label:                  getDefaultLabelStyle(),
-  labelActive:            getDefaultLabelStyle()
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=gray(0.35), active=gray(0.25),
+                              activeHover=gray(0.27),
+                              disabled=gray(0.6, 0.5)),
+    strokeColors: stateColors(black())
+  ),
+  label: getDefaultLabelStyle()
 )
 
 with DefaultToggleButtonStyle.label:
   align    = haCenter
   padHoriz = 8.0
-  colors   = stateColors(gray(0.25), disabled=gray(0.25, 0.7))
-
-with DefaultToggleButtonStyle.labelActive:
-  align    = haCenter
-  padHoriz = 8.0
-  colors   = stateColors(white(), disabled=white(0.7))
+  colors   = stateColors(normal=gray(0.25), active=white(),
+                         activeDown=white(), disabled=gray(0.25, 0.7))
 
 
 proc getDefaultToggleButtonStyle*(): ToggleButtonStyle =
@@ -2620,31 +2596,10 @@ proc addToggleButton(dl: var DrawList; x, y, w, h: float; label: string;
 
   alias(s, style)
 
-  let (fillColor, strokeColor) =
-    case state
-    of wsNormal:
-      (s.fillColor, s.strokeColor)
-    of wsHover:
-      (s.fillColorHover, s.strokeColorHover)
-    of wsDown, wsActiveDown:
-      (s.fillColorDown, s.strokeColorDown)
-    of wsActive:
-      (s.fillColorActive, s.strokeColorActive)
-    of wsActiveHover:
-      (s.fillColorActiveHover, s.strokeColorActiveHover)
-    of wsDisabled:
-      (s.fillColorDisabled, s.strokeColorDisabled)
+  let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
-  let sw = s.strokeWidth
-  let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-
-  let labelStyle = case state
-                   of wsActive, wsActiveHover, wsActiveDown: s.labelActive
-                   else: s.label
-
-  dl.addRect(x, y, w, h, s.cornerRadius, fillColor, strokeColor,
-             strokeWidth=sw)
-  dl.addLabel(x, y, w, h, label, state, labelStyle)
+  dl.addBox(x, y, w, h, state, s.box)
+  dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
 # {{{ addCustomToggleButton()
@@ -2757,42 +2712,23 @@ template toggleButton*(
 # {{{ CheckBox style
 
 type CheckBoxStyle* = ref object
-  cornerRadius*:           float
-  strokeWidth*:            float
-  strokeColor*:            Color
-  strokeColorHover*:       Color
-  strokeColorDown*:        Color
-  strokeColorActive*:      Color
-  strokeColorActiveHover*: Color
-  strokeColorDisabled*:    Color
-  fillColor*:              Color
-  fillColorHover*:         Color
-  fillColorDown*:          Color
-  fillColorActive*:        Color
-  fillColorActiveHover*:   Color
-  fillColorDisabled*:      Color
-  icon*:                   LabelStyle
-  iconActive*:             string
-  iconInactive*:           string
+  box*:          BoxStyle
+  icon*:         LabelStyle
+  iconActive*:   string
+  iconInactive*: string
 
 var DefaultCheckBoxStyle = CheckBoxStyle(
-  cornerRadius:           5.0,
-  strokeWidth:            0.0,
-  strokeColor:            black(),
-  strokeColorHover:       black(),
-  strokeColorDown:        black(),
-  strokeColorActive:      black(),
-  strokeColorActiveHover: black(),
-  strokeColorDisabled:    black(),
-  fillColor:              gray(0.6),
-  fillColorHover:         gray(0.7),
-  fillColorDown:          gray(0.5),
-  fillColorActive:        gray(0.6),
-  fillColorActiveHover:   gray(0.7),
-  fillColorDisabled:      gray(0.23),
-  icon:                   getDefaultLabelStyle(),
-  iconActive:             "√",
-  iconInactive:           ""
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=gray(0.5), activeHover=gray(0.7),
+                              disabled=gray(0.23)),
+    strokeColors: stateColors(black())
+  ),
+  icon:         getDefaultLabelStyle(),
+  iconActive:   "√",
+  iconInactive: ""
 )
 
 with DefaultCheckBoxStyle.icon:
@@ -2820,26 +2756,9 @@ proc addCheckBox(dl: var DrawList; x, y, w: float; checked: bool;
 
   alias(s, style)
 
-  let (fillColor, strokeColor) =
-    case state
-    of wsNormal:
-      (s.fillColor, s.strokeColor)
-    of wsHover:
-      (s.fillColorHover, s.strokeColorHover)
-    of wsDown, wsActiveDown:
-      (s.fillColorDown, s.strokeColorDown)
-    of wsActive:
-      (s.fillColorActive, s.strokeColorActive)
-    of wsActiveHover:
-      (s.fillColorActiveHover, s.strokeColorActiveHover)
-    of wsDisabled:
-      (s.fillColorDisabled, s.strokeColorDisabled)
+  let (x, y, w, _) = snapToGrid(x, y, w, w, s.box.strokeWidth)
 
-  let sw = s.strokeWidth
-  let (x, y, w, _) = snapToGrid(x, y, w, w, sw)
-
-  dl.addRect(x, y, w, w, s.cornerRadius, fillColor, strokeColor,
-             strokeWidth=sw)
+  dl.addBox(x, y, w, w, state, s.box)
 
   let icon = if checked: s.iconActive else: s.iconInactive
   dl.addLabel(x, y, w, w, icon, state, s.icon)

@@ -33,13 +33,13 @@ proc defaultStyleScenes() =
     s.colors.normal = yellow()
 
   change(getDefaultButtonStyle, setDefaultButtonStyle):
-    s.cornerRadius = 0
+    s.box.cornerRadius = 0
 
   change(getDefaultToggleButtonStyle, setDefaultToggleButtonStyle):
-    s.cornerRadius = 0
+    s.box.cornerRadius = 0
 
   change(getDefaultCheckBoxStyle, setDefaultCheckBoxStyle):
-    s.cornerRadius = 0
+    s.box.cornerRadius = 0
 
   change(getDefaultRadioButtonsStyle, setDefaultRadioButtonsStyle):
     s.buttonCornerRadius = 0
@@ -152,6 +152,16 @@ proc stateColors(part: Part): StateColors =
   )
 
 # }}}
+# {{{ boxStyle()
+proc boxStyle(cornerRadius, strokeWidth: float, fill, stroke: Part): BoxStyle =
+  BoxStyle(
+    cornerRadius: cornerRadius,
+    strokeWidth:  strokeWidth,
+    fillColors:   stateColors(fill),
+    strokeColors: stateColors(stroke)
+  )
+
+# }}}
 # {{{ setColors()
 template setColors(s, field: untyped, part: Part) =
   s.field = stateColor(part, wsNormal)
@@ -178,28 +188,18 @@ proc styleStateScenes() =
   label.colors = stateColors(pText)
 
   var button = getDefaultButtonStyle()
-  button.cornerRadius = 3
-  button.strokeWidth  = 1
-  setColors(button, fillColor, pFill)
-  setColors(button, strokeColor, pStroke)
+  button.box          = boxStyle(3, 1, pFill, pStroke)
   button.label.colors = stateColors(pText)
 
   var toggle = getDefaultToggleButtonStyle()
-  toggle.cornerRadius = 4
-  toggle.strokeWidth  = 2
-  setColors(toggle, fillColor, pFill)
-  setColors(toggle, strokeColor, pStroke)
-  toggle.label.colors       = stateColors(pText)
-  toggle.labelActive.colors = stateColors(pText)
+  toggle.box          = boxStyle(4, 2, pFill, pStroke)
+  toggle.label.colors = stateColors(pText)
 
   var check = getDefaultCheckBoxStyle()
-  check.cornerRadius = 5
-  check.strokeWidth  = 1
+  check.box          = boxStyle(5, 1, pFill, pStroke)
+  check.icon.colors  = stateColors(pIcon)
   check.iconActive   = "X"
   check.iconInactive = "-"
-  setColors(check, fillColor, pFill)
-  setColors(check, strokeColor, pStroke)
-  check.icon.colors = stateColors(pIcon)
 
   var radio = getDefaultRadioButtonsStyle()
   radio.buttonPadHoriz     = 5
