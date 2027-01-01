@@ -7237,17 +7237,16 @@ template subSectionHeader*(
 
 type ScrollViewStyle* = ref object
   scrollBarWidth*:         float
-  scrollBarStyle*:         ScrollBarStyle
+  scrollBar*:              ScrollBarStyle
   scrollWheelSensitivity*: float
 
 var DefaultScrollViewStyle = ScrollViewStyle(
   scrollBarWidth:         12.0,
+  scrollBar:              getDefaultScrollBarStyle(),
   scrollWheelSensitivity: if defined(macosx): 10.0 else: 40.0
 )
 
-DefaultScrollViewStyle.scrollBarStyle = getDefaultScrollBarStyle()
-
-with DefaultScrollViewStyle.scrollBarStyle:
+with DefaultScrollViewStyle.scrollBar:
   track.cornerRadius = 6.0
   track.fillColors   = stateColors(normal=black(0), hover=black(0.15))
   thumb.cornerRadius = 3.0
@@ -7389,7 +7388,7 @@ proc endScrollView*(height: float = -1.0) =
       startVal = 0, endVal = endVal,
       viewStartY,
       thumbSize = thumbSize, clickStep = 20,
-      style = ss.style.scrollBarStyle
+      style = ss.style.scrollBar
     )
 
   else:
