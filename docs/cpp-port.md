@@ -21,9 +21,8 @@ Condensed brainstorming notes from December 2026. These are ideas, not commitmen
   more specific, such as shadows and the colour wheel, is built from them, so a
   renderer doesn't have to know about it.
 - Paths and fills follow SVG, not NanoVG: the order of the points decides what
-  is a hole, and fills are colours or gradients.
-- NanoVG types should stay out of commands where practical. `Paint` (used by
-  `image()` and the colour swatch) is the known exception to replace.
+  is a hole, and fills are colours, gradients, or images.
+- NanoVG types should stay out of commands where practical.
 - Text dumps of command lists can check the port against the Nim original.
   Screenshots will differ slightly between renderers.
 

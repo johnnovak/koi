@@ -2311,6 +2311,22 @@ proc label*(labelText: string,
 # }}}
 # {{{ Image
 
+# {{{ toFill()
+converter toFill(paint: Paint): Fill =
+  # Only for the paints created by NanoVG's `imagePattern`. Its matrix is a
+  # rotation followed by a translation to the top left corner:
+  #
+  #   | m0  m2  m4 |   | cos  -sin  x |
+  #   | m1  m3  m5 | = | sin   cos  y |
+  #
+  assert paint.image != NoImage, "only image patterns are supported"
+
+  let m = paint.xform
+
+  imageFill(paint.image, x=m[4], y=m[5], w=paint.extent[0], h=paint.extent[1],
+            angle=arctan2(m[1], m[0]), alpha=paint.innerColor.a)
+
+# }}}
 # {{{ image*()
 proc image*(x, y, w, h: float, paint: Paint) =
   let (xo, yo) = addDrawOffset(x, y)
@@ -7221,10 +7237,9 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
     alias(dl, currDrawList)
 
     # it's important to use "unsnapped" x & y coords here
-    let paint = g_nvgContext.imagePattern(
-      ox=ox+x, oy=oy+y, ex=g_checkeredImageSize, ey=g_checkeredImageSize,
-      angle=0, g_checkeredImage, alpha=1.0
-    )
+    let checkeredFill = imageFill(g_checkeredImage, x=ox+x, y=oy+y,
+                                  w=g_checkeredImageSize,
+                                  h=g_checkeredImageSize)
 
     let
       sw = 1.0
@@ -7241,7 +7256,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
     dl.addRect(x, y, colorWidth, h, colorCornerRadius,
                fill=color.withAlpha(1.0))
 
-    dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=paint)
+    dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=checkeredFill)
     dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=color)
 
     dl.addRect(x, y, w, h, cornerRadius=cr, fill=Color(),

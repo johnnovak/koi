@@ -1,22 +1,22 @@
 === color-closed
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff801aff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff801a99 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 
 === color-rgb
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff801aff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff801a99 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -72,11 +72,11 @@ layerPopup
 === color-wheel-drag
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff211aff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff211a99 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -132,11 +132,11 @@ layerPopup
 === color-triangle-drag
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #af575499 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -192,11 +192,11 @@ layerPopup
 === color-mode-hover
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #af575499 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -252,11 +252,11 @@ layerPopup
 === color-hsv
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #af575499 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -312,11 +312,11 @@ layerPopup
 === color-hex
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #af575499 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -355,11 +355,11 @@ layerPopup
 === color-hex-edit
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #af5754ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #af575499 stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 19.5 59.5 50.5 62 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill image 1 40 120 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 59.5 50.5 62 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 19.5 59.5 101 62 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -400,22 +400,22 @@ layerPopup
 === color-copy-pasted
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff801aff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff801a99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff801aff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff801a99 stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 
 === color-edit-wheel-drag-outside
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #77ff1aff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #77ff1a99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -471,11 +471,11 @@ layerPopup
 === color-edit-wheel-drag-right
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1ab1ffff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #1ab1ff99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -531,11 +531,11 @@ layerPopup
 === color-edit-triangle-drag-left
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #003856ff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #00385699 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -591,11 +591,11 @@ layerPopup
 === color-edit-triangle-drag-right
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #c5ebffff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #c5ebff99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -651,11 +651,11 @@ layerPopup
 === color-edit-triangle-drag-below
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #676767ff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #67676799 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -711,11 +711,11 @@ layerPopup
 === color-edit-triangle-drag-above
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #00a8ffff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #00a8ff99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -771,11 +771,11 @@ layerPopup
 === color-edit-triangle-drag-inside
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #6796afff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #6796af99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -831,11 +831,11 @@ layerPopup
 === color-edit-drag-from-corner
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #6796afff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #6796af99 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -891,11 +891,11 @@ layerPopup
 === color-edit-hex-entered
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #20c040ff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #20c04099 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -934,11 +934,11 @@ layerPopup
 === color-edit-hex-wheel-drag
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #c02120ff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #c0212099 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -977,11 +977,11 @@ layerPopup
 === color-edit-hex-alpha-drag
 layerDefault
   rect 199.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #c02120ff stroke #00000000 0
-  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 400 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 250 19.5 50.5 23 corner-radius 0 5 5 0 fill #c0212045 stroke #00000000 0
   rect 199.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
   rect 309.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #1a66e6ff stroke #00000000 0
-  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 620 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 360 19.5 50.5 23 corner-radius 0 5 5 0 fill #1a66e6ff stroke #00000000 0
   rect 309.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1020,7 +1020,7 @@ layerPopup
 === hex-color-hash-typed
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1060,7 +1060,7 @@ layerPopup
 === hex-color-hash-entered
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1099,7 +1099,7 @@ layerPopup
 === hex-color-invalid-typed
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1139,7 +1139,7 @@ layerPopup
 === hex-color-invalid-entered
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1178,7 +1178,7 @@ layerPopup
 === hex-color-incomplete-typed
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1218,7 +1218,7 @@ layerPopup
 === hex-color-incomplete-entered
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 layerPopup
@@ -1257,7 +1257,7 @@ layerPopup
 === color-paste-nothing-copied
 layerDefault
   rect 19.5 19.5 50.5 23 corner-radius 5 0 0 5 fill #ff8000ff stroke #00000000 0
-  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill paint stroke #00000000 0
+  rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill image 1 40 40 14 14 angle 0 alpha 1 stroke #00000000 0
   rect 70 19.5 50.5 23 corner-radius 0 5 5 0 fill #ff8000ff stroke #00000000 0
   rect 19.5 19.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
 

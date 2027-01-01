@@ -136,18 +136,19 @@ a layer, commands are drawn in the order they were added.
 
 ### Fills
 
-Rectangles and paths can be filled with a colour, a gradient, or a NanoVG paint.
-The latter is only for images. Colours and paints can be used as fills directly,
-without converting them. Strokes always have a single colour.
+Rectangles and paths can be filled with a colour, a gradient, or an image.
+Colours can be used as fills directly, without converting them. Strokes always
+have a single colour.
 
 - **Linear gradient:** the colour changes between two points.
 - **Box gradient:** the colour depends on the distance from the edge of a
   rounded rectangle. This is how shadows and glows are drawn. With a zero-sized
   rectangle, it's a radial gradient.
+- **Image:** the image is stretched to a rectangle, which can be rotated.
 
-The gradient's position doesn't depend on the shape it fills. For example, a
-shadow is a box gradient that fills a larger rectangle, so there's room for the
-blurred edges.
+The position of gradients and images doesn't depend on the shape they fill. For
+example, a shadow is a box gradient that fills a larger rectangle, so there's
+room for the blurred edges.
 
 ### Paths
 
