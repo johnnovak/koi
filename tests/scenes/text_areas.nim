@@ -271,7 +271,7 @@ proc longRowScenes() =
     area  = "i".repeat(5000)
     style = getDefaultTextAreaStyle()
 
-  style.textFontSize = 1
+  style.text.fontSize = 1
 
   proc ui() =
     koi.textArea(10, 10, 5000, 80, area, style=style)
