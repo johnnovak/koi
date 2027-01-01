@@ -60,10 +60,10 @@ proc defaultStyleScenes() =
     s.track.cornerRadius = 0
 
   change(getDefaultSectionHeaderStyle, setDefaultSectionHeaderStyle):
-    s.triangle.color = red()
+    s.triangle.colors.normal = red()
 
   change(getDefaultSubSectionHeaderStyle, setDefaultSubSectionHeaderStyle):
-    s.triangle.color = green()
+    s.triangle.colors.normal = green()
 
   change(getDefaultScrollViewStyle, setDefaultScrollViewStyle):
     s.scrollBarWidth = 30
@@ -225,10 +225,10 @@ proc styleStateScenes() =
   area.scrollBarEdit.thumb.fillColors = stateColors(pCursor)
 
   var header = getDefaultSectionHeaderStyle()
-  header.box.fillColors = stateColors(pHeader)
-  header.separatorColor = stateColor(pStroke, wsNormal)
-  header.triangle.color = stateColor(pTriangle, wsNormal)
-  header.label.colors   = stateColors(pText)
+  header.box.fillColors  = stateColors(pHeader)
+  header.separatorColor  = stateColor(pStroke, wsNormal)
+  header.triangle.colors = stateColors(pTriangle)
+  header.label.colors    = stateColors(pText)
 
   var view = getDefaultScrollViewStyle()
   view.scrollBar = scrollBar
@@ -351,6 +351,10 @@ proc styleStateScenes() =
   key(keyEscape); frame()
 
   moveTo(405, 170); shot("scrollview-hover")
+  moveTo(300, 170); shot("section-hover")
+  press();          shot("section-down")
+  # Don't close the section
+  moveTo(300, 300); release()
 
   showDialog = true
   frame()
