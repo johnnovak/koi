@@ -16,6 +16,7 @@ import nanovg
 
 import harness
 import koi
+import koi/drawlist
 
 # {{{ Scenes
 
@@ -1244,6 +1245,107 @@ proc miscScenes() =
   koi.closePopup()
 
 # }}}
+# {{{ Paths and fills
+proc drawListScenes() =
+  # Draws with a separate draw list, as the ones of the layers are private
+  var dl: DrawList
+
+  proc circle(cx, cy, r: float, clockwise: bool) =
+    let endAngle = if clockwise: 2*PI else: -2*PI
+
+    dl.arc(cx, cy, r, 0, endAngle)
+    dl.closePath()
+
+  proc zigzag(x, y: float) =
+    dl.beginPath()
+    dl.moveTo(x, y)
+    dl.lineTo(x+40, y)
+    dl.lineTo(x+5, y+15)
+    dl.lineTo(x+40, y+60)
+
+  proc ui() =
+    dl.clear()
+
+    let
+      fill   = rgb(0.9, 0.7, 0.2)
+      stroke = black(0.8)
+
+    # The hole doesn't depend on which circle is clockwise or comes first
+    for i, (r1, cw1, r2, cw2) in [(40.0, true,  20.0, false),
+                                  (40.0, false, 20.0, true),
+                                  (20.0, true,  40.0, false)]:
+      let cx = 60.0 + i.float*100
+
+      dl.beginPath()
+      circle(cx, 60, r1, cw1)
+      circle(cx, 60, r2, cw2)
+      dl.addPath(fill)
+
+    # No hole, as both circles go the same way
+    dl.beginPath()
+    circle(360, 60, 40, clockwise=true)
+    circle(360, 60, 20, clockwise=true)
+    dl.addPath(fill, stroke, strokeWidth=2)
+
+    # Filled island in the hole
+    dl.beginPath()
+    circle(460, 60, 40, clockwise=true)
+    circle(460, 60, 30, clockwise=false)
+    circle(460, 60, 15, clockwise=true)
+    dl.addPath(fill)
+
+    # Open paths; the first corner is cut off because of the miter limit
+    for i, cap in [lcButt, lcRound, lcSquare]:
+      zigzag(30 + i.float*80, 130)
+      dl.addPath(strokeColor=stroke, strokeWidth=10, lineCap=cap)
+
+    zigzag(270, 130)
+    dl.addPath(fill, stroke, strokeWidth=3)
+
+    # The same path drawn twice
+    dl.beginPath()
+    dl.moveTo(350, 190)
+    dl.bezierTo(350, 110, 430, 210, 430, 130)
+    dl.arc(440, 130, 30, 1.25*PI, 0.25*PI)
+    dl.closePath()
+    dl.addPath(strokeColor=white(0.3), strokeWidth=12)
+    dl.addPath(fill, stroke, strokeWidth=2)
+
+    # Box gradients: blurred edges, sharp edges, and a radial gradient
+    for i, (cornerRadius, feather) in [(10.0, 30.0), (10.0, 0.0),
+                                       (40.0, 80.0)]:
+      let x = 40.0 + i.float*120
+
+      dl.addRect(x-20, 220, 120, 120, CornerRadius(),
+                 boxGradient(x, 240, 80, 80, cornerRadius, feather,
+                             innerColor=white(), outerColor=blue(0.3)))
+
+    dl.beginPath()
+    circle(440, 280, 50, clockwise=true)
+    circle(440, 280, 20, clockwise=false)
+    dl.addPath(boxGradient(440, 280, 0, 0, 0, feather=100,
+                           innerColor=red(), outerColor=black()))
+
+    # The control points of the hole's curve go clockwise, but the curve itself
+    # doesn't
+    dl.beginPath()
+    dl.moveTo(40, 348)
+    dl.lineTo(140, 348)
+    dl.lineTo(140, 408)
+    dl.lineTo(40, 408)
+    dl.closePath()
+    dl.moveTo(90, 355)
+    dl.bezierTo(48, 409, 72, 364, 120, 355)
+    dl.closePath()
+    dl.addPath(fill)
+
+    koi.addDrawLayer(layerDefault, vg):
+      dl.draw(vg)
+
+  uiScene("draw-list", ui)
+  shot("paths")
+
+# }}}
 # {{{ Default styles
 proc defaultStyleScenes() =
   var restoreProcs: seq[proc ()]
@@ -1551,6 +1653,7 @@ proc runScenes() =
   tooltipTimingScenes()
   popupScenes()
   miscScenes()
+  drawListScenes()
   defaultStyleScenes()
   layoutScenes()
   framesLeftScenes()
