@@ -2990,4 +2990,8 @@ layerDefault
   text 154.5 22.1 font 1 14 anchor middle baseline middle #333333b3 clip 138 10 33 22 "One"
   rect 182 10 48 22 corner-radius 0 5 5 0 fill #ffa60080 stroke #00000080 0
   text 206 22.1 font 1 14 anchor middle baseline middle #333333b3 clip 190 10 32 22 "Two"
+  rect 10 40 100 22 corner-radius 3 3 3 3 fill #41414180 stroke #00000080 0
+  rect 46.6 43 10 16 corner-radius 3 3 3 3 fill #89898980 stroke #00000080 0
+  rect 130 40 22 80 corner-radius 3 3 3 3 fill #41414180 stroke #00000080 0
+  rect 133 68.6 16 10 corner-radius 3 3 3 3 fill #89898980 stroke #00000080 0
 
