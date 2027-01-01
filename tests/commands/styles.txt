@@ -1,0 +1,100 @@
+=== default-styles-normal
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #ffff00ff clip 10 10 100 22 "Label"
+  rect 10 40 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 60 52.1 font 1 14 Center Middle #404040ff clip 18 40 84 22 "Button"
+  rect 10 70 100 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
+  text 60 82.1 font 1 14 Center Middle #ffffffff clip 18 70 84 22 "On"
+  rect 10 100 22 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 21 112.1 font 1 14 Center Middle #404040ff clip 10 100 22 22 "\xE2\x88\x9A"
+  rect 10 130 49 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 34.5 142.1 font 1 14 Center Middle #404040ff clip 18 130 33 22 "One"
+  rect 62 130 48 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 86 142.1 font 1 14 Center Middle #404040ff clip 70 130 32 22 "Two"
+  rect 10 160 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  rect 55 163 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 10 190 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 18 202.1 font 1 14 Left Middle #404040ff clip 18 190 84 22 "Two"
+  rect 10 220 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 220 87 22
+  text 18 232.1 font 1 14 Left Middle #ff0000ff "Text"
+  pop-clip
+  rect 130 10 100 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 138 12 94 56
+  text 138 32 font 1 14 Left Baseline #ff0000ff "Text"
+  pop-clip
+  rect 218 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 221 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 130 80 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #00000000 0
+  push-clip 132 82 48 18
+  rect 133 83 94 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
+  pop-clip
+  text 180 92.1 font 1 14 Center Middle #ffffffff clip 130 80 100 22 "50"
+  rect 130 80 100 22 corner-radius 0 0 0 0 fill #00000000 stroke #000000ff 0
+  push-clip 250 10 150 80
+  rect 250 10 150 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 248.5 41.5 L 399.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 261 22 L 269 22 L 265 30.8 Z fill #ff0000ff stroke #00000000 0 lcButt
+  text 278 27.6 font 1 14 Left Middle #ccccccff clip 278 10 122 32 "Section"
+  rect 250 42 150 25 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  path M 248.5 66.5 L 399.5 66.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 271 51.5 L 277 51.5 L 274 58.1 Z fill #00ff00ff stroke #00000000 0 lcButt
+  text 288 55.75 font 1 14 Left Middle #e6e6e6ff clip 288 42 112 25 "Sub-section"
+  text 263 90.55 font 1 14 Left Middle #ffff00ff clip 263 79 175 21 "Label"
+  pop-clip
+  custom
+layerPopup
+  rect 247 129 108 58 corner-radius 0 0 0 0 fill box 251 133 100 50 corner-radius 8 feather 8 #00ff00ff #00000000 stroke #00000000 0
+  rect 250 132 100 50 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
+
+=== default-styles-dialog
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #ffff00ff clip 10 10 100 22 "Label"
+  rect 10 40 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 60 52.1 font 1 14 Center Middle #404040ff clip 18 40 84 22 "Button"
+  rect 10 70 100 22 corner-radius 0 0 0 0 fill #404040ff stroke #000000ff 0
+  text 60 82.1 font 1 14 Center Middle #ffffffff clip 18 70 84 22 "On"
+  rect 10 100 22 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 21 112.1 font 1 14 Center Middle #404040ff clip 10 100 22 22 "\xE2\x88\x9A"
+  rect 10 130 49 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 34.5 142.1 font 1 14 Center Middle #404040ff clip 18 130 33 22 "One"
+  rect 62 130 48 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 86 142.1 font 1 14 Center Middle #404040ff clip 70 130 32 22 "Two"
+  rect 10 160 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  rect 55 163 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 10 190 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 18 202.1 font 1 14 Left Middle #404040ff clip 18 190 84 22 "Two"
+  rect 10 220 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 220 87 22
+  text 18 232.1 font 1 14 Left Middle #ff0000ff "Text"
+  pop-clip
+  rect 130 10 100 60 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 138 12 94 56
+  text 138 32 font 1 14 Left Baseline #ff0000ff "Text"
+  pop-clip
+  rect 218 10 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 221 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 130 80 100 22 corner-radius 0 0 0 0 fill #999999ff stroke #00000000 0
+  push-clip 132 82 48 18
+  rect 133 83 94 16 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
+  pop-clip
+  text 180 92.1 font 1 14 Center Middle #ffffffff clip 130 80 100 22 "50"
+  rect 130 80 100 22 corner-radius 0 0 0 0 fill #00000000 stroke #000000ff 0
+  push-clip 250 10 150 80
+  rect 250 10 150 32 corner-radius 0 0 0 0 fill #262626ff stroke #00000000 0
+  path M 248.5 41.5 L 399.5 41.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 261 22 L 269 22 L 265 30.8 Z fill #ff0000ff stroke #00000000 0 lcButt
+  text 278 27.6 font 1 14 Left Middle #ccccccff clip 278 10 122 32 "Section"
+  rect 250 42 150 25 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  path M 248.5 66.5 L 399.5 66.5 fill #00000000 stroke #4d4d4dff 1 lcSquare
+  path M 271 51.5 L 277 51.5 L 274 58.1 Z fill #00ff00ff stroke #00000000 0 lcButt
+  text 288 55.75 font 1 14 Left Middle #e6e6e6ff clip 288 42 112 25 "Sub-section"
+  text 263 90.55 font 1 14 Left Middle #ffff00ff clip 263 79 175 21 "Label"
+  pop-clip
+  custom
+layerDialog
+  rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
+  rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
+  rect 160 160 200 30 corner-radius 7 7 0 0 fill #0000ffff stroke #00000000 0
+  text 170 176.5 font 1 15 Left Middle #d9d9d9ff "Dialog"
+

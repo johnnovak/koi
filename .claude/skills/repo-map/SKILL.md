@@ -50,10 +50,11 @@ and do the auto-layout.
 | `examples/test.nim`       | Example program with the widgets                   |
 | `examples/paneltest.nim`  | Example program with panels                        |
 | `tests/harness.nim`       | Scripted input, screenshot capture and compare     |
-| `tests/scenes.nim`        | Screenshot scenes for every widget                 |
+| `tests/scenes.nim`        | Runs the screenshot scenes                         |
+| `tests/scenes/`           | The scenes, one file per widget or topic           |
 | `tests/demos.nim`         | Clicks through the two example programs            |
 | `tests/bench.nim`         | Frame time and allocation benchmark                |
-| `tests/scenes-commands.txt` | Checked-in draw command dump; generated, only diff it |
+| `tests/commands/`         | Checked-in draw command dumps; generated, only diff them |
 | `menutest.nim`            | Standalone menu macro experiment                   |
 | `config.nims`             | Build tasks and compile flags                      |
 | `data/`                   | Roboto fonts                                       |
@@ -73,6 +74,7 @@ Run from the repo root. The tasks only compile; run the binary separately.
 - `nim test`, `nim paneltest`: the examples (`testRelease`, `paneltestRelease`
   for release builds)
 - `nim scenes`, `nim demos`, `nim bench`: the tests, built with `-d:koiTest`
+  into `tests/bin`
 
 ## Keeping this up to date
 

@@ -1,0 +1,184 @@
+=== custom-draw-normal
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-button-hover
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-button-down
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-toggle-hover
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-toggle-down
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-toggle-on
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-checkbox-down
+layerDefault
+  custom
+  custom
+  custom
+
+=== custom-draw-checkbox-on
+layerDefault
+  custom
+  custom
+  custom
+
+=== misc-normal
+layerDefault
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  push-clip 150 20 100 60
+  text 160 37.1 font 1 14 Left Middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
+  rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 250 62.1 font 1 14 Center Middle #404040ff clip 218 50 64 22 "Button"
+  custom
+  pop-clip
+  custom
+  rect 10 105 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 117.1 font 1 14 Center Middle #404040ff clip 18 105 94 22 "Split clip"
+  custom
+  push-clip 20 150 300 60
+  rect 30 160 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 85 172.1 font 1 14 Center Middle #404040ff clip 38 160 94 22 "Open popup"
+  pop-clip
+  rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
+layerGlobalOverlay
+  custom
+
+=== misc-popup
+layerDefault
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  push-clip 150 20 100 60
+  text 160 37.1 font 1 14 Left Middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
+  rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 250 62.1 font 1 14 Center Middle #404040ff clip 218 50 64 22 "Button"
+  custom
+  pop-clip
+  custom
+  rect 10 105 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 117.1 font 1 14 Center Middle #404040ff clip 18 105 94 22 "Split clip"
+  custom
+  push-clip 20 150 300 60
+  rect 30 160 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 85 172.1 font 1 14 Center Middle #404040ff clip 38 160 94 22 "Open popup"
+  pop-clip
+  rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
+layerPopup
+  rect 27 179 158 108 corner-radius 0 0 0 0 fill box 31 183 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 30 182 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
+  text 40 204.1 font 1 14 Left Middle #b3b3b3ff clip 40 192 100 22 "In popup"
+  rect 40 222 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 90 234.1 font 1 14 Center Middle #404040ff clip 48 222 84 22 "Close"
+layerGlobalOverlay
+  custom
+
+=== misc-popup-hover
+layerDefault
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  push-clip 150 20 100 60
+  text 160 37.1 font 1 14 Left Middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
+  rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 250 62.1 font 1 14 Center Middle #404040ff clip 218 50 64 22 "Button"
+  custom
+  pop-clip
+  custom
+  rect 10 105 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 117.1 font 1 14 Center Middle #404040ff clip 18 105 94 22 "Split clip"
+  custom
+  push-clip 20 150 300 60
+  rect 30 160 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 85 172.1 font 1 14 Center Middle #404040ff clip 38 160 94 22 "Open popup"
+  pop-clip
+  rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
+layerPopup
+  rect 27 179 158 108 corner-radius 0 0 0 0 fill box 31 183 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 30 182 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
+  text 40 204.1 font 1 14 Left Middle #b3b3b3ff clip 40 192 100 22 "In popup"
+  rect 40 222 100 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 90 234.1 font 1 14 Center Middle #404040ff clip 48 222 84 22 "Close"
+layerGlobalOverlay
+  custom
+
+=== misc-popup-closing
+layerDefault
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  push-clip 150 20 100 60
+  text 160 37.1 font 1 14 Left Middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
+  rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 250 62.1 font 1 14 Center Middle #404040ff clip 218 50 64 22 "Button"
+  custom
+  pop-clip
+  custom
+  rect 10 105 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 117.1 font 1 14 Center Middle #404040ff clip 18 105 94 22 "Split clip"
+  custom
+  push-clip 20 150 300 60
+  rect 30 160 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 85 172.1 font 1 14 Center Middle #404040ff clip 38 160 94 22 "Open popup"
+  pop-clip
+  rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
+layerPopup
+  rect 27 179 158 108 corner-radius 0 0 0 0 fill box 31 183 150 100 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 30 182 150 100 corner-radius 5 5 5 5 fill #1a1a1aff stroke #000000ff 0
+  text 40 204.1 font 1 14 Left Middle #b3b3b3ff clip 40 192 100 22 "In popup"
+  rect 40 222 100 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
+  text 90 234.1 font 1 14 Center Middle #404040ff clip 48 222 84 22 "Close"
+layerGlobalOverlay
+  custom
+
+=== misc-popup-closed
+layerDefault
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  push-clip 150 20 100 60
+  text 160 37.1 font 1 14 Left Middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
+  rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 250 62.1 font 1 14 Center Middle #404040ff clip 218 50 64 22 "Button"
+  custom
+  pop-clip
+  custom
+  rect 10 105 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 117.1 font 1 14 Center Middle #404040ff clip 18 105 94 22 "Split clip"
+  custom
+  push-clip 20 150 300 60
+  rect 30 160 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 85 172.1 font 1 14 Center Middle #404040ff clip 38 160 94 22 "Open popup"
+  pop-clip
+  rect 280 200 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 335 212.1 font 1 14 Center Middle #404040ff clip 288 200 94 22 "After the view"
+layerGlobalOverlay
+  custom
+
+=== draw-list-paths
+layerDefault
+  custom
+
+=== render-to-image-normal
+layerDefault
+  rect 10 10 80 40 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+

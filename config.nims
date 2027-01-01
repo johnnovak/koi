@@ -36,12 +36,14 @@ task paneltestRelease, "build panel test":
 task scenes, "build screenshot test of all widgets":
   --d:release
   --d:koiTest
+  --outdir:"tests/bin"
   setCommand "c", "tests/scenes"
   setCommonCompileParams()
 
 task demos, "build screenshot test of the example programs":
   --d:release
   --d:koiTest
+  --outdir:"tests/bin"
   setCommand "c", "tests/demos"
   setCommonCompileParams()
 
@@ -49,5 +51,6 @@ task bench, "build benchmark":
   --d:release
   --d:koiTest
   --d:nimAllocStats
+  --outdir:"tests/bin"
   setCommand "c", "tests/bench"
   setCommonCompileParams()

@@ -1,0 +1,1206 @@
+=== buttons-normal
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-button-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-button-down
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-button-overlap
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-button-disabled-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-button-stroke-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00ff00ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-toggle-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-toggle-down
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #595959ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #404040ff clip 18 80 94 22 "Off"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-toggle-on-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #454545ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "-"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-checkbox-on-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 21 132.1 font 1 14 Center Middle #404040ff clip 10 120 22 22 "\xE2\x88\x9A"
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "X"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-radio-hover
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 21 132.1 font 1 14 Center Middle #404040ff clip 10 120 22 22 "\xE2\x88\x9A"
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "X"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #b3b3b3ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-radio-down
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 21 132.1 font 1 14 Center Middle #404040ff clip 10 120 22 22 "\xE2\x88\x9A"
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "X"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #e68c00ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #ffa600ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-multiradio
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 21 132.1 font 1 14 Center Middle #404040ff clip 10 120 22 22 "\xE2\x88\x9A"
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "X"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #ffa600ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #b3b3b3ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-radio-grid
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 21 132.1 font 1 14 Center Middle #404040ff clip 10 120 22 22 "\xE2\x88\x9A"
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "X"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #ffa600ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+
+=== buttons-radio-custom
+layerDefault
+  text 10 22.1 font 1 14 Left Middle #b3b3b3ff clip 10 10 100 22 "Left label"
+  text 220 22.1 font 1 14 Right Middle #ffffffff clip 120 10 100 22 "Right label"
+  text 230 22.1 font 1 14 Left Middle #b3b3b3ff clip 230 10 60 22 "Clipped long label"
+  text 300 22.1 font 1 14 Left Middle #b3b3b380 clip 300 10 100 22 "Disabled"
+  text 128 342 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "Multi-line label that wraps"
+  text 168.25 361.6 font 1 14 Left Middle #b3b3b3ff clip 10 330 200 80 "to a few lines"
+  text 230 342 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "Left aligned label"
+  text 230 361.6 font 1 14 Left Middle #b3b3b3ff clip 230 330 120 80 "that wraps"
+  rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Button"
+  rect 130 40 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 185 52.1 font 1 14 Center Middle #404040b3 clip 138 40 94 22 "Disabled"
+  rect 250 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #ff0000ff 2
+  text 305 52.1 font 1 14 Center Middle #404040ff clip 258 40 94 22 "Stroked"
+  rect 370 40 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 400 52.1 font 1 14 Center Middle #404040ff clip 378 40 44 22 "Very long text"
+  rect 100 50 25 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 112.5 62.1 font 1 14 Center Middle #404040ff clip 108 50 9 22 "o"
+  rect 10 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 65 92.1 font 1 14 Center Middle #ffffffff clip 18 80 94 22 "On"
+  rect 130 80 110 22 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 185 92.1 font 1 14 Center Middle #ffffffff clip 138 80 94 22 "On"
+  rect 250 80 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  text 305 92.1 font 1 14 Center Middle #404040b3 clip 258 80 94 22 "Disabled"
+  rect 10 120 22 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 21 132.1 font 1 14 Center Middle #404040ff clip 10 120 22 22 "\xE2\x88\x9A"
+  rect 39.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 51.5 132.65 font 1 14 Center Middle #404040ff clip 40 120 23 23 "X"
+  rect 69.5 119.5 23 23 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 1
+  text 81.5 132.65 font 1 14 Center Middle #404040ff clip 70 120 23 23 "X"
+  rect 99.5 119.5 23 23 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 1
+  text 111.5 132.65 font 1 14 Center Middle #b3b3b380 clip 100 120 23 23 "X"
+  rect 10 160 65 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 42.5 173.2 font 1 14 Center Middle #404040ff clip 18 160 49 24 "One"
+  rect 78 160 64 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 110 173.2 font 1 14 Center Middle #404040ff clip 86 160 48 24 "Two"
+  rect 145 160 65 24 corner-radius 0 5 5 0 fill #ffa600ff stroke #000000ff 0
+  text 177.5 173.2 font 1 14 Center Middle #404040ff clip 153 160 49 24 "Three"
+  rect 230 160 48 24 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 254 173.2 font 1 14 Center Middle #404040ff clip 238 160 32 24 "A"
+  rect 281 160 48 24 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 305 173.2 font 1 14 Center Middle #404040ff clip 289 160 32 24 "B"
+  rect 332 160 47 24 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 355.5 173.2 font 1 14 Center Middle #404040ff clip 340 160 31 24 "C"
+  rect 382 160 48 24 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 406 173.2 font 1 14 Center Middle #404040ff clip 390 160 32 24 "D"
+  rect 10 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 28.5 211.55 font 1 14 Center Middle #404040ff clip 18 200 21 21 "1"
+  rect 50 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 211.55 font 1 14 Center Middle #404040ff clip 58 200 21 21 "2"
+  rect 90 200 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 108.5 211.55 font 1 14 Center Middle #404040ff clip 98 200 21 21 "3"
+  rect 10 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 28.5 235.55 font 1 14 Center Middle #404040ff clip 18 224 21 21 "4"
+  rect 50 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 68.5 235.55 font 1 14 Center Middle #404040ff clip 58 224 21 21 "5"
+  rect 90 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 108.5 235.55 font 1 14 Center Middle #404040ff clip 98 224 21 21 "6"
+  rect 10 248 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 28.5 259.55 font 1 14 Center Middle #404040ff clip 18 248 21 21 "7"
+  rect 200 200 37 21 corner-radius 5 0 0 5 fill #999999ff stroke #000000ff 0
+  text 218.5 211.55 font 1 14 Center Middle #404040ff clip 208 200 21 21 "1"
+  rect 200 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 218.5 235.55 font 1 14 Center Middle #404040ff clip 208 224 21 21 "2"
+  rect 200 248 37 21 corner-radius 0 0 0 0 fill #ffa600ff stroke #000000ff 0
+  text 218.5 259.55 font 1 14 Center Middle #404040ff clip 208 248 21 21 "3"
+  rect 240 200 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 211.55 font 1 14 Center Middle #404040ff clip 248 200 21 21 "4"
+  rect 240 224 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 235.55 font 1 14 Center Middle #404040ff clip 248 224 21 21 "5"
+  rect 240 248 37 21 corner-radius 0 0 0 0 fill #999999ff stroke #000000ff 0
+  text 258.5 259.55 font 1 14 Center Middle #404040ff clip 248 248 21 21 "6"
+  rect 280 200 37 21 corner-radius 0 5 5 0 fill #999999ff stroke #000000ff 0
+  text 298.5 211.55 font 1 14 Center Middle #404040ff clip 288 200 21 21 "7"
+  custom
+  custom
+  custom
+  custom
+

@@ -1,7 +1,7 @@
 # Measures the frame time and the number of memory allocations per frame of the
 # two example programs.
 #
-# Build with "nim bench", then run tests/bench from the project root.
+# Build with "nim bench", then run tests/bin/bench from the project root.
 
 import std/monotimes
 import std/strformat

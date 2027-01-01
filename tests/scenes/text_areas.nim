@@ -1,0 +1,95 @@
+# Text areas
+
+import glfw
+
+import ../harness
+import common
+import koi
+
+# {{{ Text area editing
+proc textAreaEditScenes() =
+  const
+    Ctrl      = {mkCtrl}
+    Shift     = {mkShift}
+    CtrlShift = {mkCtrl, mkShift}
+
+    Text = "One two three four five\n\nsix seven eight nine ten eleven " &
+           "twelve\nthirteen"
+
+  var
+    area = Text
+    text = "Text"
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 70, area)
+    koi.textField(10, 90, 180, 22, text)
+
+  koi.setShortcuts(smLinux)
+
+  uiScene("textarea-keys", ui)
+  shot("normal")
+  click(50, 20)
+  key(keyHome)
+  key(keyRight, Ctrl);          shot("next-word")
+  key(keyDown);                 shot("empty-line")
+  key(keyDown);                 shot("below-empty-line")
+  key(keyDown)
+  key(keyDown);                 shot("last-line")
+  key(keyUp, Shift);            shot("select-up")
+  key(keyPageUp, Shift);        shot("select-page-up")
+  key(keyHome, CtrlShift);      shot("select-to-start")
+  key(keyEnd, Ctrl);            shot("end")
+  key(keyPageUp);               shot("page-up")
+  key(keyHome, Ctrl)
+  key(keyEnd, Shift);           shot("select-to-line-end")
+  key(keyC, Ctrl)
+  key(keyEnd)
+  key(keyEnter, Shift);         shot("new-line")
+  key(keyV, Ctrl);              shot("pasted")
+  key(keyHome, Shift);          shot("select-to-line-start")
+  key(keyX, Ctrl);              shot("cut")
+  key(keyV, Ctrl)
+  key(keyLeft, Ctrl)
+  key(keyBackspace, CtrlShift); shot("delete-to-line-start")
+  key(keyHome, Shift)
+  key(keyEnd, Shift)
+  key(keyDelete, CtrlShift);    shot("delete-selection")
+  key(keyA, Ctrl)
+  typeText("New");              shot("replaced")
+  key(keyTab); frame();         shot("tab")
+  key(keyTab, Shift); frame();  shot("shift-tab")
+
+  area = Text
+
+  uiScene("textarea-mouse", ui)
+  click(50, 20); wait(1)
+  moveTo(40, 20);  press(); shot("cursor")
+  moveTo(70, 20);  shot("select")
+  moveTo(90, 60);  shot("select-lines")
+  moveTo(90, 100)
+  for _ in 1..3: frame()
+  shot("scroll-down")
+  moveTo(60, 20)
+  for _ in 1..3: frame()
+  shot("scroll-up")
+  release(); shot("released")
+
+  wait(1)
+  click(80, 20)
+  press()
+  moveTo(100, 60); shot("double-click")
+  release();       shot("double-click-released")
+
+  typeText("X")
+  click(300, 300); shot("click-outside")
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
+# {{{ run*()
+proc run*() =
+  textAreaEditScenes()
+
+# }}}
+
+# vim: et:ts=2:sw=2:fdm=marker

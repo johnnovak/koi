@@ -1,0 +1,341 @@
+=== dropdown-closed
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+
+=== dropdown-hover
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+
+=== dropdown-open
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+layerWidgetOverlay
+  rect 7 29 118 88 corner-radius 0 0 0 0 fill box 11 33 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 10 32 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 17 51.1 font 1 14 Left Middle #b3b3b3ff clip 17 39 110 22 "Orange"
+  text 17 73.1 font 1 14 Left Middle #b3b3b3ff clip 17 61 110 22 "Banana"
+  text 17 95.1 font 1 14 Left Middle #b3b3b3ff clip 17 83 110 22 "Apple"
+
+=== dropdown-item-hover
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+layerWidgetOverlay
+  rect 7 29 118 88 corner-radius 0 0 0 0 fill box 11 33 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 10 32 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 17 51.1 font 1 14 Left Middle #b3b3b3ff clip 17 39 110 22 "Orange"
+  rect 10 61 110 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
+  text 17 73.1 font 1 14 Left Middle #404040ff clip 17 61 110 22 "Banana"
+  text 17 95.1 font 1 14 Left Middle #b3b3b3ff clip 17 83 110 22 "Apple"
+
+=== dropdown-selected
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+
+=== dropdown-long-open
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+layerWidgetOverlay
+  rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 1"
+  text 149 73.1 font 1 14 Left Middle #b3b3b3ff clip 149 61 126 22 "Item number 2"
+  text 149 95.1 font 1 14 Left Middle #b3b3b3ff clip 149 83 126 22 "Item number 3"
+  text 149 117.1 font 1 14 Left Middle #b3b3b3ff clip 149 105 126 22 "Item number 4"
+  text 149 139.1 font 1 14 Left Middle #b3b3b3ff clip 149 127 126 22 "Item number 5"
+  text 149 161.1 font 1 14 Left Middle #b3b3b3ff clip 149 149 126 22 "Item number 6"
+  text 149 183.1 font 1 14 Left Middle #b3b3b3ff clip 149 171 126 22 "Item number 7"
+  text 149 205.1 font 1 14 Left Middle #b3b3b3ff clip 149 193 126 22 "Item number 8"
+  text 149 227.1 font 1 14 Left Middle #b3b3b3ff clip 149 215 126 22 "Item number 9"
+  text 149 249.1 font 1 14 Left Middle #b3b3b3ff clip 149 237 126 22 "Item number 10"
+  text 149 271.1 font 1 14 Left Middle #b3b3b3ff clip 149 259 126 22 "Item number 11"
+  text 149 293.1 font 1 14 Left Middle #b3b3b3ff clip 149 281 126 22 "Item number 12"
+  text 149 315.1 font 1 14 Left Middle #b3b3b3ff clip 149 303 126 22 "Item number 13"
+  text 149 337.1 font 1 14 Left Middle #b3b3b3ff clip 149 325 126 22 "Item number 14"
+  text 149 359.1 font 1 14 Left Middle #b3b3b3ff clip 149 347 126 22 "Item number 15"
+  text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 16"
+  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 259 35 6 192 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-long-item-hover
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+layerWidgetOverlay
+  rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 1"
+  text 149 73.1 font 1 14 Left Middle #b3b3b3ff clip 149 61 126 22 "Item number 2"
+  rect 142 83 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
+  text 149 95.1 font 1 14 Left Middle #404040ff clip 149 83 126 22 "Item number 3"
+  text 149 117.1 font 1 14 Left Middle #b3b3b3ff clip 149 105 126 22 "Item number 4"
+  text 149 139.1 font 1 14 Left Middle #b3b3b3ff clip 149 127 126 22 "Item number 5"
+  text 149 161.1 font 1 14 Left Middle #b3b3b3ff clip 149 149 126 22 "Item number 6"
+  text 149 183.1 font 1 14 Left Middle #b3b3b3ff clip 149 171 126 22 "Item number 7"
+  text 149 205.1 font 1 14 Left Middle #b3b3b3ff clip 149 193 126 22 "Item number 8"
+  text 149 227.1 font 1 14 Left Middle #b3b3b3ff clip 149 215 126 22 "Item number 9"
+  text 149 249.1 font 1 14 Left Middle #b3b3b3ff clip 149 237 126 22 "Item number 10"
+  text 149 271.1 font 1 14 Left Middle #b3b3b3ff clip 149 259 126 22 "Item number 11"
+  text 149 293.1 font 1 14 Left Middle #b3b3b3ff clip 149 281 126 22 "Item number 12"
+  text 149 315.1 font 1 14 Left Middle #b3b3b3ff clip 149 303 126 22 "Item number 13"
+  text 149 337.1 font 1 14 Left Middle #b3b3b3ff clip 149 325 126 22 "Item number 14"
+  text 149 359.1 font 1 14 Left Middle #b3b3b3ff clip 149 347 126 22 "Item number 15"
+  text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 16"
+  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 259 35 6 192 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-long-scrolled
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+layerWidgetOverlay
+  rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 6"
+  text 149 73.1 font 1 14 Left Middle #b3b3b3ff clip 149 61 126 22 "Item number 7"
+  rect 142 83 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
+  text 149 95.1 font 1 14 Left Middle #404040ff clip 149 83 126 22 "Item number 8"
+  text 149 117.1 font 1 14 Left Middle #b3b3b3ff clip 149 105 126 22 "Item number 9"
+  text 149 139.1 font 1 14 Left Middle #b3b3b3ff clip 149 127 126 22 "Item number 10"
+  text 149 161.1 font 1 14 Left Middle #b3b3b3ff clip 149 149 126 22 "Item number 11"
+  text 149 183.1 font 1 14 Left Middle #b3b3b3ff clip 149 171 126 22 "Item number 12"
+  text 149 205.1 font 1 14 Left Middle #b3b3b3ff clip 149 193 126 22 "Item number 13"
+  text 149 227.1 font 1 14 Left Middle #b3b3b3ff clip 149 215 126 22 "Item number 14"
+  text 149 249.1 font 1 14 Left Middle #b3b3b3ff clip 149 237 126 22 "Item number 15"
+  text 149 271.1 font 1 14 Left Middle #b3b3b3ff clip 149 259 126 22 "Item number 16"
+  text 149 293.1 font 1 14 Left Middle #b3b3b3ff clip 149 281 126 22 "Item number 17"
+  text 149 315.1 font 1 14 Left Middle #b3b3b3ff clip 149 303 126 22 "Item number 18"
+  text 149 337.1 font 1 14 Left Middle #b3b3b3ff clip 149 325 126 22 "Item number 19"
+  text 149 359.1 font 1 14 Left Middle #b3b3b3ff clip 149 347 126 22 "Item number 20"
+  text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 21"
+  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 259 95 6 192 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-long-scrollbar-hover
+layerDefault
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 Left Middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 Left Middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #000000ff 0
+  text 308 22.1 font 1 14 Left Middle #b3b3b380 clip 308 10 94 22 "Item number 3"
+  rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 65 72.1 font 1 14 Center Middle #404040ff clip 18 60 94 22 "Underneath"
+layerWidgetOverlay
+  rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 149 51.1 font 1 14 Left Middle #b3b3b3ff clip 149 39 126 22 "Item number 6"
+  text 149 73.1 font 1 14 Left Middle #b3b3b3ff clip 149 61 126 22 "Item number 7"
+  text 149 95.1 font 1 14 Left Middle #b3b3b3ff clip 149 83 126 22 "Item number 8"
+  text 149 117.1 font 1 14 Left Middle #b3b3b3ff clip 149 105 126 22 "Item number 9"
+  text 149 139.1 font 1 14 Left Middle #b3b3b3ff clip 149 127 126 22 "Item number 10"
+  text 149 161.1 font 1 14 Left Middle #b3b3b3ff clip 149 149 126 22 "Item number 11"
+  text 149 183.1 font 1 14 Left Middle #b3b3b3ff clip 149 171 126 22 "Item number 12"
+  text 149 205.1 font 1 14 Left Middle #b3b3b3ff clip 149 193 126 22 "Item number 13"
+  text 149 227.1 font 1 14 Left Middle #b3b3b3ff clip 149 215 126 22 "Item number 14"
+  text 149 249.1 font 1 14 Left Middle #b3b3b3ff clip 149 237 126 22 "Item number 15"
+  text 149 271.1 font 1 14 Left Middle #b3b3b3ff clip 149 259 126 22 "Item number 16"
+  text 149 293.1 font 1 14 Left Middle #b3b3b3ff clip 149 281 126 22 "Item number 17"
+  text 149 315.1 font 1 14 Left Middle #b3b3b3ff clip 149 303 126 22 "Item number 18"
+  text 149 337.1 font 1 14 Left Middle #b3b3b3ff clip 149 325 126 22 "Item number 19"
+  text 149 359.1 font 1 14 Left Middle #b3b3b3ff clip 149 347 126 22 "Item number 20"
+  text 149 381.1 font 1 14 Left Middle #b3b3b3ff clip 149 369 126 22 "Item number 21"
+  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 259 95 6 192 corner-radius 3 3 3 3 fill #ffffff6e stroke #000000ff 0
+
+=== dropdown-size-above
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+layerWidgetOverlay
+  rect 7 143 122 242 corner-radius 0 0 0 0 fill box 11 147 114 234 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 10 146 114 234 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 17 165.1 font 1 14 Left Middle #b3b3b3ff clip 17 153 114 22 "Item number 1"
+  text 17 187.1 font 1 14 Left Middle #b3b3b3ff clip 17 175 114 22 "Item number 2"
+  text 17 209.1 font 1 14 Left Middle #b3b3b3ff clip 17 197 114 22 "Item number 3"
+  text 17 231.1 font 1 14 Left Middle #b3b3b3ff clip 17 219 114 22 "Item number 4"
+  text 17 253.1 font 1 14 Left Middle #b3b3b3ff clip 17 241 114 22 "Item number 5"
+  text 17 275.1 font 1 14 Left Middle #b3b3b3ff clip 17 263 114 22 "Item number 6"
+  text 17 297.1 font 1 14 Left Middle #b3b3b3ff clip 17 285 114 22 "Item number 7"
+  text 17 319.1 font 1 14 Left Middle #b3b3b3ff clip 17 307 114 22 "Item number 8"
+  text 17 341.1 font 1 14 Left Middle #b3b3b3ff clip 17 329 114 22 "Item number 9"
+  text 17 363.1 font 1 14 Left Middle #b3b3b3ff clip 17 351 114 22 "Item number 10"
+
+=== dropdown-size-escape
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+
+=== dropdown-size-cropped-below
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+layerWidgetOverlay
+  rect 119 189 134 220 corner-radius 0 0 0 0 fill box 123 193 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 122 192 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 129 211.1 font 1 14 Left Middle #b3b3b3ff clip 129 199 126 22 "Item number 1"
+  text 129 233.1 font 1 14 Left Middle #b3b3b3ff clip 129 221 126 22 "Item number 2"
+  text 129 255.1 font 1 14 Left Middle #b3b3b3ff clip 129 243 126 22 "Item number 3"
+  text 129 277.1 font 1 14 Left Middle #b3b3b3ff clip 129 265 126 22 "Item number 4"
+  text 129 299.1 font 1 14 Left Middle #b3b3b3ff clip 129 287 126 22 "Item number 5"
+  text 129 321.1 font 1 14 Left Middle #b3b3b3ff clip 129 309 126 22 "Item number 6"
+  text 129 343.1 font 1 14 Left Middle #b3b3b3ff clip 129 331 126 22 "Item number 7"
+  text 129 365.1 font 1 14 Left Middle #b3b3b3ff clip 129 353 126 22 "Item number 8"
+  text 129 387.1 font 1 14 Left Middle #b3b3b3ff clip 129 375 126 22 "Item number 9"
+  rect 236 192 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 239 195 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-size-cropped-below-scrolled
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 1"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+layerWidgetOverlay
+  rect 119 189 134 220 corner-radius 0 0 0 0 fill box 123 193 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 122 192 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 122 199 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
+  text 129 211.1 font 1 14 Left Middle #404040ff clip 129 199 126 22 "Item number 2"
+  text 129 233.1 font 1 14 Left Middle #b3b3b3ff clip 129 221 126 22 "Item number 3"
+  text 129 255.1 font 1 14 Left Middle #b3b3b3ff clip 129 243 126 22 "Item number 4"
+  text 129 277.1 font 1 14 Left Middle #b3b3b3ff clip 129 265 126 22 "Item number 5"
+  text 129 299.1 font 1 14 Left Middle #b3b3b3ff clip 129 287 126 22 "Item number 6"
+  text 129 321.1 font 1 14 Left Middle #b3b3b3ff clip 129 309 126 22 "Item number 7"
+  text 129 343.1 font 1 14 Left Middle #b3b3b3ff clip 129 331 126 22 "Item number 8"
+  text 129 365.1 font 1 14 Left Middle #b3b3b3ff clip 129 353 126 22 "Item number 9"
+  text 129 387.1 font 1 14 Left Middle #b3b3b3ff clip 129 375 126 22 "Item number 10"
+  rect 236 192 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 239 215.6 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-size-cropped-below-selected
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+
+=== dropdown-size-cropped-above
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+layerWidgetOverlay
+  rect 239 15 134 220 corner-radius 0 0 0 0 fill box 243 19 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 242 18 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 249 37.1 font 1 14 Left Middle #b3b3b3ff clip 249 25 126 22 "Item number 1"
+  text 249 59.1 font 1 14 Left Middle #b3b3b3ff clip 249 47 126 22 "Item number 2"
+  text 249 81.1 font 1 14 Left Middle #b3b3b3ff clip 249 69 126 22 "Item number 3"
+  text 249 103.1 font 1 14 Left Middle #b3b3b3ff clip 249 91 126 22 "Item number 4"
+  text 249 125.1 font 1 14 Left Middle #b3b3b3ff clip 249 113 126 22 "Item number 5"
+  text 249 147.1 font 1 14 Left Middle #b3b3b3ff clip 249 135 126 22 "Item number 6"
+  text 249 169.1 font 1 14 Left Middle #b3b3b3ff clip 249 157 126 22 "Item number 7"
+  text 249 191.1 font 1 14 Left Middle #b3b3b3ff clip 249 179 126 22 "Item number 8"
+  text 249 213.1 font 1 14 Left Middle #b3b3b3ff clip 249 201 126 22 "Item number 9"
+  rect 356 18 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 359 21 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-size-cropped-above-hover
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+layerWidgetOverlay
+  rect 239 15 134 220 corner-radius 0 0 0 0 fill box 243 19 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
+  rect 242 18 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  text 249 37.1 font 1 14 Left Middle #b3b3b3ff clip 249 25 126 22 "Item number 1"
+  text 249 59.1 font 1 14 Left Middle #b3b3b3ff clip 249 47 126 22 "Item number 2"
+  text 249 81.1 font 1 14 Left Middle #b3b3b3ff clip 249 69 126 22 "Item number 3"
+  text 249 103.1 font 1 14 Left Middle #b3b3b3ff clip 249 91 126 22 "Item number 4"
+  text 249 125.1 font 1 14 Left Middle #b3b3b3ff clip 249 113 126 22 "Item number 5"
+  text 249 147.1 font 1 14 Left Middle #b3b3b3ff clip 249 135 126 22 "Item number 6"
+  text 249 169.1 font 1 14 Left Middle #b3b3b3ff clip 249 157 126 22 "Item number 7"
+  rect 242 179 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
+  text 249 191.1 font 1 14 Left Middle #404040ff clip 249 179 126 22 "Item number 8"
+  text 249 213.1 font 1 14 Left Middle #b3b3b3ff clip 249 201 126 22 "Item number 9"
+  rect 356 18 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 359 21 6 185.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== dropdown-size-moved-away
+layerDefault
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 Left Middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 Left Middle #404040ff clip 138 170 94 22 "Item number 2"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 Left Middle #404040ff clip 258 230 94 22 "Item number 10"
+

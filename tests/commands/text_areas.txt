@@ -1,0 +1,478 @@
+=== textarea-keys-normal
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #404040ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-next-word
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-empty-line
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-below-empty-line
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  path M 46.5 56 L 46.5 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-last-line
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  path M 45 56 L 45 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-select-up
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  rect 43.5 37 134.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  path M 44 37 L 44 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  rect 18 56 26.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-select-page-up
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 46 18 132 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  rect 18 37 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 18 56 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-select-to-start
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 18 18 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  rect 18 37 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 18 56 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-end
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  path M 68 56 L 68 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-page-up
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 25.8 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-select-to-line-end
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 18 18 145 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 163 18 L 163 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-new-line
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-pasted
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 163 37 L 163 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-select-to-line-start
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  rect 18 37 145 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-cut
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-delete-to-line-start
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "five\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-delete-selection
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  path M 18.5 37 L 18.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 32 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-replaced
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "New"
+  path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-keys-tab
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #404040ff "New"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 90 167 22
+  rect 17.5 92 28 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 46 92 L 46 110 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 102.1 font 1 14 Left Middle #b3b3b3ff "Text"
+  pop-clip
+
+=== textarea-keys-shift-tab
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "New"
+  path M 47 18 L 47 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-cursor
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 43.5 18 L 43.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-select
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 42.5 18 27.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  path M 70.5 18 L 70.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-select-lines
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 42.5 18 135.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One two three four five\x0A"
+  rect 18 37 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 18 56 72.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  path M 91 56 L 91 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 13 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-scroll-down
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 18 18 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  rect 18 37 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  rect 18 56 160 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  path M 68 56 L 68 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-scroll-up
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 18 18 43.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  path M 61 18 L 61 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-released
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 18 18 43.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  path M 61 18 L 61 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-double-click
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 38.5 18 76.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  path M 115.5 18 L 115.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-double-click-released
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 66
+  rect 38.5 18 76.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "six seven eight nine ten "
+  path M 115.5 18 L 115.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "eleven twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "thirteen"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+
+=== textarea-mouse-click-outside
+layerDefault
+  rect 10 10 180 70 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 174 66
+  text 18 32 font 1 14 Left Baseline #404040ff "six Xnine ten eleven "
+  text 18 51 font 1 14 Left Baseline #404040ff "twelve\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "thirteen"
+  pop-clip
+  rect 178 10 12 70 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 38.6 6 38.4 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 90 180 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 90 167 22
+  text 18 102.1 font 1 14 Left Middle #404040ff "Text"
+  pop-clip
+

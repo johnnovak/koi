@@ -1,0 +1,1180 @@
+=== text-normal
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-hover
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-all-selected
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  rect 18 12 64.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 83 12 L 83 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "Some text"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-cursor-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 83 12 L 83 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "Some text"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-typed
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 94.5 12 L 94.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-cursor-home
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 94.5 12 L 94.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-long
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 40 137 22
+  rect -249 42 400.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 152 42 L 152 60 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 17.5 52.1 font 1 14 Left Middle #b3b3b3ff " And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-long-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 40 137 22
+  path M 152 42 L 152 60 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 17.5 52.1 font 1 14 Left Middle #b3b3b3ff " And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-raw
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  rect 18 72 134 18 corner-radius 0 0 0 0 fill #404040ff stroke #00000000 0
+  push-clip 15 70 137 22
+  rect 18 72 55.5 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 74 72 L 74 90 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 82.1 font 1 14 Left Middle #b3b3b3ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-edit-empty
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 130 137 22
+  path M 18.5 132 L 18.5 150 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-area-hover
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #404040ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #404040ff "alarm from the mood organ "
+  text 208 89 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-area-edit
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "electricity piped by automatic "
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "alarm from the mood organ "
+  path M 252.5 56 L 252.5 75 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick "
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "Deckard.\x0A"
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== text-area-selection
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "A merry little surge of "
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "electricity piped by automatic "
+  rect 252 56 156 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "alarm from the mood organ "
+  rect 208 75 200 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick "
+  rect 208 94 44 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "Deckard.\x0A"
+  path M 252 94 L 252 113 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "him to find himself awake "
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "without prior notice\xE2\x80\x94he rose "
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 13 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== text-area-scrolled
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 214 176
+  rect 208 18 200 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick "
+  rect 208 37 44 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "Deckard.\x0A"
+  path M 252 37 L 252 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "him to find himself awake "
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his "
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "multicolored pajamas, and "
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "stretched.\x0A"
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== text-area-scrollbar-hover
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 214 176
+  rect 208 18 200 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick "
+  rect 208 37 44 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "Deckard.\x0A"
+  path M 252 37 L 252 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "him to find himself awake "
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his "
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "multicolored pajamas, and "
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "stretched.\x0A"
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== text-area-done
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "Some text\xC3\xA9!"
+  pop-clip
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 40 137 22
+  text 18 52.1 font 1 14 Left Middle #404040ff "Look behind you! A three-headed monkey! And quite a long text"
+  pop-clip
+  push-clip 15 70 137 22
+  text 18 82.1 font 1 14 Left Middle #404040ff "Raw text"
+  pop-clip
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000000 0
+  push-clip 15 100 137 22
+  text 18 112.1 font 1 14 Left Middle #b3b3b380 "Disabled"
+  pop-clip
+  rect 10 130 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 130 137 22
+  pop-clip
+  rect 200 10 220 180 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #00000000 0
+  push-clip 208 12 214 176
+  text 208 32 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick "
+  text 208 51 font 1 14 Left Baseline #404040ff "Deckard.\x0A"
+  text 208 70 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised "
+  text 208 108 font 1 14 Left Baseline #404040ff "him to find himself awake "
+  text 208 127 font 1 14 Left Baseline #404040ff "without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his "
+  text 208 165 font 1 14 Left Baseline #404040ff "multicolored pajamas, and "
+  text 208 184 font 1 14 Left Baseline #404040ff "stretched.\x0A"
+  pop-clip
+  rect 408 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 411 45.62 6 97.88 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-rows-normal
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 194 96
+  text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 132 194 96
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-rows-newline
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 194 96
+  rect 18 18 180 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "One\x0A"
+  rect 18 37 180 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 51 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 18 56 180 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 18 70 font 1 14 Left Baseline #b3b3b3ff "Three\x0A"
+  path M 18.5 75 L 18.5 94 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 132 194 96
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-rows-multi-byte
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 194 96
+  text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #b3b3b3ff "Caf\xC3\xA9"
+  path M 268 18 L 268 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 132 194 96
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-rows-multi-byte-typed
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 194 96
+  text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #b3b3b3ff "Caf\xC3\xA9\xC3\xA9"
+  path M 275.5 18 L 275.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 132 194 96
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-rows-long-word
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 194 96
+  text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #b3b3b3ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  path M 101 138 L 101 157 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 171 font 1 14 Left Baseline #b3b3b3ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 132 194 96
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== text-rows-empty
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 194 96
+  text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 238 132 194 96
+  path M 238.5 138 L 238.5 157 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== text-rows-empty-scrolled
+layerDefault
+  rect 10 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 194 96
+  text 18 32 font 1 14 Left Baseline #404040ff "One\x0A"
+  text 18 51 font 1 14 Left Baseline #404040ff "\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "Three\x0A"
+  pop-clip
+  rect 198 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 10 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 238 12 194 96
+  text 238 32 font 1 14 Left Baseline #404040ff "Caf\xC3\xA9"
+  pop-clip
+  rect 418 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 10 130 200 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 132 194 96
+  text 18 152 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  text 18 171 font 1 14 Left Baseline #404040ff "\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9\xC3\xA9"
+  pop-clip
+  rect 198 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 201 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+  rect 230 130 200 100 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 238 132 194 96
+  path M 238.5 138 L 238.5 157 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 418 130 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 421 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== text-narrow-normal
+layerDefault
+  rect 10 10 20 100 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 18 12 14 96
+  text 18 32 font 1 14 Left Baseline #404040ff "W"
+  text 18 51 font 1 14 Left Baseline #404040ff "W\x0A"
+  text 18 70 font 1 14 Left Baseline #404040ff "W"
+  pop-clip
+  rect 18 10 12 100 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 21 nan 6 inf corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Mac-line-start
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of electricity piped by "
+  text 208 51 font 1 14 Left Baseline #404040ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #404040ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #404040ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #404040ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Mac-line-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 107.5 12 L 107.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of electricity piped by "
+  text 208 51 font 1 14 Left Baseline #404040ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #404040ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #404040ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #404040ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Mac-select-to-start
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  rect 18 12 89 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of electricity piped by "
+  text 208 51 font 1 14 Left Baseline #404040ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #404040ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #404040ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #404040ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Mac-page-down
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "automatic alarm from the mood organ "
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his multicolored "
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "pajamas, and stretched.\x0A"
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "Now, in her bed, his wife Iran opened her "
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "gray, unmerry eyes, blinked, then groaned "
+  path M 250.5 170 L 250.5 189 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Mac-page-up
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "A merry little surge of electricity piped by "
+  path M 250.5 18 L 250.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Mac-select-page-down
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  rect 208 18 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "automatic alarm from the mood organ "
+  rect 208 37 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick Deckard.\x0A"
+  rect 208 56 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 208 75 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised him to find "
+  rect 208 94 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "himself awake without prior notice\xE2\x80\x94he rose "
+  rect 208 113 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his multicolored "
+  rect 208 132 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "pajamas, and stretched.\x0A"
+  rect 208 151 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "Now, in her bed, his wife Iran opened her "
+  rect 208 170 42 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "gray, unmerry eyes, blinked, then groaned "
+  path M 250.5 170 L 250.5 189 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Mac-delete-to-line-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "One\x0A"
+  path M 233.5 18 L 233.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "Three"
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Mac-select-to-wrapped-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  rect 207.5 18 280.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "AbcdefghijklmnopqrstuvwxyzAbcdefghijklm"
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "nopqrstuvwxyzAbcdefghijklmnopqrstuvwxyz"
+  path M 208.5 37 L 208.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Mac-delete-wrapped-row
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "nopqrstuvwxyzAbcdefghijklmnopqrstuvwxyz"
+  path M 208.5 18 L 208.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Windows-line-start
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of electricity piped by "
+  text 208 51 font 1 14 Left Baseline #404040ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #404040ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #404040ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #404040ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Windows-line-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  path M 107.5 12 L 107.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of electricity piped by "
+  text 208 51 font 1 14 Left Baseline #404040ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #404040ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #404040ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #404040ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Windows-select-to-start
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 15 10 137 22
+  rect 18 12 89 18 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  path M 18.5 12 L 18.5 30 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 18 22.1 font 1 14 Left Middle #b3b3b3ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #404040ff "A merry little surge of electricity piped by "
+  text 208 51 font 1 14 Left Baseline #404040ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #404040ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #404040ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #404040ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #404040ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #404040ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #404040ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #404040ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #00000066 stroke #000000ff 0
+
+=== shortcuts-Windows-page-down
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "automatic alarm from the mood organ "
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his multicolored "
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "pajamas, and stretched.\x0A"
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "Now, in her bed, his wife Iran opened her "
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "gray, unmerry eyes, blinked, then groaned "
+  path M 250.5 170 L 250.5 189 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Windows-page-up
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "A merry little surge of electricity piped by "
+  path M 250.5 18 L 250.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "automatic alarm from the mood organ "
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick Deckard.\x0A"
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised him to find "
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "himself awake without prior notice\xE2\x80\x94he rose "
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his multicolored "
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "pajamas, and stretched.\x0A"
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "Now, in her bed, his wife Iran opened her "
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 13 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Windows-select-page-down
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  rect 208 18 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "automatic alarm from the mood organ "
+  rect 208 37 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "beside his bed awakened Rick Deckard.\x0A"
+  rect 208 56 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 70 font 1 14 Left Baseline #b3b3b3ff "\x0A"
+  rect 208 75 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 89 font 1 14 Left Baseline #b3b3b3ff "Surprised\xE2\x80\x94it always surprised him to find "
+  rect 208 94 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 108 font 1 14 Left Baseline #b3b3b3ff "himself awake without prior notice\xE2\x80\x94he rose "
+  rect 208 113 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 127 font 1 14 Left Baseline #b3b3b3ff "from the bed, stood up in his multicolored "
+  rect 208 132 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 146 font 1 14 Left Baseline #b3b3b3ff "pajamas, and stretched.\x0A"
+  rect 208 151 280 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 165 font 1 14 Left Baseline #b3b3b3ff "Now, in her bed, his wife Iran opened her "
+  rect 208 170 42 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 184 font 1 14 Left Baseline #b3b3b3ff "gray, unmerry eyes, blinked, then groaned "
+  path M 250.5 170 L 250.5 189 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 28.82 6 142.36 corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Windows-delete-to-line-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "One\x0A"
+  path M 233.5 18 L 233.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "Three"
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Windows-select-to-wrapped-end
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  rect 207.5 18 280.5 19 corner-radius 0 0 0 0 fill #c8820064 stroke #00000000 0
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "AbcdefghijklmnopqrstuvwxyzAbcdefghijklm"
+  text 208 51 font 1 14 Left Baseline #b3b3b3ff "nopqrstuvwxyzAbcdefghijklmnopqrstuvwxyz"
+  path M 208.5 37 L 208.5 56 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
+=== shortcuts-Windows-delete-wrapped-row
+layerDefault
+  rect 10 10 150 22 corner-radius 5 5 5 5 fill #999999ff stroke #00000000 0
+  push-clip 15 10 137 22
+  text 18 22.1 font 1 14 Left Middle #404040ff "One two three"
+  pop-clip
+  rect 200 10 300 180 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 208 12 294 176
+  text 208 32 font 1 14 Left Baseline #b3b3b3ff "nopqrstuvwxyzAbcdefghijklmnopqrstuvwxyz"
+  path M 208.5 18 L 208.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 488 10 12 180 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 491 nan 6 inf corner-radius 3 3 3 3 fill #ffffff66 stroke #000000ff 0
+
