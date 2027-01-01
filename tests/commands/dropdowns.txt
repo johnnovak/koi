@@ -4,7 +4,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -15,7 +15,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -26,7 +26,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -43,7 +43,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -61,7 +61,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -72,7 +72,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -104,7 +104,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -137,7 +137,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
@@ -170,7 +170,7 @@ layerDefault
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
   text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"

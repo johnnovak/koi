@@ -11,7 +11,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -46,7 +46,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -83,7 +83,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -119,7 +119,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -155,7 +155,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -191,7 +191,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -228,7 +228,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -264,7 +264,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -302,7 +302,7 @@ layerDefault
   path M 74 72 L 74 90 fill #00000000 stroke #ffa600ff 1 lcButt
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -337,7 +337,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -373,7 +373,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -408,7 +408,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -444,7 +444,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -483,7 +483,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -521,7 +521,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -559,7 +559,7 @@ layerDefault
   push-clip 15 70 140 22
   text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Raw text"
   pop-clip
-  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 100 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 100 140 22
   text 18 112.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
@@ -1249,7 +1249,7 @@ layerDefault
   push-clip 15 10 190 22
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
   pop-clip
-  rect 10 40 200 80 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 40 200 80 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 18 42 194 76
   text 18 62 font 1 14 anchor start baseline alphabetic #333333b3 "word word word word word "
   text 18 81 font 1 14 anchor start baseline alphabetic #333333b3 "word word word word word "
@@ -1268,7 +1268,7 @@ layerDefault
   path M 202.5 12 L 202.5 30 fill #00000000 stroke #ffa600ff 1 lcButt
   text 14 22.1 font 1 14 anchor start baseline middle #b3b3b3ff "rd word word word word word"
   pop-clip
-  rect 10 40 200 80 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 40 200 80 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 18 42 194 76
   text 18 62 font 1 14 anchor start baseline alphabetic #333333b3 "word word word word word "
   text 18 81 font 1 14 anchor start baseline alphabetic #333333b3 "word word word word word "
@@ -1285,7 +1285,7 @@ layerDefault
   push-clip 15 10 190 22
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
   pop-clip
-  rect 10 40 200 80 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 40 200 80 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 18 42 194 76
   text 18 62 font 1 14 anchor start baseline alphabetic #333333b3 "word word word word word "
   text 18 81 font 1 14 anchor start baseline alphabetic #333333b3 "word word word word word "
@@ -1352,11 +1352,11 @@ layerDefault
   push-clip 15 10 140 22
   text 18 22.1 font 1 14 anchor start baseline middle #333333ff "First"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
-  rect 10 70 150 40 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 70 150 40 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 18 72 144 36
   text 18 92 font 1 14 anchor start baseline alphabetic #333333b3 "Disabled"
   pop-clip
@@ -1373,11 +1373,11 @@ layerDefault
   path M 74 12 L 74 30 fill #00000000 stroke #ffa600ff 1 lcButt
   text 18 22.1 font 1 14 anchor start baseline middle #b3b3b3ff "Previous"
   pop-clip
-  rect 10 40 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 40 150 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 15 40 140 22
   text 18 52.1 font 1 14 anchor start baseline middle #333333b3 "Disabled"
   pop-clip
-  rect 10 70 150 40 corner-radius 5 5 5 5 fill #99999980 stroke #000000ff 0
+  rect 10 70 150 40 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
   push-clip 18 72 144 36
   text 18 92 font 1 14 anchor start baseline alphabetic #333333b3 "Disabled"
   pop-clip
