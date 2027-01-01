@@ -132,8 +132,8 @@ proc renderUI*() =
     y = 70.0
 
   var labelStyle = getDefaultLabelStyle()
-  labelStyle.fontSize = 15.0
-  labelStyle.color = gray(0.8)
+  labelStyle.fontSize      = 15.0
+  labelStyle.colors.normal = gray(0.8)
 
 #  vg.scissor(0, 0, 630, 100)
 

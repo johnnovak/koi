@@ -30,7 +30,7 @@ proc defaultStyleScenes() =
     s.shadow.color = green()
 
   change(getDefaultLabelStyle, setDefaultLabelStyle):
-    s.color = yellow()
+    s.colors.normal = yellow()
 
   change(getDefaultButtonStyle, setDefaultButtonStyle):
     s.cornerRadius = 0
@@ -139,6 +139,19 @@ proc stateColor(part: Part, state: WidgetState): Color =
   hsl(hue, 0.8, lightness)
 
 # }}}
+# {{{ stateColors()
+proc stateColors(part: Part): StateColors =
+  StateColors(
+    normal:      stateColor(part, wsNormal),
+    hover:       stateColor(part, wsHover),
+    down:        stateColor(part, wsDown),
+    active:      stateColor(part, wsActive),
+    activeHover: stateColor(part, wsActiveHover),
+    activeDown:  stateColor(part, wsDown),
+    disabled:    stateColor(part, wsDisabled)
+  )
+
+# }}}
 # {{{ setColors()
 template setColors(s, field: untyped, part: Part) =
   s.field = stateColor(part, wsNormal)
@@ -162,22 +175,22 @@ proc styleStateScenes() =
 
   # {{{ Styles
   var label = getDefaultLabelStyle()
-  setColors(label, color, pText)
+  label.colors = stateColors(pText)
 
   var button = getDefaultButtonStyle()
   button.cornerRadius = 3
   button.strokeWidth  = 1
   setColors(button, fillColor, pFill)
   setColors(button, strokeColor, pStroke)
-  setColors(button.label, color, pText)
+  button.label.colors = stateColors(pText)
 
   var toggle = getDefaultToggleButtonStyle()
   toggle.cornerRadius = 4
   toggle.strokeWidth  = 2
   setColors(toggle, fillColor, pFill)
   setColors(toggle, strokeColor, pStroke)
-  setColors(toggle.label, color, pText)
-  setColors(toggle.labelActive, color, pText)
+  toggle.label.colors       = stateColors(pText)
+  toggle.labelActive.colors = stateColors(pText)
 
   var check = getDefaultCheckBoxStyle()
   check.cornerRadius = 5
@@ -186,7 +199,7 @@ proc styleStateScenes() =
   check.iconInactive = "-"
   setColors(check, fillColor, pFill)
   setColors(check, strokeColor, pStroke)
-  setColors(check.icon, color, pIcon)
+  check.icon.colors = stateColors(pIcon)
 
   var radio = getDefaultRadioButtonsStyle()
   radio.buttonPadHoriz     = 5
@@ -194,7 +207,7 @@ proc styleStateScenes() =
   radio.buttonStrokeWidth  = 2
   setColors(radio, buttonFillColor, pFill)
   setColors(radio, buttonStrokeColor, pStroke)
-  setColors(radio.label, color, pText)
+  radio.label.colors = stateColors(pText)
 
   var scrollBar = getDefaultScrollBarStyle()
   scrollBar.trackCornerRadius = 7
@@ -213,8 +226,8 @@ proc styleStateScenes() =
   setColors(slider, trackFillColor, pTrack)
   setColors(slider, trackStrokeColor, pTrackStroke)
   setColors(slider, sliderFillColor, pThumb)
-  setColors(slider.label, color, pText)
-  setColors(slider.value, color, pIcon)
+  slider.label.colors = stateColors(pText)
+  slider.value.colors = stateColors(pIcon)
 
   var dropDown = getDefaultDropDownStyle()
   dropDown.buttonCornerRadius   = 3
@@ -227,8 +240,8 @@ proc styleStateScenes() =
   dropDown.shadow.color         = stateColor(pShadow, wsNormal)
   setColors(dropDown, buttonFillColor, pFill)
   setColors(dropDown, buttonStrokeColor, pStroke)
-  setColors(dropDown.label, color, pText)
-  setColors(dropDown.item, color, pItem)
+  dropDown.label.colors = stateColors(pText)
+  dropDown.item.colors  = stateColors(pItem)
 
   var field = getDefaultTextFieldStyle()
   field.bgCornerRadius = 4
@@ -255,7 +268,7 @@ proc styleStateScenes() =
   header.bgFillColor    = stateColor(pHeader, wsNormal)
   header.separatorColor = stateColor(pStroke, wsNormal)
   header.triangleColor  = stateColor(pTriangle, wsNormal)
-  setColors(header.label, color, pText)
+  header.label.colors   = stateColors(pText)
 
   var view = getDefaultScrollViewStyle()
   view.scrollBarStyle = scrollBar
