@@ -131,6 +131,13 @@ proc runTestDemo() =
   queueButton(pressed=false); shot("dialog-closing")
   shot("dialog-closed")
 
+  # Themes
+  click(835, 631); frame()
+  click(700, 631); frame();  shot("light-theme-dialog")
+  key(keyEscape)
+  click(600, 520); frame()
+  click(835, 631); frame();  shot("dark-theme")
+
 # }}}
 # {{{ Panel test
 
