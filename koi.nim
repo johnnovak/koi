@@ -6318,6 +6318,9 @@ template horizSlider*(startVal:   float = 0.0,
 
 # }}}
 # {{{ vertSlider()
+#
+# Only draws the track and the bar, so the style's fields for the label, the
+# value, and editing the value have no effect
 proc vertSlider(id:         ItemId,
                 x, y, w, h: float,
                 startVal:   float,
