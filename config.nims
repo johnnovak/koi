@@ -6,6 +6,11 @@ proc setCommonCompileParams() =
   --d:glfwStaticLib
   --d:glStaticProcs
   --path:"."
+
+  # Nim 2.4 generates the C code in a child process by default, but that
+  # crashes in tasks that use setCommand
+  --spawnCodegen:off
+
   --hint:"Name:off"
 
 task test, "build test":
