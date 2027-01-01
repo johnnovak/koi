@@ -36,7 +36,7 @@ type
     x*, y*: float32
 
   # Not premultiplied; the components are between 0 and 1
-  DrawColor* = object
+  Color* = object
     r*, g*, b*, a*: float32
 
   # Handles from the renderer
@@ -52,15 +52,15 @@ type
   Fill* = object
     case kind*: FillKind
     of fkColor:
-      color*:      DrawColor
+      color*:      Color
 
     # The colour changes from `startColor` to `endColor` between the two points,
     # and stays the same beyond them
     of fkLinearGradient:
       startPoint*: Point
       endPoint*:   Point
-      startColor*: DrawColor
-      endColor*:   DrawColor
+      startColor*: Color
+      endColor*:   Color
 
     # The colour depends on the distance from the edge of a rounded rectangle:
     # it changes from `innerColor` to `outerColor` over `boxFeather` pixels,
@@ -69,8 +69,8 @@ type
       boxRect*:    Rect32
       boxRadius*:  float32
       boxFeather*: float32
-      innerColor*: DrawColor
-      outerColor*: DrawColor
+      innerColor*: Color
+      outerColor*: Color
 
     # `imageRect` is where one copy of the image goes; what's outside of it
     # depends on how the image was created
@@ -131,7 +131,7 @@ type
     rect*:         Rect32
     cornerRadius*: CornerRadius
     fill*:         Fill
-    strokeColor*:  DrawColor
+    strokeColor*:  Color
     strokeWidth*:  float32
 
   # The elements are a range in the list's `pathElements`
@@ -139,7 +139,7 @@ type
     elementStart*: int32
     elementCount*: int32
     fill*:         Fill
-    strokeColor*:  DrawColor
+    strokeColor*:  Color
     strokeWidth*:  float32
     lineCap*:      LineCap
 
@@ -150,7 +150,7 @@ type
     fontSize*:     float32
     anchor*:       TextAnchor
     baseline*:     TextBaseline
-    color*:        DrawColor
+    color*:        Color
     clip*:         Option[Rect32]
 
   DrawCmd* = object
@@ -196,10 +196,10 @@ func point(x, y: float): Point = Point(x: x, y: y)
 
 # }}}
 # {{{ Fills
-converter toFill*(color: DrawColor): Fill = Fill(kind: fkColor, color: color)
+converter toFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
 
 func linearGradient*(x1, y1, x2, y2: float,
-                     startColor, endColor: DrawColor): Fill =
+                     startColor, endColor: Color): Fill =
   Fill(
     kind:       fkLinearGradient,
     startPoint: point(x1, y1),
@@ -209,7 +209,7 @@ func linearGradient*(x1, y1, x2, y2: float,
   )
 
 func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
-                  innerColor, outerColor: DrawColor): Fill =
+                  innerColor, outerColor: Color): Fill =
   Fill(
     kind:       fkBoxGradient,
     boxRect:    rect(x, y, w, h),
@@ -365,7 +365,7 @@ func cornerRadius*(r: float): CornerRadius =
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: CornerRadius, fill: Fill,
-              strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0) =
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
   # Draws a rectangle, optionally with rounded corners. The fill is skipped if
   # it's fully transparent, and the stroke if its width is zero.
   dl.cmds.add(DrawCmd(kind: dcRect, rect: RectCmd(
@@ -378,7 +378,7 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: float, fill: Fill,
-              strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0) =
+              strokeColor: Color = Color(), strokeWidth: float = 0) =
 
   dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fill,
              strokeColor, strokeWidth)
@@ -386,7 +386,7 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
 # }}}
 # {{{ addPath*()
 proc addPath*(dl: var DrawList, fill: Fill = Fill(),
-              strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0,
+              strokeColor: Color = Color(), strokeWidth: float = 0,
               lineCap: LineCap = lcButt) =
   # Draws everything since the last `beginPath`. This can be called again to
   # draw the same path in another way.
@@ -419,7 +419,7 @@ proc addTextSlice(dl: var DrawList, text: openArray[char]): TextSlice =
 proc addText*(dl: var DrawList, x, y: float, text: openArray[char],
               font: FontId, fontSize: float,
               anchor: TextAnchor, baseline: TextBaseline,
-              color: DrawColor, clip: Option[Rect] = Rect.none) =
+              color: Color, clip: Option[Rect] = Rect.none) =
   # Draws a single line of text
   if text.len == 0: return
 
@@ -487,7 +487,7 @@ proc `$`*(dl: DrawList): string =
   func nums(r: CornerRadius): string =
     nums(r.topLeft, r.topRight, r.bottomRight, r.bottomLeft)
 
-  func color(c: DrawColor): string =
+  func color(c: Color): string =
     result = "#"
     for v in [c.r, c.g, c.b, c.a]:
       result &= round(v * 255).int.toHex(2).toLowerAscii()

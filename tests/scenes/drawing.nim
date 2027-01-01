@@ -141,7 +141,7 @@ proc miscScenes() =
 proc clipScenes() =
   var text = "Text field that is cut off"
 
-  proc fillAll(c: Color) =
+  proc fillAll(c: nanovg.Color) =
     koi.addDrawLayer(koi.currentLayer(), vg):
       vg.beginPath()
       vg.rect(0, 0, 1000, 1000)
