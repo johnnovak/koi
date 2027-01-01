@@ -598,6 +598,10 @@ proc disabledScene() =
     c     = rgba(0.9, 0.3, 0.2, 0.5)
     c2    = green()
 
+    sectionOpen      = true
+    subSectionOpen   = false
+    otherSectionOpen = false
+
   proc ui() =
     koi.radioButtons(10, 10, 100, 22, Labels, idx, disabled=true)
     koi.multiRadioButtons(130, 10, 100, 22, Labels, idxs, disabled=true)
@@ -608,9 +612,20 @@ proc disabledScene() =
     koi.color(10, 100, 100, 22, c, disabled=true)
     koi.color(10, 130, 100, 22, c2)
 
+    koi.beginScrollView(x=250, y=10, w=150, h=120)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 150
+    initAutoLayout(ap)
+
+    discard koi.sectionHeader("Disabled", sectionOpen, disabled=true)
+    if koi.sectionHeader("Section", otherSectionOpen):
+      discard koi.subSectionHeader("Disabled", subSectionOpen, disabled=true)
+    koi.endScrollView()
+
   uiScene("disabled", ui)
   for (x, y) in [(20.0, 20.0), (140.0, 20.0), (20.0, 50.0), (140.0, 50.0),
-                 (20.0, 80.0), (170.0, 50.0), (20.0, 110.0)]:
+                 (20.0, 80.0), (170.0, 50.0), (20.0, 110.0), (300.0, 20.0)]:
     click(x, y); frame()
 
   # Pasting a colour must not change the disabled one either
@@ -619,12 +634,22 @@ proc disabledScene() =
   moveTo(20, 110); key(keyV, {mkCtrl})
   koi.setShortcuts(DefaultShortcutMode)
 
+  # Opening all sub-headers leaves the disabled one closed
+  holdKey(keyLeftControl)
+  click(300, 55); frame()
+  releaseKey(keyLeftControl)
+  frame()
+
   shot("clicked")
 
   doAssert idx   == 1
   doAssert idxs  == @[0, 1]
   doAssert value == 40
   doAssert c     == rgba(0.9, 0.3, 0.2, 0.5)
+
+  doAssert sectionOpen
+  doAssert otherSectionOpen
+  doAssert not subSectionOpen
 
 # }}}
 # {{{ run*()
