@@ -25,6 +25,9 @@ type
   Rect32* = object
     x*, y*, w*, h*: float32
 
+  Point* = object
+    x*, y*: float32
+
   FillKind* = enum
     fkColor,
     fkPaint    # NanoVG paint, such as an image
@@ -47,28 +50,28 @@ type
   TextSlice* = object
     start*, len*: int32
 
+  RectCmd* = object
+    rect*:         Rect32
+    cornerRadius*: CornerRadius
+    fill*:         Fill
+    strokeColor*:  Color
+    strokeWidth*:  float32
+
+  TextCmd* = object
+    pos*:          Point           # where the alignment is relative to
+    text*:         TextSlice
+    font*:         Font
+    fontSize*:     float32
+    horizAlign*:   HorizontalAlign
+    vertAlign*:    VerticalAlign
+    color*:        Color
+    clip*:         Option[Rect32]
+
   DrawCmd* = object
-    # For text, only `x` and `y` are used, as the anchor point
-    rect*:            Rect32
-
     case kind*: DrawCmdKind
-    of dcRect:
-      cornerRadius*:  CornerRadius
-      fill*:          Fill
-      strokeColor*:   Color
-      strokeWidth*:   float32
-
-    of dcText:
-      text*:          TextSlice
-      font*:          Font
-      fontSize*:      float32
-      horizAlign*:    HorizontalAlign
-      vertAlign*:     VerticalAlign
-      textColor*:     Color
-      clip*:          Option[Rect32]
-
-    of dcCustom:
-      procIdx*: int32   # index into the list's `procs`
+    of dcRect:   rect*:    RectCmd
+    of dcText:   text*:    TextCmd
+    of dcCustom: procIdx*: int32   # index into the list's `procs`
 
   DrawList* = object
     cmds:       seq[DrawCmd]    # in drawing order
@@ -90,8 +93,10 @@ proc clear*(dl: var DrawList) =
 
 # }}}
 
-# {{{ toRect32()
+# {{{ toRect32(), point()
 converter toRect32(r: Rect): Rect32 = Rect32(x: r.x, y: r.y, w: r.w, h: r.h)
+
+func point(x, y: float): Point = Point(x: x, y: y)
 
 # }}}
 # {{{ Fills
@@ -111,14 +116,13 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
               strokeColor: Color = Color(), strokeWidth: float = 0) =
   # Draws a rectangle, optionally with rounded corners. The fill is skipped if
   # it's fully transparent, and the stroke if its width is zero.
-  dl.cmds.add(DrawCmd(
-    kind: dcRect,
+  dl.cmds.add(DrawCmd(kind: dcRect, rect: RectCmd(
     rect:         rect(x, y, w, h),
     cornerRadius: cornerRadius,
     fill:         fill,
     strokeColor:  strokeColor,
     strokeWidth:  strokeWidth
-  ))
+  )))
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: float, fill: Fill,
@@ -145,17 +149,16 @@ proc addText*(dl: var DrawList, x, y: float, text: openArray[char],
   # Draws a single line of text
   if text.len == 0: return
 
-  dl.cmds.add(DrawCmd(
-    kind:       dcText,
-    rect:       rect(x, y, 0, 0),
+  dl.cmds.add(DrawCmd(kind: dcText, text: TextCmd(
+    pos:        point(x, y),
     text:       dl.addTextSlice(text),
     font:       font,
     fontSize:   fontSize,
     horizAlign: horizAlign,
     vertAlign:  vertAlign,
-    textColor:  color,
+    color:      color,
     clip:       clip.map(toRect32)
-  ))
+  )))
 
 # }}}
 # {{{ addCustom*()
@@ -174,7 +177,7 @@ proc setFill(vg: NVGContext, fill: Fill) =
 
 # }}}
 # {{{ drawRect()
-proc drawRect(cmd: DrawCmd, vg: NVGContext) =
+proc drawRect(cmd: RectCmd, vg: NVGContext) =
   let
     r  = cmd.rect
     cr = cmd.cornerRadius
@@ -195,7 +198,7 @@ proc drawRect(cmd: DrawCmd, vg: NVGContext) =
 
 # }}}
 # {{{ drawText()
-proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
+proc drawText(dl: DrawList, cmd: TextCmd, vg: NVGContext) =
   if cmd.clip.isSome:
     let c = cmd.clip.get
 
@@ -205,16 +208,14 @@ proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
   vg.fontFace(cmd.font)
   vg.fontSize(cmd.fontSize)
   vg.textAlign(cmd.horizAlign, cmd.vertAlign)
-  vg.fillColor(cmd.textColor)
+  vg.fillColor(cmd.color)
 
   let
-    r = cmd.rect
-
     # Both inclusive
     startPos = cmd.text.start
     endPos   = cmd.text.start + cmd.text.len - 1
 
-  discard vg.text(r.x, r.y, dl.textBuffer, startPos, endPos)
+  discard vg.text(cmd.pos.x, cmd.pos.y, dl.textBuffer, startPos, endPos)
 
   if cmd.clip.isSome:
     vg.restore()
@@ -225,10 +226,10 @@ proc draw*(dl: DrawList, vg: NVGContext) =
   for cmd in dl.cmds:
     case cmd.kind
     of dcRect:
-      drawRect(cmd, vg)
+      drawRect(cmd.rect, vg)
 
     of dcText:
-      dl.drawText(cmd, vg)
+      dl.drawText(cmd.text, vg)
 
     of dcCustom:
       dl.procs[cmd.procIdx](vg)
