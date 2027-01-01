@@ -6477,80 +6477,98 @@ var
   g_pasteColorShortcut = PasteColorShortcut_WinLinux
 
 # {{{ Color style
-var ColorPickerRadioButtonStyle = RadioButtonsStyle(
-  padHoriz: 2.0,
-  padVert:  3.0,
+type ColorStyle* = ref object
+  box*:          BoxStyle    # the colour is drawn instead of the fill
+  popup*:        PopupStyle
+  radioButtons*: RadioButtonsStyle
+  slider*:       SliderStyle
+  textField*:    TextFieldStyle
+
+var DefaultColorStyle = ColorStyle(
   box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  1.0,
+    strokeColors: stateColors(gray(0.1))
+  ),
+  popup:        getDefaultPopupStyle(),
+  radioButtons: getDefaultRadioButtonsStyle(),
+  slider:       getDefaultSliderStyle(),
+  textField:    getDefaultTextFieldStyle()
+)
+
+with DefaultColorStyle.radioButtons:
+  padHoriz = 2.0
+  padVert  = 3.0
+
+  box = BoxStyle(
     cornerRadius: 4.0,
     strokeWidth:  0.0,
     fillColors:   stateColors(normal=gray(0.25), down=gray(0.45),
                               active=gray(0.45)),
     strokeColors: stateColors(black())
-  ),
-  label: getDefaultLabelStyle()
-)
+  )
 
-with ColorPickerRadioButtonStyle.label:
-  fontSize = 13.0
-  fontFace = "sans-bold"
-  padHoriz = 0.0
-  align    = haCenter
-  colors   = stateColors(gray(0.6), down=gray(0.8), active=white())
+  label          = getDefaultLabelStyle()
+  label.fontSize = 13.0
+  label.align    = haCenter
+  label.colors   = stateColors(gray(0.6), down=gray(0.8), active=white())
 
+with DefaultColorStyle.slider:
+  trackPad           = 0.0
+  valuePrecision     = 0
+  valueSuffix        = ""
+  cursorFollowsValue = true
 
-var ColorPickerSliderStyle = SliderStyle(
-  track: BoxStyle(
+  track = BoxStyle(
     cornerRadius: 4.0,
     strokeWidth:  1.0,
     fillColors:   stateColors(normal=gray(0.25), hover=gray(0.30),
                               down=gray(0.25)),
     strokeColors: stateColors(gray(0.1))
-  ),
-  trackPad: 0.0,
-  bar: BoxStyle(
+  )
+  bar = BoxStyle(
     cornerRadius: 4.0,
     strokeWidth:  0.0,
     fillColors:   stateColors(normal=gray(0.45), hover=gray(0.55),
                               down=gray(0.45))
-  ),
-  label:              getDefaultLabelStyle(),
-  value:              getDefaultLabelStyle(),
-  valuePrecision:     0,
-  cursorFollowsValue: true
-)
+  )
 
-with ColorPickerSliderStyle:
+  label          = getDefaultLabelStyle()
   label.padHoriz = 5.0
   label.fontSize = 13.0
-  label.fontFace = "sans-bold"
   label.align    = haLeft
   label.colors   = stateColors(gray(0.8), hover=gray(0.9), down=gray(0.8))
 
+  value          = getDefaultLabelStyle()
   value.padHoriz = 5.0
   value.fontSize = 13.0
   value.fontFace = "sans"
   value.align    = haRight
   value.colors   = stateColors(white())
 
+with DefaultColorStyle.textField:
+  textPadVert    = 2.0
+  cursorColor    = rgb(255, 190, 0)
+  cursorWidth    = 1.0
+  selectionColor = rgba(200, 130, 0, 100)
 
-var ColorPickerTextFieldStyle = TextFieldStyle(
-  box: BoxStyle(
+  box = BoxStyle(
     cornerRadius: 4.0,
     strokeWidth:  1.0,
     fillColors:   stateColors(normal=gray(0.25), hover=gray(0.30)),
     strokeColors: stateColors(gray(0.1))
-  ),
-  text:           getDefaultLabelStyle(),
-  textPadVert:    2.0,
-  cursorColor:    rgb(255, 190, 0),
-  cursorWidth:    1.0,
-  selectionColor: rgba(200, 130, 0, 100)
-)
+  )
 
-with ColorPickerTextFieldStyle.text:
-  fontSize = 13.0
-  padHoriz = 8.0
-  colors   = stateColors(gray(0.8))
+  text          = getDefaultLabelStyle()
+  text.fontSize = 13.0
+  text.padHoriz = 8.0
+  text.colors   = stateColors(gray(0.8))
+
+proc getDefaultColorStyle*(): ColorStyle =
+  DefaultColorStyle.deepCopy
+
+proc setDefaultColorStyle*(style: ColorStyle) =
+  DefaultColorStyle = style.deepCopy
 
 # }}}
 # {{{ createCheckeredImage()
@@ -6776,8 +6794,10 @@ proc colorWheel(x, y, w, h: float; hue, sat, val: var float) =
 
 # }}}
 # {{{ color()
-proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
+proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
+           style: ColorStyle = DefaultColorStyle) =
   alias(ui, g_uiState)
+  alias(s, style)
   alias(cs, ui.colorPickerState)
 
   var color = color_out
@@ -6811,7 +6831,8 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
   const PopupWidth = 180.0
 
   if cs.activeItem == id:
-    if not beginPopup(w=PopupWidth, h=311, ax=ox-1, ay=oy, aw=w+2, ah=h):
+    if not beginPopup(w=PopupWidth, h=311, ax=ox-1, ay=oy, aw=w+2, ah=h,
+                      style=s.popup):
       cs.activeItem = 0
     else:
       const startY = 14.0
@@ -6828,7 +6849,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
       radioButtons(
         x, y, w+2, h+2,
         labels = @["RGB", "HSV", "Hex"],
-        cs.colorMode, style=ColorPickerRadioButtonStyle)
+        cs.colorMode, style=s.radioButtons)
 
       y += 30
 
@@ -6847,19 +6868,19 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         let (oldR, oldG, oldB, oldA) = (r, g, b, a)
 
         horizSlider(x, y, w, h, startVal=0, endVal=RgbMax, r,
-                    grouping=wgStart, label="R", style=ColorPickerSliderStyle)
+                    grouping=wgStart, label="R", style=s.slider)
 
         y += 20
         horizSlider(x, y, w, h, startVal=0, endVal=RgbMax, g,
-                    grouping=wgMiddle, label="G", style=ColorPickerSliderStyle)
+                    grouping=wgMiddle, label="G", style=s.slider)
 
         y += 20
         horizSlider(x, y, w, h, startVal=0, endVal=RgbMax, b,
-                    grouping=wgEnd, label="B", style=ColorPickerSliderStyle)
+                    grouping=wgEnd, label="B", style=s.slider)
 
         y += 30
         horizSlider(x, y, w, h-1, startVal=0, endVal=AlphaMax, a,
-                    label="A", style=ColorPickerSliderStyle)
+                    label="A", style=s.slider)
 
         const Eps = 0.0001
         var (hue, sat, val) = rgba(r/RgbMax, g/RgbMax, b/RgbMax,
@@ -6902,19 +6923,19 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
         let (oldHue, oldSat, oldVal, oldA) = (hue, sat, val, a)
 
         horizSlider(x, y, w, h, startVal=0, endVal=HueMax, hue,
-                    grouping=wgStart, label="H", style=ColorPickerSliderStyle)
+                    grouping=wgStart, label="H", style=s.slider)
 
         y += 20
         horizSlider(x, y, w, h, startVal=0, endVal=SatMax, sat,
-                    grouping=wgMiddle, label="S", style=ColorPickerSliderStyle)
+                    grouping=wgMiddle, label="S", style=s.slider)
 
         y += 20
         horizSlider(x, y, w, h, startVal=0, endVal=ValMax, val,
-                    grouping=wgEnd, label="V", style=ColorPickerSliderStyle)
+                    grouping=wgEnd, label="V", style=s.slider)
 
         y += 30
         horizSlider(x, y, w, h-1, startVal=0, endVal=AlphaMax, a,
-                    label="A", style=ColorPickerSliderStyle)
+                    label="A", style=s.slider)
 
         let slidersChanged = (hue, sat, val, a) !=
                              (oldHue, oldSat, oldVal, oldA)
@@ -6937,11 +6958,11 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
 
         let (oldHexString, oldA) = (cs.hexString, a)
 
-        textField(x, y, w, h-1, cs.hexString, style=ColorPickerTextFieldStyle)
+        textField(x, y, w, h-1, cs.hexString, style=s.textField)
 
         y += 20 + 20 + 30
         horizSlider(x, y, w, h-1, startVal=0, endVal=AlphaMax, a,
-                    label="A", style=ColorPickerSliderStyle)
+                    label="A", style=s.slider)
 
         # Keep the current color until a valid one has been entered
         if cs.hexString != oldHexString:
@@ -6979,15 +7000,18 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
   block:
     alias(dl, currDrawList)
 
+    let state = if   cs.activeItem == id: wsActive
+                elif isHit(x, y, w, h) and hasNoActiveItem(): wsHover
+                else: wsNormal
+
     # it's important to use "unsnapped" x & y coords here
     let checkeredFill = imageFill(g_checkeredImage, x=ox+x, y=oy+y,
                                   w=g_checkeredImageSize,
                                   h=g_checkeredImageSize)
 
     let
-      sw = 1.0
-      (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-      cr = 5.0
+      (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
+      cr = s.box.cornerRadius
 
       colorWidth        = floor(w*0.5)+0.5
       colorCornerRadius = CornerRadius(topLeft: cr, bottomLeft: cr)
@@ -7003,19 +7027,22 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color) =
     dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=color)
 
     dl.addRect(x, y, w, h, cornerRadius=cr, fill=Color(),
-               strokeColor=gray(0.1), strokeWidth=sw)
+               strokeColor=s.box.strokeColors.forState(state),
+               s.box.strokeWidth)
 
 # }}}
 # {{{ Color templates
 
-template color*(x, y, w, h: float, col: var Color) =
+template color*(x, y, w, h: float, col: var Color,
+                style: ColorStyle = DefaultColorStyle) =
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  color(id, x, y, w, h, col)
+  color(id, x, y, w, h, col, style)
 
 
-template color*(col: var Color) =
+template color*(col: var Color,
+                style: ColorStyle = DefaultColorStyle) =
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
@@ -7024,7 +7051,7 @@ template color*(col: var Color) =
   color(id,
         g_uiState.autoLayoutState.x, autoLayoutNextY(),
         autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-        col)
+        col, style)
 
   autoLayoutPost()
 

@@ -398,6 +398,42 @@ proc tooltipStyleScene() =
   setDefaultTooltipStyle(oldStyle)
 
 # }}}
+# {{{ colorStyleScene()
+proc colorStyleScene() =
+  var style = getDefaultColorStyle()
+  style.box                       = boxStyle(3, 2, pFill, pStroke)
+  style.popup.box                 = boxStyle(9, 2, pPopup, pPopupStroke)
+  style.popup.shadow.color        = stateColor(pShadow, wsNormal)
+  style.radioButtons.box          = boxStyle(6, 1, pFill, pStroke)
+  style.radioButtons.label.colors = stateColors(pText)
+
+  style.slider.track          = boxStyle(8, 2, pTrack, pTrackStroke)
+  style.slider.bar.fillColors = stateColors(pThumb)
+  style.slider.label.colors   = stateColors(pText)
+  style.slider.value.colors   = stateColors(pIcon)
+
+  style.textField.box            = boxStyle(4, 1, pFill, pStroke)
+  style.textField.text.colors    = stateColors(pText)
+  style.textField.cursorColor    = stateColor(pCursor, wsNormal)
+  style.textField.selectionColor = stateColor(pItemFill, wsNormal)
+
+  var c = rgba(1.0, 0.5, 0.1, 0.6)
+
+  proc ui() =
+    koi.color(20, 20, 100, 22, c, style)
+
+  uiScene("style-color", ui)
+  moveTo(40, 30); shot("hover")
+  press();        shot("rgb")
+  release()
+
+  let (x, y) = koi.fitRectWithinWindow(w=180, h=311, ax=19, ay=20, aw=102,
+                                       ah=22, haLeft)
+
+  click(x + 140, y + 189); frame(); frame()
+  click(x + 60,  y + 217); shot("hex-edit")
+
+# }}}
 
 # }}}
 # {{{ run*()
@@ -405,6 +441,7 @@ proc run*() =
   defaultStyleScenes()
   styleStateScenes()
   tooltipStyleScene()
+  colorStyleScene()
 
 # }}}
 
