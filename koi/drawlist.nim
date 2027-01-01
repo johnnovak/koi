@@ -40,8 +40,11 @@ type
     r*, g*, b*, a*: float32
 
   # Handles from the renderer
-  FontId*  = distinct int32
-  ImageId* = distinct int32
+  FontId* = object
+    handle*: int32
+
+  ImageId* = object
+    handle*: int32
 
   FillKind* = enum
     fkColor,
@@ -466,7 +469,7 @@ proc `$`*(dl: DrawList): string =
   var images: seq[int32]
 
   func imageNumber(image: ImageId): int =
-    let id = image.int32
+    let id = image.handle
     if id notin images: images.add(id)
     images.find(id) + 1
 
@@ -541,7 +544,7 @@ proc `$`*(dl: DrawList): string =
       clip = if c.clip.isSome: " clip " & nums(c.clip.get)
              else: ""
 
-    fmt"text {nums(c.pos)} font {c.font.int} {num(c.fontSize)} " &
+    fmt"text {nums(c.pos)} font {c.font.handle} {num(c.fontSize)} " &
     fmt"anchor {c.anchor} baseline {c.baseline} {color(c.color)}{clip} " &
     text.escape()
 
