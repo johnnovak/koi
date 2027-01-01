@@ -7104,7 +7104,7 @@ proc endView*() =
 type SectionHeaderTriangleStyle* = ref object
   size*:    float
   leftPad*: float
-  color*:   Color
+  colors*:  StateColors
 
 type SectionHeaderStyle* = ref object
   box*:            BoxStyle
@@ -7129,7 +7129,7 @@ var DefaultSectionHeaderStyle = SectionHeaderStyle(
   triangle: SectionHeaderTriangleStyle(
     size:    4.0,
     leftPad: 11.0,
-    color:   gray(0.65)
+    colors:  stateColors(gray(0.65))
   )
 )
 
@@ -7159,7 +7159,7 @@ var DefaultSubSectionHeaderStyle = SectionHeaderStyle(
   triangle: SectionHeaderTriangleStyle(
     size:    3.0,
     leftPad: 21.0,
-    color:   white()
+    colors:  stateColors(white())
   )
 )
 
@@ -7222,8 +7222,12 @@ proc sectionHeader(id:           ItemId,
 
     let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
+    let state = if   isHot(id) and hasNoActiveItem(): wsHover
+                elif isHot(id) and isActive(id): wsDown
+                else: wsNormal
+
     # Draw background
-    dl.addBox(x, y, w, h, wsNormal, s.box)
+    dl.addBox(x, y, w, h, state, s.box)
     dl.addHorizLine(x, y+h, w, s.separatorColor)
 
     # Draw triangle
@@ -7231,7 +7235,7 @@ proc sectionHeader(id:           ItemId,
       ts   = s.triangle.size
       tx   = x + s.triangle.leftPad
       ty   = y + h*0.5
-      fill = s.triangle.color
+      fill = s.triangle.colors.forState(state)
 
     if expanded:
       # Points down
@@ -7246,7 +7250,7 @@ proc sectionHeader(id:           ItemId,
 
     # Draw label
     dl.addLabel(x + s.labelLeftPad, y, w - s.labelLeftPad, h, label,
-                style=s.label)
+                state, s.label)
 
   if isHot(id):
     handleTooltip(id, tooltip)
