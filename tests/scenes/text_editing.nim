@@ -1,0 +1,150 @@
+# What text fields and text areas have in common
+
+import glfw
+
+import ../harness
+import common
+import koi
+
+# {{{ Text
+proc textScenes() =
+  var
+    t1 = "Some text"
+    t2 = "Look behind you! A three-headed monkey! And quite a long text"
+    t3 = "Raw text"
+    t4 = "Disabled"
+
+    empty = ""
+    area  = LongText
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, t1, tooltip="Text field")
+    koi.textField(10, 40, 150, 22, t2)
+    koi.rawTextField(10, 70, 150, 22, t3)
+    koi.textField(10, 100, 150, 22, t4, disabled=true)
+    koi.textField(10, 130, 150, 22, empty)
+    koi.textArea(200, 10, 220, 180, area)
+
+  uiScene("text", ui)
+  shot("normal")
+  moveTo(20, 20);   shot("hover")
+  click(20, 20);    shot("edit-all-selected")
+  key(keyRight);    shot("edit-cursor-end")
+  typeText("é!")
+  shot("edit-typed")
+  key(keyHome);     shot("edit-cursor-home")
+  key(keyEnter);    frame()
+  click(20, 50);    shot("edit-long")
+  key(keyRight);    shot("edit-long-end")
+  key(keyEscape);   frame()
+  click(20, 80);    shot("edit-raw")
+  key(keyEscape);   frame()
+  click(20, 140);   shot("edit-empty")
+  key(keyEscape);   frame()
+  moveTo(250, 60);  shot("area-hover")
+  click(250, 60);   shot("area-edit")
+  key(keyDown, {mkShift})
+  key(keyDown, {mkShift}); shot("area-selection")
+  scroll(-3);       shot("area-scrolled")
+  moveTo(414, 100); shot("area-scrollbar-hover")
+  moveTo(250, 60)
+  key(keyEscape);   shot("area-done")
+
+  # Rows that end with a newline or a multi-byte character
+  var
+    newline   = "One\n\nThree\n"
+    multiByte = "Café"
+    longWord  = "éééééééééééééééééééééééééééééé"
+    emptyArea = ""
+
+  proc rowEndsUI() =
+    koi.textArea(10,  10,  200, 100, newline)
+    koi.textArea(230, 10,  200, 100, multiByte)
+    koi.textArea(10,  130, 200, 100, longWord)
+    koi.textArea(230, 130, 200, 100, emptyArea)
+
+  uiScene("text-rows", rowEndsUI)
+  shot("normal")
+  click(100, 90);  key(keyA, SelectAllMods); shot("newline")
+  key(keyEscape);  frame()
+  click(400, 30);  shot("multi-byte")
+  typeText("é");   shot("multi-byte-typed")
+  key(keyEscape);  frame()
+  click(100, 150); shot("long-word")
+  key(keyEscape);  frame()
+  click(300, 150); shot("empty")
+  scroll(-1);      shot("empty-scrolled")
+
+  # Rows that are narrower than a single character
+  var narrow = "WW\nW"
+
+  proc narrowUI() =
+    koi.textArea(10, 10, 20, 100, narrow)
+
+  uiScene("text-narrow", narrowUI)
+  shot("normal")
+
+# }}}
+# {{{ Text editing shortcuts
+proc shortcutScenes() =
+  const Text = "One two three"
+
+  var
+    text = Text
+    area = LongText
+
+  proc ui() =
+    koi.textField(10, 10, 150, 22, text)
+    koi.textArea(200, 10, 300, 180, area)
+
+  proc test(mode: ShortcutMode,
+            lineStart, lineEnd, deleteToLineEnd: KeyShortcut) =
+
+    let name = $mode
+
+    text = Text
+    area = LongText
+
+    koi.setShortcuts(mode)
+
+    uiScene("shortcuts-" & name, ui)
+    click(20, 20)
+    key(lineStart.key, lineStart.mods);             shot("line-start")
+    key(lineEnd.key, lineEnd.mods);                 shot("line-end")
+    key(lineStart.key, lineStart.mods + {mkShift}); shot("select-to-start")
+    key(keyEscape); frame()
+
+    click(250, 30)
+    key(keyPageDown);            shot("page-down")
+    key(keyPageUp);              shot("page-up")
+    key(keyPageDown, {mkShift}); shot("select-page-down")
+    key(keyEscape); frame()
+
+    area = "One two\nThree"
+
+    click(250, 30)
+    key(lineStart.key, lineStart.mods)
+    for _ in 1..3: key(keyRight)
+
+    key(deleteToLineEnd.key, deleteToLineEnd.mods); shot("delete-to-line-end")
+    key(keyEscape); frame()
+
+  test(smMac, lineStart=mkKeyShortcut(keyLeft, {mkSuper}),
+              lineEnd=mkKeyShortcut(keyRight, {mkSuper}),
+              deleteToLineEnd=mkKeyShortcut(keyDelete, {mkSuper}))
+
+  test(smWindows, lineStart=mkKeyShortcut(keyHome),
+                  lineEnd=mkKeyShortcut(keyEnd),
+                  deleteToLineEnd=mkKeyShortcut(keyDelete, {mkCtrl, mkShift}))
+
+  koi.setShortcuts(DefaultShortcutMode)
+
+# }}}
+# {{{ run*()
+proc run*() =
+  textScenes()
+  shortcutScenes()
+
+# }}}
+
+# vim: et:ts=2:sw=2:fdm=marker

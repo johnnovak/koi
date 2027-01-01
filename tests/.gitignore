@@ -1,7 +1,2 @@
-scenes
-scenes.exe
-demos
-demos.exe
-bench
-bench.exe
+bin/
 screenshots/

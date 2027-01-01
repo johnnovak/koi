@@ -2,8 +2,8 @@
 #
 # Build with "nim demos", then run from the project root:
 #
-#   tests/demos capture DIR
-#   tests/demos compare DIR [OUT]
+#   tests/bin/demos capture DIR
+#   tests/bin/demos compare DIR [OUT]
 #
 # See harness.nim for the details.
 

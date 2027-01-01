@@ -1,0 +1,210 @@
+# Views, scroll views, dialogs, and popups
+
+import std/math
+import std/strformat
+
+import glfw
+import nanovg
+
+import ../harness
+import common
+import koi
+import koi/drawlist
+
+# {{{ Scroll view
+proc scrollViewScenes() =
+  var
+    s1 = true
+    s2 = true
+    s3 = false
+
+    checks: array[12, bool]
+
+    slider = 30.0
+    col    = rgba(1.0, 0.5, 0.0, 0.5)
+    text   = "text"
+
+  proc ui() =
+    koi.beginScrollView(x=20, y=20, w=300, h=300)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 300
+    initAutoLayout(ap)
+
+    if koi.sectionHeader("Section", s1):
+      koi.group:
+        for i in 0..checks.high:
+          koi.label(fmt"Check {i}")
+          koi.checkBox(checks[i])
+
+      if koi.subSectionHeader("Sub-section", s2):
+        koi.label("Slider")
+
+        # Extends under the scroll bar
+        koi.horizSlider(startVal=0, endVal=100, slider)
+        koi.label("Color")
+        koi.color(col)
+        koi.label("Text")
+        koi.textField(text)
+
+    if koi.sectionHeader("Closed section", s3):
+      koi.label("Hidden")
+
+    koi.endScrollView()
+
+  uiScene("scrollview", ui)
+  shot("normal")
+  moveTo(100, 100); shot("scrollbar-fade")
+  moveTo(280, 100); shot("scrollbar-fade-near")
+  scroll(-100);     shot("scrolled")
+  moveTo(312, 100); shot("scrollbar-hover")
+  moveTo(312, 214); shot("scrollbar-over-slider")
+  moveTo(312, 200); press(); frame()
+  shot("scrollbar-drag")
+  release()
+
+# }}}
+# {{{ Dialog
+proc dialogScenes() =
+  const
+    DialogWidth  = 300.0
+    DialogHeight = 280.0
+
+  var
+    checks: array[14, bool]
+
+    header = true
+    fruit  = fOrange
+    behind = 30.0
+
+  var style = getDefaultDialogStyle()
+
+  style.outerBorderWidth = 3.0
+  style.innerBorderWidth = 2.0
+  style.outerBorderColor = red()
+
+  proc ui() =
+    koi.horizSlider(10, 10, 200, 22, 0, 100, behind)
+
+    koi.beginDialog(DialogWidth, DialogHeight, "Dialog title", style=style)
+    koi.beginScrollView(x=10, y=40, w=280, h=180)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 280
+    initAutoLayout(ap)
+
+    if koi.sectionHeader("Section", header):
+      for i in 0..checks.high:
+        koi.label(fmt"Check {i}")
+        koi.checkBox(checks[i])
+
+    koi.endScrollView()
+
+    koi.dropDown(10, 240, 110, 22, fruit)
+    discard koi.button(200, 240, 80, 22, "OK", tooltip="Close the dialog")
+
+    koi.endDialog()
+
+  uiScene("dialog", ui)
+  frame()
+  shot("normal")
+
+  # The dialog is centred, so its position depends on the UI scale
+  let
+    x = floor((koi.winWidth()  - DialogWidth)  * 0.5)
+    y = floor((koi.winHeight() - DialogHeight) * 0.5)
+
+  moveTo(x+260, y+130); shot("scrollview-near")
+  scroll(-10);          shot("scrolled")
+  moveTo(x+230, y+250); shot("button-hover")
+  moveTo(x+30,  y+250); press(); frame()
+  shot("dropdown-open")
+  release()
+  key(keyEscape); frame()
+
+  moveTo(x+284, y+120); shot("scrollbar-hover")
+  press()
+  moveTo(x+284, y+160); shot("scrollbar-drag")
+  release()
+
+# }}}
+# {{{ Popups
+proc popupScenes() =
+  var
+    isOpen = false
+    value  = 30.0
+
+  var style = getDefaultPopupStyle()
+
+  style.autoClose       = false
+  style.autoCloseBorder = 10.0
+
+  proc ui() =
+    if koi.button(10, 10, 110, 22, "Open popup"): isOpen = true
+    if isOpen:
+      if koi.beginPopup(150, 100, 10, 10, 110, 22, style=style):
+        koi.label(10, 10, 100, 22, "In popup")
+        koi.horizSlider(10, 40, 130, 22, 0, 100, value)
+        koi.endPopup()
+      else: isOpen = false
+
+    discard koi.button(200, 10, 110, 22, "Behind", tooltip="Tooltip")
+
+  proc open() =
+    click(20, 28); frame()
+
+  uiScene("popup", ui)
+  open()
+  moveTo(300, 300); frame();     shot("moved-away")
+  press(); release();            shot("click-outside")
+
+  open()
+  key(keyEscape); frame();       shot("escape")
+
+  style.autoClose = true
+  open()
+  moveTo(80, 50);                shot("inside")
+  moveTo(167, 50); frame();      shot("auto-close-border")
+  moveTo(175, 50); frame();      shot("auto-closed")
+
+  # Dragging outside of the popup keeps it open
+  open()
+  moveTo(40, 82); press()
+  moveTo(200, 20); frame();      shot("drag-outside")
+  release()
+
+# }}}
+# {{{ View in a scroll view
+proc viewScenes() =
+  proc ui() =
+    koi.beginScrollView(10, 10, 220, 120)
+
+    koi.beginView(10, 10, 150, 60)
+    for i in 0..3:
+      koi.label(10, 5 + i.float*22, 100, 22, fmt"Label {i}")
+    discard koi.button(70, 5, 110, 22, "Button")
+    koi.endView()
+
+    for i in 0..5:
+      koi.label(10, 75 + i.float*22, 100, 22, fmt"Outside {i}")
+
+    koi.endScrollView(210)
+
+  uiScene("view", ui)
+  shot("normal")
+  moveTo(100, 30); shot("button-hover")
+  moveTo(190, 30); shot("outside-view")
+  scroll(-1)
+  moveTo(210, 30); shot("scrolled")
+
+# }}}
+# {{{ run*()
+proc run*() =
+  scrollViewScenes()
+  dialogScenes()
+  popupScenes()
+  viewScenes()
+
+# }}}
+
+# vim: et:ts=2:sw=2:fdm=marker

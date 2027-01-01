@@ -1,0 +1,83 @@
+# Auto-layout
+
+import nanovg
+
+import ../harness
+import common
+import koi
+import koi/drawlist
+
+# {{{ Layout
+proc layoutScenes() =
+  var
+    pixels = @[255'u8, 0, 0, 255,  0, 255, 0, 255]
+    idx    = 0
+    text   = "Text"
+
+  let
+    image = vg.createImageRGBA(2, 1, {ifNearest, ifRepeatX}, pixels)
+    paint = vg.imagePattern(0, 0, 20, 20, 0, image, 1.0)
+
+  proc customItem(color: Color) =
+    koi.nextItemHeight(10)
+    koi.autoLayoutPre()
+
+    let
+      x = koi.autoLayoutNextX() + 10
+      y = koi.autoLayoutNextY() + 10
+      w = koi.autoLayoutNextItemWidth()
+      h = koi.autoLayoutNextItemHeight()
+
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.beginPath()
+      vg.rect(x, y, w, h)
+      vg.fillColor(color)
+      vg.fill()
+
+    koi.autoLayoutPost()
+
+  proc ui() =
+    koi.beginView(hashId("view"), 10, 10, 300, 300)
+
+    var ap = DefaultAutoLayoutParams
+
+    ap.rowWidth    = 300
+    ap.itemsPerRow = 3
+    ap.labelWidth  = 100
+
+    initAutoLayout(ap)
+
+    koi.label("First")
+    koi.nextItemWidth(120)
+    koi.image(paint)
+    koi.nextItemWidth(40)
+    discard koi.button("B")
+
+    koi.nextRowHeight(40)
+    koi.label("Row height")
+    koi.nextItemWidth(120)
+    koi.nextItemHeight(20)
+    koi.textField(text)
+    koi.nextItemWidth(60)
+    koi.dropDown(@["One", "Two"], idx)
+
+    customItem(red())
+    customItem(blue())
+    koi.nextLayoutColumn()
+
+    koi.label("Last row")
+
+    koi.endView()
+
+  uiScene("layout", ui)
+  shot("normal")
+  vg.deleteImage(image)
+
+# }}}
+# {{{ run*()
+proc run*() =
+  layoutScenes()
+
+# }}}
+
+# vim: et:ts=2:sw=2:fdm=marker

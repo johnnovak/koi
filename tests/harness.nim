@@ -9,6 +9,7 @@
 import std/options
 import std/os
 import std/strformat
+import std/tables
 
 import glfw
 import nanovg except Image
@@ -42,6 +43,7 @@ proc captureFramebuffer(w, h: int): Image =
 # }}}
 
 proc writePng(path: string, image: Image) =
+  createDir(path.parentDir)
   writeFile(path, encodePng(image))
 
 proc readPng(path: string): Image =
@@ -83,12 +85,13 @@ var
   g_fbWidth:  int
   g_fbHeight: int
 
+  g_groupName: string
   g_sceneName: string
   g_renderUI:  proc ()
 
   g_numShots: int
   g_numDiffs: int
-  g_commands: string
+  g_commands: OrderedTable[string, string]   # by group
 
 proc frame*() =
   # Renders a single frame
@@ -104,12 +107,12 @@ proc parseArgs() =
   if args.len notin 2..3 or args[0] notin ["capture", "compare", "commands"]:
     echo fmt"Usage: {program} capture DIR"
     echo fmt"       {program} compare DIR [OUT]"
-    echo fmt"       {program} commands FILE"
+    echo fmt"       {program} commands DIR"
     echo ""
     echo "capture   Save the screenshots to DIR"
     echo "compare   Compare against the screenshots in DIR, and save the ones"
     echo "          that differ to OUT"
-    echo "commands  Save a description of the draw commands to FILE"
+    echo "commands  Save a description of the draw commands to DIR"
     quit(1)
 
   g_mode = case args[0]
@@ -117,10 +120,9 @@ proc parseArgs() =
            of "compare": mCompare
            else:         mCommands
 
-  # This is the output file for the `commands` mode
   g_refDir = args[1]
 
-  if g_mode == mCapture: createDir(g_refDir)
+  if g_mode in {mCapture, mCommands}: createDir(g_refDir)
 
   if args.len > 2:
     g_outDir = args[2]
@@ -200,13 +202,25 @@ proc finishTests*() =
     if g_numDiffs > 0: quit(1)
 
   of mCommands:
-    writeFile(g_refDir, g_commands)
+    for group, commands in g_commands:
+      let name = if group == "": getAppFilename().extractFilename
+                 else: group
+
+      writeFile(g_refDir / fmt"{name}.txt", commands)
 
 # }}}
 
 # }}}
 # {{{ Scenes
 
+# {{{ group*()
+proc group*(name: string, renderScenes: proc ()) =
+  # Renders a group of scenes. Every group has its own subdirectory of
+  # screenshots, and its own file of draw commands.
+  g_groupName = name
+  renderScenes()
+
+# }}}
 # {{{ scene*()
 proc scene*(name: string, renderUI: proc ()) =
   # Starts a new scene with a clean UI state. `renderUI` must render a whole
@@ -226,15 +240,16 @@ proc shot*(name: string) =
   if g_mode == mCommands:
     # The UI scale only affects how the commands are drawn
     if koi.getScale() == 1.0:
-      g_commands &= fmt"=== {g_sceneName}-{name}" & "\n" &
-                    koi.testDrawCommands() & "\n"
+      g_commands.mgetOrPut(g_groupName, "") &=
+        fmt"=== {g_sceneName}-{name}" & "\n" &
+        koi.testDrawCommands() & "\n"
     return
 
   let image = captureFramebuffer(g_fbWidth, g_fbHeight)
   inc(g_numShots)
 
   let
-    filename = fmt"{g_sceneName}-{name}@{koi.getScale()}.png"
+    filename = g_groupName / fmt"{g_sceneName}-{name}@{koi.getScale()}.png"
     refPath  = g_refDir / filename
 
   case g_mode
