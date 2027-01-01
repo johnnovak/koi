@@ -29,7 +29,8 @@ export CursorShape
 type ItemId* = int64
 
 # {{{ DrawLayer*
-#
+
+# In drawing order; later layers cover the earlier ones
 type
   DrawLayer* = enum
     layerDefault,
@@ -1150,13 +1151,16 @@ proc enumToSeq*[E: enum](): seq[string] =
 # {{{ Draw layers
 
 var
+  # Filled by the widgets during the frame, drawn in `endFrame()`
   g_drawLayers: array[DrawLayer, DrawList]
 
+# Adds custom drawing code to a layer; `body` only runs in `endFrame()`
 template addDrawLayer*(layer: DrawLayer, vg, body: untyped) =
   g_drawLayers[layer].addCustom(proc (vg: NVGContext) =
     body
   )
 
+# Draw list of the current layer; widgets add their commands to this
 template currDrawList(): var DrawList =
   g_drawLayers[g_uiState.currentLayer]
 
