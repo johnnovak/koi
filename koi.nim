@@ -7407,38 +7407,40 @@ proc endScrollView*(height: float = -1.0) =
 
 # {{{ Dialog style
 type DialogStyle* = ref object
-  cornerRadius*:        float
-  bgFillColor*:         Color
+  box*:                 BoxStyle
+  outerStrokeWidth*:    float
+  outerStrokeColor*:    Color
+  innerStrokeWidth*:    float
+  innerStrokeColor*:    Color
   drawTitleBar*:        bool
   titleBarBgFillColor*: Color
   titleBarTextColor*:   Color
-  outerBorderColor*:    Color
-  innerBorderColor*:    Color
-  outerBorderWidth*:    float
-  innerBorderWidth*:    float
   shadow*:              ShadowStyle
 
 var DefaultDialogStyle = DialogStyle(
-  cornerRadius:        7.0,
-  bgFillColor:         gray(0.2),
+  box: BoxStyle(
+    cornerRadius: 7.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(gray(0.2)),
+    strokeColors: stateColors(black())
+  ),
+  outerStrokeWidth:    0.0,
+  outerStrokeColor:    black(),
+  innerStrokeWidth:    0.0,
+  innerStrokeColor:    white(),
   drawTitleBar:        true,
   titleBarBgFillColor: gray(0.05),
   titleBarTextColor:   gray(0.85),
-  outerBorderColor:    black(),
-  innerBorderColor:    white(),
-  outerBorderWidth:    0.0,
-  innerBorderWidth:    0.0
-)
-
-DefaultDialogStyle.shadow = ShadowStyle(
-  enabled:      true,
-  cornerRadius: 12.0,
-  xOffset:      2.0,
-  yOffset:      3.0,
-  widthOffset:  0.0,
-  heightOffset: 0.0,
-  feather:      25.0,
-  color:        black(0.4)
+  shadow: ShadowStyle(
+    enabled:      true,
+    cornerRadius: 12.0,
+    xOffset:      2.0,
+    yOffset:      3.0,
+    widthOffset:  0.0,
+    heightOffset: 0.0,
+    feather:      25.0,
+    color:        black(0.4)
+  )
 )
 
 proc getDefaultDialogStyle*(): DialogStyle =
@@ -7473,33 +7475,32 @@ proc beginDialog*(w, h: float, title: string,
 
     alias(dl, g_drawLayers[layerDialog])
 
-    let (x, y, w, h) = snapToGrid(x, y, w, h)
+    let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
+    let cr = s.box.cornerRadius
 
     dl.addShadow(x, y, w, h, s.shadow)
 
-    # Outer border
-    if s.outerBorderWidth > 0:
-      let bw = s.outerBorderWidth + s.innerBorderWidth
-      let cr = if s.cornerRadius > 0: s.cornerRadius+bw else: 0
+    # Outer stroke
+    if s.outerStrokeWidth > 0:
+      let sw = s.outerStrokeWidth + s.innerStrokeWidth
+      let cr = if cr > 0: cr+sw else: 0
 
-      dl.addRect(x-bw, y-bw, w+bw*2, h+bw*2, cornerRadius=cr,
-                 s.outerBorderColor)
+      dl.addRect(x-sw, y-sw, w+sw*2, h+sw*2, cornerRadius=cr,
+                 s.outerStrokeColor)
 
-    # Inner border
-    if s.innerBorderWidth > 0:
-      let bw = s.innerBorderWidth
-      let cr = if s.cornerRadius > 0: s.cornerRadius+bw else: 0
+    # Inner stroke
+    if s.innerStrokeWidth > 0:
+      let sw = s.innerStrokeWidth
+      let cr = if cr > 0: cr+sw else: 0
 
-      dl.addRect(x-bw, y-bw, w+bw*2, h+bw*2, cornerRadius=cr,
-                 s.innerBorderColor)
+      dl.addRect(x-sw, y-sw, w+sw*2, h+sw*2, cornerRadius=cr,
+                 s.innerStrokeColor)
 
     # Dialog background
-    dl.addRect(x, y, w, h, s.cornerRadius, s.bgFillColor)
+    dl.addRect(x, y, w, h, cornerRadius=cr, s.box.fillColors.normal)
 
     # Title bar
     if s.drawTitleBar:
-      let cr = s.cornerRadius
-
       dl.addRect(x, y, w, TitleBarHeight,
                  CornerRadius(topLeft: cr, topRight: cr),
                  s.titleBarBgFillColor)
@@ -7512,6 +7513,11 @@ proc beginDialog*(w, h: float, title: string,
 
       dl.addText(textX, textY, title, font, fontSize=15.0,
                  haLeft, vaMiddle, s.titleBarTextColor)
+
+    # Outline, drawn last so the title bar doesn't cover it
+    if s.box.strokeWidth > 0:
+      dl.addRect(x, y, w, h, cornerRadius=cr, fill=Color(),
+                 s.box.strokeColors.normal, s.box.strokeWidth)
 
   pushDrawOffset(
     DrawOffset(ox: x, oy: y)
