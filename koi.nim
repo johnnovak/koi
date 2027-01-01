@@ -358,7 +358,7 @@ type
     dx, dy:    float
 
     # Mouse cursor position from the last frame
-    lastmx, lastmy:  float
+    lastMx, lastMy:  float
 
     mbLeftDown:      bool
     mbRightDown:     bool
@@ -651,8 +651,8 @@ proc winHeight*(): float = g_uiState.winHeight
 proc mx*(): float = g_uiState.mx
 proc my*(): float = g_uiState.my
 
-proc lastMx*(): float = g_uiState.lastmx
-proc lastMy*(): float = g_uiState.lastmy
+proc lastMx*(): float = g_uiState.lastMx
+proc lastMy*(): float = g_uiState.lastMy
 
 
 proc hasEvent*(): bool =
@@ -1900,7 +1900,7 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
     # Reset the tooltip show delay if the cursor has been moved inside a
     # widget
     if tt.state == tsShowDelay:
-      let cursorMoved = ui.mx != ui.lastmx or ui.my != ui.lastmy
+      let cursorMoved = ui.mx != ui.lastMx or ui.my != ui.lastMy
       if cursorMoved:
         tt.t0 = currTime()
       tt.text = tooltip
@@ -8086,8 +8086,8 @@ proc beginFrame*() =
   ui.currentLayer = layerDefault
 
   # Store mouse state
-  ui.lastmx = ui.mx
-  ui.lastmy = ui.my
+  ui.lastMx = ui.mx
+  ui.lastMy = ui.my
 
   if ui.widgetMouseDrag:
     (ui.dx, ui.dy) = win.currCursorPos()
