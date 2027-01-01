@@ -3734,6 +3734,7 @@ proc updateHorizScrollBar(id:         ItemId,
                           endVal:     float,
                           value_out:  var float,
                           tooltip:    string = "",
+                          disabled:   bool = false,
                           thumbSize:  float = -1.0,
                           clickStep:  float = -1.0,
                           style:      ScrollBarStyle
@@ -3770,7 +3771,7 @@ proc updateHorizScrollBar(id:         ItemId,
   # Hit testing
   if isHit(x, y, w, h):
     setHot(id)
-    if ui.mbLeftDown and hasNoActiveItem():
+    if not disabled and ui.mbLeftDown and hasNoActiveItem():
       setActive(id)
 
   let insideThumb = mouseInside(thumbX, y, thumbW, h)
@@ -3887,7 +3888,8 @@ proc updateHorizScrollBar(id:         ItemId,
   if isHot(id):
     handleTooltip(id, tooltip)
 
-  let state = if   isHot(id) and hasNoActiveItem(): wsHover
+  let state = if   disabled: wsDisabled
+              elif isHot(id) and hasNoActiveItem(): wsHover
               elif isActive(id): wsDown
               else: wsNormal
 
@@ -3911,6 +3913,7 @@ proc updateVertScrollBar(id:         ItemId,
                          endVal:     float,
                          value_out:  var float,
                          tooltip:    string = "",
+                         disabled:   bool = false,
                          thumbSize:  float = -1.0,
                          clickStep:  float = -1.0,
                          style:      ScrollBarStyle
@@ -3948,7 +3951,7 @@ proc updateVertScrollBar(id:         ItemId,
   # Hit testing
   if isHit(x, y, w, h):
     setHot(id)
-    if ui.mbLeftDown and hasNoActiveItem():
+    if not disabled and ui.mbLeftDown and hasNoActiveItem():
       setActive(id)
 
   let insideThumb = mouseInside(x, thumbY, w, thumbH)
@@ -4063,7 +4066,8 @@ proc updateVertScrollBar(id:         ItemId,
   if isHot(id):
     handleTooltip(id, tooltip)
 
-  let state = if   isHot(id) and hasNoActiveItem(): wsHover
+  let state = if   disabled: wsDisabled
+              elif isHot(id) and hasNoActiveItem(): wsHover
               elif isActive(id): wsDown
               else: wsNormal
 
@@ -4085,13 +4089,14 @@ proc horizScrollBar(id:         ItemId,
                     endVal:     float,
                     value_out:  var float,
                     tooltip:    string = "",
+                    disabled:   bool = false,
                     thumbSize:  float = -1.0,
                     clickStep:  float = -1.0,
                     style:      ScrollBarStyle = DefaultScrollBarStyle) =
 
   let params = updateHorizScrollBar(id, x, y, w, h, startVal, endVal,
-                                    value_out, tooltip, thumbSize, clickStep,
-                                    style)
+                                    value_out, tooltip, disabled, thumbSize,
+                                    clickStep, style)
 
   currDrawList.addScrollBar(params, style)
 
@@ -4103,13 +4108,14 @@ proc vertScrollBar(id:         ItemId,
                    endVal:     float,
                    value_out:  var float,
                    tooltip:    string = "",
+                   disabled:   bool = false,
                    thumbSize:  float = -1.0,
                    clickStep:  float = -1.0,
                    style:      ScrollBarStyle = DefaultScrollBarStyle) =
 
   let params = updateVertScrollBar(id, x, y, w, h, startVal, endVal,
-                                   value_out, tooltip, thumbSize, clickStep,
-                                   style)
+                                   value_out, tooltip, disabled, thumbSize,
+                                   clickStep, style)
 
   currDrawList.addScrollBar(params, style)
 
@@ -4144,6 +4150,7 @@ template horizScrollBar*(x, y, w, h: float,
                          endVal:    float,
                          value:     var float,
                          tooltip:   string = "",
+                         disabled:  bool = false,
                          thumbSize: float = -1.0,
                          clickStep: float = -1.0,
                          style:     ScrollBarStyle = DefaultScrollBarStyle) =
@@ -4151,8 +4158,8 @@ template horizScrollBar*(x, y, w, h: float,
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  horizScrollBar(id, x, y, w, h, startVal, endVal, value, tooltip, thumbSize,
-                 clickStep, style)
+  horizScrollBar(id, x, y, w, h, startVal, endVal, value, tooltip, disabled,
+                 thumbSize, clickStep, style)
 
 
 template vertScrollBar*(x, y, w, h: float,
@@ -4160,6 +4167,7 @@ template vertScrollBar*(x, y, w, h: float,
                         endVal:     float,
                         value:      var float,
                         tooltip:    string = "",
+                        disabled:   bool = false,
                         thumbSize:  float = -1.0,
                         clickStep:  float = -1.0,
                         style:      ScrollBarStyle = DefaultScrollBarStyle) =
@@ -4167,8 +4175,8 @@ template vertScrollBar*(x, y, w, h: float,
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  vertScrollBar(id, x, y, w, h, startVal, endVal, value, tooltip, thumbSize,
-                clickStep, style)
+  vertScrollBar(id, x, y, w, h, startVal, endVal, value, tooltip, disabled,
+                thumbSize, clickStep, style)
 
 # }}}
 
