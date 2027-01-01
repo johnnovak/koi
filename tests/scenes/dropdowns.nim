@@ -145,7 +145,7 @@ proc dropDownAlignScenes() =
     right   = 0
 
   var style = getDefaultDropDownStyle()
-  style.itemListAlign = haRight
+  style.itemList.align = haRight
 
   proc ui() =
     koi.dropDown(200, 10, 60, 22, items, centred)
@@ -162,8 +162,8 @@ proc dropDownFontScenes() =
   var selected = 0
 
   var style = getDefaultDropDownStyle()
-  style.item.fontFace = "sans"
-  style.item.fontSize = 18.0
+  style.itemList.item.label.fontFace = "sans"
+  style.itemList.item.label.fontSize = 18.0
 
   proc ui() =
     koi.dropDown(10, 10, 60, 24, @["A long item, mmmmmmmm", "B"], selected,

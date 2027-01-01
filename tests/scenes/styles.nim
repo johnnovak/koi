@@ -48,7 +48,7 @@ proc defaultStyleScenes() =
     s.track.cornerRadius = 0
 
   change(getDefaultDropDownStyle, setDefaultDropDownStyle):
-    s.buttonCornerRadius = 0
+    s.box.cornerRadius = 0
 
   change(getDefaultTextFieldStyle, setDefaultTextFieldStyle):
     s.textColor = red()
@@ -218,18 +218,12 @@ proc styleStateScenes() =
   slider.value.colors     = stateColors(pIcon)
 
   var dropDown = getDefaultDropDownStyle()
-  dropDown.buttonCornerRadius   = 3
-  dropDown.buttonStrokeWidth    = 1
-  dropDown.itemListCornerRadius = 6
-  dropDown.itemListStrokeWidth  = 2
-  dropDown.itemListFillColor    = stateColor(pPopup, wsNormal)
-  dropDown.itemListStrokeColor  = stateColor(pPopupStroke, wsNormal)
-  dropDown.itemBgFillColorHover = stateColor(pItemFill, wsHover)
-  dropDown.shadow.color         = stateColor(pShadow, wsNormal)
-  setColors(dropDown, buttonFillColor, pFill)
-  setColors(dropDown, buttonStrokeColor, pStroke)
-  dropDown.label.colors = stateColors(pText)
-  dropDown.item.colors  = stateColors(pItem)
+  dropDown.box                          = boxStyle(3, 1, pFill, pStroke)
+  dropDown.label.colors                 = stateColors(pText)
+  dropDown.itemList.box                 = boxStyle(6, 2, pPopup, pPopupStroke)
+  dropDown.itemList.item.label.colors   = stateColors(pItem)
+  dropDown.itemList.item.box.fillColors = stateColors(pItemFill)
+  dropDown.itemList.shadow.color        = stateColor(pShadow, wsNormal)
 
   var field = getDefaultTextFieldStyle()
   field.bgCornerRadius = 4
