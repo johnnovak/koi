@@ -23,7 +23,6 @@
 
 - Global expandable arrays
 
-- OS X specific shortcuts (e.g. Ctrl-A = Select All on Win)
 - Value stepper widget
 - Proper tooltip sizing/formatting (requires multi-line wrapping...)
 - Scroll wheel support (where it makes sense)
