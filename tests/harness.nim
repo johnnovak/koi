@@ -243,8 +243,9 @@ proc shot*(name: string) =
 # All of these render a frame after the input event, except for the queue*
 # procs
 
-proc queueButton*(pressed: bool, mods: set[ModifierKey] = {}) =
-  koi.testEvent(Event(kind: ekMouseButton, button: mbLeft, pressed: pressed,
+proc queueButton*(pressed: bool, mods: set[ModifierKey] = {},
+                  button: MouseButton = mbLeft) =
+  koi.testEvent(Event(kind: ekMouseButton, button: button, pressed: pressed,
                       mods: mods))
 
 proc queueKey*(k: Key, mods: set[ModifierKey] = {}) =

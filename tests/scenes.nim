@@ -1163,6 +1163,248 @@ proc miscScenes() =
   koi.closePopup()
 
 # }}}
+# {{{ Default styles
+proc defaultStyleScenes() =
+  var restoreProcs: seq[proc ()]
+
+  # Changes a default style until the end of the scene
+  template change(getStyle, setStyle, body: untyped) =
+    block:
+      let oldStyle     = getStyle()
+      var s {.inject.} = getStyle()
+      body
+      setStyle(s)
+      restoreProcs.add(proc () = setStyle(oldStyle))
+
+  change(getDefaultShadowStyle, setDefaultShadowStyle):
+    s.color = red()
+
+  change(getDefaultPopupStyle, setDefaultPopupStyle):
+    s.shadow.color = green()
+
+  change(getDefaultLabelStyle, setDefaultLabelStyle):
+    s.color = yellow()
+
+  change(getDefaultButtonStyle, setDefaultButtonStyle):
+    s.cornerRadius = 0
+
+  change(getDefaultToggleButtonStyle, setDefaultToggleButtonStyle):
+    s.cornerRadius = 0
+
+  change(getDefaultCheckBoxStyle, setDefaultCheckBoxStyle):
+    s.cornerRadius = 0
+
+  change(getDefaultRadioButtonsStyle, setDefaultRadioButtonsStyle):
+    s.buttonCornerRadius = 0
+
+  change(getDefaultScrollBarStyle, setDefaultScrollBarStyle):
+    s.trackCornerRadius = 0
+
+  change(getDefaultDropDownStyle, setDefaultDropDownStyle):
+    s.buttonCornerRadius = 0
+
+  change(getDefaultTextFieldStyle, setDefaultTextFieldStyle):
+    s.textColor = red()
+
+  change(getDefaultTextAreaStyle, setDefaultTextAreaStyle):
+    s.textColor = red()
+
+  change(getDefaultSliderStyle, setDefaultSliderStyle):
+    s.trackCornerRadius = 0
+
+  change(getDefaultSectionHeaderStyle, setDefaultSectionHeaderStyle):
+    s.triangleColor = red()
+
+  change(getDefaultSubSectionHeaderStyle, setDefaultSubSectionHeaderStyle):
+    s.triangleColor = green()
+
+  change(getDefaultScrollViewStyle, setDefaultScrollViewStyle):
+    s.vertScrollBarWidth = 30
+
+  change(getDefaultDialogStyle, setDefaultDialogStyle):
+    s.titleBarBgColor = blue()
+
+  var
+    on     = true
+    idx    = 1
+    value  = 50.0
+    text   = "Text"
+    dialog = false
+
+  proc ui() =
+    koi.label(10, 10, 100, 22, "Label")
+    discard koi.button(10, 40, 100, 22, "Button")
+    koi.toggleButton(10, 70, 100, 22, on, "Off", "On")
+    koi.checkBox(10, 100, 22, on)
+    koi.radioButtons(10, 130, 100, 22, @["One", "Two"], idx)
+    koi.horizScrollBar(10, 160, 100, 22, 0, 100, value)
+    koi.dropDown(10, 190, 100, 22, @["One", "Two"], idx)
+    koi.textField(10, 220, 100, 22, text)
+    koi.textArea(130, 10, 100, 60, text)
+    koi.horizSlider(130, 80, 100, 22, 0, 100, value)
+
+    koi.beginScrollView(x=250, y=10, w=150, h=80)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 150
+    initAutoLayout(ap)
+
+    if koi.sectionHeader("Section", on):
+      discard koi.subSectionHeader("Sub-section", on)
+      koi.label("Label")
+    koi.endScrollView()
+
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.drawShadow(140, 120, 80, 40)
+
+    if dialog:
+      koi.beginDialog(200, 100, "Dialog")
+      koi.endDialog()
+
+    elif koi.beginPopup(100, 50, 250, 110, 50, 22):
+      koi.endPopup()
+
+  uiScene("default-styles", ui)
+  moveTo(260, 140); shot("normal")
+  koi.closePopup()
+
+  dialog = true
+  moveTo(390, 20);  frame()
+  shot("dialog")
+
+  for restore in restoreProcs: restore()
+
+# }}}
+# {{{ Layout
+proc layoutScenes() =
+  var
+    pixels = @[255'u8, 0, 0, 255,  0, 255, 0, 255]
+    idx    = 0
+    text   = "Text"
+
+  let
+    image = vg.createImageRGBA(2, 1, {ifNearest, ifRepeatX}, pixels)
+    paint = vg.imagePattern(0, 0, 20, 20, 0, image, 1.0)
+
+  proc customItem(color: Color) =
+    koi.nextItemHeight(10)
+    koi.autoLayoutPre()
+
+    let
+      x = koi.autoLayoutNextX() + 10
+      y = koi.autoLayoutNextY() + 10
+      w = koi.autoLayoutNextItemWidth()
+      h = koi.autoLayoutNextItemHeight()
+
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.beginPath()
+      vg.rect(x, y, w, h)
+      vg.fillColor(color)
+      vg.fill()
+
+    koi.autoLayoutPost()
+
+  proc ui() =
+    koi.beginView(hashId("view"), 10, 10, 300, 300)
+
+    var ap = DefaultAutoLayoutParams
+
+    ap.rowWidth    = 300
+    ap.itemsPerRow = 3
+    ap.labelWidth  = 100
+
+    initAutoLayout(ap)
+
+    koi.label("First")
+    koi.nextItemWidth(120)
+    koi.image(paint)
+    koi.nextItemWidth(40)
+    discard koi.button("B")
+
+    koi.nextRowHeight(40)
+    koi.label("Row height")
+    koi.nextItemWidth(120)
+    koi.nextItemHeight(20)
+    koi.textField(text)
+    koi.nextItemWidth(60)
+    koi.dropDown(@["One", "Two"], idx)
+
+    customItem(red())
+    customItem(blue())
+    koi.nextLayoutColumn()
+
+    koi.label("Last row")
+
+    koi.endView()
+
+  uiScene("layout", ui)
+  shot("normal")
+  vg.deleteImage(image)
+
+# }}}
+# {{{ UI state
+proc uiStateScenes() =
+  var
+    dialog  = false
+    hitClip = false
+    fruit   = fOrange
+
+  proc ui() =
+    koi.dropDown(10, 70, 100, 22, fruit)
+
+    if hitClip: koi.setHitClip(120, 70, 50, 22)
+    discard koi.button(120, 70, 100, 22, "Button")
+    if hitClip: koi.resetHitClip()
+
+    # The state of the widgets above
+    let state = fmt"hot {koi.hasHotItem()}, active {koi.hasActiveItem()}, " &
+                fmt"captured {koi.focusCaptured()}, " &
+                fmt"dialog {koi.isDialogOpen()}"
+
+    let buttons = fmt"left {koi.mbLeftDown()}, right {koi.mbRightDown()}, " &
+                  fmt"middle {koi.mbMiddleDown()}"
+
+    koi.label(10, 10, 400, 22, state)
+    koi.label(10, 40, 400, 22, buttons)
+
+    if dialog:
+      koi.beginDialog(200, 100, "Dialog")
+      koi.endDialog()
+
+  uiScene("ui-state", ui)
+  shot("normal")
+  moveTo(200, 80);              shot("hot")
+  press();                      shot("active")
+  release()
+  queueButton(pressed=true,  button=mbRight);  shot("right-button")
+  queueButton(pressed=false, button=mbRight);  frame()
+  queueButton(pressed=true,  button=mbMiddle); shot("middle-button")
+  queueButton(pressed=false, button=mbMiddle); frame()
+
+  hitClip = true;               shot("outside-hit-clip")
+  moveTo(130, 80);              shot("inside-hit-clip")
+
+  click(20, 80); frame();       shot("drop-down")
+  key(keyEscape)
+  dialog = true; frame();       shot("dialog")
+
+# }}}
+# {{{ Rendering to images
+proc renderToImageScenes() =
+  let image = vg.renderToImage(80, 40, pxRatio=1.0, {}):
+    vg.beginPath()
+    vg.roundedRect(5, 5, 70, 30, 8)
+    vg.fillColor(blue())
+    vg.fill()
+
+  proc ui() =
+    koi.image(10, 10, 80, 40, vg.imagePattern(0, 0, 80, 40, 0, image, 1.0))
+
+  uiScene("render-to-image", ui)
+  shot("normal")
+  vg.deleteImage(image)
+
+# }}}
 
 proc runScenes() =
   buttonScenes()
@@ -1186,6 +1428,10 @@ proc runScenes() =
   tooltipTimingScenes()
   popupScenes()
   miscScenes()
+  defaultStyleScenes()
+  layoutScenes()
+  uiStateScenes()
+  renderToImageScenes()
 
 # }}}
 # {{{ Main
