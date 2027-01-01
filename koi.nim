@@ -7065,7 +7065,7 @@ proc colorWheel(x, y, w, h: float; hue, sat, val: var float) =
 # }}}
 # {{{ color()
 proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
-           style: ColorStyle = DefaultColorStyle) =
+           disabled: bool = false, style: ColorStyle = DefaultColorStyle) =
   alias(ui, g_uiState)
   alias(s, style)
   alias(cs, ui.colorPickerState)
@@ -7086,13 +7086,13 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
       if sc == g_copyColorShortcut:
         setEventHandled()
         cs.colorCopyBuffer = color.some
-      elif sc == g_pasteColorShortcut:
+      elif sc == g_pasteColorShortcut and not disabled:
         setEventHandled()
         if cs.colorCopyBuffer.isSome:
           color_out = cs.colorCopyBuffer.get
 
     # Handle open colorpicker popup
-    if ui.mbLeftDown and hasNoActiveItem():
+    if not disabled and ui.mbLeftDown and hasNoActiveItem():
       cs.activeItem = id
       cs.opened = true
       cs.mouseMode = cmmNormal
@@ -7270,14 +7270,17 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
   block:
     alias(dl, currDrawList)
 
-    let state = if   cs.activeItem == id: wsActive
+    let state = if   disabled: wsDisabled
+                elif cs.activeItem == id: wsActive
                 elif isHit(x, y, w, h) and hasNoActiveItem(): wsHover
                 else: wsNormal
+
+    let alpha = if disabled: 0.5 else: 1.0
 
     # it's important to use "unsnapped" x & y coords here
     let checkeredFill = imageFill(g_checkeredImage, x=ox+x, y=oy+y,
                                   w=g_checkeredImageSize,
-                                  h=g_checkeredImageSize)
+                                  h=g_checkeredImageSize, alpha=alpha)
 
     let
       (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
@@ -7291,10 +7294,11 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
       alphaCornerRadius = CornerRadius(topRight: cr, bottomRight: cr)
 
     dl.addRect(x, y, colorWidth, h, colorCornerRadius,
-               fill=color.withAlpha(1.0))
+               fill=color.withAlpha(alpha))
 
     dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=checkeredFill)
-    dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius, fill=color)
+    dl.addRect(alphaX, y, alphaWidth, h, alphaCornerRadius,
+               fill=color.scaleAlpha(alpha))
 
     dl.addRect(x, y, w, h, cornerRadius=cr, fill=Color(),
                strokeColor=s.box.strokeColors.forState(state),
@@ -7304,14 +7308,16 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
 # {{{ Color templates
 
 template color*(x, y, w, h: float, col: var Color,
+                disabled: bool = false,
                 style: ColorStyle = DefaultColorStyle) =
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  color(id, x, y, w, h, col, style)
+  color(id, x, y, w, h, col, disabled, style)
 
 
 template color*(col: var Color,
+                disabled: bool = false,
                 style: ColorStyle = DefaultColorStyle) =
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
@@ -7321,7 +7327,7 @@ template color*(col: var Color,
   color(id,
         g_uiState.autoLayoutState.x, autoLayoutNextY(),
         autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-        col, style)
+        col, disabled, style)
 
   autoLayoutPost()
 

@@ -454,7 +454,7 @@ proc colorStyleScene() =
   var c = rgba(1.0, 0.5, 0.1, 0.6)
 
   proc ui() =
-    koi.color(20, 20, 100, 22, c, style)
+    koi.color(20, 20, 100, 22, c, style=style)
 
   uiScene("style-color", ui)
   moveTo(40, 30); shot("hover")
@@ -595,6 +595,8 @@ proc disabledScene() =
     idx   = 1
     idxs  = @[0, 1]
     value = 40.0
+    c     = rgba(0.9, 0.3, 0.2, 0.5)
+    c2    = green()
 
   proc ui() =
     koi.radioButtons(10, 10, 100, 22, Labels, idx, disabled=true)
@@ -603,17 +605,26 @@ proc disabledScene() =
     koi.vertScrollBar(130, 40, 22, 80, 0, 100, value, disabled=true)
     koi.horizSlider(10, 70, 100, 22, 0, 100, value, label="L", disabled=true)
     koi.vertSlider(160, 40, 22, 80, 0, 100, value, disabled=true)
+    koi.color(10, 100, 100, 22, c, disabled=true)
+    koi.color(10, 130, 100, 22, c2)
 
   uiScene("disabled", ui)
   for (x, y) in [(20.0, 20.0), (140.0, 20.0), (20.0, 50.0), (140.0, 50.0),
-                 (20.0, 80.0), (170.0, 50.0)]:
+                 (20.0, 80.0), (170.0, 50.0), (20.0, 110.0)]:
     click(x, y); frame()
+
+  # Pasting a colour must not change the disabled one either
+  koi.setShortcuts(smLinux)
+  moveTo(20, 140); key(keyC, {mkCtrl})
+  moveTo(20, 110); key(keyV, {mkCtrl})
+  koi.setShortcuts(DefaultShortcutMode)
 
   shot("clicked")
 
   doAssert idx   == 1
   doAssert idxs  == @[0, 1]
   doAssert value == 40
+  doAssert c     == rgba(0.9, 0.3, 0.2, 0.5)
 
 # }}}
 # {{{ run*()
