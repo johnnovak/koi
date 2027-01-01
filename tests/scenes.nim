@@ -321,6 +321,98 @@ proc sliderBarScenes() =
   shot("normal")
 
 # }}}
+# {{{ Dragging
+proc dragScenes() =
+  var
+    h1 = 30.0
+    h2 = 30.0
+    v1 = 30.0
+    v2 = 30.0
+
+    s1 = 30.0
+    s2 = 30.0
+    s3 = 30.0
+
+  proc ui() =
+    koi.horizScrollBar(10, 10, 200, 22, 0, 100, h1, thumbSize=20, clickStep=10)
+    koi.horizScrollBar(10, 40, 200, 22, 100, 0, h2, thumbSize=20, clickStep=10)
+    koi.vertScrollBar(230, 10, 22, 200, 0, 100, v1, thumbSize=20, clickStep=10)
+    koi.vertScrollBar(260, 10, 22, 200, 100, 0, v2, thumbSize=20, clickStep=10)
+
+    koi.horizSlider(10, 70, 200, 22, 0, 100, s1)
+    koi.horizSlider(10, 100, 200, 22, 100, 0, s2)
+    koi.vertSlider(290, 10, 22, 200, 0, 100, s3)
+
+  # The value moves slower if Shift is pressed, and even slower with Shift+Alt
+  proc testFineDrag(name: string, x1, y1, dx, dy: float) =
+    drag(x1, y1, x1 + dx, y1 + dy);     shot(name & "-drag")
+    holdKey(keyLeftShift); frame()
+    moveTo(x1 + dx*3, y1 + dy*3);       shot(name & "-fine-drag")
+    holdKey(keyLeftAlt); frame()
+    moveTo(x1 + dx*9, y1 + dy*9);       shot(name & "-ultra-fine-drag")
+    releaseKey(keyLeftAlt)
+    releaseKey(keyLeftShift); frame();  shot(name & "-drag-again")
+    release()
+
+  # Holding down the button moves the thumb until it's under the cursor
+  proc testTrackClick(name: string, x, y: float) =
+    moveTo(x, y)
+    press()
+    frame();                    shot(name & "-track-click")
+    wait(0.4); wait(0.1);       shot(name & "-track-repeat")
+    for _ in 1..10: wait(0.1)
+    shot(name & "-track-end")
+    release()
+
+  uiScene("drag-scrollbar", ui)
+  testFineDrag("horiz",          x1=80, y1=20, dx=20, dy=0)
+  testFineDrag("horiz-inverted", x1=140, y1=50, dx = -20, dy=0)
+  testFineDrag("vert",           x1=240, y1=75, dx=0, dy=20)
+  testFineDrag("vert-inverted",  x1=270, y1=140, dx=0, dy = -20)
+
+  testTrackClick("horiz",          x=20, y=20)
+  testTrackClick("horiz-inverted", x=200, y=50)
+  testTrackClick("vert",           x=240, y=200)
+  testTrackClick("vert-inverted",  x=270, y=20)
+
+  uiScene("drag-slider", ui)
+  testFineDrag("horiz",          x1=50, y1=80, dx=20, dy=0)
+  testFineDrag("horiz-inverted", x1=150, y1=110, dx = -20, dy=0)
+  testFineDrag("vert",           x1=300, y1=150, dx=0, dy = -20)
+
+# }}}
+# {{{ Entering slider values
+proc sliderEditScenes() =
+  var value = 30.0
+
+  proc ui() =
+    koi.horizSlider(10, 10, 200, 22, 0, 100, value, label="Value")
+
+  proc enter(s: string) =
+    click(50, 20); frame()
+    key(keyBackspace)
+    typeText(s)
+    key(keyEnter); frame(); frame()
+
+  uiScene("slider-edit", ui)
+  enter("42.5"); shot("valid")
+  enter("101");  shot("too-large")
+  enter("-1");   shot("too-small")
+  enter("50")
+  enter("abc");  shot("not-a-number")
+  enter("");     shot("empty")
+
+  click(50, 20); frame()
+  typeText("70")
+  key(keyEscape); frame()
+  shot("cancelled")
+
+  click(50, 20); frame()
+  typeText("80")
+  click(300, 300); frame()
+  shot("click-outside")
+
+# }}}
 # {{{ Drop-downs
 proc dropDownScenes() =
   var
@@ -352,6 +444,45 @@ proc dropDownScenes() =
   moveTo(200, 100); shot("long-item-hover")
   scroll(-5);       shot("long-scrolled")
   moveTo(266, 100); shot("long-scrollbar-hover")
+
+# }}}
+# {{{ Drop-down size
+proc dropDownSizeScenes() =
+  var
+    a = 0
+    b = 0
+    c = 9
+
+  var items: seq[string]
+  for i in 1..10: items.add(fmt"Item number {i}")
+
+  proc ui() =
+    let y = koi.winHeight()
+
+    # Fits above, doesn't fit in either direction (more space below, then more
+    # space above)
+    koi.dropDown(10,  y-40, 110, 22, items, a)
+    koi.dropDown(130, y*0.5 - 40, 110, 22, items, b)
+    koi.dropDown(250, y*0.5 + 20, 110, 22, items, c)
+
+  proc open(x, y: float) =
+    click(x, y); frame()
+
+  uiScene("dropdown-size", ui)
+  let y = koi.winHeight()
+
+  open(20, y-30);  shot("above")
+  key(keyEscape);  frame()
+  shot("escape")
+
+  open(140, y*0.5 - 30);    shot("cropped-below")
+  scroll(-20)
+  moveTo(140, y*0.5 + 10);  shot("cropped-below-scrolled")
+  press(); release();       shot("cropped-below-selected")
+
+  open(260, y*0.5 + 30);    shot("cropped-above")
+  moveTo(260, y*0.5 - 10);  shot("cropped-above-hover")
+  moveTo(20, 20);           shot("moved-away")
 
 # }}}
 # {{{ Text
@@ -637,7 +768,10 @@ proc runScenes() =
   customDrawScenes()
   valueScenes()
   sliderBarScenes()
+  dragScenes()
+  sliderEditScenes()
   dropDownScenes()
+  dropDownSizeScenes()
   textScenes()
   scrollViewScenes()
   colorScenes()
