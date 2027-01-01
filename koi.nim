@@ -6106,44 +6106,34 @@ template textArea*(
 # {{{ Slider style
 
 type SliderStyle* = ref object
-  trackCornerRadius*:     float
-  trackPad*:              float
-  trackStrokeWidth*:      float
-  trackStrokeColor*:      Color
-  trackStrokeColorHover*: Color
-  trackStrokeColorDown*:  Color
-  trackFillColor*:        Color
-  trackFillColorHover*:   Color
-  trackFillColorDown*:    Color
-  valuePrecision*:        Natural
-  valueSuffix*:           string
-  valueCornerRadius*:     float
-  sliderFillColor*:       Color
-  sliderFillColorHover*:  Color
-  sliderFillColorDown*:   Color
-  label*:                 LabelStyle
-  value*:                 LabelStyle
-  cursorFollowsValue*:    bool
+  track*:              BoxStyle
+  trackPad*:           float
+  bar*:                BoxStyle
+  label*:              LabelStyle
+  value*:              LabelStyle
+  valuePrecision*:     Natural
+  valueSuffix*:        string
+  cursorFollowsValue*: bool
 
 var DefaultSliderStyle = SliderStyle(
-  trackCornerRadius:     10.0,
-  trackPad:              3.0,
-  trackStrokeWidth:      0.0,
-  trackStrokeColor:      black(),
-  trackStrokeColorHover: black(),
-  trackStrokeColorDown:  black(),
-  trackFillColor:        gray(0.6),
-  trackFillColorHover:   gray(0.7),
-  trackFillColorDown:    gray(0.6),
-  valuePrecision:        3,
-  valueSuffix:           "",
-  valueCornerRadius:     8.0,
-  sliderFillColor:       gray(0.25),
-  sliderFillColorHover:  gray(0.25),
-  sliderFillColorDown:   gray(0.25),
-  label:                 getDefaultLabelStyle(),
-  value:                 getDefaultLabelStyle(),
-  cursorFollowsValue:    true
+  track: BoxStyle(
+    cornerRadius: 10.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=gray(0.6)),
+    strokeColors: stateColors(black())
+  ),
+  trackPad: 3.0,
+  bar: BoxStyle(
+    cornerRadius: 8.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(gray(0.25))
+  ),
+  label:              getDefaultLabelStyle(),
+  value:              getDefaultLabelStyle(),
+  valuePrecision:     3,
+  valueSuffix:        "",
+  cursorFollowsValue: true
 )
 
 with DefaultSliderStyle:
@@ -6160,26 +6150,6 @@ proc getDefaultSliderStyle*(): SliderStyle =
 
 proc setDefaultSliderStyle*(style: SliderStyle) =
   DefaultSliderStyle = style.deepCopy
-
-# }}}
-# {{{ getSliderColors()
-func getSliderColors(state: WidgetState, style: SliderStyle): auto =
-  alias(s, style)
-
-  case state
-  of wsHover:
-    (track:       s.trackFillColorHover,
-     trackStroke: s.trackStrokeColorHover,
-     slider:      s.sliderFillColorHover)
-
-  of wsDown, wsActiveDown:
-    (track:       s.trackFillColorDown,
-     trackStroke: s.trackStrokeColorDown,
-     slider:      s.sliderFillColorDown)
-  else:
-    (track:       s.trackFillColor,
-     trackStroke: s.trackStrokeColor,
-     slider:      s.sliderFillColor)
 
 # }}}
 # {{{ horizSlider()
@@ -6293,10 +6263,8 @@ proc horizSlider(id:         ItemId,
                 elif isActive(id): wsDown
                 else: wsNormal
 
-    let sw = s.trackStrokeWidth
+    let sw = s.track.strokeWidth
     let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
-
-    let colors = getSliderColors(state, s)
 
     func groupedCornerRadius(r: float): CornerRadius =
       case grouping
@@ -6305,10 +6273,11 @@ proc horizSlider(id:         ItemId,
       of wgMiddle: cornerRadius(0)
       of wgEnd:    CornerRadius(bottomRight: r, bottomLeft: r)
 
-    let trackCornerRadius = groupedCornerRadius(s.trackCornerRadius)
+    let trackCornerRadius = groupedCornerRadius(s.track.cornerRadius)
 
     # Draw track background
-    dl.addRect(x, y, w, h, trackCornerRadius, colors.track)
+    dl.addRect(x, y, w, h, trackCornerRadius,
+               s.track.fillColors.forState(state))
 
     if not (ss.editModeItem == id and ss.state == ssEditValue):
       # Draw slider bar
@@ -6317,20 +6286,21 @@ proc horizSlider(id:         ItemId,
         vy = y + s.trackPad
         vw = w - s.trackPad*2
         vh = h - s.trackPad*2
-        cr = s.valueCornerRadius
+        cr = s.bar.cornerRadius
 
         # TODO hacky
         barW = (newPosX - vx).int + (if sw mod 2 == 1: 0.5 else: 0)
 
       # Only the right edge must be clipped, hence the extra padding
       let
-        clipX = vx - 1
-        clipY = vy - 1
-        clipW = barW + 1
-        clipH = vh + 2
+        pad   = max(s.bar.strokeWidth, 1)
+        clipX = vx - pad
+        clipY = vy - pad
+        clipW = barW + pad
+        clipH = vh + pad*2
 
       dl.pushClip(clipX, clipY, clipW, clipH)
-      dl.addRect(vx, vy, vw, vh, groupedCornerRadius(cr), colors.slider)
+      dl.addBox(vx, vy, vw, vh, groupedCornerRadius(cr), state, s.bar)
       dl.popClip()
 
       # Draw label text
@@ -6343,7 +6313,7 @@ proc horizSlider(id:         ItemId,
 
     # Draw track outline
     dl.addRect(x, y, w, h, trackCornerRadius, fill=Color(),
-               colors.trackStroke, strokeWidth=sw)
+               s.track.strokeColors.forState(state), strokeWidth=sw)
 
   # Handle text field edit mode
   if isActive(id) and ss.state == ssEditValue:
@@ -6503,13 +6473,12 @@ proc vertSlider(id:         ItemId,
                 elif isActive(id): wsDown
                 else: wsNormal
 
-    let sw = s.trackStrokeWidth
+    let sw = s.track.strokeWidth
     let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
 
-    let colors = getSliderColors(state, s)
-
     # Draw track background
-    dl.addRect(x, y, w, h, s.trackCornerRadius, colors.track)
+    dl.addRect(x, y, w, h, s.track.cornerRadius,
+               s.track.fillColors.forState(state))
 
     # Draw value
     let
@@ -6517,13 +6486,12 @@ proc vertSlider(id:         ItemId,
       vy = newPosY
       vw = w - s.trackPad*2
       vh = y + h - newPosY - s.trackPad
-      cr = s.valueCornerRadius
 
-    dl.addRect(vx, vy, vw, vh, cornerRadius=cr, colors.slider)
+    dl.addBox(vx, vy, vw, vh, state, s.bar)
 
     # Draw track outline
-    dl.addRect(x, y, w, h, s.trackCornerRadius, fill=Color(),
-               colors.trackStroke, strokeWidth=sw)
+    dl.addRect(x, y, w, h, s.track.cornerRadius, fill=Color(),
+               s.track.strokeColors.forState(state), strokeWidth=sw)
 
   if isHot(id):
     handleTooltip(id, tooltip)
@@ -6601,23 +6569,24 @@ with ColorPickerRadioButtonStyle.label:
 
 
 var ColorPickerSliderStyle = SliderStyle(
-  trackCornerRadius:     4.0,
-  trackPad:              0.0,
-  trackStrokeWidth:      1.0,
-  trackStrokeColor:      gray(0.1),
-  trackStrokeColorHover: gray(0.1),
-  trackStrokeColorDown:  gray(0.1),
-  trackFillColor:        gray(0.25),
-  trackFillColorHover:   gray(0.30),
-  trackFillColorDown:    gray(0.25),
-  sliderFillColor:       gray(0.45),
-  sliderFillColorHover:  gray(0.55),
-  sliderFillColorDown:   gray(0.45),
-  label:                 getDefaultLabelStyle(),
-  value:                 getDefaultLabelStyle(),
-  valuePrecision:        0,
-  valueCornerRadius:     4,
-  cursorFollowsValue:    true
+  track: BoxStyle(
+    cornerRadius: 4.0,
+    strokeWidth:  1.0,
+    fillColors:   stateColors(normal=gray(0.25), hover=gray(0.30),
+                              down=gray(0.25)),
+    strokeColors: stateColors(gray(0.1))
+  ),
+  trackPad: 0.0,
+  bar: BoxStyle(
+    cornerRadius: 4.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.45), hover=gray(0.55),
+                              down=gray(0.45))
+  ),
+  label:              getDefaultLabelStyle(),
+  value:              getDefaultLabelStyle(),
+  valuePrecision:     0,
+  cursorFollowsValue: true
 )
 
 with ColorPickerSliderStyle:

@@ -222,8 +222,8 @@ proc loadData(vg: NVGContext) =
 
 
 var propsSliderStyle = getDefaultSliderStyle()
-propsSliderStyle.trackCornerRadius = 8.0
-propsSliderStyle.valueCornerRadius = 6.0
+propsSliderStyle.track.cornerRadius = 8.0
+propsSliderStyle.bar.cornerRadius   = 6.0
 
 proc renderUI*() =
   koi.beginFrame()

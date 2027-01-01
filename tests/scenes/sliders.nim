@@ -32,11 +32,11 @@ proc valueScenes() =
 
   var ss = getDefaultSliderStyle()
 
-  ss.trackStrokeWidth  = 1.0
-  ss.trackStrokeColor  = white()
-  ss.trackCornerRadius = 4.0
-  ss.valueCornerRadius = 4.0
-  ss.valueSuffix       = "%"
+  ss.track.strokeWidth         = 1.0
+  ss.track.strokeColors.normal = white()
+  ss.track.cornerRadius        = 4.0
+  ss.bar.cornerRadius          = 4.0
+  ss.valueSuffix               = "%"
 
   var sbs = getDefaultScrollBarStyle()
 
@@ -98,8 +98,8 @@ proc sliderBarScenes() =
 
   var ss = getDefaultSliderStyle()
 
-  ss.trackStrokeWidth = 1.0
-  ss.trackStrokeColor = white()
+  ss.track.strokeWidth         = 1.0
+  ss.track.strokeColors.normal = white()
 
   proc ui() =
     for i in 0..vals.high:
