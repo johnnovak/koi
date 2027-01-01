@@ -57,7 +57,7 @@ proc defaultStyleScenes() =
     s.textColor = red()
 
   change(getDefaultSliderStyle, setDefaultSliderStyle):
-    s.trackCornerRadius = 0
+    s.track.cornerRadius = 0
 
   change(getDefaultSectionHeaderStyle, setDefaultSectionHeaderStyle):
     s.triangleColor = red()
@@ -211,14 +211,11 @@ proc styleStateScenes() =
   scrollBar.thumb = boxStyle(4, 2, pThumb, pThumbStroke)
 
   var slider = getDefaultSliderStyle()
-  slider.trackCornerRadius = 8
-  slider.trackStrokeWidth  = 2
-  slider.valueCornerRadius = 5
-  setColors(slider, trackFillColor, pTrack)
-  setColors(slider, trackStrokeColor, pTrackStroke)
-  setColors(slider, sliderFillColor, pThumb)
-  slider.label.colors = stateColors(pText)
-  slider.value.colors = stateColors(pIcon)
+  slider.track            = boxStyle(8, 2, pTrack, pTrackStroke)
+  slider.bar.cornerRadius = 5
+  slider.bar.fillColors   = stateColors(pThumb)
+  slider.label.colors     = stateColors(pText)
+  slider.value.colors     = stateColors(pIcon)
 
   var dropDown = getDefaultDropDownStyle()
   dropDown.buttonCornerRadius   = 3
