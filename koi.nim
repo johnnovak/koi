@@ -521,6 +521,9 @@ when defined(koiTest):
 
     g_testTime: float
 
+    # Keeps the user's clipboard intact
+    g_testClipboard: string
+
 proc currTime(): float =
   when defined(koiTest): g_testTime
   else:                  getTime()
@@ -1558,12 +1561,14 @@ proc keyCb(win: Window, key: Key, scanCode: int32, action: KeyAction,
 
 # {{{ toClipboard*()
 proc toClipboard*(s: string) =
-  glfw.currentContext().clipboardString = s
+  when defined(koiTest): g_testClipboard = s
+  else:                  glfw.currentContext().clipboardString = s
 
 # }}}
 # {{{ fromClipboard*()
 proc fromClipboard*(): string =
-  $glfw.currentContext().clipboardString
+  when defined(koiTest): g_testClipboard
+  else:                  $glfw.currentContext().clipboardString
 
 # }}}
 
@@ -8167,10 +8172,11 @@ when defined(koiTest):
     let scale = g_uiState.scale
     g_uiState = UIState(scale: scale)
 
-    g_nextIdString = ""
-    g_testMouseX   = -1000
-    g_testMouseY   = -1000
-    g_testTime     = 100
+    g_nextIdString  = ""
+    g_testMouseX    = -1000
+    g_testMouseY    = -1000
+    g_testTime      = 100
+    g_testClipboard = ""
 
     clearCharBuf()
     clearEventBuf()

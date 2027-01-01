@@ -3,7 +3,8 @@
 ## Screenshot tests
 
 These drive the UI with scripted mouse, keyboard, and clock input, and compare
-the result with earlier screenshots. Everything is rendered off-screen.
+the result with earlier screenshots. Everything is rendered off-screen, and the
+system clipboard isn't touched.
 
 - `scenes` shows every widget in its various states, at two UI scales
 - `demos` clicks through the two programs in the `examples` directory
