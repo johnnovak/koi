@@ -162,7 +162,6 @@ type
 
     valueText:    string
     editModeItem: ItemId
-    textFieldId:  ItemId
 
     oldValue:     float
 
