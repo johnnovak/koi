@@ -68,7 +68,7 @@ proc defaultStyleScenes() =
     s.vertScrollBarWidth = 30
 
   change(getDefaultDialogStyle, setDefaultDialogStyle):
-    s.titleBarBgColor = blue()
+    s.titleBarBgFillColor = blue()
 
   var
     on     = true
