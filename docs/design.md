@@ -131,8 +131,11 @@ a layer, commands are drawn in the order they were added.
 - Text, path elements, and custom drawing procs are stored in separate buffers
   of the list. Commands refer to them by position.
 - Lists keep their memory between frames.
-- Every command sets all the NanoVG state it needs, and doesn't rely on what was
-  drawn before it.
+- Commands have their own types for colours, fonts, images, and alignment. Only
+  `koi/nanovgrenderer.nim` knows about NanoVG: it draws the commands, and has
+  converters for the NanoVG types that the rest of Koi uses.
+- The renderer sets all the NanoVG state a command needs, and doesn't rely on
+  what was drawn before it.
 - Clips are push and pop commands. They only affect drawing, not hit testing.
 
 ### Fills

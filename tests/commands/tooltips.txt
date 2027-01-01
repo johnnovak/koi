@@ -1,150 +1,150 @@
 === tooltip-short
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Short"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Short"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Long"
-  text 10 112.1 font 1 14 Left Middle #b3b3b3ff clip 10 100 200 22 "Underneath"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Long"
+  text 10 112.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 100 200 22 "Underneath"
 layerTooltip
   rect 9 39 108 48 corner-radius 0 0 0 0 fill box 13 43 100 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 42 100 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 22 62.78 font 1 14 Left Middle #ffffffe6 "Short tooltip"
+  text 22 62.78 font 1 14 anchor start baseline middle #ffffffe6 "Short tooltip"
 
 === tooltip-long
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Short"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Short"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Long"
-  text 10 112.1 font 1 14 Left Middle #b3b3b3ff clip 10 100 200 22 "Underneath"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Long"
+  text 10 112.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 100 200 22 "Underneath"
 layerTooltip
   rect 9 69 308 244 corner-radius 0 0 0 0 fill box 13 73 300 236 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 72 300 236 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 22 92.78 font 1 14 Left Middle #ffffffe6 "A merry little surge of electricity piped by "
-  text 22 112.38 font 1 14 Left Middle #ffffffe6 "automatic alarm from the mood organ "
-  text 22 131.98 font 1 14 Left Middle #ffffffe6 "beside his bed awakened Rick Deckard.\x0A"
-  text 22 151.58 font 1 14 Left Middle #ffffffe6 "\x0A"
-  text 22 171.18 font 1 14 Left Middle #ffffffe6 "Surprised\xE2\x80\x94it always surprised him to find "
-  text 22 190.78 font 1 14 Left Middle #ffffffe6 "himself awake without prior notice\xE2\x80\x94he rose "
-  text 22 210.38 font 1 14 Left Middle #ffffffe6 "from the bed, stood up in his multicolored "
-  text 22 229.98 font 1 14 Left Middle #ffffffe6 "pajamas, and stretched.\x0A"
-  text 22 249.58 font 1 14 Left Middle #ffffffe6 "Now, in her bed, his wife Iran opened her "
-  text 22 269.18 font 1 14 Left Middle #ffffffe6 "gray, unmerry eyes, blinked, then groaned "
-  text 22 288.78 font 1 14 Left Middle #ffffffe6 "and shut her eyes again."
+  text 22 92.78 font 1 14 anchor start baseline middle #ffffffe6 "A merry little surge of electricity piped by "
+  text 22 112.38 font 1 14 anchor start baseline middle #ffffffe6 "automatic alarm from the mood organ "
+  text 22 131.98 font 1 14 anchor start baseline middle #ffffffe6 "beside his bed awakened Rick Deckard.\x0A"
+  text 22 151.58 font 1 14 anchor start baseline middle #ffffffe6 "\x0A"
+  text 22 171.18 font 1 14 anchor start baseline middle #ffffffe6 "Surprised\xE2\x80\x94it always surprised him to find "
+  text 22 190.78 font 1 14 anchor start baseline middle #ffffffe6 "himself awake without prior notice\xE2\x80\x94he rose "
+  text 22 210.38 font 1 14 anchor start baseline middle #ffffffe6 "from the bed, stood up in his multicolored "
+  text 22 229.98 font 1 14 anchor start baseline middle #ffffffe6 "pajamas, and stretched.\x0A"
+  text 22 249.58 font 1 14 anchor start baseline middle #ffffffe6 "Now, in her bed, his wife Iran opened her "
+  text 22 269.18 font 1 14 anchor start baseline middle #ffffffe6 "gray, unmerry eyes, blinked, then groaned "
+  text 22 288.78 font 1 14 anchor start baseline middle #ffffffe6 "and shut her eyes again."
 
 === tooltip-fading
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Short"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Short"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Long"
-  text 10 112.1 font 1 14 Left Middle #b3b3b3ff clip 10 100 200 22 "Underneath"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Long"
+  text 10 112.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 100 200 22 "Underneath"
 layerTooltip
   rect 19 53 308 244 corner-radius 0 0 0 0 fill box 23 57 300 236 corner-radius 8 feather 8 #00000033 #00000000 stroke #00000000 0
   rect 22 56 300 236 corner-radius 5 5 5 5 fill #1a1a1a70 stroke #00000000 0
-  text 32 76.78 font 1 14 Left Middle #ffffff73 "A merry little surge of electricity piped by "
-  text 32 96.38 font 1 14 Left Middle #ffffff73 "automatic alarm from the mood organ "
-  text 32 115.98 font 1 14 Left Middle #ffffff73 "beside his bed awakened Rick Deckard.\x0A"
-  text 32 135.58 font 1 14 Left Middle #ffffff73 "\x0A"
-  text 32 155.18 font 1 14 Left Middle #ffffff73 "Surprised\xE2\x80\x94it always surprised him to find "
-  text 32 174.78 font 1 14 Left Middle #ffffff73 "himself awake without prior notice\xE2\x80\x94he rose "
-  text 32 194.38 font 1 14 Left Middle #ffffff73 "from the bed, stood up in his multicolored "
-  text 32 213.98 font 1 14 Left Middle #ffffff73 "pajamas, and stretched.\x0A"
-  text 32 233.58 font 1 14 Left Middle #ffffff73 "Now, in her bed, his wife Iran opened her "
-  text 32 253.18 font 1 14 Left Middle #ffffff73 "gray, unmerry eyes, blinked, then groaned "
-  text 32 272.78 font 1 14 Left Middle #ffffff73 "and shut her eyes again."
+  text 32 76.78 font 1 14 anchor start baseline middle #ffffff73 "A merry little surge of electricity piped by "
+  text 32 96.38 font 1 14 anchor start baseline middle #ffffff73 "automatic alarm from the mood organ "
+  text 32 115.98 font 1 14 anchor start baseline middle #ffffff73 "beside his bed awakened Rick Deckard.\x0A"
+  text 32 135.58 font 1 14 anchor start baseline middle #ffffff73 "\x0A"
+  text 32 155.18 font 1 14 anchor start baseline middle #ffffff73 "Surprised\xE2\x80\x94it always surprised him to find "
+  text 32 174.78 font 1 14 anchor start baseline middle #ffffff73 "himself awake without prior notice\xE2\x80\x94he rose "
+  text 32 194.38 font 1 14 anchor start baseline middle #ffffff73 "from the bed, stood up in his multicolored "
+  text 32 213.98 font 1 14 anchor start baseline middle #ffffff73 "pajamas, and stretched.\x0A"
+  text 32 233.58 font 1 14 anchor start baseline middle #ffffff73 "Now, in her bed, his wife Iran opened her "
+  text 32 253.18 font 1 14 anchor start baseline middle #ffffff73 "gray, unmerry eyes, blinked, then groaned "
+  text 32 272.78 font 1 14 anchor start baseline middle #ffffff73 "and shut her eyes again."
 
 === tooltip-newline-shown
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "Newline"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "Newline"
 layerTooltip
   rect 9 39 308 106 corner-radius 0 0 0 0 fill box 13 43 300 98 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 42 300 98 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 22 62.78 font 1 14 Left Middle #ffffffe6 "First line\x0A"
-  text 22 82.38 font 1 14 Left Middle #ffffffe6 "\x0A"
-  text 22 101.98 font 1 14 Left Middle #ffffffe6 "Third line\x0A"
+  text 22 62.78 font 1 14 anchor start baseline middle #ffffffe6 "First line\x0A"
+  text 22 82.38 font 1 14 anchor start baseline middle #ffffffe6 "\x0A"
+  text 22 101.98 font 1 14 anchor start baseline middle #ffffffe6 "Third line\x0A"
 
 === tooltip-timing-delay
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 
 === tooltip-timing-delay-restarted
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 
 === tooltip-timing-shown
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 19 39 101 48 corner-radius 0 0 0 0 fill box 23 43 93 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 22 42 93 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 32 62.78 font 1 14 Left Middle #ffffffe6 "First tooltip"
+  text 32 62.78 font 1 14 anchor start baseline middle #ffffffe6 "First tooltip"
 
 === tooltip-timing-fade-out-delay
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 189 219 101 48 corner-radius 0 0 0 0 fill box 193 223 93 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 192 222 93 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 202 242.78 font 1 14 Left Middle #ffffffe6 "First tooltip"
+  text 202 242.78 font 1 14 anchor start baseline middle #ffffffe6 "First tooltip"
 
 === tooltip-timing-other-widget
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 9 69 120 48 corner-radius 0 0 0 0 fill box 13 73 112 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 12 72 112 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 22 92.78 font 1 14 Left Middle #ffffffe6 "Second tooltip"
+  text 22 92.78 font 1 14 anchor start baseline middle #ffffffe6 "Second tooltip"
 
 === tooltip-timing-hidden-by-press
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 
 === tooltip-timing-fading
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 189 219 101 48 corner-radius 0 0 0 0 fill box 193 223 93 40 corner-radius 8 feather 8 #00000033 #00000000 stroke #00000000 0
   rect 192 222 93 40 corner-radius 5 5 5 5 fill #1a1a1a70 stroke #00000000 0
-  text 202 242.78 font 1 14 Left Middle #ffffff73 "First tooltip"
+  text 202 242.78 font 1 14 anchor start baseline middle #ffffff73 "First tooltip"
 
 === tooltip-timing-faded
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 
 === tooltip-due-left
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 22.1 font 1 14 Center Middle #404040ff clip 18 10 94 22 "First"
+  text 65 22.1 font 1 14 anchor middle baseline middle #404040ff clip 18 10 94 22 "First"
   rect 10 40 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 52.1 font 1 14 Center Middle #404040ff clip 18 40 94 22 "Second"
+  text 65 52.1 font 1 14 anchor middle baseline middle #404040ff clip 18 40 94 22 "Second"
 layerTooltip
   rect 289 219 120 48 corner-radius 0 0 0 0 fill box 293 223 112 40 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
   rect 292 222 112 40 corner-radius 5 5 5 5 fill #1a1a1ae0 stroke #00000000 0
-  text 302 242.78 font 1 14 Left Middle #ffffffe6 "Second tooltip"
+  text 302 242.78 font 1 14 anchor start baseline middle #ffffffe6 "Second tooltip"
 

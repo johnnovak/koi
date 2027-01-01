@@ -11,6 +11,37 @@ from nanovg/wrapper import miterLimit   # not exported by `nanovg`
 import drawlist
 
 
+# {{{ Converters
+
+# The rest of Koi still uses NanoVG's types, so this is how they end up in the
+# commands
+converter toDrawColor*(c: Color): DrawColor =
+  DrawColor(r: c.r, g: c.g, b: c.b, a: c.a)
+
+converter toFontId*(font: Font): FontId = FontId(font)
+
+converter toImageId*(image: Image): ImageId = ImageId(image)
+
+converter toTextAnchor*(align: HorizontalAlign): TextAnchor =
+  case align
+  of haLeft:   taStart
+  of haCenter: taMiddle
+  of haRight:  taEnd
+
+converter toTextBaseline*(align: VerticalAlign): TextBaseline =
+  case align
+  of vaTop:      tbTop
+  of vaMiddle:   tbMiddle
+  of vaBaseline: tbAlphabetic
+  of vaBottom:   tbBottom
+
+# Converters can't be chained, so this is for using NanoVG colours as fills
+converter toFill*(c: Color): Fill = c.toDrawColor.toFill
+
+# The other way around, for the NanoVG calls below
+converter toColor(c: DrawColor): Color = Color(r: c.r, g: c.g, b: c.b, a: c.a)
+
+# }}}
 # {{{ setFill()
 proc setFill(vg: NVGContext, fill: Fill) =
   case fill.kind
@@ -32,7 +63,7 @@ proc setFill(vg: NVGContext, fill: Fill) =
   of fkImage:
     let r = fill.imageRect
     vg.fillPaint(vg.imagePattern(r.x, r.y, r.w, r.h, fill.imageAngle,
-                                 fill.image, fill.imageAlpha))
+                                 Image(fill.image), fill.imageAlpha))
 
 # }}}
 # {{{ drawRect()
@@ -178,9 +209,21 @@ proc drawText(dl: DrawList, cmd: TextCmd, vg: NVGContext) =
     vg.save()
     vg.intersectScissor(c.x, c.y, c.w, c.h)
 
-  vg.fontFace(cmd.font)
+  let
+    horizAlign = case cmd.anchor
+      of taStart:  haLeft
+      of taMiddle: haCenter
+      of taEnd:    haRight
+
+    vertAlign = case cmd.baseline
+      of tbTop:        vaTop
+      of tbMiddle:     vaMiddle
+      of tbAlphabetic: vaBaseline
+      of tbBottom:     vaBottom
+
+  vg.fontFace(Font(cmd.font))
   vg.fontSize(cmd.fontSize)
-  vg.textAlign(cmd.horizAlign, cmd.vertAlign)
+  vg.textAlign(horizAlign, vertAlign)
   vg.fillColor(cmd.color)
 
   let

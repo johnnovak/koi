@@ -17,8 +17,6 @@ import std/options
 import std/strformat
 import std/strutils
 
-import nanovg
-
 import rect
 
 
@@ -37,6 +35,14 @@ type
   Point* = object
     x*, y*: float32
 
+  # Not premultiplied; the components are between 0 and 1
+  DrawColor* = object
+    r*, g*, b*, a*: float32
+
+  # Handles from the renderer
+  FontId*  = distinct int32
+  ImageId* = distinct int32
+
   FillKind* = enum
     fkColor,
     fkLinearGradient,
@@ -46,15 +52,15 @@ type
   Fill* = object
     case kind*: FillKind
     of fkColor:
-      color*:      Color
+      color*:      DrawColor
 
     # The colour changes from `startColor` to `endColor` between the two points,
     # and stays the same beyond them
     of fkLinearGradient:
       startPoint*: Point
       endPoint*:   Point
-      startColor*: Color
-      endColor*:   Color
+      startColor*: DrawColor
+      endColor*:   DrawColor
 
     # The colour depends on the distance from the edge of a rounded rectangle:
     # it changes from `innerColor` to `outerColor` over `boxFeather` pixels,
@@ -63,13 +69,13 @@ type
       boxRect*:    Rect32
       boxRadius*:  float32
       boxFeather*: float32
-      innerColor*: Color
-      outerColor*: Color
+      innerColor*: DrawColor
+      outerColor*: DrawColor
 
     # `imageRect` is where one copy of the image goes; what's outside of it
     # depends on how the image was created
     of fkImage:
-      image*:      Image
+      image*:      ImageId
       imageRect*:  Rect32
       imageAngle*: float32    # clockwise around the top left corner, in radians
       imageAlpha*: float32
@@ -95,6 +101,19 @@ type
   LineCap* = enum
     lcButt, lcRound, lcSquare
 
+  # Which part of the text goes to the X coordinate
+  TextAnchor* = enum
+    taStart  = "start",
+    taMiddle = "middle",
+    taEnd    = "end"
+
+  # Which part of the text goes to the Y coordinate
+  TextBaseline* = enum
+    tbTop        = "top",
+    tbMiddle     = "middle",
+    tbAlphabetic = "alphabetic",
+    tbBottom     = "bottom"
+
   DrawCmdKind* = enum
     dcRect,
     dcPath,
@@ -112,7 +131,7 @@ type
     rect*:         Rect32
     cornerRadius*: CornerRadius
     fill*:         Fill
-    strokeColor*:  Color
+    strokeColor*:  DrawColor
     strokeWidth*:  float32
 
   # The elements are a range in the list's `pathElements`
@@ -120,18 +139,18 @@ type
     elementStart*: int32
     elementCount*: int32
     fill*:         Fill
-    strokeColor*:  Color
+    strokeColor*:  DrawColor
     strokeWidth*:  float32
     lineCap*:      LineCap
 
   TextCmd* = object
     pos*:          Point           # where the alignment is relative to
     text*:         TextSlice
-    font*:         Font
+    font*:         FontId
     fontSize*:     float32
-    horizAlign*:   HorizontalAlign
-    vertAlign*:    VerticalAlign
-    color*:        Color
+    anchor*:       TextAnchor
+    baseline*:     TextBaseline
+    color*:        DrawColor
     clip*:         Option[Rect32]
 
   DrawCmd* = object
@@ -177,10 +196,10 @@ func point(x, y: float): Point = Point(x: x, y: y)
 
 # }}}
 # {{{ Fills
-converter toFill*(color: Color): Fill = Fill(kind: fkColor, color: color)
+converter toFill*(color: DrawColor): Fill = Fill(kind: fkColor, color: color)
 
 func linearGradient*(x1, y1, x2, y2: float,
-                     startColor, endColor: Color): Fill =
+                     startColor, endColor: DrawColor): Fill =
   Fill(
     kind: fkLinearGradient,
     startPoint: point(x1, y1),
@@ -190,7 +209,7 @@ func linearGradient*(x1, y1, x2, y2: float,
   )
 
 func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
-                  innerColor, outerColor: Color): Fill =
+                  innerColor, outerColor: DrawColor): Fill =
   Fill(
     kind: fkBoxGradient,
     boxRect:    rect(x, y, w, h),
@@ -200,7 +219,7 @@ func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
     outerColor: outerColor
   )
 
-func imageFill*(image: Image, x, y, w, h: float,
+func imageFill*(image: ImageId, x, y, w, h: float,
                 angle: float = 0, alpha: float = 1): Fill =
   Fill(
     kind: fkImage,
@@ -346,7 +365,7 @@ func cornerRadius*(r: float): CornerRadius =
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: CornerRadius, fill: Fill,
-              strokeColor: Color = Color(), strokeWidth: float = 0) =
+              strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0) =
   # Draws a rectangle, optionally with rounded corners. The fill is skipped if
   # it's fully transparent, and the stroke if its width is zero.
   dl.cmds.add(DrawCmd(kind: dcRect, rect: RectCmd(
@@ -359,7 +378,7 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
 
 proc addRect*(dl: var DrawList, x, y, w, h: float,
               cornerRadius: float, fill: Fill,
-              strokeColor: Color = Color(), strokeWidth: float = 0) =
+              strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0) =
 
   dl.addRect(x, y, w, h, drawlist.cornerRadius(cornerRadius), fill,
              strokeColor, strokeWidth)
@@ -367,7 +386,7 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
 # }}}
 # {{{ addPath*()
 proc addPath*(dl: var DrawList, fill: Fill = Fill(),
-              strokeColor: Color = Color(), strokeWidth: float = 0,
+              strokeColor: DrawColor = DrawColor(), strokeWidth: float = 0,
               lineCap: LineCap = lcButt) =
   # Draws everything since the last `beginPath`. This can be called again to
   # draw the same path in another way.
@@ -398,9 +417,9 @@ proc addTextSlice(dl: var DrawList, text: openArray[char]): TextSlice =
 # }}}
 # {{{ addText*()
 proc addText*(dl: var DrawList, x, y: float, text: openArray[char],
-              font: Font, fontSize: float,
-              horizAlign: HorizontalAlign, vertAlign: VerticalAlign,
-              color: Color, clip: Option[Rect] = Rect.none) =
+              font: FontId, fontSize: float,
+              anchor: TextAnchor, baseline: TextBaseline,
+              color: DrawColor, clip: Option[Rect] = Rect.none) =
   # Draws a single line of text
   if text.len == 0: return
 
@@ -409,8 +428,8 @@ proc addText*(dl: var DrawList, x, y: float, text: openArray[char],
     text:       dl.addTextSlice(text),
     font:       font,
     fontSize:   fontSize,
-    horizAlign: horizAlign,
-    vertAlign:  vertAlign,
+    anchor:     anchor,
+    baseline:   baseline,
     color:      color,
     clip:       clip.map(toRect32)
   )))
@@ -442,13 +461,14 @@ proc `$`*(dl: DrawList): string =
   # Returns a textual description of the commands for testing, one per line.
   # Paths are in SVG syntax.
 
-  # NanoVG's image IDs depend on what was created before, so the images are
-  # numbered by their first use instead
-  var images: seq[Image]
+  # The image IDs depend on what was created before, so the images are numbered
+  # by their first use instead
+  var images: seq[int32]
 
-  func imageNumber(image: Image): int =
-    if image notin images: images.add(image)
-    images.find(image) + 1
+  func imageNumber(image: ImageId): int =
+    let id = image.int32
+    if id notin images: images.add(id)
+    images.find(id) + 1
 
   func num(f: float32): string =
     result = f.formatFloat(ffDecimal, precision=2)
@@ -467,7 +487,7 @@ proc `$`*(dl: DrawList): string =
   func nums(r: CornerRadius): string =
     nums(r.topLeft, r.topRight, r.bottomRight, r.bottomLeft)
 
-  func color(c: Color): string =
+  func color(c: DrawColor): string =
     result = "#"
     for v in [c.r, c.g, c.b, c.a]:
       result &= round(v * 255).int.toHex(2).toLowerAscii()
@@ -522,7 +542,7 @@ proc `$`*(dl: DrawList): string =
              else: ""
 
     fmt"text {nums(c.pos)} font {c.font.int} {num(c.fontSize)} " &
-    fmt"{c.horizAlign} {c.vertAlign} {color(c.color)}{clip} " &
+    fmt"anchor {c.anchor} baseline {c.baseline} {color(c.color)}{clip} " &
     text.escape()
 
   for cmd in dl.cmds:

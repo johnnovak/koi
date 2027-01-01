@@ -287,6 +287,35 @@ proc drawListScenes() =
   shot("paths")
 
 # }}}
+# {{{ Text alignment
+proc drawListTextScenes() =
+  var dl: DrawList
+
+  proc ui() =
+    dl.clear()
+
+    let font = vg.findFont("sans-bold")
+
+    for i, horizAlign in [haLeft, haCenter, haRight]:
+      for j, vertAlign in [vaTop, vaMiddle, vaBaseline, vaBottom]:
+        let
+          x = 80 + i.float*120
+          y = 40 + j.float*60
+
+        # Cross at the position of the text
+        dl.addRect(x-50, y, 100, 1, CornerRadius(), black(0.5))
+        dl.addRect(x, y-20, 1, 40, CornerRadius(), black(0.5))
+
+        dl.addText(x, y, "Type", font, fontSize=20, horizAlign, vertAlign,
+                   white())
+
+    koi.addDrawLayer(layerDefault, vg):
+      dl.draw(vg)
+
+  uiScene("draw-list-text", ui)
+  shot("alignment")
+
+# }}}
 # {{{ Rendering to images
 proc renderToImageScenes() =
   let image = vg.renderToImage(80, 40, pxRatio=1.0, {}):
@@ -309,6 +338,7 @@ proc run*() =
   miscScenes()
   clipScenes()
   drawListScenes()
+  drawListTextScenes()
   renderToImageScenes()
 
 # }}}
