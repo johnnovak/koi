@@ -6033,6 +6033,7 @@ type SliderStyle* = ref object
   bar*:                BoxStyle
   label*:              LabelStyle
   value*:              LabelStyle
+  textField*:          TextFieldStyle    # for editing the value
   valuePrecision*:     Natural
   valueSuffix*:        string
   cursorFollowsValue*: bool
@@ -6053,6 +6054,7 @@ var DefaultSliderStyle = SliderStyle(
   ),
   label:              getDefaultLabelStyle(),
   value:              getDefaultLabelStyle(),
+  textField:          getDefaultTextFieldStyle(),
   valuePrecision:     3,
   valueSuffix:        "",
   cursorFollowsValue: true
@@ -6241,7 +6243,8 @@ proc horizSlider(id:         ItemId,
   if isActive(id) and ss.state == ssEditValue:
     ss.valueText.removeSuffix(s.valueSuffix)
 
-    rawTextField(ox, oy, w, h, ss.valueText, activate=true)
+    rawTextField(ox, oy, w, h, ss.valueText, activate=true,
+                 style=s.textField)
 
     if ui.textFieldState.state == tfsDefault:
       value = try:
@@ -6555,6 +6558,8 @@ with DefaultColorStyle.textField:
   text.fontSize = 13.0
   text.padHoriz = 8.0
   text.colors   = stateColors(gray(0.8))
+
+DefaultColorStyle.slider.textField = DefaultColorStyle.textField.deepCopy
 
 proc getDefaultColorStyle*(): ColorStyle =
   DefaultColorStyle.deepCopy

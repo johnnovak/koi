@@ -417,6 +417,9 @@ proc colorStyleScene() =
   style.textField.cursorColor    = stateColor(pCursor, wsNormal)
   style.textField.selectionColor = stateColor(pItemFill, wsNormal)
 
+  style.slider.textField                = style.textField.deepCopy
+  style.slider.textField.box.fillColors = stateColors(pHeader)
+
   var c = rgba(1.0, 0.5, 0.1, 0.6)
 
   proc ui() =
@@ -429,6 +432,10 @@ proc colorStyleScene() =
 
   let (x, y) = koi.fitRectWithinWindow(w=180, h=311, ax=19, ay=20, aw=102,
                                        ah=22, haLeft)
+
+  click(x + 60,  y + 217); frame()
+  shot("slider-edit")
+  key(keyEscape); frame()
 
   click(x + 140, y + 189); frame(); frame()
   click(x + 60,  y + 217); shot("hex-edit")
