@@ -263,8 +263,92 @@ See [cpp-port.md](cpp-port.md) for ideas about a future renderer.
 ## Styles
 
 Most widget types have a style, a `ref object` with colours and sizes. Pass one
-to a widget to change its look, or change the default for all of them.
-`getDefault...Style` returns a copy that can be modified safely.
+to a widget to change its look, or change the default for all of them with
+`setDefault...Style`. `getDefault...Style` returns a copy that can be modified
+safely:
+
+```nim
+var style = koi.getDefaultButtonStyle()
+
+style.box.fillColors.hover = gray(0.8)
+style.label.fontSize       = 16
+
+koi.setDefaultButtonStyle(style)
+```
+
+Styles are made from the same few parts:
+
+- **`BoxStyle`** is a rectangle with a corner radius, a fill, and a stroke, such
+  as the background of a button.
+- **`LabelStyle`** has the font, alignment, padding, and colours of a text.
+- **`ShadowStyle`** is the shadow of popups and dialogs.
+- **`StateColors`** has a colour for each `WidgetState`. Fills, strokes, and
+  text colours are all of this type. Parts without states only use `normal`.
+  Fields of this type have plural names, such as `fillColors`, and fields with
+  a single colour have singular ones, such as `cursorColor`.
+
+Parts of a widget with several settings have their own type, e.g. the item list
+of drop-downs is `style.itemList`, and the title bar of dialogs is
+`style.titleBar`.
+
+The `stateColors` proc fills in the colours that aren't given from similar
+states, so `stateColors(gray(0.5))` is enough for a part that only changes when
+it's disabled. Disabled colours are half-transparent by default. This happens
+only when the object is created: if you change `normal` afterwards, the other
+colours stay the same.
+
+### Themes
+
+A `Theme` has the default styles of all widgets. `makeTheme` makes one from a
+`Palette`:
+
+```nim
+var palette = koi.getLightPalette()
+
+palette.accent       = rgb(0.2, 0.45, 0.9)
+palette.cornerRadius = 0
+
+koi.setTheme(koi.makeTheme(palette))
+```
+
+A palette only has the colours that can't be worked out from the others: the
+background, the text, the widgets, and the accent. It also has the font and the
+corner radius. `getDarkPalette` is the palette of the default styles.
+
+Everything else is derived from these, with the procs under "Palette formulas"
+in `koi.nim`:
+
+- `tone` is for text that stands out. It's the text colour, but further away
+  from the background: lighter in dark palettes, and darker in light ones.
+- `recessed` is for title bars, popups, and tooltips. It's the background, but
+  further away from the text, so it goes the other way.
+- `widgetTone` mixes the background and a darker widget colour, for everything
+  that's more subtle than a button: sliders, scroll bars, section headers,
+  drop-down lists, and text fields while they're being edited.
+- `textOn` picks the more readable text colour for a fill, so text on widgets
+  stays readable with any widget or accent colour. It's either the text colour,
+  or an opposite colour with the same hue that's as dark or as light as the
+  background.
+- `hoverColor` makes a fill lighter in dark palettes, and darker in light ones.
+- The accent is for everything that's on, selected, or being edited, and
+  `pressedColor` is a darker accent for everything that's held down.
+
+The text colour must only affect text, and the symbols next to it.
+
+If a new widget needs another colour, use these instead of adding a field to
+`Palette`.
+
+Individual styles can be changed before calling `setTheme`, or later with the
+`setDefault...Style` procs. Themes are copied when they're set, so changing one
+later has no effect until it's set again. After changing a palette, make a new
+theme from it, and set that.
+
+Styles passed to widgets by the app don't follow the theme, unless they're
+created from the defaults in every frame. See `setTheme` in
+[examples/test.nim](../examples/test.nim) for switching between a dark and a
+light theme. To try out palettes, run
+[examples/palettetest.nim](../examples/palettetest.nim), which can also copy
+them to the clipboard as code.
 
 ## Writing a widget
 
@@ -274,7 +358,8 @@ to a widget to change its look, or change the default for all of them.
 2. Hit test with `isHit`, then call `setHot`, and `setActive` if the button is
    down and there's no active item.
 3. Update the value and the widget's state.
-4. Work out the `WidgetState` (normal, hover, down, and so on).
+4. Work out the `WidgetState` (normal, hover, down, and so on). Get the colours
+   for it with `forState`, or use `addBox` and `addLabel`, which do that.
 5. Add the draw commands to `currDrawList`.
 6. Call `handleTooltip` if the widget is hot.
 

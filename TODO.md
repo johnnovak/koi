@@ -57,13 +57,10 @@
   ```
 
 - Custom draw proc for all widgets
-- Disabled state for all widgets
 
 - Keyboard support for dropdowns
-- Complete theming support
 - Menus
 
-- Set theme parameters globally? (e.g. font, corner roundness, colours)
 - SweepCheckBox?
 
 - All widget styles: gradient support, shadow support, text shadow support
