@@ -2870,38 +2870,22 @@ type
 # {{{ RadioButtons style
 
 type RadioButtonsStyle* = ref object
-  buttonPadHoriz*:               float
-  buttonPadVert*:                float
-  buttonCornerRadius*:           float
-  buttonStrokeWidth*:            float
-  buttonStrokeColor*:            Color
-  buttonStrokeColorHover*:       Color
-  buttonStrokeColorDown*:        Color
-  buttonStrokeColorActive*:      Color
-  buttonStrokeColorActiveHover*: Color
-  buttonFillColor*:              Color
-  buttonFillColorHover*:         Color
-  buttonFillColorDown*:          Color
-  buttonFillColorActive*:        Color
-  buttonFillColorActiveHover*:   Color
-  label*:                        LabelStyle
+  padHoriz*: float
+  padVert*:  float
+  box*:      BoxStyle
+  label*:    LabelStyle
 
 var DefaultRadioButtonsStyle = RadioButtonsStyle(
-  buttonPadHoriz:               3.0,
-  buttonPadVert:                3.0,
-  buttonCornerRadius:           5.0,
-  buttonStrokeWidth:            0.0,
-  buttonStrokeColor:            black(),
-  buttonStrokeColorHover:       black(),
-  buttonStrokeColorDown:        black(),
-  buttonStrokeColorActive:      black(),
-  buttonStrokeColorActiveHover: black(),
-  buttonFillColor:              gray(0.6),
-  buttonFillColorHover:         gray(0.7),
-  buttonFillColorDown:          HighlightLowColor,
-  buttonFillColorActive:        HighlightColor,
-  buttonFillColorActiveHover:   HighlightColor,
-  label:                        getDefaultLabelStyle(),
+  padHoriz: 3.0,
+  padVert:  3.0,
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              down=HighlightLowColor, active=HighlightColor),
+    strokeColors: stateColors(black())
+  ),
+  label: getDefaultLabelStyle()
 )
 
 with DefaultRadioButtonsStyle.label:
@@ -2933,25 +2917,11 @@ proc addRadioButton(dl: var DrawList; x, y, w, h: float;
 
   alias(s, style)
 
-  let (fillColor, strokeColor) =
-    case state
-    of wsNormal, wsDisabled:
-      (s.buttonFillColor, s.buttonStrokeColor)
-    of wsHover:
-      (s.buttonFillColorHover, s.buttonStrokeColorHover)
-    of wsDown, wsActiveDown:
-      (s.buttonFillColorDown, s.buttonStrokeColorDown)
-    of wsActive:
-      (s.buttonFillColorActive, s.buttonStrokeColorActive)
-    of wsActiveHover:
-      (s.buttonFillColorActiveHover, s.buttonStrokeColorActiveHover)
-
   let
     first = (buttonIdx == 0)
     last  = (buttonIdx == numButtons-1)
 
-    sw = s.buttonStrokeWidth
-    cr = s.buttonCornerRadius
+    cr = s.box.cornerRadius
 
     cornerRadius = if numButtons == 1:
                      cornerRadius(cr)
@@ -2962,7 +2932,7 @@ proc addRadioButton(dl: var DrawList; x, y, w, h: float;
                    else:
                      cornerRadius(0)
 
-  dl.addRect(x, y, w, h, cornerRadius, fillColor, strokeColor, strokeWidth=sw)
+  dl.addBox(x, y, w, h, cornerRadius, state, s.box)
   dl.addLabel(x, y, w, h, label, state, s.label)
 
 # }}}
@@ -3010,7 +2980,7 @@ proc radioButtons[T](
   alias(s, style)
 
   let (xo, yo) = addDrawOffset(x, y)
-  let (x, y, w, h) = snapToGrid(xo, yo, w, h, s.buttonStrokeWidth)
+  let (x, y, w, h) = snapToGrid(xo, yo, w, h, s.box.strokeWidth)
 
   let numButtons = labels.len
 
@@ -3126,11 +3096,11 @@ proc radioButtons[T](
                                   state, style)
     else:
       # The padding is part of the grid cells
-      let (x, y, w, h) = snapToGrid(x, y, w, h, s.buttonStrokeWidth)
+      let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
       let
-        bw = w - s.buttonPadHoriz
-        bh = h - s.buttonPadVert
+        bw = w - s.padHoriz
+        bh = h - s.padVert
 
       currDrawList.addRadioButton(x, y, bw, bh, buttonIdx=i, numButtons, label,
                                   state, style)
@@ -3138,7 +3108,7 @@ proc radioButtons[T](
   # Draw radio buttons
   case layout.kind
   of rblHoriz:
-    let bw = (w - (s.buttonPadHoriz * (numButtons-1))) / numButtons
+    let bw = (w - (s.padHoriz * (numButtons-1))) / numButtons
     var bx = x
     for i in 0..<numButtons:
       let
@@ -3146,7 +3116,7 @@ proc radioButtons[T](
         buttonW = round(bx + bw) - buttonX
 
       drawButton(i, buttonX, y, buttonW, h)
-      bx += bw + s.buttonPadHoriz
+      bx += bw + s.padHoriz
 
   of rblGridHoriz:
     for i in 0..<numButtons:
@@ -6652,21 +6622,16 @@ var
 
 # {{{ Color style
 var ColorPickerRadioButtonStyle = RadioButtonsStyle(
-  buttonPadHoriz:               2.0,
-  buttonPadVert:                3.0,
-  buttonCornerRadius:           4.0,
-  buttonStrokeWidth:            0.0,
-  buttonStrokeColor:            black(),
-  buttonStrokeColorHover:       black(),
-  buttonStrokeColorDown:        black(),
-  buttonStrokeColorActive:      black(),
-  buttonStrokeColorActiveHover: black(),
-  buttonFillColor:              gray(0.25),
-  buttonFillColorHover:         gray(0.25),
-  buttonFillColorDown:          gray(0.45),
-  buttonFillColorActive:        gray(0.45),
-  buttonFillColorActiveHover:   gray(0.45),
-  label:                        getDefaultLabelStyle()
+  padHoriz: 2.0,
+  padVert:  3.0,
+  box: BoxStyle(
+    cornerRadius: 4.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.25), down=gray(0.45),
+                              active=gray(0.45)),
+    strokeColors: stateColors(black())
+  ),
+  label: getDefaultLabelStyle()
 )
 
 with ColorPickerRadioButtonStyle.label:

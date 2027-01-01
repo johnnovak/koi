@@ -42,7 +42,7 @@ proc defaultStyleScenes() =
     s.box.cornerRadius = 0
 
   change(getDefaultRadioButtonsStyle, setDefaultRadioButtonsStyle):
-    s.buttonCornerRadius = 0
+    s.box.cornerRadius = 0
 
   change(getDefaultScrollBarStyle, setDefaultScrollBarStyle):
     s.trackCornerRadius = 0
@@ -202,11 +202,8 @@ proc styleStateScenes() =
   check.iconInactive = "-"
 
   var radio = getDefaultRadioButtonsStyle()
-  radio.buttonPadHoriz     = 5
-  radio.buttonCornerRadius = 6
-  radio.buttonStrokeWidth  = 2
-  setColors(radio, buttonFillColor, pFill)
-  setColors(radio, buttonStrokeColor, pStroke)
+  radio.padHoriz     = 5
+  radio.box          = boxStyle(6, 2, pFill, pStroke)
   radio.label.colors = stateColors(pText)
 
   var scrollBar = getDefaultScrollBarStyle()
