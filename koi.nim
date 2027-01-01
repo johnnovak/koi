@@ -5896,8 +5896,13 @@ proc textArea(
                 ta.cursorPos = currRow.startPos
                 text.runeSubStr(cursorPos, currRow.endPos - cursorPos + 1)
               else:
+                let hasLineBreak =
+                  currRow.nextRowPos > 0 and
+                  text.runeAtPos(currRow.endPos) == "\n".runeAt(0)
+
                 text.runeSubStr(currRow.startPos,
-                                ta.cursorPos - currRow.startPos)
+                                ta.cursorPos - currRow.startPos) &
+                  (if hasLineBreak: "\n" else: "")
 
             text = beforeCurrRow & newCurrRow & afterCurrRow
 

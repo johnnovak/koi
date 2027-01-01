@@ -546,7 +546,9 @@ proc shortcutScenes() =
     koi.textField(10, 10, 150, 22, text)
     koi.textArea(200, 10, 300, 180, area)
 
-  proc test(mode: ShortcutMode, lineStart, lineEnd: KeyShortcut) =
+  proc test(mode: ShortcutMode,
+            lineStart, lineEnd, deleteToLineEnd: KeyShortcut) =
+
     let name = $mode
 
     text = Text
@@ -567,10 +569,22 @@ proc shortcutScenes() =
     key(keyPageDown, {mkShift}); shot("select-page-down")
     key(keyEscape); frame()
 
-  test(smMac, mkKeyShortcut(keyLeft, {mkSuper}),
-              mkKeyShortcut(keyRight, {mkSuper}))
+    area = "One two\nThree"
 
-  test(smWindows, mkKeyShortcut(keyHome), mkKeyShortcut(keyEnd))
+    click(250, 30)
+    key(lineStart.key, lineStart.mods)
+    for _ in 1..3: key(keyRight)
+
+    key(deleteToLineEnd.key, deleteToLineEnd.mods); shot("delete-to-line-end")
+    key(keyEscape); frame()
+
+  test(smMac, lineStart=mkKeyShortcut(keyLeft, {mkSuper}),
+              lineEnd=mkKeyShortcut(keyRight, {mkSuper}),
+              deleteToLineEnd=mkKeyShortcut(keyDelete, {mkSuper}))
+
+  test(smWindows, lineStart=mkKeyShortcut(keyHome),
+                  lineEnd=mkKeyShortcut(keyEnd),
+                  deleteToLineEnd=mkKeyShortcut(keyDelete, {mkCtrl, mkShift}))
 
   koi.setShortcuts(DefaultShortcutMode)
 
