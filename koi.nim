@@ -1100,7 +1100,8 @@ var
 
 # Adds custom drawing code to a layer; `body` only runs in `endFrame()`
 template addDrawLayer*(layer: DrawLayer, vg, body: untyped) =
-  g_drawLayers[layer].addCustom(proc (vg: NVGContext) =
+  g_drawLayers[layer].addCustom(proc () =
+    let vg {.used.} = g_nvgContext
     body
   )
 
@@ -2435,8 +2436,8 @@ proc addCustomButton(dl: var DrawList; drawProc: ButtonDrawProc;
 
   # The closure must be in a separate proc because its context would be
   # allocated even if the widget has no custom drawing proc
-  dl.addCustom(proc (vg: NVGContext) =
-    drawProc(vg, id, x, y, w, h, label, state, style)
+  dl.addCustom(proc () =
+    drawProc(g_nvgContext, id, x, y, w, h, label, state, style)
   )
 
 # }}}
@@ -2626,8 +2627,8 @@ proc addCustomToggleButton(dl: var DrawList; drawProc: ToggleButtonDrawProc;
                            id: ItemId, x, y, w, h: float, label: string,
                            state: WidgetState, style: ToggleButtonStyle) =
 
-  dl.addCustom(proc (vg: NVGContext) =
-    drawProc(vg, id, x, y, w, h, label, state, style)
+  dl.addCustom(proc () =
+    drawProc(g_nvgContext, id, x, y, w, h, label, state, style)
   )
 
 # }}}
@@ -2828,8 +2829,8 @@ proc addCustomCheckBox(dl: var DrawList; drawProc: CheckBoxDrawProc;
                        id: ItemId, x, y, w: float, checked: bool,
                        state: WidgetState, style: CheckBoxStyle) =
 
-  dl.addCustom(proc (vg: NVGContext) =
-    drawProc(vg, id, x, y, w, checked, state, style)
+  dl.addCustom(proc () =
+    drawProc(g_nvgContext, id, x, y, w, checked, state, style)
   )
 
 # }}}
@@ -3036,8 +3037,9 @@ proc addCustomRadioButton(dl: var DrawList; drawProc: RadioButtonsDrawProc;
                           buttonIdx, numButtons: Natural, label: string,
                           state: WidgetState, style: RadioButtonsStyle) =
 
-  dl.addCustom(proc (vg: NVGContext) =
-    drawProc(vg, id, x, y, w, h, buttonIdx, numButtons, label, state, style)
+  dl.addCustom(proc () =
+    drawProc(g_nvgContext, id, x, y, w, h, buttonIdx, numButtons, label,
+             state, style)
   )
 
 # }}}

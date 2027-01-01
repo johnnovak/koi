@@ -26,7 +26,7 @@ import rect
 # {{{ Types
 
 type
-  DrawProc* = proc (vg: NVGContext)
+  DrawProc* = proc ()
 
   CornerRadius* = object
     topLeft*, topRight*, bottomRight*, bottomLeft*: float32
@@ -102,7 +102,7 @@ type
     dcText,        # single line
     dcPushClip,
     dcPopClip,
-    dcCustom       # arbitrary NanoVG calls
+    dcCustom       # calls a proc
 
   # The text of a command, as a byte range in the list's `textBuffer`. Storing
   # a string in every command would need an allocation for each.
@@ -431,7 +431,7 @@ proc popClip*(dl: var DrawList) =
 # }}}
 # {{{ addCustom*()
 proc addCustom*(dl: var DrawList, p: DrawProc) =
-  # Draws with arbitrary NanoVG calls
+  # Calls `p` when the list is drawn, which can draw anything
   dl.cmds.add(DrawCmd(kind: dcCustom, procIdx: dl.procs.len.int32))
   dl.procs.add(p)
 
@@ -745,7 +745,7 @@ proc draw*(dl: DrawList, vg: NVGContext) =
       vg.restore()
 
     of dcCustom:
-      dl.procs[cmd.procIdx](vg)
+      dl.procs[cmd.procIdx]()
 
 # }}}
 
