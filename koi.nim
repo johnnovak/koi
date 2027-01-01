@@ -7896,6 +7896,110 @@ proc closeDialog*() =
 
 # }}}
 
+# {{{ Theme
+
+# {{{ Theme*
+#
+# The default styles of all widgets
+type Theme* = ref object
+  shadow*:           ShadowStyle
+  label*:            LabelStyle
+  tooltip*:          TooltipStyle
+  popup*:            PopupStyle
+  button*:           ButtonStyle
+  toggleButton*:     ToggleButtonStyle
+  checkBox*:         CheckBoxStyle
+  radioButtons*:     RadioButtonsStyle
+  scrollBar*:        ScrollBarStyle
+  dropDown*:         DropDownStyle
+  textField*:        TextFieldStyle
+  textArea*:         TextAreaStyle
+  slider*:           SliderStyle
+  color*:            ColorStyle
+  sectionHeader*:    SectionHeaderStyle
+  subSectionHeader*: SectionHeaderStyle
+  scrollView*:       ScrollViewStyle
+  dialog*:           DialogStyle
+
+# }}}
+# {{{ makeTheme*()
+proc makeTheme*(palette: Palette): Theme =
+  alias(p, palette)
+
+  Theme(
+    shadow:           makeShadowStyle(p),
+    label:            makeLabelStyle(p),
+    tooltip:          makeTooltipStyle(p),
+    popup:            makePopupStyle(p),
+    button:           makeButtonStyle(p),
+    toggleButton:     makeToggleButtonStyle(p),
+    checkBox:         makeCheckBoxStyle(p),
+    radioButtons:     makeRadioButtonsStyle(p),
+    scrollBar:        makeScrollBarStyle(p),
+    dropDown:         makeDropDownStyle(p),
+    textField:        makeTextFieldStyle(p),
+    textArea:         makeTextAreaStyle(p),
+    slider:           makeSliderStyle(p),
+    color:            makeColorStyle(p),
+    sectionHeader:    makeSectionHeaderStyle(p),
+    subSectionHeader: makeSubSectionHeaderStyle(p),
+    scrollView:       makeScrollViewStyle(p),
+    dialog:           makeDialogStyle(p)
+  )
+
+# }}}
+# {{{ getTheme*()
+proc getTheme*(): Theme =
+  # Returns a copy of the current default styles
+  Theme(
+    shadow:           getDefaultShadowStyle(),
+    label:            getDefaultLabelStyle(),
+    tooltip:          getDefaultTooltipStyle(),
+    popup:            getDefaultPopupStyle(),
+    button:           getDefaultButtonStyle(),
+    toggleButton:     getDefaultToggleButtonStyle(),
+    checkBox:         getDefaultCheckBoxStyle(),
+    radioButtons:     getDefaultRadioButtonsStyle(),
+    scrollBar:        getDefaultScrollBarStyle(),
+    dropDown:         getDefaultDropDownStyle(),
+    textField:        getDefaultTextFieldStyle(),
+    textArea:         getDefaultTextAreaStyle(),
+    slider:           getDefaultSliderStyle(),
+    color:            getDefaultColorStyle(),
+    sectionHeader:    getDefaultSectionHeaderStyle(),
+    subSectionHeader: getDefaultSubSectionHeaderStyle(),
+    scrollView:       getDefaultScrollViewStyle(),
+    dialog:           getDefaultDialogStyle()
+  )
+
+# }}}
+# {{{ setTheme*()
+proc setTheme*(theme: Theme) =
+  # Replaces all default styles. Changing the theme later has no effect until
+  # it's set again.
+  setDefaultShadowStyle(theme.shadow)
+  setDefaultLabelStyle(theme.label)
+  setDefaultTooltipStyle(theme.tooltip)
+  setDefaultPopupStyle(theme.popup)
+  setDefaultButtonStyle(theme.button)
+  setDefaultToggleButtonStyle(theme.toggleButton)
+  setDefaultCheckBoxStyle(theme.checkBox)
+  setDefaultRadioButtonsStyle(theme.radioButtons)
+  setDefaultScrollBarStyle(theme.scrollBar)
+  setDefaultDropDownStyle(theme.dropDown)
+  setDefaultTextFieldStyle(theme.textField)
+  setDefaultTextAreaStyle(theme.textArea)
+  setDefaultSliderStyle(theme.slider)
+  setDefaultColorStyle(theme.color)
+  setDefaultSectionHeaderStyle(theme.sectionHeader)
+  setDefaultSubSectionHeaderStyle(theme.subSectionHeader)
+  setDefaultScrollViewStyle(theme.scrollView)
+  setDefaultDialogStyle(theme.dialog)
+
+# }}}
+
+# }}}
+
 #[
 # {{{ Menu
 # {{{ menuBar

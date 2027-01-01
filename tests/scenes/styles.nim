@@ -473,6 +473,117 @@ proc colorStyleScene() =
 # }}}
 
 # }}}
+# {{{ checkTextColor()
+#
+# The text colour of a palette must only change text, and it must change all
+# text on widgets, whether that's lighter or darker than the widget
+proc checkTextColor() =
+  func boxes(t: Theme): seq[BoxStyle] =
+    @[t.button.box, t.dialog.titleBar.box, t.dropDown.itemList.box,
+      t.popup.box, t.scrollBar.thumb, t.scrollBar.track, t.sectionHeader.box,
+      t.slider.bar, t.slider.track, t.subSectionHeader.box, t.textArea.box,
+      t.textArea.scrollBarNormal.thumb, t.textField.box, t.tooltip.box]
+
+  func isGreen(c: Color): bool =
+    c.g > c.r and c.g > c.b
+
+  for palette in [getDarkPalette(), getLightPalette()]:
+    for widget in [gray(0.3), gray(0.85)]:
+      var p = palette
+      p.widget = widget
+
+      let grayBoxes = makeTheme(p).boxes
+
+      p.text = rgb(0.2, 0.6, 0.1)
+      let theme = makeTheme(p)
+
+      for i, box in theme.boxes:
+        doAssert box.fillColors == grayBoxes[i].fillColors
+
+      doAssert theme.button.label.colors.normal.isGreen
+      doAssert theme.button.label.colors.active.isGreen
+      doAssert theme.textField.text.colors.normal.isGreen
+
+# }}}
+# {{{ themeScene()
+#
+# The widgets with a light theme. Changing a style afterwards must not affect
+# the rest of the theme.
+proc themeScene() =
+  let oldTheme = getTheme()
+
+  var p = getLightPalette()
+
+  p.accent       = rgb(0.4, 0.7, 1.0)
+  p.fontSize     = 13
+  p.cornerRadius = 2
+
+  let theme = makeTheme(p)
+  setTheme(theme)
+
+  # Neither of these may change the default styles
+  theme.label.colors.normal = red()
+  getTheme().button.box.fillColors.normal = red()
+
+  # Only changes the buttons, and not the other styles with labels
+  var buttonStyle = getDefaultButtonStyle()
+  buttonStyle.label.colors.normal = blue()
+  setDefaultButtonStyle(buttonStyle)
+
+  doAssert getTheme().button.label.colors.normal     == blue()
+  doAssert getTheme().button.box.fillColors.normal   == p.widget
+  doAssert getTheme().label.colors.normal            == p.text
+  doAssert getTheme().checkBox.box.fillColors.active == p.accent
+
+  var
+    on    = true
+    off   = false
+    idx   = 1
+    value = 40.0
+    text  = "Text"
+    c     = rgb(0.9, 0.3, 0.2)
+
+  proc ui() =
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.beginPath()
+      vg.rect(0, 0, koi.winWidth(), koi.winHeight())
+      vg.fillColor(p.background)
+      vg.fill()
+
+    koi.label(10, 10, 100, 22, "Label")
+    discard koi.button(10, 40, 100, 22, "Button")
+    discard koi.button(10, 70, 100, 22, "Disabled", disabled=true)
+    koi.toggleButton(10, 100, 100, 22, off, "Off", "On")
+    koi.toggleButton(10, 130, 100, 22, on, "Off", "On")
+    koi.checkBox(10, 160, 22, on)
+    koi.radioButtons(10, 190, 100, 22, @["One", "Two"], idx)
+    koi.horizScrollBar(10, 220, 100, 22, 0, 100, value)
+    koi.horizSlider(10, 250, 100, 22, 0, 100, value)
+    koi.textField(10, 280, 100, 22, text)
+    koi.color(10, 310, 100, 22, c)
+    koi.dropDown(130, 130, 100, 22, @["One", "Two", "Three"], idx)
+    koi.textArea(130, 10, 100, 90, text)
+
+    koi.beginScrollView(x=250, y=10, w=150, h=80)
+
+    var ap = DefaultAutoLayoutParams
+    ap.rowWidth = 150
+    initAutoLayout(ap)
+
+    if koi.sectionHeader("Section", on):
+      discard koi.subSectionHeader("Sub-section", on)
+      koi.label("Label")
+    koi.endScrollView()
+
+  uiScene("theme", ui)
+  click(180, 141); frame()
+  moveTo(180, 170)
+  shot("light")
+  key(keyEscape);  frame()
+
+  setTheme(oldTheme)
+
+# }}}
 # {{{ run*()
 proc run*() =
   defaultStyleScenes()
@@ -480,6 +591,8 @@ proc run*() =
   tooltipStyleScene()
   textPaddingStyleScene()
   colorStyleScene()
+  checkTextColor()
+  themeScene()
 
 # }}}
 
