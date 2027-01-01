@@ -7038,22 +7038,26 @@ proc endView*() =
 
 # {{{ SectionHeaderStyle
 type SectionHeaderStyle* = ref object
+  box*:             BoxStyle
   label*:           LabelStyle
   labelLeftPad*:    float
   height*:          float
   hitRightPad*:     float
-  bgFillColor*:     Color
   separatorColor*:  Color
   triangleSize*:    float
   triangleLeftPad*: float
   triangleColor*:   Color
 
 var DefaultSectionHeaderStyle = SectionHeaderStyle(
+  box: BoxStyle(
+    cornerRadius: 0.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(gray(0.15))
+  ),
   label:           getDefaultLabelStyle(),
   labelLeftPad:    28.0,
   height:          32.0,
   hitRightPad:     13.0,
-  bgFillColor:     gray(0.15),
   separatorColor:  gray(0.3),
   triangleSize:    4.0,
   triangleLeftPad: 11.0,
@@ -7073,11 +7077,15 @@ proc setDefaultSectionHeaderStyle*(style: SectionHeaderStyle) =
 # {{{ SubSectionHeaderStyle
 
 var DefaultSubSectionHeaderStyle = SectionHeaderStyle(
+  box: BoxStyle(
+    cornerRadius: 0.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(gray(0.25))
+  ),
   label:           getDefaultLabelStyle(),
   labelLeftPad:    38.0,
   height:          25.0,
   hitRightPad:     13.0,
-  bgFillColor:     gray(0.25),
   separatorColor:  gray(0.3),
   triangleSize:    3.0,
   triangleLeftPad: 21.0,
@@ -7141,10 +7149,10 @@ proc sectionHeader(id:           ItemId,
   block:
     alias(dl, currDrawList)
 
-    let (x, y, w, h) = snapToGrid(x, y, w, h)
+    let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
     # Draw background
-    dl.addRect(x, y, w, h, cornerRadius=0, s.bgFillColor)
+    dl.addBox(x, y, w, h, wsNormal, s.box)
     dl.addHorizLine(x, y+h, w, s.separatorColor)
 
     # Draw triangle

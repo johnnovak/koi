@@ -241,7 +241,7 @@ proc styleStateScenes() =
   area.scrollBarEdit.thumb.fillColors = stateColors(pCursor)
 
   var header = getDefaultSectionHeaderStyle()
-  header.bgFillColor    = stateColor(pHeader, wsNormal)
+  header.box.fillColors = stateColors(pHeader)
   header.separatorColor = stateColor(pStroke, wsNormal)
   header.triangleColor  = stateColor(pTriangle, wsNormal)
   header.label.colors   = stateColors(pText)
