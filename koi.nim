@@ -5585,6 +5585,10 @@ proc textArea(
           return (i.Natural, row)
 
   proc findClosestCursorPos(row: TextRow, cx: float): Natural =
+    # The empty row after a new line at the end of the text
+    if row.startPos == text.runeLen:
+      return row.startPos
+
     result = if row.nextRowPos == -1: row.endPos+1 else: row.endPos
     for pos in 0..(row.endPos - row.startPos):
       if glyphs[pos].x > cx:
@@ -5844,11 +5848,8 @@ proc textArea(
             let targetRow = rows[targetRowIdx]
             discard calcGlypPosForRow(textBoxX, 0, targetRow)
 
-            let newCursorPos = if targetRow.startPos == text.runeLen:
-                                 targetRow.startPos
-                               else:
-                                 findClosestCursorPos(targetRow,
-                                                      ta.lastCursorXPos.get)
+            let newCursorPos = findClosestCursorPos(targetRow,
+                                                    ta.lastCursorXPos.get)
 
             if sc in shortcuts[tesSelectionToNextLine] or
                sc in shortcuts[tesSelectionPageDown]:

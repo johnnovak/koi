@@ -249,6 +249,21 @@ proc wrapLastCharScenes() =
   shot("normal")
 
 # }}}
+# {{{ Scrolling a single row to the end
+proc singleRowScenes() =
+  var area = "A\n"
+
+  proc ui() =
+    koi.textArea(10, 10, 180, 34, area)
+
+  uiScene("textarea-single-row", ui)
+  click(12, 27)
+  wait(1)
+  drag(184, 15, 184, 43); shot("drag-to-end")
+  release()
+  typeText("X");          shot("type-after-drag")
+
+# }}}
 # {{{ run*()
 proc run*() =
   textAreaEditScenes()
@@ -260,6 +275,7 @@ proc run*() =
   textAreaScrollBarScenes()
   textAreaWheelScenes()
   wrapLastCharScenes()
+  singleRowScenes()
 
 # }}}
 

@@ -720,3 +720,22 @@ layerDefault
   text 150 217.5 font 1 14 Left Middle #b3b3b3ff clip 150 190 80 50 "aaaaaaaaaa"
   text 150 237.1 font 1 14 Left Middle #b3b3b3ff clip 150 190 80 50 "aa"
 
+=== textarea-single-row-drag-to-end
+layerDefault
+  rect 10 10 180 34 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 30
+  path M 18.5 18 L 18.5 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 34 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 27 6 14 corner-radius 3 3 3 3 fill #ffffff59 stroke #000000ff 0
+
+=== textarea-single-row-type-after-drag
+layerDefault
+  rect 10 10 180 34 corner-radius 5 5 5 5 fill #404040ff stroke #00000000 0
+  push-clip 18 12 174 30
+  text 18 32 font 1 14 Left Baseline #b3b3b3ff "X"
+  path M 28 18 L 28 37 fill #00000000 stroke #ffbe00ff 1 lcButt
+  pop-clip
+  rect 178 10 12 34 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 181 27 6 14 corner-radius 3 3 3 3 fill #ffffff6e stroke #000000ff 0
+
