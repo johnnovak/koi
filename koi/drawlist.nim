@@ -42,7 +42,7 @@ type
     fkColor,
     fkLinearGradient,
     fkBoxGradient,
-    fkPaint          # NanoVG paint, such as an image
+    fkImage
 
   Fill* = object
     case kind*: FillKind
@@ -67,8 +67,13 @@ type
       innerColor*: Color
       outerColor*: Color
 
-    of fkPaint:
-      paint*:      Paint
+    # `imageRect` is where one copy of the image goes; what's outside of it
+    # depends on how the image was created
+    of fkImage:
+      image*:      Image
+      imageRect*:  Rect32
+      imageAngle*: float32    # clockwise around the top left corner, in radians
+      imageAlpha*: float32
 
   PathElementKind* = enum
     peMoveTo,      # starts a new subpath
@@ -196,7 +201,15 @@ func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
     outerColor: outerColor
   )
 
-converter toFill*(paint: Paint): Fill = Fill(kind: fkPaint, paint: paint)
+func imageFill*(image: Image, x, y, w, h: float,
+                angle: float = 0, alpha: float = 1): Fill =
+  Fill(
+    kind: fkImage,
+    image:      image,
+    imageRect:  rect(x, y, w, h),
+    imageAngle: angle,
+    imageAlpha: alpha
+  )
 
 func isVisible(fill: Fill): bool = fill.kind != fkColor or fill.color.a > 0
 
@@ -430,6 +443,14 @@ proc `$`*(dl: DrawList): string =
   # Returns a textual description of the commands for testing, one per line.
   # Paths are in SVG syntax.
 
+  # NanoVG's image IDs depend on what was created before, so the images are
+  # numbered by their first use instead
+  var images: seq[Image]
+
+  func imageNumber(image: Image): int =
+    if image notin images: images.add(image)
+    images.find(image) + 1
+
   func num(f: float32): string =
     result = f.formatFloat(ffDecimal, precision=2)
     result.trimZeros()
@@ -465,7 +486,9 @@ proc `$`*(dl: DrawList): string =
       fmt"feather {num(f.boxFeather)} " &
       fmt"{color(f.innerColor)} {color(f.outerColor)}"
 
-    of fkPaint: "paint"
+    of fkImage:
+      fmt"image {imageNumber(f.image)} {nums(f.imageRect)} " &
+      fmt"angle {num(f.imageAngle)} alpha {num(f.imageAlpha)}"
 
   func element(e: PathElement): string =
     case e.kind
@@ -535,8 +558,10 @@ proc setFill(vg: NVGContext, fill: Fill) =
     vg.fillPaint(vg.boxGradient(r.x, r.y, r.w, r.h,
                                 fill.boxRadius, fill.boxFeather,
                                 fill.innerColor, fill.outerColor))
-  of fkPaint:
-    vg.fillPaint(fill.paint)
+  of fkImage:
+    let r = fill.imageRect
+    vg.fillPaint(vg.imagePattern(r.x, r.y, r.w, r.h, fill.imageAngle,
+                                 fill.image, fill.imageAlpha))
 
 # }}}
 # {{{ drawRect()

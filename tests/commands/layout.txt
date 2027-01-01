@@ -2,7 +2,7 @@
 layerDefault
   push-clip 10 10 300 300
   text 23 21.55 font 1 14 Left Middle #b3b3b3ff clip 23 10 100 21 "First"
-  rect 123 10 120 21 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  rect 123 10 120 21 corner-radius 0 0 0 0 fill image 1 0 0 20 20 angle 0 alpha 1 stroke #00000000 0
   rect 243 10 40 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   text 263 21.55 font 1 14 Center Middle #404040ff clip 251 10 24 21 "B"
   text 23 57.55 font 1 14 Left Middle #b3b3b3ff clip 23 46 100 21 "Row height"
@@ -21,7 +21,7 @@ layerDefault
 layerDefault
   push-clip 10 10 300 200
   text 23 41.55 font 1 14 Left Middle #b3b3b3ff clip 23 30 175 21 "Image"
-  rect 198 30 108 21 corner-radius 0 0 0 0 fill paint stroke #00000000 0
+  rect 198 30 108 21 corner-radius 0 0 0 0 fill image 1 0 0 20 20 angle 0 alpha 1 stroke #00000000 0
   pop-clip
 
 === default-layout-normal
