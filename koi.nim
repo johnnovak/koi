@@ -2694,7 +2694,7 @@ var DefaultCheckBoxStyle = CheckBoxStyle(
   fillColorActiveHover:   gray(0.7),
   fillColorDisabled:      gray(0.23),
   icon:                   getDefaultLabelStyle(),
-  iconActive:             "",
+  iconActive:             "√",
   iconInactive:           ""
 )
 
