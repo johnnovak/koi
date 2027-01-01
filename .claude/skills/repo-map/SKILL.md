@@ -63,7 +63,8 @@ and do the auto-layout.
 ## Docs
 
 - `docs/design.md`: how Koi works (frame, IDs, hot/active, layout, drawing,
-  writing a widget). Read the relevant section before changing the internals.
+  the renderer, writing a widget, limitations). Read the relevant section before
+  changing the internals.
 - `docs/cpp-port.md`: ideas for a C++ port and future renderer
 - `tests/README.md`: how to run the tests
 - `TODO.md`: known bugs and plans
