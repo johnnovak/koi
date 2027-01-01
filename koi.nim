@@ -4645,57 +4645,32 @@ type
 # {{{ TextField style
 
 type TextFieldStyle* = ref object
-  bgCornerRadius*:        float
-  bgStrokeWidth*:         float
-  bgStrokeColor*:         Color
-  bgStrokeColorHover*:    Color
-  bgStrokeColorActive*:   Color
-  bgStrokeColorDisabled*: Color
-  bgFillColor*:           Color
-  bgFillColorHover*:      Color
-  bgFillColorActive*:     Color
-  bgFillColorDisabled*:   Color
-
-  # TODO use labelstyle?
-  textPadHoriz*:          float
-  textPadVert*:           float
-  textFontSize*:          float
-  textFontFace*:          string
-  textColor*:             Color
-  textColorHover*:        Color
-  textColorActive*:       Color
-  textColorDisabled*:     Color
-
-  cursorWidth*:           float
-  cursorColor*:           Color
-  selectionColor*:        Color
+  box*:            BoxStyle
+  text*:           LabelStyle    # always left-aligned and in a single line
+  textPadVert*:    float
+  cursorWidth*:    float
+  cursorColor*:    Color
+  selectionColor*: Color
 
 var DefaultTextFieldStyle = TextFieldStyle(
-  bgCornerRadius:         5.0,
-  bgStrokeWidth:          0.0, # TODO
-  bgStrokeColor:          black(),
-  bgStrokeColorHover:     black(),
-  bgStrokeColorActive:    black(),
-  bgStrokeColorDisabled:  black(),
-  bgFillColor:            gray(0.6),
-  bgFillColorHover:       gray(0.7),
-  bgFillColorActive:      gray(0.25),
-  bgFillColorDisabled:    gray(0.23),
-
-  # TODO use labelstyle?
-  textPadHoriz:           8.0,
-  textPadVert:            2.0,
-  textFontSize:           14.0,
-  textFontFace:           "sans-bold",
-  textColor:              gray(0.25),
-  textColorHover:         gray(0.25), # TODO
-  textColorActive:        gray(0.7),
-  textColorDisabled:      gray(0.7, 0.5),
-
-  cursorColor:            rgb(255, 190, 0),
-  cursorWidth:            1.0,
-  selectionColor:         rgba(200, 130, 0, 100)
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              active=gray(0.25), disabled=gray(0.23)),
+    strokeColors: stateColors(black())
+  ),
+  text:           getDefaultLabelStyle(),
+  textPadVert:    2.0,
+  cursorColor:    rgb(255, 190, 0),
+  cursorWidth:    1.0,
+  selectionColor: rgba(200, 130, 0, 100)
 )
+
+with DefaultTextFieldStyle.text:
+  padHoriz = 8.0
+  colors   = stateColors(gray(0.25), active=gray(0.7),
+                         disabled=gray(0.7, 0.5))
 
 proc getDefaultTextFieldStyle*(): TextFieldStyle =
   DefaultTextFieldStyle.deepCopy
@@ -4771,9 +4746,9 @@ proc textField(
 
   # The text is displayed within this rectangle (used for drawing later)
   let (textBoxX, textBoxY, textBoxW, textBoxH) = snapToGrid(
-    x = x + s.textPadHoriz,
+    x = x + s.text.padHoriz,
     y = y,
-    w = w - s.textPadHoriz*2,
+    w = w - s.text.padHoriz*2,
     h = h
   )
 
@@ -4799,7 +4774,7 @@ proc textField(
   proc exitEditMode() = textFieldExitEditMode(id, textBoxX)
 
   proc setFont() =
-    g_nvgContext.setFont(s.textFontSize, name=s.textFontFace)
+    g_nvgContext.setFont(s.text.fontSize, name=s.text.fontFace)
 
   proc calcGlyphPos() =
     setFont()
@@ -5110,33 +5085,21 @@ proc textField(
   block:
     alias(dl, currDrawList)
 
-    let (x, y, w, h) = snapToGrid(x, y, w, h, s.bgStrokeWidth)
+    let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
     let state = if   disabled: wsDisabled
                 elif isHot(id) and hasNoActiveItem(): wsHover
                 elif editing: wsActive
                 else: wsNormal
 
-    let (fillColor, strokeColor, textColor) =
-      case state
-      of wsNormal:
-        (s.bgFillColor, s.bgStrokeColor, s.textColor)
-      of wsHover:
-        (s.bgFillColorHover, s.bgStrokeColorHover, s.textColorHover)
-      of wsActive, wsActiveHover, wsActiveDown, wsDown:
-        (s.bgFillColorActive, s.bgStrokeColorActive, s.textColorActive)
-      of wsDisabled:
-        (s.bgFillColorDisabled, s.bgStrokeColorDisabled, s.textColorDisabled)
-
     # Draw text field background
     if drawWidget:
-      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor, strokeColor,
-                 s.bgStrokeWidth)
+      dl.addBox(x, y, w, h, state, s.box)
 
     elif editing:
       dl.addRect(textBoxX, textBoxY + s.textPadVert,
                  textBoxW, textBoxH - s.textPadVert*2,
-                 cornerRadius=0, fillColor)
+                 cornerRadius=0, s.box.fillColors.forState(state))
 
     # Make clip region slightly wider because of the cursor
     let xPad = 3
@@ -5169,13 +5132,13 @@ proc textField(
 
     # Draw text, scrolled into view when editing
     let
-      font        = g_nvgContext.findFont(s.textFontFace)
+      font        = g_nvgContext.findFont(s.text.fontFace)
       textX       = if editing: tf.displayStartX else: textBoxX
       textY       = y + h*TextVertAlignFactor
       displayText = if editing: text.runeSubStr(tf.displayStartPos) else: text
 
-    dl.addText(textX, textY, displayText, font, s.textFontSize,
-               haLeft, vaMiddle, textColor)
+    dl.addText(textX, textY, displayText, font, s.text.fontSize,
+               haLeft, vaMiddle, s.text.colors.forState(state))
 
     dl.popClip()
 
@@ -5259,78 +5222,49 @@ type
 
 # {{{ TextArea style
 type TextAreaStyle* = ref object
-  bgCornerRadius*:        float
-  bgStrokeWidth*:         float
-  bgStrokeColor*:         Color
-  bgStrokeColorHover*:    Color
-  bgStrokeColorActive*:   Color
-  bgStrokeColorDisabled*: Color
-  bgFillColor*:           Color
-  bgFillColorHover*:      Color
-  bgFillColorActive*:     Color
-  bgFillColorDisabled*:   Color
-
-  # TODO use labelStyle?
-  textPadHoriz*:          float
-  textPadVert*:           float
-  textFontSize*:          float
-  textFontFace*:          string
-  textLineHeight*:        float
-  textColor*:             Color
-  textColorHover*:        Color
-  textColorActive*:       Color
-  textColorDisabled*:     Color
-
-  cursorWidth*:           float
-  cursorColor*:           Color
-  selectionColor*:        Color
-
-  scrollBarWidth*:        float
-  scrollBarStyleNormal*:  ScrollBarStyle
-  scrollBarStyleEdit*:    ScrollBarStyle
-
+  box*:             BoxStyle
+  text*:            LabelStyle    # always left-aligned
+  textPadVert*:     float
+  cursorWidth*:     float
+  cursorColor*:     Color
+  selectionColor*:  Color
+  scrollBarWidth*:  float
+  scrollBarNormal*: ScrollBarStyle
+  scrollBarEdit*:   ScrollBarStyle
 
 var DefaultTextAreaStyle = TextAreaStyle(
-  bgCornerRadius:         5.0,
-  bgStrokeWidth:          0.0,
-  bgStrokeColor:          black(),
-  bgStrokeColorHover:     black(),
-  bgStrokeColorActive:    black(),
-  bgStrokeColorDisabled:  black(),
-  bgFillColor:            gray(0.6),
-  bgFillColorHover:       gray(0.7),
-  bgFillColorActive:      gray(0.25),
-  bgFillColorDisabled:    gray(0.23),
-
-  # TODO use labelStyle?
-  textPadHoriz:      8.0,
-  textPadVert:       2.0,
-  textFontSize:      14.0,
-  textFontFace:      "sans-bold",
-  textLineHeight:    1.4,
-  textColor:         gray(0.25),
-  textColorHover:    gray(0.25),
-  textColorActive:   gray(0.7),
-  textColorDisabled: gray(0.7, 0.5),
-
-  cursorColor:       rgb(255, 190, 0),
-  cursorWidth:       1.0,
-  selectionColor:    rgba(200, 130, 0, 100),
-
-  scrollBarWidth:    12.0
+  box: BoxStyle(
+    cornerRadius: 5.0,
+    strokeWidth:  0.0,
+    fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
+                              active=gray(0.25), disabled=gray(0.23)),
+    strokeColors: stateColors(black())
+  ),
+  text:            getDefaultLabelStyle(),
+  textPadVert:     2.0,
+  cursorColor:     rgb(255, 190, 0),
+  cursorWidth:     1.0,
+  selectionColor:  rgba(200, 130, 0, 100),
+  scrollBarWidth:  12.0,
+  scrollBarNormal: getDefaultScrollBarStyle()
 )
 
 with DefaultTextAreaStyle:
-  scrollBarStyleNormal = getDefaultScrollBarStyle()
-  with scrollBarStyleNormal:
+  with text:
+    padHoriz   = 8.0
+    lineHeight = 1.4
+    colors     = stateColors(gray(0.25), active=gray(0.7),
+                             disabled=gray(0.7, 0.5))
+
+  with scrollBarNormal:
     track.cornerRadius = 3.0
     track.fillColors   = stateColors(black(0))
     thumb.cornerRadius = 3.0
     thumb.fillColors   = stateColors(normal=black(0.4), hover=black(0.43),
                                      down=black(0.35))
 
-  scrollBarStyleEdit = scrollBarStyleNormal.deepCopy
-  with scrollBarStyleEdit:
+  scrollBarEdit = scrollBarNormal.deepCopy
+  with scrollBarEdit:
     thumb.fillColors = stateColors(normal=white(0.4), hover=white(0.43),
                                    down=white(0.35))
 
@@ -5384,24 +5318,24 @@ proc textArea(
   discard ui.itemState.hasKeyOrPut(id, TextAreaStateVars())
   var ta = cast[TextAreaStateVars](ui.itemState[id])
 
-  let TextRightPad = s.textFontSize
+  let TextRightPad = s.text.fontSize
 
   let (ox, oy) = (x, y)
   let (x, y) = addDrawOffset(x, y)
 
   # The text is displayed within this rectangle (used for drawing later)
   let
-    textBoxX = x + s.textPadHoriz
-    textBoxW = w - s.textPadHoriz - s.scrollBarWidth
+    textBoxX = x + s.text.padHoriz
+    textBoxW = w - s.text.padHoriz - s.scrollBarWidth
     textBoxY = y + s.textPadVert
     textBoxH = h - s.textPadVert*2
 
   proc setFont() =
-    vg.setFont(s.textFontSize, name=s.textFontFace, vertAlign=vaBaseline)
+    vg.setFont(s.text.fontSize, name=s.text.fontFace, vertAlign=vaBaseline)
 
   setFont()
   var (_, _, lineHeight) = vg.textMetrics()
-  lineHeight = floor(lineHeight * s.textLineHeight)
+  lineHeight = floor(lineHeight * s.text.lineHeight)
 
   # TODO make these style params?
   let textStartY = floor(textBoxY + lineHeight * 1.1)
@@ -5858,7 +5792,7 @@ proc textArea(
   # The scroll bar must be updated first as that changes the displayed rows
   let
     sbId    = hashId($id & ":scrollBar")
-    sbStyle = if editing: s.scrollBarStyleEdit else: s.scrollBarStyleNormal
+    sbStyle = if editing: s.scrollBarEdit else: s.scrollBarNormal
 
     scrollBarEndVal  = calcScrollBarEndVal()
     scrollBarVisible = scrollBarEndVal > 0
@@ -5908,35 +5842,22 @@ proc textArea(
                 elif editing: wsActive
                 else: wsNormal
 
-    let (fillColor, strokeColor, textColor) =
-      case state
-      of wsNormal:
-        (s.bgFillColor, s.bgStrokeColor, s.textColor)
-      of wsHover:
-        (s.bgFillColorHover, s.bgStrokeColorHover, s.textColorHover)
-      of wsActive, wsActiveHover, wsActiveDown, wsDown:
-        (s.bgFillColorActive, s.bgStrokeColorActive, s.textColorActive)
-      of wsDisabled:
-        (s.bgFillColorDisabled, s.bgStrokeColorDisabled, s.textColorDisabled)
-
-    let sw = s.bgStrokeWidth
-    let (x, y, w, h) = snapToGrid(x, y, w, h, sw)
+    let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
     # Draw text field background
     if drawWidget:
-      dl.addRect(x, y, w, h, s.bgCornerRadius, fillColor, strokeColor,
-                 strokeWidth=sw)
+      dl.addBox(x, y, w, h, state, s.box)
 
     elif editing:
       dl.addRect(textBoxX, textBoxY + s.textPadVert,
                  textBoxW, textBoxH - s.textPadVert*2,
-                 cornerRadius=0, fillColor)
+                 cornerRadius=0, s.box.fillColors.forState(state))
 
     # Make clip region slightly wider because of the cursor
     dl.pushClip(textBoxX, textBoxY, textBoxW + TextRightPad, textBoxH)
 
     let
-      font          = vg.findFont(s.textFontFace)
+      font          = vg.findFont(s.text.fontFace)
       sel           = normaliseSelection(ta.selection)
       textX         = textBoxX
       cursorYAdjust = floor(lineHeight*0.77)
@@ -5980,8 +5901,8 @@ proc textArea(
                        cornerRadius=0, s.selectionColor)
 
       # Draw text
-      dl.addTextRow(textX, textY, text, row, font, s.textFontSize,
-                    haLeft, vaBaseline, textColor)
+      dl.addTextRow(textX, textY, text, row, font, s.text.fontSize,
+                    haLeft, vaBaseline, s.text.colors.forState(state))
 
       # Draw cursor
       if editing:
@@ -6584,25 +6505,23 @@ with ColorPickerSliderStyle:
 
 
 var ColorPickerTextFieldStyle = TextFieldStyle(
-  bgCornerRadius:      4.0,
-  bgStrokeWidth:       1.0,
-  bgStrokeColor:       gray(0.1),
-  bgStrokeColorHover:  gray(0.1),
-  bgStrokeColorActive: gray(0.1),
-  bgFillColor:         gray(0.25),
-  bgFillColorHover:    gray(0.30),
-  bgFillColorActive:   gray(0.25),
-  textPadHoriz:        8.0,
-  textPadVert:         2.0,
-  textFontSize:        13.0,
-  textFontFace:        "sans-bold",
-  textColor:           gray(0.8),
-  textColorHover:      gray(0.8),
-  textColorActive:     gray(0.8),
-  cursorColor:         rgb(255, 190, 0),
-  cursorWidth:         1.0,
-  selectionColor:      rgba(200, 130, 0, 100)
+  box: BoxStyle(
+    cornerRadius: 4.0,
+    strokeWidth:  1.0,
+    fillColors:   stateColors(normal=gray(0.25), hover=gray(0.30)),
+    strokeColors: stateColors(gray(0.1))
+  ),
+  text:           getDefaultLabelStyle(),
+  textPadVert:    2.0,
+  cursorColor:    rgb(255, 190, 0),
+  cursorWidth:    1.0,
+  selectionColor: rgba(200, 130, 0, 100)
 )
+
+with ColorPickerTextFieldStyle.text:
+  fontSize = 13.0
+  padHoriz = 8.0
+  colors   = stateColors(gray(0.8))
 
 # }}}
 # {{{ createCheckeredImage()

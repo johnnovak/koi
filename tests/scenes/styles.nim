@@ -51,10 +51,10 @@ proc defaultStyleScenes() =
     s.box.cornerRadius = 0
 
   change(getDefaultTextFieldStyle, setDefaultTextFieldStyle):
-    s.textColor = red()
+    s.text.colors.normal = red()
 
   change(getDefaultTextAreaStyle, setDefaultTextAreaStyle):
-    s.textColor = red()
+    s.text.colors.normal = red()
 
   change(getDefaultSliderStyle, setDefaultSliderStyle):
     s.track.cornerRadius = 0
@@ -226,25 +226,19 @@ proc styleStateScenes() =
   dropDown.itemList.shadow.color        = stateColor(pShadow, wsNormal)
 
   var field = getDefaultTextFieldStyle()
-  field.bgCornerRadius = 4
-  field.bgStrokeWidth  = 1
+  field.box            = boxStyle(4, 1, pFill, pStroke)
+  field.text.colors    = stateColors(pText)
   field.cursorColor    = stateColor(pCursor, wsNormal)
   field.selectionColor = stateColor(pItemFill, wsNormal)
-  setColors(field, bgFillColor, pFill)
-  setColors(field, bgStrokeColor, pStroke)
-  setColors(field, textColor, pText)
 
   var area = getDefaultTextAreaStyle()
-  area.bgCornerRadius       = 5
-  area.bgStrokeWidth        = 2
-  area.textLineHeight       = 1.2
-  area.cursorColor          = stateColor(pCursor, wsNormal)
-  area.selectionColor       = stateColor(pItemFill, wsNormal)
-  area.scrollBarStyleNormal = scrollBar
-  setColors(area, bgFillColor, pFill)
-  setColors(area, bgStrokeColor, pStroke)
-  setColors(area, textColor, pText)
-  area.scrollBarStyleEdit.thumb.fillColors = stateColors(pCursor)
+  area.box                            = boxStyle(5, 2, pFill, pStroke)
+  area.text.colors                    = stateColors(pText)
+  area.text.lineHeight                = 1.2
+  area.cursorColor                    = stateColor(pCursor, wsNormal)
+  area.selectionColor                 = stateColor(pItemFill, wsNormal)
+  area.scrollBarNormal                = scrollBar
+  area.scrollBarEdit.thumb.fillColors = stateColors(pCursor)
 
   var header = getDefaultSectionHeaderStyle()
   header.bgFillColor    = stateColor(pHeader, wsNormal)
