@@ -77,8 +77,26 @@ that.
   while `focusCaptured` is set. Dialogs and popups lift this for their own
   contents between their begin and end calls.
 
-If widgets overlap, the last one called becomes hot. The ones before it have
-already added their draw commands by then, so they can appear hovered too.
+### No overlapping widgets
+
+**Widgets in the same layer must not overlap.** This is by design. Every widget
+does its hit testing and drawing in a single call, when it can't know yet
+whether a later widget will cover it. Supporting overlaps would need a separate
+layout pass, or hit testing against the previous frame; not having them keeps
+the widgets and the input handling simple.
+
+Nothing checks for this, but overlapping widgets don't work properly. For
+example, if two buttons overlap:
+
+- Both can appear hovered, as the first one has already added its draw commands
+  by the time the second one becomes hot.
+- The first one called becomes active and gets the click, even though the second
+  one is drawn on top of it.
+
+Open drop-downs, popups, and dialogs can cover other widgets because they're
+special cases: they're drawn in a higher layer, and capture the focus, so the
+widgets beneath them don't react. Putting something in a higher layer only
+changes the drawing order, not the hit testing.
 
 ## Widget state
 
@@ -276,6 +294,7 @@ Things to watch out for:
 
 ## Limitations
 
+- Widgets can't overlap; see [above](#no-overlapping-widgets).
 - Only one popup can be open at a time, so popups can't be nested.
 - Views can be nested, but there's only one auto-layout state. Call
   `initAutoLayout` in the inner view, and don't use auto-layout in the outer one
