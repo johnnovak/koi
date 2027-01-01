@@ -6,7 +6,7 @@
 
 GLFW is currently a hard requirement, but it should be easy to adapt it to other frameworks or backends.
 
-There is no documentation yet—check out the [examples](/examples) and Gridmonger for usage.
+There is no user documentation yet—check out the [examples](/examples) and Gridmonger for usage. See the [design notes](/docs/design.md) for how **koi** works internally, and for its limitations (for example, widgets can't overlap by design).
 
 Support is currently *alpha level*, meaning that the API or the functionality might change without warning at any moment.
 
