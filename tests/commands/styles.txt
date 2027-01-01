@@ -2953,4 +2953,14 @@ layerDefault
   rect 46.6 43 10 16 corner-radius 3 3 3 3 fill #89898980 stroke #00000080 0
   rect 130 40 22 80 corner-radius 3 3 3 3 fill #41414180 stroke #00000080 0
   rect 133 68.6 16 10 corner-radius 3 3 3 3 fill #89898980 stroke #00000080 0
+  rect 10 70 100 22 corner-radius 5 5 5 5 fill #41414180 stroke #00000000 0
+  push-clip 12 72 38 18
+  rect 13 73 94 16 corner-radius 2 2 2 2 fill #7a7a7a80 stroke #00000000 0
+  pop-clip
+  text 18 82.1 font 1 14 anchor start baseline middle #ffffff80 clip 18 70 84 22 "L"
+  text 60 82.1 font 1 14 anchor middle baseline middle #ffffff80 clip 18 70 84 22 "40.000"
+  rect 10 70 100 22 corner-radius 5 5 5 5 fill #00000000 stroke #00000080 0
+  rect 160 40 22 80 corner-radius 5 5 5 5 fill #41414180 stroke #00000000 0
+  rect 163 87.4 16 29.6 corner-radius 2 2 2 2 fill #7a7a7a80 stroke #00000000 0
+  rect 160 40 22 80 corner-radius 5 5 5 5 fill #00000000 stroke #00000080 0
 

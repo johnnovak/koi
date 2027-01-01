@@ -601,9 +601,12 @@ proc disabledScene() =
     koi.multiRadioButtons(130, 10, 100, 22, Labels, idxs, disabled=true)
     koi.horizScrollBar(10, 40, 100, 22, 0, 100, value, disabled=true)
     koi.vertScrollBar(130, 40, 22, 80, 0, 100, value, disabled=true)
+    koi.horizSlider(10, 70, 100, 22, 0, 100, value, label="L", disabled=true)
+    koi.vertSlider(160, 40, 22, 80, 0, 100, value, disabled=true)
 
   uiScene("disabled", ui)
-  for (x, y) in [(20.0, 20.0), (140.0, 20.0), (20.0, 50.0), (140.0, 50.0)]:
+  for (x, y) in [(20.0, 20.0), (140.0, 20.0), (20.0, 50.0), (140.0, 50.0),
+                 (20.0, 80.0), (170.0, 50.0)]:
     click(x, y); frame()
 
   shot("clicked")

@@ -6365,6 +6365,7 @@ proc horizSlider(id:         ItemId,
                  endVal:     float,
                  value_out:  var float,
                  tooltip:    string = "",
+                 disabled:   bool = false,
                  label:      string = "",
                  style:      SliderStyle = DefaultSliderStyle,
                  grouping:   WidgetGrouping = wgNone) =
@@ -6401,7 +6402,7 @@ proc horizSlider(id:         ItemId,
     setActive(id)
   elif isHit(x, y, w, h):
     setHot(id)
-    if ui.mbLeftDown and hasNoActiveItem():
+    if not disabled and ui.mbLeftDown and hasNoActiveItem():
       setActive(id)
 
   # New position & value calculation
@@ -6465,7 +6466,8 @@ proc horizSlider(id:         ItemId,
   block:
     alias(dl, currDrawList)
 
-    let state = if isHot(id) and hasNoActiveItem(): wsHover
+    let state = if   disabled: wsDisabled
+                elif isHot(id) and hasNoActiveItem(): wsHover
                 elif isActive(id): wsDown
                 else: wsNormal
 
@@ -6560,6 +6562,7 @@ template horizSlider*(x, y, w, h: float,
                       endVal:     float = 1.0,
                       value:      var float,
                       tooltip:    string = "",
+                      disabled:   bool = false,
                       label:      string = "",
                       style:      SliderStyle = DefaultSliderStyle,
                       grouping:   WidgetGrouping = wgNone) =
@@ -6567,14 +6570,15 @@ template horizSlider*(x, y, w, h: float,
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  horizSlider(id, x, y, w, h, startVal, endVal, value, tooltip, label,
-              style, grouping)
+  horizSlider(id, x, y, w, h, startVal, endVal, value, tooltip, disabled,
+              label, style, grouping)
 
 
 template horizSlider*(startVal:   float = 0.0,
                       endVal:     float = 1.0,
                       value:      var float,
                       tooltip:    string = "",
+                      disabled:   bool = false,
                       label:      string = "",
                       style:      SliderStyle = DefaultSliderStyle,
                       grouping:   WidgetGrouping = wgNone) =
@@ -6587,7 +6591,8 @@ template horizSlider*(startVal:   float = 0.0,
   horizSlider(id,
               g_uiState.autoLayoutState.x, autoLayoutNextY(),
               autoLayoutNextItemWidth(), autoLayoutNextItemHeight(),
-              startVal, endVal, value, tooltip, label, style, grouping)
+              startVal, endVal, value, tooltip, disabled, label, style,
+              grouping)
 
   autoLayoutPost()
 
@@ -6602,6 +6607,7 @@ proc vertSlider(id:         ItemId,
                 endVal:     float,
                 value_out:  var float,
                 tooltip:    string = "",
+                disabled:   bool = false,
                 style:      SliderStyle = DefaultSliderStyle) =
 
   alias(ui, g_uiState)
@@ -6626,7 +6632,7 @@ proc vertSlider(id:         ItemId,
   # Hit testing
   if isHit(x, y, w, h):
     setHot(id)
-    if ui.mbLeftDown and hasNoActiveItem():
+    if not disabled and ui.mbLeftDown and hasNoActiveItem():
       setActive(id)
 
   # New position & value calculation
@@ -6679,7 +6685,8 @@ proc vertSlider(id:         ItemId,
   block:
     alias(dl, currDrawList)
 
-    let state = if isHot(id) and hasNoActiveItem(): wsHover
+    let state = if   disabled: wsDisabled
+                elif isHot(id) and hasNoActiveItem(): wsHover
                 elif isActive(id): wsDown
                 else: wsNormal
 
@@ -6714,12 +6721,14 @@ template vertSlider*(x, y, w, h: float,
                      endVal:     float,
                      value:      var float,
                      tooltip:    string = "",
+                     disabled:   bool = false,
                      style:      SliderStyle = DefaultSliderStyle) =
 
   let i = instantiationInfo(fullPaths=true)
   let id = getNextId(i.filename, i.line)
 
-  vertSlider(id, x, y, w, h, startVal, endVal, value, tooltip, style)
+  vertSlider(id, x, y, w, h, startVal, endVal, value, tooltip, disabled,
+             style)
 
 # }}}
 # {{{ sliderPost
