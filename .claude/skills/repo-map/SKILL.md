@@ -25,10 +25,10 @@ Order of the file:
 3. Drawing & widget utils, draw layers
 4. Keyboard handling and shortcuts (separate Windows/Linux and Mac tables),
    mouse handling, layout handling
-5. Widgets: common styles, Shadow, Label, Tooltip, Popup, Image, Button,
-   ToggleButton, CheckBox, RadioButtons, ScrollBar, DropDown, common text
-   functions, TextField, TextArea, Slider, Color, View, SectionHeader,
-   ScrollView, Dialog, Menu
+5. Widgets: common styles, Palette formulas, Boxes, Shadow, Label, Tooltip,
+   Popup, Image, Button, ToggleButton, CheckBox, RadioButtons, ScrollBar,
+   DropDown, common text functions, TextField, TextArea, Slider, Color, View,
+   SectionHeader, ScrollView, Dialog, Menu
 6. General: `init`, `deinit`, `beginFrame`, `endFrame`,
    `shouldRenderNextFrame`, scale
 

@@ -483,8 +483,7 @@ var
   g_cursorResizeAll:   Cursor
 
 let
-  HighlightColor     = rgb(1.0, 0.65, 0.0)
-  HighlightLowColor  = rgb(0.9, 0.55, 0.0)
+  HighlightColor = rgb(1.0, 0.65, 0.0)
 
 # }}}
 # {{{ Configuration
@@ -1862,6 +1861,224 @@ func forState*(colors: StateColors, state: WidgetState): Color =
   of wsDisabled:    colors.disabled
 
 # }}}
+# {{{ Palette*
+#
+# The colours and the font all the default styles are made from. All other
+# colours are derived from these.
+type Palette* = object
+  background*:   Color  # dialogs, and the base of all neutral colours
+  text*:         Color  # text on the background
+  widget*:       Color  # buttons, fields, drop-downs, checkboxes
+  accent*:       Color  # selected and pressed widgets, cursor, selection
+
+  fontFace*:     string
+  fontSize*:     float
+  cornerRadius*: float
+
+# }}}
+# {{{ getDarkPalette*()
+func getDarkPalette*(): Palette =
+  # The default styles are made from this
+  Palette(
+    background:   gray(0.2),
+    text:         gray(0.7),
+    widget:       gray(0.6),
+    accent:       rgb(1.0, 0.65, 0.0),
+
+    fontFace:     "sans-bold",
+    fontSize:     14.0,
+    cornerRadius: 5.0
+  )
+
+# }}}
+# {{{ getLightPalette*()
+func getLightPalette*(): Palette =
+  result = getDarkPalette()
+
+  result.background = gray(0.93)
+  result.text       = gray(0.15)
+  result.widget     = gray(0.78)
+
+# }}}
+
+# }}}
+# {{{ Palette formulas
+
+# {{{ shade()
+func shade(c: Color, amount: float): Color =
+  # Makes a colour lighter, or darker if `amount` is negative
+  rgba(clamp(c.r + amount, 0.0, 1.0),
+       clamp(c.g + amount, 0.0, 1.0),
+       clamp(c.b + amount, 0.0, 1.0), c.a)
+
+# }}}
+# {{{ luminance()
+func toLinear(v: float): float =
+  if v <= 0.04045: v / 12.92
+  else: pow((v + 0.055) / 1.055, 2.4)
+
+func toSRGB(v: float): float =
+  if v <= 0.0031308: v * 12.92
+  else: 1.055 * pow(v, 1/2.4) - 0.055
+
+func luminance(c: Color): float =
+  # Relative luminance, as defined by WCAG
+  0.2126*toLinear(c.r) + 0.7152*toLinear(c.g) + 0.0722*toLinear(c.b)
+
+# }}}
+# {{{ contrast()
+func contrast(a, b: Color): float =
+  # Contrast ratio, from 1 to 21
+  let
+    la = luminance(a)
+    lb = luminance(b)
+
+  (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+# }}}
+# {{{ isDark()
+func isDark(p: Palette): bool =
+  luminance(p.text) > luminance(p.background)
+
+# }}}
+# {{{ mix()
+func mix(a, b: Color, amount: float): Color =
+  # `a` at 0, `b` at 1. Goes further in the same direction outside of this
+  # range.
+  func mix(a, b: float): float =
+    clamp(a + (b-a)*amount, 0.0, 1.0)
+
+  rgb(mix(a.r, b.r), mix(a.g, b.g), mix(a.b, b.b))
+
+# }}}
+# {{{ withLuminance()
+func withLuminance(c: Color, lum: float): Color =
+  # Makes a colour lighter or darker until it has the given luminance, without
+  # changing its hue
+  let old = luminance(c)
+
+  func adjust(v: float): float =
+    let
+      l   = toLinear(v)
+      new = if lum < old: l * (lum / old)
+            else:         l + (1-l) * (lum-old) / max(1-old, 0.001)
+
+    clamp(toSRGB(new), 0.0, 1.0)
+
+  rgb(adjust(c.r), adjust(c.g), adjust(c.b))
+
+# }}}
+# {{{ tone()
+func tone(p: Palette, amount: float): Color =
+  # The text colour at 1, and stronger above that. Only for text, as anything
+  # else would change with the text colour.
+  mix(p.background, p.text, amount)
+
+# }}}
+# {{{ recessed()
+func recessed(p: Palette, amount: float): Color =
+  # The background colour, but further away from the text: darker in dark
+  # palettes, lighter in light ones
+  p.background.shade(if p.isDark: -amount else: amount)
+
+# }}}
+# {{{ widgetTone()
+func widgetTone(p: Palette, amount: float): Color =
+  # The background colour at 0, a darker widget colour at 1. It's darker so
+  # text is readable on it in dark palettes, and so it stands out from the
+  # background in light ones.
+  let
+    darkest = if p.isDark: p.background else: black()
+    darker  = mix(darkest, p.widget, 0.7)
+
+  mix(p.background, darker, amount)
+
+# }}}
+# {{{ strongText()
+func strongText(p: Palette): Color =
+  # Text that stands out from normal text
+  p.tone(1.6)
+
+# }}}
+# {{{ textOn()
+func textOn(p: Palette, fill: Color): Color =
+  # Readable text on top of any colour. The opposite colour is as dark or as
+  # light as the background, but it has the hue of the text.
+  let opposite = p.text.withLuminance(luminance(p.background))
+
+  if contrast(p.strongText, fill) > contrast(opposite, fill): p.strongText
+  else: opposite
+
+# }}}
+# {{{ hoverColor()
+func hoverColor(p: Palette, c: Color): Color =
+  # Lighter in dark palettes, darker in light ones
+  c.shade(if p.isDark: 0.1 else: -0.1)
+
+# }}}
+# {{{ pressedColor()
+func pressedColor(p: Palette): Color =
+  p.accent.shade(-0.1)
+
+# }}}
+# {{{ widgetFills()
+func widgetFills(p: Palette): StateColors =
+  # Buttons, and everything else you can click on
+  stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
+              down=p.pressedColor, active=p.accent,
+              activeHover=p.hoverColor(p.accent),
+              disabled=p.widget.withAlpha(0.5))
+
+# }}}
+# {{{ widgetTexts()
+func widgetTexts(p: Palette): StateColors =
+  # Text on `widgetFills`
+  let
+    fills  = p.widgetFills
+    normal = p.textOn(fills.normal)
+    active = p.textOn(fills.active)
+
+  stateColors(normal=normal, hover=p.textOn(fills.hover),
+              down=p.textOn(fills.down), active=active,
+              activeHover=p.textOn(fills.activeHover),
+              disabled=normal.withAlpha(0.7))
+
+# }}}
+# {{{ fieldFills()
+func fieldFills(p: Palette): StateColors =
+  # Text fields and text areas, which are active while they're being edited
+  stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
+              active=p.widgetTone(0.2),
+              disabled=p.widget.withAlpha(0.5))
+
+# }}}
+# {{{ fieldTexts()
+func fieldTexts(p: Palette): StateColors =
+  # Text on `fieldFills`
+  let
+    fills  = p.fieldFills
+    normal = p.textOn(fills.normal)
+
+  stateColors(normal=normal, hover=p.textOn(fills.hover), active=p.text,
+              disabled=normal.withAlpha(0.7))
+
+# }}}
+# {{{ selectionColor()
+func selectionColor(p: Palette): Color =
+  # The background of selected text
+  p.accent.withAlpha(0.4)
+
+# }}}
+# {{{ smallRadius()
+func smallRadius(p: Palette): float =
+  # For parts inside of other parts
+  p.cornerRadius * 0.6
+
+# }}}
+
+# }}}
+# {{{ Boxes
+
 # {{{ BoxStyle*
 #
 # A rectangle with a fill and a stroke, such as the background of a widget.
@@ -1904,10 +2121,10 @@ type ShadowStyle* = ref object
   feather*:      float
   color*:        Color
 
-proc makeShadowStyle(): ShadowStyle =
+proc makeShadowStyle(p: Palette): ShadowStyle =
   ShadowStyle(
     enabled:      true,
-    cornerRadius: 8.0,
+    cornerRadius: p.cornerRadius + 3,
     xOffset:      1.0,
     yOffset:      1.0,
     widthOffset:  0.0,
@@ -1916,7 +2133,7 @@ proc makeShadowStyle(): ShadowStyle =
     color:        black(0.4)
   )
 
-var DefaultShadowStyle = makeShadowStyle()
+var DefaultShadowStyle = makeShadowStyle(getDarkPalette())
 
 proc getDefaultShadowStyle*(): ShadowStyle =
   DefaultShadowStyle.deepCopy
@@ -1980,20 +2197,20 @@ type LabelStyle* = ref object
   lineHeight*:      float
   colors*:          StateColors
 
-proc makeLabelStyle(): LabelStyle =
+proc makeLabelStyle(p: Palette): LabelStyle =
   LabelStyle(
-    fontSize:        14.0,
-    fontFace:        "sans-bold",
+    fontSize:        p.fontSize,
+    fontFace:        p.fontFace,
     vertAlignFactor: 0.55,
     padHoriz:        0.0,
     align:           haLeft,
     multiLine:       false,
     lineHeight:      1.4,
-    colors:          stateColors(normal=gray(0.7), active=white(),
-                                 disabled=gray(0.7, 0.5))
+    colors:          stateColors(normal=p.text, active=p.strongText,
+                                 disabled=p.text.withAlpha(0.5))
   )
 
-var DefaultLabelStyle = makeLabelStyle()
+var DefaultLabelStyle = makeLabelStyle(getDarkPalette())
 
 proc getDefaultLabelStyle*(): LabelStyle =
   DefaultLabelStyle.deepCopy
@@ -2113,24 +2330,24 @@ type TooltipStyle* = ref object
   padVert*:  float
   maxWidth*: float
 
-proc makeTooltipStyle(): TooltipStyle =
+proc makeTooltipStyle(p: Palette): TooltipStyle =
   result = TooltipStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(gray(0.1, 0.88))
+      fillColors:   stateColors(p.recessed(0.1).withAlpha(0.88))
     ),
-    label:    makeLabelStyle(),
-    shadow:   makeShadowStyle(),
+    label:    makeLabelStyle(p),
+    shadow:   makeShadowStyle(p),
     padHoriz: 10.0,
     padVert:  10.0,
     maxWidth: 300.0
   )
 
   with result.label:
-    colors = stateColors(white(0.9))
+    colors = stateColors(p.strongText.withAlpha(0.9))
 
-var DefaultTooltipStyle = makeTooltipStyle()
+var DefaultTooltipStyle = makeTooltipStyle(getDarkPalette())
 
 proc getDefaultTooltipStyle*(): TooltipStyle =
   DefaultTooltipStyle.deepCopy
@@ -2285,20 +2502,20 @@ type PopupStyle* = ref object
   autoClose*:       bool
   autoCloseBorder*: float
 
-proc makePopupStyle(): PopupStyle =
+proc makePopupStyle(p: Palette): PopupStyle =
   PopupStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(gray(0.1)),
+      fillColors:   stateColors(p.recessed(0.1)),
       strokeColors: stateColors(black())
     ),
-    shadow:          makeShadowStyle(),
+    shadow:          makeShadowStyle(p),
     autoClose:       true,
     autoCloseBorder: 40.0
   )
 
-var DefaultPopupStyle = makePopupStyle()
+var DefaultPopupStyle = makePopupStyle(getDarkPalette())
 
 proc getDefaultPopupStyle*(): PopupStyle =
   DefaultPopupStyle.deepCopy
@@ -2455,24 +2672,23 @@ type ButtonStyle* = ref object
   box*:   BoxStyle
   label*: LabelStyle
 
-proc makeButtonStyle(): ButtonStyle =
+proc makeButtonStyle(p: Palette): ButtonStyle =
   result = ButtonStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=HighlightColor, disabled=gray(0.6, 0.5)),
+      fillColors:   p.widgetFills,
       strokeColors: stateColors(black())
     ),
-    label: makeLabelStyle()
+    label: makeLabelStyle(p)
   )
 
   with result.label:
     align    = haCenter
     padHoriz = 8.0
-    colors   = stateColors(gray(0.25), disabled=gray(0.25, 0.7))
+    colors   = p.widgetTexts
 
-var DefaultButtonStyle = makeButtonStyle()
+var DefaultButtonStyle = makeButtonStyle(getDarkPalette())
 
 proc getDefaultButtonStyle*(): ButtonStyle =
   DefaultButtonStyle.deepCopy
@@ -2595,27 +2811,23 @@ type ToggleButtonStyle* = ref object
   box*:   BoxStyle
   label*: LabelStyle
 
-proc makeToggleButtonStyle(): ToggleButtonStyle =
+proc makeToggleButtonStyle(p: Palette): ToggleButtonStyle =
   result = ToggleButtonStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=gray(0.35), active=gray(0.25),
-                                activeHover=gray(0.27),
-                                disabled=gray(0.6, 0.5)),
+      fillColors:   p.widgetFills,
       strokeColors: stateColors(black())
     ),
-    label: makeLabelStyle()
+    label: makeLabelStyle(p)
   )
 
   with result.label:
     align    = haCenter
     padHoriz = 8.0
-    colors   = stateColors(normal=gray(0.25), active=white(),
-                           activeDown=white(), disabled=gray(0.25, 0.7))
+    colors   = p.widgetTexts
 
-var DefaultToggleButtonStyle = makeToggleButtonStyle()
+var DefaultToggleButtonStyle = makeToggleButtonStyle(getDarkPalette())
 
 proc getDefaultToggleButtonStyle*(): ToggleButtonStyle =
   DefaultToggleButtonStyle.deepCopy
@@ -2759,26 +2971,24 @@ type CheckBoxStyle* = ref object
   iconActive*:   string
   iconInactive*: string
 
-proc makeCheckBoxStyle(): CheckBoxStyle =
+proc makeCheckBoxStyle(p: Palette): CheckBoxStyle =
   result = CheckBoxStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=gray(0.5), activeHover=gray(0.7),
-                                disabled=gray(0.23)),
+      fillColors:   p.widgetFills,
       strokeColors: stateColors(black())
     ),
-    icon:         makeLabelStyle(),
+    icon:         makeLabelStyle(p),
     iconActive:   "√",
     iconInactive: ""
   )
 
   with result.icon:
     align  = haCenter
-    colors = stateColors(gray(0.25), disabled=gray(0.7, 0.5))
+    colors = p.widgetTexts
 
-var DefaultCheckBoxStyle = makeCheckBoxStyle()
+var DefaultCheckBoxStyle = makeCheckBoxStyle(getDarkPalette())
 
 proc getDefaultCheckBoxStyle*(): CheckBoxStyle =
   DefaultCheckBoxStyle.deepCopy
@@ -2920,26 +3130,25 @@ type RadioButtonsStyle* = ref object
   box*:      BoxStyle
   label*:    LabelStyle
 
-proc makeRadioButtonsStyle(): RadioButtonsStyle =
+proc makeRadioButtonsStyle(p: Palette): RadioButtonsStyle =
   result = RadioButtonsStyle(
     padHoriz: 3.0,
     padVert:  3.0,
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=HighlightLowColor, active=HighlightColor),
+      fillColors:   p.widgetFills,
       strokeColors: stateColors(black())
     ),
-    label: makeLabelStyle()
+    label: makeLabelStyle(p)
   )
 
   with result.label:
     align    = haCenter
     padHoriz = 8.0
-    colors   = stateColors(gray(0.25), disabled=gray(0.7))
+    colors   = p.widgetTexts
 
-var DefaultRadioButtonsStyle = makeRadioButtonsStyle()
+var DefaultRadioButtonsStyle = makeRadioButtonsStyle(getDarkPalette())
 
 proc getDefaultRadioButtonsStyle*(): RadioButtonsStyle =
   DefaultRadioButtonsStyle.deepCopy
@@ -3407,20 +3616,21 @@ type ScrollBarStyle* = ref object
   thumbMinSize*: float
   autoFade*:     ScrollBarAutoFadeStyle
 
-proc makeScrollBarStyle(): ScrollBarStyle =
+proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
   ScrollBarStyle(
     track: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.smallRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=gray(0.6)),
+      fillColors:   stateColors(normal=p.widgetTone(0.2),
+                                hover=p.widgetTone(0.4)),
       strokeColors: stateColors(black())
     ),
     thumb: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.smallRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.25), hover=gray(0.35),
-                                down=HighlightColor),
+      fillColors:   stateColors(normal=p.widgetTone(1.2),
+                                hover=p.widgetTone(1.4),
+                                down=p.pressedColor),
       strokeColors: stateColors(black())
     ),
     thumbPad:     3.0,
@@ -3433,7 +3643,12 @@ proc makeScrollBarStyle(): ScrollBarStyle =
     )
   )
 
-var DefaultScrollBarStyle = makeScrollBarStyle()
+proc makeInnerScrollBarStyle(p: Palette): ScrollBarStyle =
+  # For scroll bars inside of other widgets, which only show the thumb
+  result = makeScrollBarStyle(p)
+  result.track.fillColors = stateColors(black(0))
+
+var DefaultScrollBarStyle = makeScrollBarStyle(getDarkPalette())
 
 proc getDefaultScrollBarStyle*(): ScrollBarStyle =
   DefaultScrollBarStyle.deepCopy
@@ -3963,22 +4178,21 @@ type DropDownStyle* = ref object
   label*:    LabelStyle
   itemList*: DropDownItemListStyle
 
-proc makeDropDownStyle(): DropDownStyle =
+proc makeDropDownStyle(p: Palette): DropDownStyle =
   result = DropDownStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=gray(0.6), disabled=gray(0.23)),
+      fillColors:   p.widgetFills,
       strokeColors: stateColors(black())
     ),
-    label: makeLabelStyle(),
+    label: makeLabelStyle(p),
 
     itemList: DropDownItemListStyle(
       box: BoxStyle(
-        cornerRadius: 5.0,
+        cornerRadius: p.cornerRadius,
         strokeWidth:  0.0,
-        fillColors:   stateColors(gray(0.25)),
+        fillColors:   stateColors(p.widgetTone(0.2)),
         strokeColors: stateColors(black())
       ),
       align:    haCenter,
@@ -3989,32 +4203,26 @@ proc makeDropDownStyle(): DropDownStyle =
         box: BoxStyle(
           cornerRadius: 0.0,
           strokeWidth:  0.0,
-          fillColors:   stateColors(HighlightColor)
+          fillColors:   stateColors(p.accent)
         ),
-        label: makeLabelStyle()
+        label: makeLabelStyle(p)
       ),
-      shadow:         makeShadowStyle(),
+      shadow:         makeShadowStyle(p),
       scrollBarWidth: 12.0,
-      scrollBar:      makeScrollBarStyle()
+      scrollBar:      makeInnerScrollBarStyle(p)
     )
   )
 
   with result:
     label.padHoriz = 8.0
-    label.colors   = stateColors(gray(0.25), disabled=gray(0.7, 0.5))
+    label.colors   = p.widgetTexts
 
     with itemList:
       item.label.padHoriz = 0.0
-      item.label.colors   = stateColors(gray(0.7), hover=gray(0.25))
+      item.label.colors   = stateColors(normal=p.text,
+                                        hover=p.textOn(p.accent))
 
-      with scrollBar:
-        track.cornerRadius = 3.0
-        track.fillColors   = stateColors(black(0))
-        thumb.cornerRadius = 3.0
-        thumb.fillColors   = stateColors(normal=white(0.4), hover=white(0.43),
-                                         down=white(0.35))
-
-var DefaultDropDownStyle = makeDropDownStyle()
+var DefaultDropDownStyle = makeDropDownStyle(getDarkPalette())
 
 proc getDefaultDropDownStyle*(): DropDownStyle =
   DefaultDropDownStyle.deepCopy
@@ -4710,30 +4918,28 @@ type TextFieldStyle* = ref object
   selectionPadVert*: float
   selectionColor*:   Color
 
-proc makeTextFieldStyle(): TextFieldStyle =
+proc makeTextFieldStyle(p: Palette): TextFieldStyle =
   result = TextFieldStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                active=gray(0.25), disabled=gray(0.23)),
+      fillColors:   p.fieldFills,
       strokeColors: stateColors(black())
     ),
-    text:             makeLabelStyle(),
+    text:             makeLabelStyle(p),
     textPadVert:      2.0,
-    cursorColor:      rgb(255, 190, 0),
+    cursorColor:      p.accent,
     cursorPadVert:    2.0,
     cursorWidth:      1.0,
     selectionPadVert: 2.0,
-    selectionColor:   rgba(200, 130, 0, 100)
+    selectionColor:   p.selectionColor
   )
 
   with result.text:
     padHoriz = 8.0
-    colors   = stateColors(gray(0.25), active=gray(0.7),
-                           disabled=gray(0.7, 0.5))
+    colors   = p.fieldTexts
 
-var DefaultTextFieldStyle = makeTextFieldStyle()
+var DefaultTextFieldStyle = makeTextFieldStyle(getDarkPalette())
 
 proc getDefaultTextFieldStyle*(): TextFieldStyle =
   DefaultTextFieldStyle.deepCopy
@@ -5297,45 +5503,41 @@ type TextAreaStyle* = ref object
   scrollBarNormal*: ScrollBarStyle
   scrollBarEdit*:   ScrollBarStyle
 
-proc makeTextAreaStyle(): TextAreaStyle =
+proc makeTextAreaStyle(p: Palette): TextAreaStyle =
   result = TextAreaStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                active=gray(0.25), disabled=gray(0.23)),
+      fillColors:   p.fieldFills,
       strokeColors: stateColors(black())
     ),
-    text:            makeLabelStyle(),
+    text:            makeLabelStyle(p),
     textPadVert:     2.0,
     textPadTop:      0.0,
-    cursorColor:     rgb(255, 190, 0),
+    cursorColor:     p.accent,
     cursorWidth:     1.0,
-    selectionColor:  rgba(200, 130, 0, 100),
+    selectionColor:  p.selectionColor,
     scrollBarWidth:  12.0,
-    scrollBarNormal: makeScrollBarStyle()
+    scrollBarNormal: makeInnerScrollBarStyle(p),
+    scrollBarEdit:   makeInnerScrollBarStyle(p)
   )
 
-  with result:
-    with text:
-      padHoriz   = 8.0
-      lineHeight = 1.4
-      colors     = stateColors(gray(0.25), active=gray(0.7),
-                               disabled=gray(0.7, 0.5))
+  with result.text:
+    padHoriz   = 8.0
+    lineHeight = 1.4
+    colors     = p.fieldTexts
 
-    with scrollBarNormal:
-      track.cornerRadius = 3.0
-      track.fillColors   = stateColors(black(0))
-      thumb.cornerRadius = 3.0
-      thumb.fillColors   = stateColors(normal=black(0.4), hover=black(0.43),
-                                       down=black(0.35))
+  # Visible on both the normal and the hovered text area
+  let
+    fill       = p.widget
+    useBlack   = contrast(black(), fill) > contrast(white(), fill)
+    thumbColor = if useBlack: black() else: white()
 
-    scrollBarEdit = scrollBarNormal.deepCopy
-    with scrollBarEdit:
-      thumb.fillColors = stateColors(normal=white(0.4), hover=white(0.43),
-                                     down=white(0.35))
+  result.scrollBarNormal.thumb.fillColors =
+    stateColors(normal=thumbColor.withAlpha(0.35),
+                hover=thumbColor.withAlpha(0.45), down=p.pressedColor)
 
-var DefaultTextAreaStyle = makeTextAreaStyle()
+var DefaultTextAreaStyle = makeTextAreaStyle(getDarkPalette())
 
 proc getDefaultTextAreaStyle*(): TextAreaStyle =
   DefaultTextAreaStyle.deepCopy
@@ -6086,24 +6288,27 @@ type SliderStyle* = ref object
   valueSuffix*:        string
   cursorFollowsValue*: bool
 
-proc makeSliderStyle(): SliderStyle =
+proc makeSliderStyle(p: Palette): SliderStyle =
+  const TrackPad = 3.0
+
   result = SliderStyle(
     track: BoxStyle(
-      cornerRadius: 10.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.6), hover=gray(0.7),
-                                down=gray(0.6)),
+      fillColors:   stateColors(normal=p.widgetTone(0.2),
+                                hover=p.widgetTone(0.4)),
       strokeColors: stateColors(black())
     ),
-    trackPad: 3.0,
+    trackPad: TrackPad,
     bar: BoxStyle(
-      cornerRadius: 8.0,
+      cornerRadius: max(p.cornerRadius - TrackPad, 0),
       strokeWidth:  0.0,
-      fillColors:   stateColors(gray(0.25))
+      fillColors:   stateColors(normal=p.widgetTone(1.0),
+                                hover=p.widgetTone(1.2))
     ),
-    label:              makeLabelStyle(),
-    value:              makeLabelStyle(),
-    textField:          makeTextFieldStyle(),
+    label:              makeLabelStyle(p),
+    value:              makeLabelStyle(p),
+    textField:          makeTextFieldStyle(p),
     valuePrecision:     3,
     valueSuffix:        "",
     cursorFollowsValue: true
@@ -6112,13 +6317,13 @@ proc makeSliderStyle(): SliderStyle =
   with result:
     label.padHoriz = 8.0
     label.align    = haLeft
-    label.colors   = stateColors(white())
+    label.colors   = stateColors(p.strongText)
 
     value.padHoriz = 8.0
     value.align    = haCenter
-    value.colors   = stateColors(white())
+    value.colors   = stateColors(p.strongText)
 
-var DefaultSliderStyle = makeSliderStyle()
+var DefaultSliderStyle = makeSliderStyle(getDarkPalette())
 
 proc getDefaultSliderStyle*(): SliderStyle =
   DefaultSliderStyle.deepCopy
@@ -6533,90 +6738,66 @@ type ColorStyle* = ref object
   slider*:       SliderStyle
   textField*:    TextFieldStyle
 
-proc makeColorStyle(): ColorStyle =
+proc makeColorStyle(p: Palette): ColorStyle =
+  let borderColor = p.background.shade(-0.1)
+
   result = ColorStyle(
     box: BoxStyle(
-      cornerRadius: 5.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  1.0,
-      strokeColors: stateColors(gray(0.1))
+      strokeColors: stateColors(borderColor)
     ),
-    popup:        makePopupStyle(),
-    radioButtons: makeRadioButtonsStyle(),
-    slider:       makeSliderStyle(),
-    textField:    makeTextFieldStyle()
+    popup:        makePopupStyle(p),
+    radioButtons: makeRadioButtonsStyle(p),
+    slider:       makeSliderStyle(p),
+    textField:    makeTextFieldStyle(p)
   )
 
   with result.radioButtons:
     padHoriz = 2.0
     padVert  = 3.0
 
-    box = BoxStyle(
-      cornerRadius: 4.0,
-      strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.25), down=gray(0.45),
-                                active=gray(0.45)),
-      strokeColors: stateColors(black())
-    )
+    box.cornerRadius = p.smallRadius
+    box.fillColors   = stateColors(normal=p.widgetTone(0.2),
+                                   hover=p.widgetTone(0.4),
+                                   down=p.pressedColor, active=p.accent,
+                                   activeHover=p.hoverColor(p.accent))
 
-    label          = makeLabelStyle()
-    label.fontSize = 13.0
-    label.align    = haCenter
-    label.colors   = stateColors(gray(0.6), down=gray(0.8), active=white())
+    label.padHoriz = 0.0
+    label.fontSize = p.fontSize - 1
+    label.colors   = stateColors(normal=p.text, down=p.textOn(p.pressedColor),
+                                 active=p.textOn(p.accent))
 
   with result.slider:
-    trackPad           = 0.0
-    valuePrecision     = 0
-    valueSuffix        = ""
-    cursorFollowsValue = true
+    trackPad       = 0.0
+    valuePrecision = 0
 
-    track = BoxStyle(
-      cornerRadius: 4.0,
-      strokeWidth:  1.0,
-      fillColors:   stateColors(normal=gray(0.25), hover=gray(0.30),
-                                down=gray(0.25)),
-      strokeColors: stateColors(gray(0.1))
-    )
-    bar = BoxStyle(
-      cornerRadius: 4.0,
-      strokeWidth:  0.0,
-      fillColors:   stateColors(normal=gray(0.45), hover=gray(0.55),
-                                down=gray(0.45))
-    )
+    track.cornerRadius = p.smallRadius
+    track.strokeWidth  = 1.0
+    track.strokeColors = stateColors(borderColor)
+    bar.cornerRadius   = p.smallRadius
 
-    label          = makeLabelStyle()
     label.padHoriz = 5.0
-    label.fontSize = 13.0
-    label.align    = haLeft
-    label.colors   = stateColors(gray(0.8), hover=gray(0.9), down=gray(0.8))
+    label.fontSize = p.fontSize - 1
 
-    value          = makeLabelStyle()
     value.padHoriz = 5.0
-    value.fontSize = 13.0
-    value.fontFace = "sans"
+    value.fontSize = p.fontSize - 1
     value.align    = haRight
-    value.colors   = stateColors(white())
 
   with result.textField:
-    textPadVert    = 2.0
-    cursorColor    = rgb(255, 190, 0)
-    cursorWidth    = 1.0
-    selectionColor = rgba(200, 130, 0, 100)
+    box.cornerRadius = p.smallRadius
+    box.strokeWidth  = 1.0
+    box.fillColors   = stateColors(normal=p.widgetTone(0.2),
+                                   hover=p.widgetTone(0.4),
+                                   active=p.widgetTone(0.2))
+    box.strokeColors = stateColors(borderColor)
 
-    box = BoxStyle(
-      cornerRadius: 4.0,
-      strokeWidth:  1.0,
-      fillColors:   stateColors(normal=gray(0.25), hover=gray(0.30)),
-      strokeColors: stateColors(gray(0.1))
-    )
-
-    text          = makeLabelStyle()
-    text.fontSize = 13.0
-    text.padHoriz = 8.0
-    text.colors   = stateColors(gray(0.8))
+    text.fontSize = p.fontSize - 1
+    text.colors   = stateColors(p.text)
 
   result.slider.textField = result.textField.deepCopy
 
-var DefaultColorStyle = makeColorStyle()
+var DefaultColorStyle = makeColorStyle(getDarkPalette())
 
 proc getDefaultColorStyle*(): ColorStyle =
   DefaultColorStyle.deepCopy
@@ -7164,29 +7345,29 @@ type SectionHeaderStyle* = ref object
   separatorColor*: Color
   triangle*:       SectionHeaderTriangleStyle
 
-proc makeSectionHeaderStyle(): SectionHeaderStyle =
+proc makeSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
     box: BoxStyle(
       cornerRadius: 0.0,
       strokeWidth:  0.0,
-      fillColors:   stateColors(gray(0.15))
+      fillColors:   stateColors(p.widgetTone(0.5))
     ),
-    label:          makeLabelStyle(),
+    label:          makeLabelStyle(p),
     labelLeftPad:   28.0,
     height:         32.0,
     hitRightPad:    13.0,
-    separatorColor: gray(0.3),
+    separatorColor: p.widgetTone(0.7),
     triangle: SectionHeaderTriangleStyle(
       size:    4.0,
       leftPad: 11.0,
-      colors:  stateColors(gray(0.65))
+      colors:  stateColors(p.tone(1.4))
     )
   )
 
   with result.label:
-    colors = stateColors(gray(0.8))
+    colors = stateColors(p.tone(1.4))
 
-var DefaultSectionHeaderStyle = makeSectionHeaderStyle()
+var DefaultSectionHeaderStyle = makeSectionHeaderStyle(getDarkPalette())
 
 proc getDefaultSectionHeaderStyle*(): SectionHeaderStyle =
   DefaultSectionHeaderStyle.deepCopy
@@ -7197,29 +7378,30 @@ proc setDefaultSectionHeaderStyle*(style: SectionHeaderStyle) =
 # }}}
 # {{{ SubSectionHeaderStyle
 
-proc makeSubSectionHeaderStyle(): SectionHeaderStyle =
+proc makeSubSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
     box: BoxStyle(
       cornerRadius: 0.0,
       strokeWidth:  0.0,
-      fillColors:   stateColors(gray(0.25))
+      fillColors:   stateColors(p.widgetTone(0.2))
     ),
-    label:          makeLabelStyle(),
+    label:          makeLabelStyle(p),
     labelLeftPad:   38.0,
     height:         25.0,
     hitRightPad:    13.0,
-    separatorColor: gray(0.3),
+    separatorColor: p.widgetTone(0.7),
     triangle: SectionHeaderTriangleStyle(
       size:    3.0,
       leftPad: 21.0,
-      colors:  stateColors(white())
+      colors:  stateColors(p.tone(1.4))
     )
   )
 
   with result.label:
-    colors = stateColors(gray(0.9))
+    colors = stateColors(p.tone(1.4))
 
-var DefaultSubSectionHeaderStyle = makeSubSectionHeaderStyle()
+var DefaultSubSectionHeaderStyle =
+  makeSubSectionHeaderStyle(getDarkPalette())
 
 proc getDefaultSubSectionHeaderStyle*(): SectionHeaderStyle =
   DefaultSubSectionHeaderStyle.deepCopy
@@ -7378,26 +7560,20 @@ type ScrollViewStyle* = ref object
   scrollBar*:              ScrollBarStyle
   scrollWheelSensitivity*: float
 
-proc makeScrollViewStyle(): ScrollViewStyle =
+proc makeScrollViewStyle(p: Palette): ScrollViewStyle =
   result = ScrollViewStyle(
     scrollBarWidth:         12.0,
-    scrollBar:              makeScrollBarStyle(),
+    scrollBar:              makeInnerScrollBarStyle(p),
     scrollWheelSensitivity: if defined(macosx): 10.0 else: 40.0
   )
 
-  with result.scrollBar:
-    track.cornerRadius = 6.0
-    track.fillColors   = stateColors(normal=black(0), hover=black(0.15))
-    thumb.cornerRadius = 3.0
-    thumb.fillColors   = stateColors(normal=gray(0.52), hover=gray(0.55),
-                                     down=gray(0.50))
+  with result.scrollBar.autoFade:
+    enabled    = true
+    startAlpha = 0.3
+    endAlpha   = 1.0
+    distance   = 60.0
 
-    autoFade.enabled    = true
-    autoFade.startAlpha = 0.3
-    autoFade.endAlpha   = 1.0
-    autoFade.distance   = 60.0
-
-var DefaultScrollViewStyle = makeScrollViewStyle()
+var DefaultScrollViewStyle = makeScrollViewStyle(getDarkPalette())
 
 proc getDefaultScrollViewStyle*(): ScrollViewStyle =
   DefaultScrollViewStyle.deepCopy
@@ -7569,12 +7745,12 @@ type DialogStyle* = ref object
   titleBar*:         DialogTitleBarStyle
   shadow*:           ShadowStyle
 
-proc makeDialogStyle(): DialogStyle =
+proc makeDialogStyle(p: Palette): DialogStyle =
   result = DialogStyle(
     box: BoxStyle(
-      cornerRadius: 7.0,
+      cornerRadius: p.cornerRadius,
       strokeWidth:  0.0,
-      fillColors:   stateColors(gray(0.2)),
+      fillColors:   stateColors(p.background),
       strokeColors: stateColors(black())
     ),
     outerStrokeWidth: 0.0,
@@ -7583,13 +7759,13 @@ proc makeDialogStyle(): DialogStyle =
     innerStrokeColor: white(),
     titleBar: DialogTitleBarStyle(
       enabled: true,
-      box:     BoxStyle(fillColors: stateColors(gray(0.05))),
+      box:     BoxStyle(fillColors: stateColors(p.recessed(0.15))),
       height:  30.0,
-      label:   makeLabelStyle()
+      label:   makeLabelStyle(p)
     ),
     shadow: ShadowStyle(
       enabled:      true,
-      cornerRadius: 12.0,
+      cornerRadius: p.cornerRadius + 3,
       xOffset:      2.0,
       yOffset:      3.0,
       widthOffset:  0.0,
@@ -7600,11 +7776,11 @@ proc makeDialogStyle(): DialogStyle =
   )
 
   with result.titleBar.label:
-    fontSize = 15.0
+    fontSize = p.fontSize + 1
     padHoriz = 10.0
-    colors   = stateColors(gray(0.85))
+    colors   = stateColors(p.tone(1.3))
 
-var DefaultDialogStyle = makeDialogStyle()
+var DefaultDialogStyle = makeDialogStyle(getDarkPalette())
 
 proc getDefaultDialogStyle*(): DialogStyle =
   DefaultDialogStyle.deepCopy

@@ -5,77 +5,77 @@ layerDefault
 === ui-state-normal
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot false, active false, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
 
 === ui-state-hot
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
 
 === ui-state-active
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
-  rect 120 70 100 22 corner-radius 5 5 5 5 fill #ffa600ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
+  rect 120 70 100 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot true, active true, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left true, right false, middle false"
 
 === ui-state-right-button
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right true, middle false"
 
 === ui-state-middle-button
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle true"
 
 === ui-state-outside-hit-clip
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot false, active false, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
 
 === ui-state-inside-hit-clip
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot true, active false, captured false, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
 
 === ui-state-drop-down
 layerDefault
-  rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  rect 10 70 100 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot true, active true, captured true, dialog false"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
 layerWidgetOverlay
   rect 7 89 108 88 corner-radius 0 0 0 0 fill box 11 93 100 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 92 100 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 10 92 100 80 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
   text 17 111.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 99 100 22 "Orange"
   text 17 133.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 121 100 22 "Banana"
   text 17 155.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 143 100 22 "Apple"
@@ -83,14 +83,14 @@ layerWidgetOverlay
 === ui-state-dialog
 layerDefault
   rect 10 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 82.1 font 1 14 anchor start baseline middle #404040ff clip 18 70 84 22 "Orange"
+  text 18 82.1 font 1 14 anchor start baseline middle #333333ff clip 18 70 84 22 "Orange"
   rect 120 70 100 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 170 82.1 font 1 14 anchor middle baseline middle #404040ff clip 128 70 84 22 "Button"
+  text 170 82.1 font 1 14 anchor middle baseline middle #333333ff clip 128 70 84 22 "Button"
   text 10 22.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 10 400 22 "hot false, active false, captured true, dialog true"
   text 10 52.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 10 40 400 22 "left false, right false, middle false"
 layerDialog
-  rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 12 feather 25 #00000066 #00000000 stroke #00000000 0
-  rect 160 160 200 100 corner-radius 7 7 7 7 fill #333333ff stroke #00000000 0
-  rect 160 160 200 30 corner-radius 7 7 0 0 fill #0d0d0dff stroke #00000000 0
+  rect 149.5 150.5 225 125 corner-radius 0 0 0 0 fill box 162 163 200 100 corner-radius 8 feather 25 #00000066 #00000000 stroke #00000000 0
+  rect 160 160 200 100 corner-radius 5 5 5 5 fill #333333ff stroke #00000000 0
+  rect 160 160 200 30 corner-radius 5 5 0 0 fill #0d0d0dff stroke #00000000 0
   text 170 176.5 font 1 15 anchor start baseline middle #d9d9d9ff clip 170 160 180 30 "Dialog"
 
