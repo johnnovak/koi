@@ -10,7 +10,7 @@ import ../harness
 import common
 import koi
 import koi/drawlist
-import koi/nanovgrenderer
+import koi/renderer/nanovg as renderer
 
 # {{{ Scroll view
 proc scrollViewScenes() =

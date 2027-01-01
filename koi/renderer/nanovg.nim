@@ -5,10 +5,11 @@
 
 import std/options
 
-import nanovg
-from nanovg/wrapper import miterLimit   # not exported by `nanovg`
+# With `pkg`, as this module has the same name
+import pkg/nanovg as nvg
+from pkg/nanovg/wrapper import miterLimit   # not exported by `nanovg`
 
-import drawlist
+import ../drawlist
 
 
 # {{{ Converters
