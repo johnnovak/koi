@@ -41,15 +41,15 @@ proc buttonScenes() =
 
   var bs = getDefaultButtonStyle()
 
-  bs.strokeWidth      = 2.0
-  bs.strokeColor      = red()
-  bs.strokeColorHover = green()
+  bs.box.strokeWidth         = 2.0
+  bs.box.strokeColors.normal = red()
+  bs.box.strokeColors.hover  = green()
 
   var cs = getDefaultCheckBoxStyle()
 
-  cs.iconActive   = "X"
-  cs.iconInactive = "-"
-  cs.strokeWidth  = 1.0
+  cs.iconActive      = "X"
+  cs.iconInactive    = "-"
+  cs.box.strokeWidth = 1.0
 
   let customDraw: RadioButtonsDrawProc =
     proc (vg: NVGContext, id: ItemId, x, y, w, h: float,
