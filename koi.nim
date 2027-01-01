@@ -7494,6 +7494,7 @@ proc sectionHeader(id:           ItemId,
                    expanded_out: var bool,
                    subHeader:    bool,
                    tooltip:      string,
+                   disabled:     bool,
                    style:        SectionHeaderStyle): bool =
 
   alias(ui, g_uiState)
@@ -7507,7 +7508,7 @@ proc sectionHeader(id:           ItemId,
   # Cascade-open sub-headers in action
   if ss.openSubHeaders:
     if subHeader:
-      expanded_out = true
+      if not disabled: expanded_out = true
     else:
       ss.openSubHeaders = false
 
@@ -7515,7 +7516,7 @@ proc sectionHeader(id:           ItemId,
     # Hit testing
     if isHit(x, y, w - s.hitRightPad, h):
       setHot(id)
-      if ui.mbLeftDown and hasNoActiveItem():
+      if not disabled and ui.mbLeftDown and hasNoActiveItem():
         setActive(id)
 
     # LMB released over active widget means it was clicked
@@ -7536,7 +7537,8 @@ proc sectionHeader(id:           ItemId,
 
     let (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)
 
-    let state = if   isHot(id) and hasNoActiveItem(): wsHover
+    let state = if   disabled: wsDisabled
+                elif isHot(id) and hasNoActiveItem(): wsHover
                 elif isHot(id) and isActive(id): wsDown
                 else: wsNormal
 
@@ -7578,6 +7580,7 @@ template sectionHeader*(
   label:    string,
   expanded: var bool,
   tooltip:  string = "",
+  disabled: bool = false,
   style:    SectionHeaderStyle = DefaultSectionHeaderStyle
 ): bool =
 
@@ -7593,7 +7596,7 @@ template sectionHeader*(
     g_uiState.autoLayoutState.y,
     g_uiState.autoLayoutState.rowWidth,
     label, expanded, subHeader=false,
-    tooltip, style
+    tooltip, disabled, style
   )
 
   autoLayoutPost(section=true)
@@ -7604,6 +7607,7 @@ template subSectionHeader*(
   label:    string,
   expanded: var bool,
   tooltip:  string = "",
+  disabled: bool = false,
   style:    SectionHeaderStyle = DefaultSubSectionHeaderStyle
 ): bool =
 
@@ -7619,7 +7623,7 @@ template subSectionHeader*(
     g_uiState.autoLayoutState.y,
     g_uiState.autoLayoutState.rowWidth,
     label, expanded, subHeader=true,
-    tooltip, style
+    tooltip, disabled, style
   )
 
   autoLayoutPost(section=true)

@@ -3012,4 +3012,18 @@ layerDefault
   rect 60 129.5 50.5 23 corner-radius 0 5 5 0 fill image 1 20 260 14 14 angle 0 tint #ffffffff stroke #00000000 0
   rect 60 129.5 50.5 23 corner-radius 0 5 5 0 fill #00ff00ff stroke #00000000 0
   rect 9.5 129.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
+  push-clip 250 10 150 120
+  rect 250 10 150 32 corner-radius 0 0 0 0 fill #57575780 stroke #00000000 0
+  path M 248.5 41.5 L 399.5 41.5 fill #00000000 stroke #656565ff 1 lcSquare
+  path M 261 22 L 269 22 L 265 30.8 Z fill #e6e6e680 stroke #00000000 0 lcButt
+  text 278 27.6 font 1 14 anchor start baseline middle #e6e6e680 clip 278 10 122 32 "Disabled"
+  rect 250 42 150 32 corner-radius 0 0 0 0 fill #575757ff stroke #00000000 0
+  path M 248.5 73.5 L 399.5 73.5 fill #00000000 stroke #656565ff 1 lcSquare
+  path M 261 54 L 269 54 L 265 62.8 Z fill #e6e6e6ff stroke #00000000 0 lcButt
+  text 278 59.6 font 1 14 anchor start baseline middle #e6e6e6ff clip 278 42 122 32 "Section"
+  rect 250 74 150 25 corner-radius 0 0 0 0 fill #41414180 stroke #00000000 0
+  path M 248.5 98.5 L 399.5 98.5 fill #00000000 stroke #656565ff 1 lcSquare
+  path M 271 89.5 L 271 83.5 L 277.6 86.5 Z fill #e6e6e680 stroke #00000000 0 lcButt
+  text 288 87.75 font 1 14 anchor start baseline middle #e6e6e680 clip 288 74 112 25 "Disabled"
+  pop-clip
 
