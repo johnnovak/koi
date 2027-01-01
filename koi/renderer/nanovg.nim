@@ -19,9 +19,9 @@ import ../drawlist
 converter toColor*(c: nvg.Color): drawlist.Color =
   drawlist.Color(r: c.r, g: c.g, b: c.b, a: c.a)
 
-converter toFontId*(font: Font): FontId = FontId(font)
+converter toFontId*(font: Font): FontId = FontId(handle: font.int32)
 
-converter toImageId*(image: Image): ImageId = ImageId(image)
+converter toImageId*(image: Image): ImageId = ImageId(handle: image.int32)
 
 converter toTextAnchor*(align: HorizontalAlign): TextAnchor =
   case align
@@ -65,7 +65,7 @@ proc setFill(vg: NVGContext, fill: Fill) =
   of fkImage:
     let r = fill.imageRect
     vg.fillPaint(vg.imagePattern(r.x, r.y, r.w, r.h, fill.imageAngle,
-                                 Image(fill.image), fill.imageAlpha))
+                                 Image(fill.image.handle), fill.imageAlpha))
 
 # }}}
 # {{{ drawRect()
@@ -223,7 +223,7 @@ proc drawText(dl: DrawList, cmd: TextCmd, vg: NVGContext) =
       of tbAlphabetic: vaBaseline
       of tbBottom:     vaBottom
 
-  vg.fontFace(Font(cmd.font))
+  vg.fontFace(Font(cmd.font.handle))
   vg.fontSize(cmd.fontSize)
   vg.textAlign(horizAlign, vertAlign)
   vg.fillColor(cmd.color)
