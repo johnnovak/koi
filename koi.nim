@@ -5375,7 +5375,8 @@ proc textArea(
   # The baseline of the first row
   let textStartY = floor(textBoxY + s.textPadTop + lineHeight * 1.1)
 
-  var maxDisplayRows = ((textBoxH - s.textPadTop) / lineHeight).int
+  # At least one row, even if the text area is too short for that
+  var maxDisplayRows = max(((textBoxH - s.textPadTop) / lineHeight).int, 1)
 
   alias(glyphs, g_glyphs)
 
@@ -5793,7 +5794,7 @@ proc textArea(
   let editing = ta.activeItem == id
 
   # Update state vars
-  maxDisplayRows = ((textBoxH - s.textPadTop) / lineHeight).int
+  maxDisplayRows = max(((textBoxH - s.textPadTop) / lineHeight).int, 1)
 
   var currRow = rows.high
   for rowIdx, row in rows:
