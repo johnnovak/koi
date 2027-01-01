@@ -14,7 +14,7 @@ Support is currently *alpha level*, meaning that the API or the functionality mi
 
 ## Dependencies
 
-Nim 2.2.4 or later and the following two libraries are required:
+Nim 2.4.4 or later and the following two libraries are required:
 
 - [nim-glfw](https://github.com/johnnovak/nim-glfw)
 - [nim-nanovg](https://github.com/johnnovak/nim-nanovg)

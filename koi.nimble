@@ -7,6 +7,6 @@ license       = "WTFPL"
 
 # Dependencies
 
-requires "nim >= 2.2.4", "glfw >= 3.4.0.5", "nanovg >= 0.4.0"
+requires "nim >= 2.4.4", "glfw >= 3.4.0.5", "nanovg >= 0.4.0"
 
 # Tasks
