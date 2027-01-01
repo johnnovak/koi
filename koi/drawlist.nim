@@ -67,16 +67,16 @@ type
       procIdx*: int32   # index into the list's `procs`
 
   DrawList* = object
-    cmds:  seq[DrawCmd]
-    text:  string
-    procs: seq[DrawProc]
+    cmds:       seq[DrawCmd]
+    textBuffer: string
+    procs:      seq[DrawProc]
 
 # }}}
 # {{{ clear*()
 proc clear*(dl: var DrawList) =
   # This keeps the capacity, so the memory is reused in the next frame
   dl.cmds.setLen(0)
-  dl.text.setLen(0)
+  dl.textBuffer.setLen(0)
   dl.procs.setLen(0)
 
 # }}}
@@ -124,9 +124,9 @@ proc addRect*(dl: var DrawList, x, y, w, h: float,
 # }}}
 # {{{ addTextSlice()
 proc addTextSlice(dl: var DrawList, text: openArray[char]): TextSlice =
-  let start = dl.text.len
-  dl.text.setLen(start + text.len)
-  copyMem(dl.text[start].addr, text[0].unsafeAddr, text.len)
+  let start = dl.textBuffer.len
+  dl.textBuffer.setLen(start + text.len)
+  copyMem(dl.textBuffer[start].addr, text[0].unsafeAddr, text.len)
 
   TextSlice(start: start.int32, len: text.len.int32)
 
@@ -206,7 +206,7 @@ proc drawText(dl: DrawList, cmd: DrawCmd, vg: NVGContext) =
     startPos = cmd.text.start
     endPos   = cmd.text.start + cmd.text.len - 1
 
-  discard vg.text(cmd.x, cmd.y, dl.text, startPos, endPos)
+  discard vg.text(cmd.x, cmd.y, dl.textBuffer, startPos, endPos)
 
   if cmd.hasClip:
     vg.restore()
