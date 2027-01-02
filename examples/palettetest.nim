@@ -73,12 +73,12 @@ proc paletteCode(p: Palette): string =
 
   "Palette(\n" &
   &"  background:   {code(p.background)},\n" &
-  &"  text:         {code(p.text)},\n" &
   &"  widget:       {code(p.widget)},\n" &
   &"  accent:       {code(p.accent)},\n" &
+  &"  text:         {code(p.text)},\n" &
+  &"  cornerRadius: {p.cornerRadius:.1f},\n" &
   &"  fontFace:     \"{p.fontFace}\",\n" &
-  &"  fontSize:     {p.fontSize:.1f},\n" &
-  &"  cornerRadius: {p.cornerRadius:.1f}\n" &
+  &"  fontSize:     {p.fontSize:.1f}\n" &
   ")"
 
 # }}}
@@ -118,20 +118,16 @@ proc renderPaletteBar() =
     x += ColorWidth + 10
 
   colorInput("Background", p.background)
-  colorInput("Text",       p.text)
   colorInput("Widget",     p.widget)
   colorInput("Accent",     p.accent)
+  colorInput("Text",       p.text)
 
-  # Font and corner radius
+  # Corner radius and font
   let sliderStyle = t.slider.deepCopy
   sliderStyle.valuePrecision = 1
 
   koi.label(x, 8, 110, 20, "Corner radius", style=labelStyle)
   koi.horizSlider(x, 29, 110, 22, 0, 12, p.cornerRadius, style=sliderStyle)
-  x += 120
-
-  koi.label(x, 8, 110, 20, "Font size", style=labelStyle)
-  koi.horizSlider(x, 29, 110, 22, 10, 18, p.fontSize, style=sliderStyle)
   x += 120
 
   var fontIndex = if p.fontFace == "sans-bold": 0 else: 1
@@ -140,6 +136,10 @@ proc renderPaletteBar() =
   koi.dropDown(x, 29, 110, 22, @["Bold", "Regular"], fontIndex,
                style=t.dropDown)
   p.fontFace = if fontIndex == 0: "sans-bold" else: "sans"
+  x += 120
+
+  koi.label(x, 8, 110, 20, "Font size", style=labelStyle)
+  koi.horizSlider(x, 29, 110, 22, 10, 18, p.fontSize, style=sliderStyle)
 
   # Presets
   x = Margin

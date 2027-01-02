@@ -219,7 +219,7 @@ proc runPaletteDemo() =
   release()
 
   # The colour inputs have their own pickers
-  click(380, 40); frame();  shot("accent-picker")
+  click(274, 40); frame();  shot("accent-picker")
   key(keyEscape); frame()
 
   koi.setTheme(oldTheme)

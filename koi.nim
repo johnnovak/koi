@@ -1873,13 +1873,13 @@ func forState*(colors: StateColors, state: WidgetState): Color =
 # colours are derived from these.
 type Palette* = object
   background*:   Color  # dialogs, and the base of all neutral colours
-  text*:         Color  # text on the background
   widget*:       Color  # buttons, fields, drop-downs, checkboxes
   accent*:       Color  # selected and pressed widgets, cursor, selection
+  text*:         Color  # text on the background
 
+  cornerRadius*: float
   fontFace*:     string
   fontSize*:     float
-  cornerRadius*: float
 
 # }}}
 # {{{ getDarkPalette*()
@@ -1887,13 +1887,13 @@ func getDarkPalette*(): Palette =
   # The default styles are made from this
   Palette(
     background:   gray(0.2),
-    text:         gray(0.7),
     widget:       gray(0.6),
     accent:       rgb(1.0, 0.65, 0.0),
+    text:         gray(0.7),
 
+    cornerRadius: 5.0,
     fontFace:     "sans-bold",
-    fontSize:     14.0,
-    cornerRadius: 5.0
+    fontSize:     14.0
   )
 
 # }}}
@@ -1902,8 +1902,8 @@ func getLightPalette*(): Palette =
   result = getDarkPalette()
 
   result.background = gray(0.93)
-  result.text       = gray(0.15)
   result.widget     = gray(0.78)
+  result.text       = gray(0.15)
 
 # }}}
 
