@@ -1,11 +1,13 @@
 # C++ port and future renderer: notes
 
-Condensed brainstorming notes from December 2026. These are ideas, not commitments.
+Condensed brainstorming notes from December 2026. These are ideas, not
+commitments. How drawing works now is in the [design notes](design.md).
 
 ## Direction
 
-- Koi stays on NanoVG for the foreseeable future. The current work is only the
-  command buffer.
+- Koi stays on NanoVG for the foreseeable future. The widgets only add commands
+  to the draw lists, and the renderer in `koi/renderer/nanovg.nim` draws them,
+  so another one can take its place.
 - Koi will eventually be ported to C++. The port will be used in another app
   that only needs the UI, so Gridmonger's map drawing is not a concern there.
 - The C++ version is the better place for a software renderer with texture
@@ -23,8 +25,8 @@ Condensed brainstorming notes from December 2026. These are ideas, not commitmen
 - Paths and fills follow SVG, not NanoVG: the order of the points decides what
   is a hole, and fills are colours, gradients, or images.
 - NanoVG types must stay out of the commands. Only the renderer uses them.
-- Text dumps of command lists can check the port against the Nim original.
-  Screenshots will differ slightly between renderers.
+- The text dumps in `tests/commands` can check the port against the Nim
+  original. Screenshots will differ slightly between renderers.
 
 ## Nim to C++
 

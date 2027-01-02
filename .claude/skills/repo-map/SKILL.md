@@ -31,6 +31,7 @@ Order of the file:
    SectionHeader, ScrollView, Dialog, then the themes, Menu (commented out)
 6. General: `init`, `deinit`, `beginFrame`, `endFrame`,
    `shouldRenderNextFrame`, scale
+7. Test API, only compiled for the tests
 
 A widget section typically has: style, `addX()` (adds the draw commands), `x()`
 (input handling and state), then the public templates, which generate the ID
@@ -63,11 +64,13 @@ and do the auto-layout.
 
 ## Docs
 
-- `docs/design.md`: how Koi works (frame, IDs, hot/active, layout, drawing,
-  the renderer, writing a widget, limitations). Read the relevant section before
-  changing the internals.
+- `docs/usage.md`: how to use Koi in a program (main loop, widgets, layout,
+  dialogs, input, styles, themes, custom drawing)
+- `docs/design.md`: how Koi works inside (frame, IDs, hot/active, layout, text,
+  drawing, the renderer, styles, writing a widget, limitations). Read the
+  relevant section before changing the internals.
 - `docs/cpp-port.md`: ideas for a C++ port and future renderer
-- `tests/README.md`: how to run the tests
+- `tests/README.md`: how to run the tests, how they work, and how to add one
 - `TODO.md`: known bugs and plans
 
 ## Building
