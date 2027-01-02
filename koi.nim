@@ -1874,7 +1874,7 @@ func forState*(colors: StateColors, state: WidgetState): Color =
 # The colours and the font all the default styles are made from. All other
 # colours are derived from these.
 type Palette* = object
-  background*:   Color  # dialogs, and the base of all neutral colours
+  background*:   Color  # behind the widgets, and the base of neutral colours
   widget*:       Color  # buttons, fields, drop-downs, checkboxes
   accent*:       Color  # selected and pressed widgets, cursor, selection
   text*:         Color  # text on the background
@@ -1888,7 +1888,7 @@ type Palette* = object
 func getDarkPalette*(): Palette =
   # The default styles are made from this
   Palette(
-    background:   gray(0.2),
+    background:   gray(0.3),
     widget:       gray(0.6),
     accent:       rgb(1.0, 0.65, 0.0),
     text:         gray(0.7),
@@ -1990,6 +1990,18 @@ func recessed(p: Palette, amount: float): Color =
   p.background.shade(if p.isDark: -amount else: amount)
 
 # }}}
+# {{{ darkened()
+func darkened(p: Palette, amount: float): Color =
+  # Darker than the background in both dark and light palettes
+  p.background.shade(-amount)
+
+# }}}
+# {{{ onBackground()
+func onBackground(p: Palette, c: Color): Color =
+  # What a transparent colour looks like on the background
+  mix(p.background, c, c.a)
+
+# }}}
 # {{{ widgetTone()
 func widgetTone(p: Palette, amount: float): Color =
   # The background colour at 0, a darker widget colour at 1. It's darker so
@@ -2002,16 +2014,16 @@ func widgetTone(p: Palette, amount: float): Color =
   mix(p.background, darker, amount)
 
 # }}}
-# {{{ textBarTone()
-func textBarTone(p: Palette, amount: float): Color =
-  # `widgetTone` for bars that only cover a part of the text. The same text has
-  # to be readable next to the bar as well, so this can't be too light in dark
-  # palettes, or too dark in light ones. The limits have a contrast of 3 with
-  # white and black text.
+# {{{ behindText()
+func behindText(p: Palette, c: Color): Color =
+  # Limits a colour to what `strongText` is readable on: not too light in dark
+  # palettes, and not too dark in light ones. This is for sliders, where the
+  # same text is partly on the bar and partly on the track, so the colour of the
+  # text can't depend on either. The limit in dark palettes is just above the
+  # default widget colour.
   let
-    c     = p.widgetTone(amount)
     lum   = luminance(c)
-    limit = if p.isDark: min(lum, 0.3) else: max(lum, 0.1)
+    limit = if p.isDark: min(lum, 0.32) else: max(lum, 0.1)
 
   if limit == lum: c else: c.withLuminance(limit)
 
@@ -2019,29 +2031,27 @@ func textBarTone(p: Palette, amount: float): Color =
 # {{{ strongText()
 func strongText(p: Palette): Color =
   # Text that stands out from normal text
-  p.tone(1.6)
+  p.tone(1.75)
 
 # }}}
 # {{{ textOn()
 func textOn(p: Palette, fill: Color): Color =
-  # Readable text on top of any colour. The opposite colour is as dark or as
-  # light as the background, but it has the hue of the text.
+  # Readable text on top of any colour. The opposite colour is about as dark or
+  # as light as the background, but it has the hue of the text.
   let
-    opposite = p.text.withLuminance(luminance(p.background))
-
-    # The background is visible through transparent colours
-    fill     = mix(p.background, fill, fill.a)
+    opposite = p.text.withLuminance(luminance(p.recessed(0.05)))
+    fill     = p.onBackground(fill)
 
   if contrast(p.strongText, fill) > contrast(opposite, fill): p.strongText
   else: opposite
 
 # }}}
 # {{{ hoverColor()
-func hoverColor(p: Palette, c: Color): Color =
+func hoverColor(p: Palette, c: Color, amount = 0.1): Color =
   # Lighter in dark palettes, darker in light ones. Transparent colours also get
   # more opaque, otherwise the change wouldn't be visible.
   let
-    shaded  = c.shade(if p.isDark: 0.1 else: -0.1)
+    shaded  = c.shade(if p.isDark: amount else: -amount)
     overlay = if p.isDark: white() else: black()
     added   = (1-c.a) * 0.15
     alpha   = c.a + added
@@ -2055,9 +2065,21 @@ func pressedColor(p: Palette): Color =
   p.accent.shade(-0.1)
 
 # }}}
+# {{{ barColor()
+func barColor(p: Palette, track: Color): Color =
+  # The bar of sliders and the thumb of scroll bars, on a track that has the
+  # widget colour. If that's too similar, it's a shade of the track instead.
+  let
+    bar   = p.recessed(0.05)
+    track = p.onBackground(track)
+
+  if contrast(bar, track) > 1.15: bar
+  else: p.hoverColor(track, 0.15)
+
+# }}}
 # {{{ widgetFills()
 func widgetFills(p: Palette): StateColors =
-  # Buttons, and everything else you can click on
+  # Buttons and radio buttons
   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
               down=p.pressedColor, active=p.accent,
               activeHover=p.hoverColor(p.accent))
@@ -2078,22 +2100,42 @@ func widgetTexts(p: Palette): StateColors =
               activeDisabled=active.withAlpha(0.7))
 
 # }}}
+# {{{ toggleFills()
+func toggleFills(p: Palette): StateColors =
+  # Toggle buttons, which look pushed in when they're on
+  stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
+              down=p.recessed(-0.05), active=p.recessed(0.05),
+              activeHover=p.recessed(0.03))
+
+# }}}
+# {{{ toggleTexts()
+func toggleTexts(p: Palette): StateColors =
+  # Text on `toggleFills`
+  let
+    fills  = p.toggleFills
+    normal = p.textOn(fills.normal)
+    active = p.textOn(fills.active)
+
+  stateColors(normal=normal, hover=p.textOn(fills.hover),
+              down=p.textOn(fills.down), active=active,
+              disabled=normal.withAlpha(0.7),
+              activeDisabled=active.withAlpha(0.7))
+
+# }}}
 # {{{ fieldFills()
 func fieldFills(p: Palette): StateColors =
   # Text fields and text areas, which are active while they're being edited
   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
-              active=p.widgetTone(0.2))
+              active=p.recessed(0.05), disabled=p.recessed(0.07))
 
 # }}}
 # {{{ fieldTexts()
 func fieldTexts(p: Palette): StateColors =
   # Text on `fieldFills`
-  let
-    fills  = p.fieldFills
-    normal = p.textOn(fills.normal)
+  let fills = p.fieldFills
 
-  stateColors(normal=normal, hover=p.textOn(fills.hover), active=p.text,
-              disabled=normal.withAlpha(0.7))
+  stateColors(normal=p.textOn(fills.normal), hover=p.textOn(fills.hover),
+              active=p.text, disabled=p.text.withAlpha(0.5))
 
 # }}}
 # {{{ selectionColor()
@@ -2105,7 +2147,7 @@ func selectionColor(p: Palette): Color =
 # {{{ smallRadius()
 func smallRadius(p: Palette): float =
   # For parts inside of other parts
-  p.cornerRadius * 0.6
+  p.cornerRadius * 0.8
 
 # }}}
 
@@ -2370,7 +2412,7 @@ proc makeTooltipStyle(p: Palette): TooltipStyle =
 
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      fillColors:   stateColors(p.recessed(0.1).withAlpha(0.88)),
+      fillColors:   stateColors(p.recessed(0.2).withAlpha(0.88)),
       strokeWidth:  0.0
     ),
     shadow: makeShadowStyle(p),
@@ -2539,7 +2581,7 @@ proc makePopupStyle(p: Palette): PopupStyle =
   PopupStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      fillColors:   stateColors(p.recessed(0.1)),
+      fillColors:   stateColors(p.recessed(0.2)),
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
@@ -2848,7 +2890,7 @@ proc makeToggleButtonStyle(p: Palette): ToggleButtonStyle =
   result = ToggleButtonStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      fillColors:   p.widgetFills,
+      fillColors:   p.toggleFills,
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
@@ -2858,7 +2900,7 @@ proc makeToggleButtonStyle(p: Palette): ToggleButtonStyle =
   with result.label:
     padHoriz = 8.0
     align    = haCenter
-    colors   = p.widgetTexts
+    colors   = p.toggleTexts
 
 var DefaultToggleButtonStyle = makeToggleButtonStyle(getDarkPalette())
 
@@ -3006,10 +3048,23 @@ type CheckBoxStyle* = ref object
   iconActive*:   string
 
 proc makeCheckBoxStyle(p: Palette): CheckBoxStyle =
+  let
+    hover        = p.hoverColor(p.widget)
+
+    # Always darker than what's behind it when it's on
+    checkedFill  = black(0.3)
+    checkedIcon  = p.textOn(checkedFill)
+
+    disabledFill = p.recessed(0.07)
+    disabledIcon = p.text.withAlpha(0.5)
+
   result = CheckBoxStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      fillColors:   p.widgetFills,
+      fillColors:   stateColors(normal=p.widget, hover=hover,
+                                down=checkedFill, active=checkedFill,
+                                disabled=disabledFill,
+                                activeDisabled=disabledFill),
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
@@ -3020,7 +3075,9 @@ proc makeCheckBoxStyle(p: Palette): CheckBoxStyle =
 
   with result.icon:
     align  = haCenter
-    colors = p.widgetTexts
+    colors = stateColors(normal=p.textOn(p.widget), hover=p.textOn(hover),
+                         down=checkedIcon, active=checkedIcon,
+                         disabled=disabledIcon, activeDisabled=disabledIcon)
 
 var DefaultCheckBoxStyle = makeCheckBoxStyle(getDarkPalette())
 
@@ -3665,18 +3722,19 @@ type ScrollBarStyle* = ref object
   autoFade*:     ScrollBarAutoFadeStyle
 
 proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
+  let thumb = p.barColor(p.widget)
+
   ScrollBarStyle(
     track: BoxStyle(
-      cornerRadius: p.smallRadius,
-      fillColors:   stateColors(normal=p.widgetTone(0.2),
-                                hover=p.widgetTone(0.4)),
+      cornerRadius: p.cornerRadius,
+      fillColors:   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
+                                down=p.widget),
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     thumb: BoxStyle(
       cornerRadius: p.smallRadius,
-      fillColors:   stateColors(normal=p.widgetTone(1.2),
-                                hover=p.widgetTone(1.4),
+      fillColors:   stateColors(normal=thumb, hover=p.hoverColor(thumb),
                                 down=p.pressedColor),
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
@@ -3697,6 +3755,9 @@ proc makeInnerScrollBarStyle(p: Palette): ScrollBarStyle =
   result = makeScrollBarStyle(p)
 
   result.track.fillColors = stateColors(black(0))
+  result.thumb.fillColors = stateColors(normal=p.widgetTone(1.05),
+                                        hover=p.widgetTone(1.2),
+                                        down=p.widgetTone(0.95))
 
 var DefaultScrollBarStyle = makeScrollBarStyle(getDarkPalette())
 
@@ -4255,10 +4316,20 @@ type DropDownStyle* = ref object
   itemList*: DropDownItemListStyle
 
 proc makeDropDownStyle(p: Palette): DropDownStyle =
+  # These don't change while the list is open
+  let
+    hover = p.hoverColor(p.widget)
+    fills = stateColors(normal=p.widget, hover=hover, down=p.widget,
+                        disabled=p.recessed(0.07))
+
+    texts = stateColors(normal=p.textOn(p.widget), hover=p.textOn(hover),
+                        down=p.textOn(p.widget),
+                        disabled=p.text.withAlpha(0.5))
+
   result = DropDownStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      fillColors:   p.widgetFills,
+      fillColors:   fills,
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
@@ -4271,7 +4342,7 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
 
       box: BoxStyle(
         cornerRadius: p.cornerRadius,
-        fillColors:   stateColors(p.widgetTone(0.2)),
+        fillColors:   stateColors(p.recessed(0.05)),
         strokeWidth:  0.0,
         strokeColors: stateColors(black())
       ),
@@ -4292,7 +4363,7 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
 
   with result:
     label.padHoriz = 8.0
-    label.colors   = p.widgetTexts
+    label.colors   = texts
 
     with itemList:
       item.label.padHoriz = 0.0
@@ -5624,13 +5695,14 @@ proc makeTextAreaStyle(p: Palette): TextAreaStyle =
 
   # Visible on both the normal and the hovered text area
   let
-    fill       = mix(p.background, p.widget, p.widget.a)
+    fill       = p.onBackground(p.widget)
     useBlack   = contrast(black(), fill) > contrast(white(), fill)
     thumbColor = if useBlack: black() else: white()
 
   result.scrollBarNormal.thumb.fillColors =
-    stateColors(normal=thumbColor.withAlpha(0.35),
-                hover=thumbColor.withAlpha(0.45), down=p.pressedColor)
+    stateColors(normal=thumbColor.withAlpha(0.4),
+                hover=thumbColor.withAlpha(0.43),
+                down=thumbColor.withAlpha(0.35))
 
 var DefaultTextAreaStyle = makeTextAreaStyle(getDarkPalette())
 
@@ -6391,22 +6463,23 @@ type SliderStyle* = ref object
   cursorFollowsValue*: bool
 
 proc makeSliderStyle(p: Palette): SliderStyle =
-  const TrackPad = 3.0
+  let
+    track       = p.behindText(p.onBackground(p.widget))
+    trackRadius = p.cornerRadius * 2
 
   result = SliderStyle(
     track: BoxStyle(
-      cornerRadius: p.cornerRadius,
-      fillColors:   stateColors(normal=p.widgetTone(0.2),
-                                hover=p.widgetTone(0.4)),
+      cornerRadius: trackRadius,
+      fillColors:   stateColors(normal=track, hover=p.hoverColor(track),
+                                down=track),
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
-    trackPad: TrackPad,
+    trackPad: 3.0,
 
     bar: BoxStyle(
-      cornerRadius: max(p.cornerRadius - TrackPad, 0),
-      fillColors:   stateColors(normal=p.textBarTone(1.0),
-                                hover=p.textBarTone(1.2)),
+      cornerRadius: trackRadius * 0.8,
+      fillColors:   stateColors(p.barColor(track)),
       strokeWidth:  0.0
     ),
     label:              makeLabelStyle(p),
@@ -6851,7 +6924,12 @@ type ColorStyle* = ref object
   textField*:    TextFieldStyle
 
 proc makeColorStyle(p: Palette): ColorStyle =
-  let borderColor = p.background.shade(-0.1)
+  let
+    borderColor = p.darkened(0.2)
+    fill        = p.darkened(0.05)
+    hoverFill   = p.hoverColor(fill, 0.05)
+    barFill     = p.behindText(p.widgetTone(0.7))
+    textColor   = p.tone(1.25)
 
   result = ColorStyle(
     box: BoxStyle(
@@ -6870,25 +6948,29 @@ proc makeColorStyle(p: Palette): ColorStyle =
     padVert  = 3.0
 
     box.cornerRadius = p.smallRadius
-    box.fillColors   = stateColors(normal=p.widgetTone(0.2),
-                                   hover=p.widgetTone(0.4),
-                                   down=p.pressedColor, active=p.accent,
-                                   activeHover=p.hoverColor(p.accent))
+    box.fillColors   = stateColors(normal=fill, hover=hoverFill, down=barFill,
+                                   active=barFill)
 
     label.padHoriz = 0.0
     label.fontSize = p.fontSize - 1
-    label.colors   = stateColors(normal=p.text, down=p.textOn(p.pressedColor),
-                                 active=p.textOn(p.accent))
+    label.colors   = stateColors(normal=p.tone(0.75), down=textColor,
+                                 active=p.strongText)
 
   with result.slider:
     track.cornerRadius = p.smallRadius
+    track.fillColors   = stateColors(normal=fill, hover=hoverFill, down=fill)
     track.strokeWidth  = 1.0
     track.strokeColors = stateColors(borderColor)
     trackPad           = 0.0
     bar.cornerRadius   = p.smallRadius
+    bar.fillColors     = stateColors(normal=barFill,
+                                     hover=p.hoverColor(barFill),
+                                     down=barFill)
 
     label.padHoriz = 5.0
     label.fontSize = p.fontSize - 1
+    label.colors   = stateColors(normal=textColor, hover=p.tone(1.5),
+                                 down=textColor)
 
     value.padHoriz = 5.0
     value.fontSize = p.fontSize - 1
@@ -6897,14 +6979,12 @@ proc makeColorStyle(p: Palette): ColorStyle =
 
   with result.textField:
     box.cornerRadius = p.smallRadius
-    box.fillColors   = stateColors(normal=p.widgetTone(0.2),
-                                   hover=p.widgetTone(0.4),
-                                   active=p.widgetTone(0.2))
+    box.fillColors   = stateColors(normal=fill, hover=hoverFill, active=fill)
     box.strokeWidth  = 1.0
     box.strokeColors = stateColors(borderColor)
 
     text.fontSize = p.fontSize - 1
-    text.colors   = stateColors(p.text)
+    text.colors   = stateColors(textColor)
 
   result.slider.textField = result.textField.deepCopy
 
@@ -7476,22 +7556,22 @@ proc makeSectionHeaderStyle(p: Palette): SectionHeaderStyle =
 
     box: BoxStyle(
       cornerRadius: 0.0,
-      fillColors:   stateColors(p.widgetTone(0.5)),
+      fillColors:   stateColors(p.darkened(0.15)),
       strokeWidth:  0.0
     ),
-    separatorColor: p.widgetTone(0.7),
+    separatorColor: p.background,
 
     triangle: SectionHeaderTriangleStyle(
       size:    4.0,
       leftPad: 11.0,
-      colors:  stateColors(p.tone(1.4))
+      colors:  stateColors(p.tone(0.9))
     ),
     label:        makeLabelStyle(p),
     labelLeftPad: 28.0
   )
 
   with result.label:
-    colors = stateColors(p.tone(1.4))
+    colors = stateColors(p.tone(1.25))
 
 var DefaultSectionHeaderStyle = makeSectionHeaderStyle(getDarkPalette())
 
@@ -7511,22 +7591,22 @@ proc makeSubSectionHeaderStyle(p: Palette): SectionHeaderStyle =
 
     box: BoxStyle(
       cornerRadius: 0.0,
-      fillColors:   stateColors(p.widgetTone(0.2)),
+      fillColors:   stateColors(p.darkened(0.05)),
       strokeWidth:  0.0
     ),
-    separatorColor: p.widgetTone(0.7),
+    separatorColor: p.background,
 
     triangle: SectionHeaderTriangleStyle(
       size:    3.0,
       leftPad: 21.0,
-      colors:  stateColors(p.tone(1.4))
+      colors:  stateColors(p.strongText)
     ),
     label:        makeLabelStyle(p),
     labelLeftPad: 38.0
   )
 
   with result.label:
-    colors = stateColors(p.tone(1.4))
+    colors = stateColors(p.tone(1.5))
 
 var DefaultSubSectionHeaderStyle =
   makeSubSectionHeaderStyle(getDarkPalette())
@@ -7698,6 +7778,9 @@ proc makeScrollViewStyle(p: Palette): ScrollViewStyle =
     scrollBarWidth:         12.0,
     scrollWheelSensitivity: if defined(macosx): 10.0 else: 40.0
   )
+
+  with result.scrollBar:
+    track.fillColors = stateColors(normal=black(0), hover=black(0.15))
 
   with result.scrollBar.autoFade:
     enabled    = true
@@ -7878,10 +7961,12 @@ type DialogStyle* = ref object
   titleBar*:         DialogTitleBarStyle
 
 proc makeDialogStyle(p: Palette): DialogStyle =
+  let radius = p.cornerRadius * 1.4
+
   result = DialogStyle(
     box: BoxStyle(
-      cornerRadius: p.cornerRadius,
-      fillColors:   stateColors(p.background),
+      cornerRadius: radius,
+      fillColors:   stateColors(p.recessed(0.1)),
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
@@ -7896,14 +7981,14 @@ proc makeDialogStyle(p: Palette): DialogStyle =
       yOffset:      3.0,
       widthOffset:  0.0,
       heightOffset: 0.0,
-      cornerRadius: p.cornerRadius + 3,
+      cornerRadius: radius + 5,
       feather:      25.0,
       color:        black(0.4)
     ),
     titleBar: DialogTitleBarStyle(
       enabled: true,
       height:  30.0,
-      box:     BoxStyle(fillColors: stateColors(p.recessed(0.15))),
+      box:     BoxStyle(fillColors: stateColors(p.darkened(0.25))),
       label:   makeLabelStyle(p)
     )
   )
@@ -7911,7 +7996,7 @@ proc makeDialogStyle(p: Palette): DialogStyle =
   with result.titleBar.label:
     padHoriz = 10.0
     fontSize = p.fontSize + 1
-    colors   = stateColors(p.tone(1.3))
+    colors   = stateColors(p.tone(1.4))
 
 var DefaultDialogStyle = makeDialogStyle(getDarkPalette())
 

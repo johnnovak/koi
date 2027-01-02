@@ -419,7 +419,7 @@ proc renderUI*() =
 
   vg.beginPath()
   vg.rect(0, 0, koi.winWidth(), koi.winHeight())
-  vg.fillColor(koi.getDefaultDialogStyle().box.fillColors.normal)
+  vg.fillColor(g_palette.background)
   vg.fill()
 
   renderPaletteBar()

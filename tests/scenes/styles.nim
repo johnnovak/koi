@@ -511,10 +511,11 @@ proc checkTextColor() =
 # The text of sliders is on both the bar and the track, so the bar can't be too
 # close to the text colour, whatever the colour of the widgets is
 #
-# The colours are grey, so it's enough to check one channel. A grey of 0.584 has
-# a contrast of 3 with white text, and one of 0.349 with black text.
+# The colours are grey, so it's enough to check one channel. A grey of 0.6 is
+# the default widget colour, and one of 0.349 has a contrast of 3 with black
+# text. The track may go a bit further while it's hovered.
 proc checkSliderText() =
-  for widget in [black(), gray(0.3), gray(0.85), white()]:
+  for widget in [black(), gray(0.25), gray(0.3), gray(0.85), white()]:
     var
       dark  = getDarkPalette()
       light = getLightPalette()
@@ -527,12 +528,17 @@ proc checkSliderText() =
       lightStyle = makeTheme(light).slider
 
     for box in [darkStyle.bar, darkStyle.track]:
-      doAssert box.fillColors.normal.r < 0.585
-      doAssert box.fillColors.hover.r  < 0.585
+      doAssert box.fillColors.normal.r < 0.61
+      doAssert box.fillColors.hover.r  < 0.71
 
     for box in [lightStyle.bar, lightStyle.track]:
       doAssert box.fillColors.normal.r > 0.349
-      doAssert box.fillColors.hover.r  > 0.349
+      doAssert box.fillColors.hover.r  > 0.249
+
+    # The bar must be visible on the track
+    for style in [darkStyle, lightStyle]:
+      doAssert abs(style.bar.fillColors.normal.r -
+                   style.track.fillColors.normal.r) > 0.04
 
 # }}}
 # {{{ themeScene()
@@ -563,7 +569,8 @@ proc themeScene() =
   doAssert getTheme().button.label.colors.normal     == blue()
   doAssert getTheme().button.box.fillColors.normal   == p.widget
   doAssert getTheme().label.colors.normal            == p.text
-  doAssert getTheme().checkBox.box.fillColors.active == p.accent
+
+  doAssert getTheme().radioButtons.box.fillColors.active == p.accent
 
   var
     on    = true

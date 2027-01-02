@@ -390,20 +390,26 @@ in `koi.nim`:
 
 - `tone` is for text that stands out. It's the text colour, but further away
   from the background: lighter in dark palettes, and darker in light ones.
-- `recessed` is for title bars, popups, and tooltips. It's the background, but
-  further away from the text, so it goes the other way.
-- `widgetTone` mixes the background and a darker widget colour, for everything
-  that's more subtle than a button: sliders, scroll bars, section headers,
-  drop-down lists, and text fields while they're being edited.
-- `textBarTone` is the same for the bar of sliders, but not too light in dark
-  palettes, or too dark in light ones. The text is partly on the bar and partly
-  on the track, so its colour can't depend on the bar.
+- `recessed` is for dialogs, popups, tooltips, drop-down lists, text fields
+  while they're being edited, the bar of sliders, and toggle buttons that are
+  on. It's the background, but further away from the text: darker in dark
+  palettes, and lighter in light ones.
+- `darkened` is for title bars, section headers, and the controls in the colour
+  popup. It's darker than the background in all palettes.
+- `widgetTone` mixes the background and a darker widget colour, for the scroll
+  bars inside of other widgets, and the sliders in the colour popup.
+- `behindText` limits how light a slider can be in dark palettes, and how dark
+  in light ones. The text is partly on the bar and partly on the track, so its
+  colour can't depend on either.
+- `barColor` is for sliders and scroll bars, whose track has the widget colour.
+  It's a recessed background, or a shade of the track if the two are too
+  similar.
 - `textOn` picks the more readable of two text colours for a fill, so the text
   on widgets works with both light and dark widget and accent colours. It's
   either the text colour made stronger with `tone`, or an opposite colour with
-  the same hue that's as dark or as light as the background. If the background,
-  the text, and the widgets are all similar, neither of them has much contrast,
-  so try out your own palettes with `palettetest`.
+  the same hue that's about as dark or as light as the background. If the
+  background, the text, and the widgets are all similar, neither of them has
+  much contrast, so try out your own palettes with `palettetest`.
 - Transparent widget and accent colours are mixed with the background before
   picking the text colour. Text without a box, such as labels and raw text
   fields, doesn't use `textOn`. It has the normal text colour, and active labels
@@ -411,8 +417,10 @@ in `koi.nim`:
 - `hoverColor` makes a fill lighter in dark palettes, and darker in light ones.
   It also makes transparent fills a bit more opaque, so there's something to
   see.
-- The accent is for everything that's on, selected, or being edited, and
-  `pressedColor` is a darker accent for everything that's held down.
+- The accent is for selected radio buttons and list items, the cursor, and
+  selected text. `pressedColor` is a darker accent for buttons and thumbs that
+  are held down. Toggle buttons and checkboxes look pushed in when they're on,
+  and don't use the accent.
 
 The text colour must only affect text, and the symbols next to it.
 

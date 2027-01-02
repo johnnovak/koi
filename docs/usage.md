@@ -441,15 +441,15 @@ koi.setTheme(koi.makeTheme(palette))
 
 | Field          | Used for                                        |
 |----------------|-------------------------------------------------|
-| `background`   | Dialogs, and the background behind the widgets  |
-| `widget`       | Buttons, fields, and checkboxes                 |
-| `accent`       | Everything that's on, selected, or being edited |
+| `background`   | The background behind the widgets               |
+| `widget`       | Buttons, fields, sliders, and checkboxes        |
+| `accent`       | Pressed buttons, and everything that's selected |
 | `text`         | Texts and symbols                               |
 | `cornerRadius` | Rounded corners                                 |
 | `fontFace`     | Font name, as passed to NanoVG's `createFont`   |
 | `fontSize`     | Size of all texts                               |
 
-All other colours, such as those of sliders and section headers, are made from
+All other colours, such as those of dialogs and section headers, are made from
 these.
 
 Koi doesn't draw the background of the window. Fill it yourself, with the same
@@ -483,7 +483,7 @@ the order it was added, so a background must come before the widgets:
 
 ```nim
 koi.addDrawLayer(layerDefault, vg):
-  vg.fillColor(gray(0.2))
+  vg.fillColor(gray(0.3))
   vg.beginPath()
   vg.rect(0, 0, koi.winWidth(), koi.winHeight())
   vg.fill()

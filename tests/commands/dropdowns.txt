@@ -1,84 +1,84 @@
 === dropdown-closed
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 
 === dropdown-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 
 === dropdown-open
 layerDefault
-  rect 10 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 layerWidgetOverlay
   rect 7 29 118 88 corner-radius 0 0 0 0 fill box 11 33 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 32 110 80 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 32 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 39 110 22 "Orange"
   text 17 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 61 110 22 "Banana"
   text 17 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 83 110 22 "Apple"
 
 === dropdown-item-hover
 layerDefault
-  rect 10 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 layerWidgetOverlay
   rect 7 29 118 88 corner-radius 0 0 0 0 fill box 11 33 110 80 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 32 110 80 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 32 110 80 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 39 110 22 "Orange"
   rect 10 61 110 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 17 73.1 font 1 14 anchor start baseline middle #333333ff clip 17 61 110 22 "Banana"
+  text 17 73.1 font 1 14 anchor start baseline middle #404040ff clip 17 61 110 22 "Banana"
   text 17 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 83 110 22 "Apple"
 
 === dropdown-selected
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
   rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 
 === dropdown-long-open
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
-  rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 142 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 39 126 22 "Item number 1"
   text 149 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 61 126 22 "Item number 2"
   text 149 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 83 126 22 "Item number 3"
@@ -95,26 +95,26 @@ layerWidgetOverlay
   text 149 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 325 126 22 "Item number 14"
   text 149 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 347 126 22 "Item number 15"
   text 149 381.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 369 126 22 "Item number 16"
-  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 259 35 6 192 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 256 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 259 35 6 192 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-long-item-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
-  rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 142 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 39 126 22 "Item number 1"
   text 149 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 61 126 22 "Item number 2"
   rect 142 83 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 149 95.1 font 1 14 anchor start baseline middle #333333ff clip 149 83 126 22 "Item number 3"
+  text 149 95.1 font 1 14 anchor start baseline middle #404040ff clip 149 83 126 22 "Item number 3"
   text 149 117.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 105 126 22 "Item number 4"
   text 149 139.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 127 126 22 "Item number 5"
   text 149 161.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 149 126 22 "Item number 6"
@@ -128,26 +128,26 @@ layerWidgetOverlay
   text 149 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 325 126 22 "Item number 14"
   text 149 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 347 126 22 "Item number 15"
   text 149 381.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 369 126 22 "Item number 16"
-  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 259 35 6 192 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 256 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 259 35 6 192 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-long-scrolled
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
-  rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 142 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 39 126 22 "Item number 6"
   text 149 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 61 126 22 "Item number 7"
   rect 142 83 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 149 95.1 font 1 14 anchor start baseline middle #333333ff clip 149 83 126 22 "Item number 8"
+  text 149 95.1 font 1 14 anchor start baseline middle #404040ff clip 149 83 126 22 "Item number 8"
   text 149 117.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 105 126 22 "Item number 9"
   text 149 139.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 127 126 22 "Item number 10"
   text 149 161.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 149 126 22 "Item number 11"
@@ -161,22 +161,22 @@ layerWidgetOverlay
   text 149 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 325 126 22 "Item number 19"
   text 149 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 347 126 22 "Item number 20"
   text 149 381.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 369 126 22 "Item number 21"
-  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 259 95 6 192 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 256 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 259 95 6 192 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-long-scrollbar-hover
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Banana"
-  rect 150 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 158 22.1 font 1 14 anchor start baseline middle #333333ff clip 158 10 94 22 "Item number 1"
-  rect 300 10 110 22 corner-radius 5 5 5 5 fill #99999980 stroke #00000080 0
-  text 308 22.1 font 1 14 anchor start baseline middle #333333b3 clip 308 10 94 22 "Item number 3"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Banana"
+  rect 150 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 158 22.1 font 1 14 anchor start baseline middle #404040ff clip 158 10 94 22 "Item number 1"
+  rect 300 10 110 22 corner-radius 5 5 5 5 fill #3b3b3bff stroke #00000080 0
+  text 308 22.1 font 1 14 anchor start baseline middle #b3b3b380 clip 308 10 94 22 "Item number 3"
   rect 10 60 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 65 72.1 font 1 14 anchor middle baseline middle #333333ff clip 18 60 94 22 "Underneath"
+  text 65 72.1 font 1 14 anchor middle baseline middle #404040ff clip 18 60 94 22 "Underneath"
 layerWidgetOverlay
   rect 139 29 134 374 corner-radius 0 0 0 0 fill box 143 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 142 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 142 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 149 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 39 126 22 "Item number 6"
   text 149 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 61 126 22 "Item number 7"
   text 149 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 83 126 22 "Item number 8"
@@ -193,20 +193,20 @@ layerWidgetOverlay
   text 149 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 325 126 22 "Item number 19"
   text 149 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 347 126 22 "Item number 20"
   text 149 381.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 149 369 126 22 "Item number 21"
-  rect 256 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 259 95 6 192 corner-radius 3 3 3 3 fill #979797ff stroke #000000ff 0
+  rect 256 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 259 95 6 192 corner-radius 4 4 4 4 fill #8d8d8dff stroke #000000ff 0
 
 === dropdown-size-above
 layerDefault
-  rect 10 380 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
+  rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
   rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 1"
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 layerWidgetOverlay
   rect 7 143 122 242 corner-radius 0 0 0 0 fill box 11 147 114 234 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 146 114 234 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 146 114 234 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 165.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 153 114 22 "Item number 1"
   text 17 187.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 175 114 22 "Item number 2"
   text 17 209.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 197 114 22 "Item number 3"
@@ -221,23 +221,23 @@ layerWidgetOverlay
 === dropdown-size-escape
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #b3b3b3ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
   rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 1"
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 
 === dropdown-size-cropped-below
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
-  rect 130 170 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 layerWidgetOverlay
   rect 119 189 134 220 corner-radius 0 0 0 0 fill box 123 193 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 122 192 126 212 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 122 192 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 129 211.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 199 126 22 "Item number 1"
   text 129 233.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 221 126 22 "Item number 2"
   text 129 255.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 243 126 22 "Item number 3"
@@ -247,22 +247,22 @@ layerWidgetOverlay
   text 129 343.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 331 126 22 "Item number 7"
   text 129 365.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 353 126 22 "Item number 8"
   text 129 387.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 375 126 22 "Item number 9"
-  rect 236 192 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 239 195 6 185.4 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 236 192 12 212 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 239 195 6 185.4 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-size-cropped-below-scrolled
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
-  rect 130 170 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
+  rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 1"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 layerWidgetOverlay
   rect 119 189 134 220 corner-radius 0 0 0 0 fill box 123 193 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 122 192 126 212 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 122 192 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   rect 122 199 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 129 211.1 font 1 14 anchor start baseline middle #333333ff clip 129 199 126 22 "Item number 2"
+  text 129 211.1 font 1 14 anchor start baseline middle #404040ff clip 129 199 126 22 "Item number 2"
   text 129 233.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 221 126 22 "Item number 3"
   text 129 255.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 243 126 22 "Item number 4"
   text 129 277.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 265 126 22 "Item number 5"
@@ -271,29 +271,29 @@ layerWidgetOverlay
   text 129 343.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 331 126 22 "Item number 8"
   text 129 365.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 353 126 22 "Item number 9"
   text 129 387.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 129 375 126 22 "Item number 10"
-  rect 236 192 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 239 215.6 6 185.4 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 236 192 12 212 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 239 215.6 6 185.4 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-size-cropped-below-selected
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
   rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 2"
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 2"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 
 === dropdown-size-cropped-above
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
   rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 2"
-  rect 250 230 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 2"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 layerWidgetOverlay
   rect 239 15 134 220 corner-radius 0 0 0 0 fill box 243 19 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 242 18 126 212 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 242 18 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 249 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 25 126 22 "Item number 1"
   text 249 59.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 47 126 22 "Item number 2"
   text 249 81.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 69 126 22 "Item number 3"
@@ -303,20 +303,20 @@ layerWidgetOverlay
   text 249 169.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 157 126 22 "Item number 7"
   text 249 191.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 179 126 22 "Item number 8"
   text 249 213.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 201 126 22 "Item number 9"
-  rect 356 18 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 359 21 6 185.4 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 356 18 12 212 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 359 21 6 185.4 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-size-cropped-above-hover
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
   rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 2"
-  rect 250 230 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 2"
+  rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 layerWidgetOverlay
   rect 239 15 134 220 corner-radius 0 0 0 0 fill box 243 19 126 212 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 242 18 126 212 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 242 18 126 212 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 249 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 25 126 22 "Item number 1"
   text 249 59.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 47 126 22 "Item number 2"
   text 249 81.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 69 126 22 "Item number 3"
@@ -325,27 +325,27 @@ layerWidgetOverlay
   text 249 147.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 135 126 22 "Item number 6"
   text 249 169.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 157 126 22 "Item number 7"
   rect 242 179 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 249 191.1 font 1 14 anchor start baseline middle #333333ff clip 249 179 126 22 "Item number 8"
+  text 249 191.1 font 1 14 anchor start baseline middle #404040ff clip 249 179 126 22 "Item number 8"
   text 249 213.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 249 201 126 22 "Item number 9"
-  rect 356 18 12 212 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 359 21 6 185.4 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  rect 356 18 12 212 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 359 21 6 185.4 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-size-moved-away
 layerDefault
   rect 10 380 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 392.1 font 1 14 anchor start baseline middle #333333ff clip 18 380 94 22 "Item number 1"
+  text 18 392.1 font 1 14 anchor start baseline middle #404040ff clip 18 380 94 22 "Item number 1"
   rect 130 170 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 138 182.1 font 1 14 anchor start baseline middle #333333ff clip 138 170 94 22 "Item number 2"
+  text 138 182.1 font 1 14 anchor start baseline middle #404040ff clip 138 170 94 22 "Item number 2"
   rect 250 230 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 258 242.1 font 1 14 anchor start baseline middle #333333ff clip 258 230 94 22 "Item number 10"
+  text 258 242.1 font 1 14 anchor start baseline middle #404040ff clip 258 230 94 22 "Item number 10"
 
 === dropdown-padding-hover
 layerDefault
-  rect 10 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Item number 1"
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Item number 1"
 layerWidgetOverlay
   rect 7 29 134 374 corner-radius 0 0 0 0 fill box 11 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 39 126 22 "Item number 1"
   text 17 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 61 126 22 "Item number 2"
   text 17 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 83 126 22 "Item number 3"
@@ -362,22 +362,22 @@ layerWidgetOverlay
   text 17 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 325 126 22 "Item number 14"
   text 17 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 347 126 22 "Item number 15"
   rect 10 369 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 17 381.1 font 1 14 anchor start baseline middle #333333ff clip 17 369 126 22 "Item number 16"
-  rect 124 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 127 35 6 192 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  text 17 381.1 font 1 14 anchor start baseline middle #404040ff clip 17 369 126 22 "Item number 16"
+  rect 124 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 127 35 6 192 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-padding-selected
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Item number 16"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Item number 16"
 
 === dropdown-padding-scrolled-hover
 layerDefault
-  rect 10 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Item number 16"
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Item number 16"
 layerWidgetOverlay
   rect 7 29 134 374 corner-radius 0 0 0 0 fill box 11 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 39 126 22 "Item number 15"
   text 17 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 61 126 22 "Item number 16"
   text 17 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 83 126 22 "Item number 17"
@@ -394,22 +394,22 @@ layerWidgetOverlay
   text 17 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 325 126 22 "Item number 28"
   text 17 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 347 126 22 "Item number 29"
   rect 10 369 126 22 corner-radius 0 0 0 0 fill #ffa600ff stroke #00000000 0
-  text 17 381.1 font 1 14 anchor start baseline middle #333333ff clip 17 369 126 22 "Item number 30"
-  rect 124 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 127 203 6 192 corner-radius 3 3 3 3 fill #898989ff stroke #000000ff 0
+  text 17 381.1 font 1 14 anchor start baseline middle #404040ff clip 17 369 126 22 "Item number 30"
+  rect 124 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 127 203 6 192 corner-radius 4 4 4 4 fill #858585ff stroke #000000ff 0
 
 === dropdown-padding-scrolled-selected
 layerDefault
   rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Item number 30"
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Item number 30"
 
 === dropdown-quick-click-scrolled-1
 layerDefault
-  rect 10 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Item number 1"
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Item number 1"
 layerWidgetOverlay
   rect 7 29 134 374 corner-radius 0 0 0 0 fill box 11 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 39 126 22 "Item number 3"
   text 17 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 61 126 22 "Item number 4"
   text 17 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 83 126 22 "Item number 5"
@@ -426,16 +426,16 @@ layerWidgetOverlay
   text 17 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 325 126 22 "Item number 16"
   text 17 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 347 126 22 "Item number 17"
   text 17 381.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 369 126 22 "Item number 18"
-  rect 124 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 127 59 6 192 corner-radius 3 3 3 3 fill #979797ff stroke #000000ff 0
+  rect 124 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 127 59 6 192 corner-radius 4 4 4 4 fill #8d8d8dff stroke #000000ff 0
 
 === dropdown-quick-click-scrolled-2
 layerDefault
-  rect 10 10 110 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 22.1 font 1 14 anchor start baseline middle #333333ff clip 18 10 94 22 "Item number 1"
+  rect 10 10 110 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 22.1 font 1 14 anchor start baseline middle #404040ff clip 18 10 94 22 "Item number 1"
 layerWidgetOverlay
   rect 7 29 134 374 corner-radius 0 0 0 0 fill box 11 33 126 366 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 32 126 366 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 32 126 366 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 39 126 22 "Item number 5"
   text 17 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 61 126 22 "Item number 6"
   text 17 95.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 83 126 22 "Item number 7"
@@ -452,40 +452,40 @@ layerWidgetOverlay
   text 17 337.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 325 126 22 "Item number 18"
   text 17 359.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 347 126 22 "Item number 19"
   text 17 381.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 17 369 126 22 "Item number 20"
-  rect 124 32 12 366 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
-  rect 127 83 6 192 corner-radius 3 3 3 3 fill #979797ff stroke #000000ff 0
+  rect 124 32 12 366 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
+  rect 127 83 6 192 corner-radius 4 4 4 4 fill #8d8d8dff stroke #000000ff 0
 
 === dropdown-align-centred
 layerDefault
-  rect 200 10 60 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 208 22.1 font 1 14 anchor start baseline middle #333333ff clip 208 10 44 22 "A much longer item"
+  rect 200 10 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 208 22.1 font 1 14 anchor start baseline middle #404040ff clip 208 10 44 22 "A much longer item"
   rect 200 100 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 208 112.1 font 1 14 anchor start baseline middle #333333ff clip 208 100 44 22 "A much longer item"
+  text 208 112.1 font 1 14 anchor start baseline middle #404040ff clip 208 100 44 22 "A much longer item"
 layerWidgetOverlay
   rect 159 29 145 66 corner-radius 0 0 0 0 fill box 163 33 137 58 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 161.75 32 136.5 58 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 161.75 32 136.5 58 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 169 51.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 169 39 137 22 "A much longer item"
   text 169 73.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 169 61 137 22 "B"
 
 === dropdown-align-right
 layerDefault
   rect 200 10 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 208 22.1 font 1 14 anchor start baseline middle #333333ff clip 208 10 44 22 "A much longer item"
-  rect 200 100 60 22 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 208 112.1 font 1 14 anchor start baseline middle #333333ff clip 208 100 44 22 "A much longer item"
+  text 208 22.1 font 1 14 anchor start baseline middle #404040ff clip 208 10 44 22 "A much longer item"
+  rect 200 100 60 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 208 112.1 font 1 14 anchor start baseline middle #404040ff clip 208 100 44 22 "A much longer item"
 layerWidgetOverlay
   rect 121 119 145 66 corner-radius 0 0 0 0 fill box 125 123 137 58 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 123.5 122 136.5 58 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 123.5 122 136.5 58 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 131 141.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 131 129 137 22 "A much longer item"
   text 131 163.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 131 151 137 22 "B"
 
 === dropdown-font-open
 layerDefault
-  rect 10 10 60 24 corner-radius 5 5 5 5 fill #e68c00ff stroke #000000ff 0
-  text 18 23.2 font 1 14 anchor start baseline middle #333333ff clip 18 10 44 24 "A long item, mmmmmmmm"
+  rect 10 10 60 24 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  text 18 23.2 font 1 14 anchor start baseline middle #404040ff clip 18 10 44 24 "A long item, mmmmmmmm"
 layerWidgetOverlay
   rect 7 31 245 70 corner-radius 0 0 0 0 fill box 11 35 237 62 corner-radius 8 feather 8 #00000066 #00000000 stroke #00000000 0
-  rect 10 34 236.5 62 corner-radius 5 5 5 5 fill #414141ff stroke #000000ff 0
+  rect 10 34 236.5 62 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
   text 17 54.2 font 0 18 anchor start baseline middle #b3b3b3ff clip 17 41 237 24 "A long item, mmmmmmmm"
   text 17 78.2 font 0 18 anchor start baseline middle #b3b3b3ff clip 17 65 237 24 "B"
 

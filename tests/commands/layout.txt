@@ -4,14 +4,14 @@ layerDefault
   text 23 21.55 font 1 14 anchor start baseline middle #b3b3b3ff clip 23 10 100 21 "First"
   rect 123 10 120 21 corner-radius 0 0 0 0 fill image 1 0 0 20 20 angle 0 tint #ffffffff stroke #00000000 0
   rect 243 10 40 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 263 21.55 font 1 14 anchor middle baseline middle #333333ff clip 251 10 24 21 "B"
+  text 263 21.55 font 1 14 anchor middle baseline middle #404040ff clip 251 10 24 21 "B"
   text 23 57.55 font 1 14 anchor start baseline middle #b3b3b3ff clip 23 46 100 21 "Row height"
   rect 123 46 120 20 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
   push-clip 128 46 110 20
-  text 131 57 font 1 14 anchor start baseline middle #333333ff "Text"
+  text 131 57 font 1 14 anchor start baseline middle #404040ff "Text"
   pop-clip
   rect 243 46 60 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 251 57.55 font 1 14 anchor start baseline middle #333333ff clip 251 46 44 21 "One"
+  text 251 57.55 font 1 14 anchor start baseline middle #404040ff clip 251 46 44 21 "One"
   custom
   custom
   text 23 118.55 font 1 14 anchor start baseline middle #b3b3b3ff clip 23 107 100 21 "Last row"
@@ -34,13 +34,13 @@ layerDefault
   push-clip 10 10 300 300
   text 23 31.55 font 1 14 anchor start baseline middle #b3b3b3ff clip 23 20 175 21 "Tall"
   rect 198 10 108 40 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 252 32 font 1 14 anchor middle baseline middle #333333ff clip 206 10 92 40 "Button 1"
+  text 252 32 font 1 14 anchor middle baseline middle #404040ff clip 206 10 92 40 "Button 1"
   rect 23 65 175 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 110.5 76.55 font 1 14 anchor middle baseline middle #333333ff clip 31 65 159 21 "Button 2"
+  text 110.5 76.55 font 1 14 anchor middle baseline middle #404040ff clip 31 65 159 21 "Button 2"
   text 198 76.55 font 1 14 anchor start baseline middle #b3b3b3ff clip 198 65 108 21 "Second"
   rect 23 100 80 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 63 111.55 font 1 14 anchor middle baseline middle #333333ff clip 31 100 64 21 "Narrow"
+  text 63 111.55 font 1 14 anchor middle baseline middle #404040ff clip 31 100 64 21 "Narrow"
   rect 103 100 203 21 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
-  text 204.5 111.55 font 1 14 anchor middle baseline middle #333333ff clip 111 100 187 21 "The rest"
+  text 204.5 111.55 font 1 14 anchor middle baseline middle #404040ff clip 111 100 187 21 "The rest"
   pop-clip
 
