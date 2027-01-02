@@ -2909,3 +2909,41 @@ layerWidgetOverlay
   text 137 193.1 font 1 13 anchor start baseline middle #262626ff clip 137 181 100 22 "Two"
   text 137 215.1 font 1 13 anchor start baseline middle #262626ff clip 137 203 100 22 "Three"
 
+=== theme-transparent-normal
+layerDefault
+  custom
+  rect 10 10 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  text 60 22.1 font 1 14 anchor middle baseline middle #ffffffff clip 18 10 84 22 "Button"
+  rect 10 40 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  text 60 52.1 font 1 14 anchor middle baseline middle #ffffffb3 clip 18 40 84 22 "Disabled"
+  rect 10 70 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  push-clip 15 70 90 22
+  text 18 82.1 font 1 14 anchor start baseline middle #ffffffff "Text"
+  pop-clip
+  rect 10 100 100 60 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  push-clip 18 102 94 56
+  text 18 122 font 1 14 anchor start baseline alphabetic #ffffffff "One\x0A"
+  text 18 141 font 1 14 anchor start baseline alphabetic #ffffffff "Two\x0A"
+  pop-clip
+  rect 98 100 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 101 103 6 21.6 corner-radius 3 3 3 3 fill #ffffff59 stroke #000000ff 0
+
+=== theme-transparent-hover
+layerDefault
+  custom
+  rect 10 10 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  text 60 22.1 font 1 14 anchor middle baseline middle #ffffffff clip 18 10 84 22 "Button"
+  rect 10 40 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  text 60 52.1 font 1 14 anchor middle baseline middle #ffffffb3 clip 18 40 84 22 "Disabled"
+  rect 10 70 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  push-clip 15 70 90 22
+  text 18 82.1 font 1 14 anchor start baseline middle #ffffffff "Text"
+  pop-clip
+  rect 10 100 100 60 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  push-clip 18 102 94 56
+  text 18 122 font 1 14 anchor start baseline alphabetic #ffffffff "One\x0A"
+  text 18 141 font 1 14 anchor start baseline alphabetic #ffffffff "Two\x0A"
+  pop-clip
+  rect 98 100 12 60 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 101 103 6 21.6 corner-radius 3 3 3 3 fill #ffffff59 stroke #000000ff 0
+

@@ -2004,7 +2004,11 @@ func strongText(p: Palette): Color =
 func textOn(p: Palette, fill: Color): Color =
   # Readable text on top of any colour. The opposite colour is as dark or as
   # light as the background, but it has the hue of the text.
-  let opposite = p.text.withLuminance(luminance(p.background))
+  let
+    opposite = p.text.withLuminance(luminance(p.background))
+
+    # The background is visible through transparent colours
+    fill     = mix(p.background, fill, fill.a)
 
   if contrast(p.strongText, fill) > contrast(opposite, fill): p.strongText
   else: opposite
@@ -2027,7 +2031,7 @@ func widgetFills(p: Palette): StateColors =
   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
               down=p.pressedColor, active=p.accent,
               activeHover=p.hoverColor(p.accent),
-              disabled=p.widget.withAlpha(0.5))
+              disabled=p.widget.scaleAlpha(0.5))
 
 # }}}
 # {{{ widgetTexts()
@@ -2049,7 +2053,7 @@ func fieldFills(p: Palette): StateColors =
   # Text fields and text areas, which are active while they're being edited
   stateColors(normal=p.widget, hover=p.hoverColor(p.widget),
               active=p.widgetTone(0.2),
-              disabled=p.widget.withAlpha(0.5))
+              disabled=p.widget.scaleAlpha(0.5))
 
 # }}}
 # {{{ fieldTexts()
@@ -5536,7 +5540,7 @@ proc makeTextAreaStyle(p: Palette): TextAreaStyle =
 
   # Visible on both the normal and the hovered text area
   let
-    fill       = p.widget
+    fill       = mix(p.background, p.widget, p.widget.a)
     useBlack   = contrast(black(), fill) > contrast(white(), fill)
     thumbColor = if useBlack: black() else: white()
 

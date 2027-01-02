@@ -584,6 +584,40 @@ proc themeScene() =
   setTheme(oldTheme)
 
 # }}}
+# {{{ transparentThemeScene()
+#
+# The text must be readable on the background, as the widgets don't cover it
+proc transparentThemeScene() =
+  let oldTheme = getTheme()
+
+  var
+    p    = getDarkPalette()
+    text = "Text"
+    area = "One\nTwo\nThree\nFour\nFive"
+
+  p.widget = white(0)
+  setTheme(makeTheme(p))
+
+  proc ui() =
+    koi.addDrawLayer(koi.currentLayer(), vg):
+      vg.beginPath()
+      vg.rect(0, 0, koi.winWidth(), koi.winHeight())
+      vg.fillColor(p.background)
+      vg.fill()
+
+    discard koi.button(10, 10, 100, 22, "Button")
+    discard koi.button(10, 40, 100, 22, "Disabled", disabled=true)
+    koi.textField(10, 70, 100, 22, text)
+    koi.textArea(10, 100, 100, 60, area)
+
+  uiScene("theme-transparent", ui)
+  shot("normal")
+  moveTo(20, 20)
+  shot("hover")
+
+  setTheme(oldTheme)
+
+# }}}
 # {{{ run*()
 proc run*() =
   defaultStyleScenes()
@@ -593,6 +627,7 @@ proc run*() =
   colorStyleScene()
   checkTextColor()
   themeScene()
+  transparentThemeScene()
 
 # }}}
 
