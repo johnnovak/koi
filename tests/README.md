@@ -83,13 +83,13 @@ scenes.nim, demos.nim      which scenes there are, what to click, when to shoot
         |
    harness.nim             off-screen window, input procs, screenshots
         |
-koi.nim with -d:koiTest    takes the mouse, clock, and clipboard from variables
+Koi with -d:koiTest        takes the mouse, clock, and clipboard from variables
 ```
 
 ### Scripted input
 
-The tests are compiled with `-d:koiTest`. It replaces everything in `koi.nim`
-that would make the result depend on the computer or the user:
+The tests are compiled with `-d:koiTest`. It replaces everything in Koi that
+would make the result depend on the computer or the user:
 
 - The mouse position, the clock, and the clipboard are variables. Tooltip
   delays and double clicks therefore only depend on what the test does, and
@@ -103,8 +103,8 @@ queue that the real input uses, so the widgets work exactly as they do in a
 real program. `testReset` brings Koi back to its initial state, and
 `testDrawCommands` returns the draw commands of the last frame.
 
-All of this is in the "Test" folds of `koi.nim`. Without `-d:koiTest`, none of
-it is compiled.
+All of this is in the "Test" folds of `core.nim` and `frame.nim`. Without
+`-d:koiTest`, none of it is compiled.
 
 ### The harness
 
