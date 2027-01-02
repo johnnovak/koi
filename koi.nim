@@ -8013,25 +8013,25 @@ proc closeDialog*() =
 #
 # The default styles of all widgets
 type Theme* = ref object
-  shadow*:           ShadowStyle
-  label*:            LabelStyle
-  tooltip*:          TooltipStyle
-  popup*:            PopupStyle
   button*:           ButtonStyle
-  toggleButton*:     ToggleButtonStyle
   checkBox*:         CheckBoxStyle
-  radioButtons*:     RadioButtonsStyle
-  scrollBar*:        ScrollBarStyle
-  dropDown*:         DropDownStyle
-  textField*:        TextFieldStyle
-  rawTextField*:     TextFieldStyle
-  textArea*:         TextAreaStyle
-  slider*:           SliderStyle
   color*:            ColorStyle
-  sectionHeader*:    SectionHeaderStyle
-  subSectionHeader*: SectionHeaderStyle
-  scrollView*:       ScrollViewStyle
   dialog*:           DialogStyle
+  dropDown*:         DropDownStyle
+  label*:            LabelStyle
+  popup*:            PopupStyle
+  radioButtons*:     RadioButtonsStyle
+  rawTextField*:     TextFieldStyle
+  scrollBar*:        ScrollBarStyle
+  scrollView*:       ScrollViewStyle
+  sectionHeader*:    SectionHeaderStyle
+  shadow*:           ShadowStyle
+  slider*:           SliderStyle
+  subSectionHeader*: SectionHeaderStyle
+  textArea*:         TextAreaStyle
+  textField*:        TextFieldStyle
+  toggleButton*:     ToggleButtonStyle
+  tooltip*:          TooltipStyle
 
 # }}}
 # {{{ makeTheme*()
@@ -8039,25 +8039,25 @@ proc makeTheme*(palette: Palette): Theme =
   alias(p, palette)
 
   Theme(
-    shadow:           makeShadowStyle(p),
-    label:            makeLabelStyle(p),
-    tooltip:          makeTooltipStyle(p),
-    popup:            makePopupStyle(p),
     button:           makeButtonStyle(p),
-    toggleButton:     makeToggleButtonStyle(p),
     checkBox:         makeCheckBoxStyle(p),
-    radioButtons:     makeRadioButtonsStyle(p),
-    scrollBar:        makeScrollBarStyle(p),
-    dropDown:         makeDropDownStyle(p),
-    textField:        makeTextFieldStyle(p),
-    rawTextField:     makeRawTextFieldStyle(p),
-    textArea:         makeTextAreaStyle(p),
-    slider:           makeSliderStyle(p),
     color:            makeColorStyle(p),
-    sectionHeader:    makeSectionHeaderStyle(p),
-    subSectionHeader: makeSubSectionHeaderStyle(p),
+    dialog:           makeDialogStyle(p),
+    dropDown:         makeDropDownStyle(p),
+    label:            makeLabelStyle(p),
+    popup:            makePopupStyle(p),
+    radioButtons:     makeRadioButtonsStyle(p),
+    rawTextField:     makeRawTextFieldStyle(p),
+    scrollBar:        makeScrollBarStyle(p),
     scrollView:       makeScrollViewStyle(p),
-    dialog:           makeDialogStyle(p)
+    sectionHeader:    makeSectionHeaderStyle(p),
+    shadow:           makeShadowStyle(p),
+    slider:           makeSliderStyle(p),
+    subSectionHeader: makeSubSectionHeaderStyle(p),
+    textArea:         makeTextAreaStyle(p),
+    textField:        makeTextFieldStyle(p),
+    toggleButton:     makeToggleButtonStyle(p),
+    tooltip:          makeTooltipStyle(p)
   )
 
 # }}}
@@ -8065,25 +8065,25 @@ proc makeTheme*(palette: Palette): Theme =
 proc getTheme*(): Theme =
   # Returns a copy of the current default styles
   Theme(
-    shadow:           getDefaultShadowStyle(),
-    label:            getDefaultLabelStyle(),
-    tooltip:          getDefaultTooltipStyle(),
-    popup:            getDefaultPopupStyle(),
     button:           getDefaultButtonStyle(),
-    toggleButton:     getDefaultToggleButtonStyle(),
     checkBox:         getDefaultCheckBoxStyle(),
-    radioButtons:     getDefaultRadioButtonsStyle(),
-    scrollBar:        getDefaultScrollBarStyle(),
-    dropDown:         getDefaultDropDownStyle(),
-    textField:        getDefaultTextFieldStyle(),
-    rawTextField:     getDefaultRawTextFieldStyle(),
-    textArea:         getDefaultTextAreaStyle(),
-    slider:           getDefaultSliderStyle(),
     color:            getDefaultColorStyle(),
-    sectionHeader:    getDefaultSectionHeaderStyle(),
-    subSectionHeader: getDefaultSubSectionHeaderStyle(),
+    dialog:           getDefaultDialogStyle(),
+    dropDown:         getDefaultDropDownStyle(),
+    label:            getDefaultLabelStyle(),
+    popup:            getDefaultPopupStyle(),
+    radioButtons:     getDefaultRadioButtonsStyle(),
+    rawTextField:     getDefaultRawTextFieldStyle(),
+    scrollBar:        getDefaultScrollBarStyle(),
     scrollView:       getDefaultScrollViewStyle(),
-    dialog:           getDefaultDialogStyle()
+    sectionHeader:    getDefaultSectionHeaderStyle(),
+    shadow:           getDefaultShadowStyle(),
+    slider:           getDefaultSliderStyle(),
+    subSectionHeader: getDefaultSubSectionHeaderStyle(),
+    textArea:         getDefaultTextAreaStyle(),
+    textField:        getDefaultTextFieldStyle(),
+    toggleButton:     getDefaultToggleButtonStyle(),
+    tooltip:          getDefaultTooltipStyle()
   )
 
 # }}}
@@ -8091,25 +8091,25 @@ proc getTheme*(): Theme =
 proc setTheme*(theme: Theme) =
   # Replaces all default styles. Changing the theme later has no effect until
   # it's set again.
-  setDefaultShadowStyle(theme.shadow)
-  setDefaultLabelStyle(theme.label)
-  setDefaultTooltipStyle(theme.tooltip)
-  setDefaultPopupStyle(theme.popup)
   setDefaultButtonStyle(theme.button)
-  setDefaultToggleButtonStyle(theme.toggleButton)
   setDefaultCheckBoxStyle(theme.checkBox)
-  setDefaultRadioButtonsStyle(theme.radioButtons)
-  setDefaultScrollBarStyle(theme.scrollBar)
-  setDefaultDropDownStyle(theme.dropDown)
-  setDefaultTextFieldStyle(theme.textField)
-  setDefaultRawTextFieldStyle(theme.rawTextField)
-  setDefaultTextAreaStyle(theme.textArea)
-  setDefaultSliderStyle(theme.slider)
   setDefaultColorStyle(theme.color)
-  setDefaultSectionHeaderStyle(theme.sectionHeader)
-  setDefaultSubSectionHeaderStyle(theme.subSectionHeader)
-  setDefaultScrollViewStyle(theme.scrollView)
   setDefaultDialogStyle(theme.dialog)
+  setDefaultDropDownStyle(theme.dropDown)
+  setDefaultLabelStyle(theme.label)
+  setDefaultPopupStyle(theme.popup)
+  setDefaultRadioButtonsStyle(theme.radioButtons)
+  setDefaultRawTextFieldStyle(theme.rawTextField)
+  setDefaultScrollBarStyle(theme.scrollBar)
+  setDefaultScrollViewStyle(theme.scrollView)
+  setDefaultSectionHeaderStyle(theme.sectionHeader)
+  setDefaultShadowStyle(theme.shadow)
+  setDefaultSliderStyle(theme.slider)
+  setDefaultSubSectionHeaderStyle(theme.subSectionHeader)
+  setDefaultTextAreaStyle(theme.textArea)
+  setDefaultTextFieldStyle(theme.textField)
+  setDefaultToggleButtonStyle(theme.toggleButton)
+  setDefaultTooltipStyle(theme.tooltip)
 
 # }}}
 
