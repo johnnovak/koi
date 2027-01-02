@@ -32,6 +32,7 @@ To build the examples (the dependencies will be auto-installed if needed):
 ```
 nim test
 nim paneltest
+nim palettetest
 ```
 
 or
@@ -39,6 +40,7 @@ or
 ```
 nim testRelease
 nim paneltestRelease
+nim palettetestRelease
 ```
 
 See [config.nims](/config.nims) on how to link statically **koi** and **GLFW** to your program.

@@ -50,10 +50,11 @@ and do the auto-layout.
 | `koi/glad/`, `examples/glad/` | OpenGL loaders; large, don't read              |
 | `examples/test.nim`       | Example program with the widgets                   |
 | `examples/paneltest.nim`  | Example program with panels                        |
+| `examples/palettetest.nim` | Example program for trying out palettes           |
 | `tests/harness.nim`       | Scripted input, screenshot capture and compare     |
 | `tests/scenes.nim`        | Runs the screenshot scenes                         |
 | `tests/scenes/`           | The scenes, one file per widget or topic           |
-| `tests/demos.nim`         | Clicks through the two example programs            |
+| `tests/demos.nim`         | Clicks through the example programs                |
 | `tests/bench.nim`         | Frame time and allocation benchmark                |
 | `tests/commands/`         | Checked-in draw command dumps; generated, only diff them |
 | `menutest.nim`            | Standalone menu macro experiment                   |
@@ -73,8 +74,8 @@ and do the auto-layout.
 
 Run from the repo root. The tasks only compile; run the binary separately.
 
-- `nim test`, `nim paneltest`: the examples (`testRelease`, `paneltestRelease`
-  for release builds)
+- `nim test`, `nim paneltest`, `nim palettetest`: the examples (add `Release`
+  to the name for release builds)
 - `nim scenes`, `nim demos`, `nim bench`: the tests, built with `-d:koiTest`
   into `tests/bin`
 
