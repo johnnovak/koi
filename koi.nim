@@ -7037,16 +7037,19 @@ proc endView*() =
 # {{{ SectionHeader
 
 # {{{ SectionHeaderStyle
+type SectionHeaderTriangleStyle* = ref object
+  size*:    float
+  leftPad*: float
+  color*:   Color
+
 type SectionHeaderStyle* = ref object
-  box*:             BoxStyle
-  label*:           LabelStyle
-  labelLeftPad*:    float
-  height*:          float
-  hitRightPad*:     float
-  separatorColor*:  Color
-  triangleSize*:    float
-  triangleLeftPad*: float
-  triangleColor*:   Color
+  box*:            BoxStyle
+  label*:          LabelStyle
+  labelLeftPad*:   float
+  height*:         float
+  hitRightPad*:    float
+  separatorColor*: Color
+  triangle*:       SectionHeaderTriangleStyle
 
 var DefaultSectionHeaderStyle = SectionHeaderStyle(
   box: BoxStyle(
@@ -7054,14 +7057,16 @@ var DefaultSectionHeaderStyle = SectionHeaderStyle(
     strokeWidth:  0.0,
     fillColors:   stateColors(gray(0.15))
   ),
-  label:           getDefaultLabelStyle(),
-  labelLeftPad:    28.0,
-  height:          32.0,
-  hitRightPad:     13.0,
-  separatorColor:  gray(0.3),
-  triangleSize:    4.0,
-  triangleLeftPad: 11.0,
-  triangleColor:   gray(0.65)
+  label:          getDefaultLabelStyle(),
+  labelLeftPad:   28.0,
+  height:         32.0,
+  hitRightPad:    13.0,
+  separatorColor: gray(0.3),
+  triangle: SectionHeaderTriangleStyle(
+    size:    4.0,
+    leftPad: 11.0,
+    color:   gray(0.65)
+  )
 )
 
 with DefaultSectionHeaderStyle.label:
@@ -7082,14 +7087,16 @@ var DefaultSubSectionHeaderStyle = SectionHeaderStyle(
     strokeWidth:  0.0,
     fillColors:   stateColors(gray(0.25))
   ),
-  label:           getDefaultLabelStyle(),
-  labelLeftPad:    38.0,
-  height:          25.0,
-  hitRightPad:     13.0,
-  separatorColor:  gray(0.3),
-  triangleSize:    3.0,
-  triangleLeftPad: 21.0,
-  triangleColor:   white()
+  label:          getDefaultLabelStyle(),
+  labelLeftPad:   38.0,
+  height:         25.0,
+  hitRightPad:    13.0,
+  separatorColor: gray(0.3),
+  triangle: SectionHeaderTriangleStyle(
+    size:    3.0,
+    leftPad: 21.0,
+    color:   white()
+  )
 )
 
 with DefaultSubSectionHeaderStyle.label:
@@ -7157,10 +7164,10 @@ proc sectionHeader(id:           ItemId,
 
     # Draw triangle
     let
-      ts   = s.triangleSize
-      tx   = x + s.triangleLeftPad
+      ts   = s.triangle.size
+      tx   = x + s.triangle.leftPad
       ty   = y + h*0.5
-      fill = s.triangleColor
+      fill = s.triangle.color
 
     if expanded:
       # Points down
