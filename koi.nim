@@ -1616,6 +1616,17 @@ proc applyCursorShape(cs: CursorShape) =
   win.cursor = c
 
 # }}}
+# {{{ restoreCursorPos()
+proc restoreCursorPos(x, y: float) =
+  # Shows the cursor again after a drag that has disabled it. This needs both
+  # coordinates because macOS can still return the centre of the window as the
+  # current position, which is where GLFW keeps disabled cursors.
+  let win = glfw.currentContext()
+
+  showCursor()
+  win.moveCursor(x * g_uiState.scale, y * g_uiState.scale)
+
+# }}}
 # {{{ setCursorPosX*()
 proc setCursorPosX*(x: float) =
   let win = glfw.currentContext()
@@ -3845,8 +3856,7 @@ proc updateHorizScrollBar(id:         ItemId,
         ui.dragY = -1.0
       else:
         sb.state = sbsDragNormal
-        showCursor()
-        setCursorPosX(ui.dragX)
+        restoreCursorPos(ui.dragX, ui.my)
         ui.dx = ui.dragX
         ui.x0 = ui.dragX
 
@@ -4023,8 +4033,7 @@ proc updateVertScrollBar(id:         ItemId,
         ui.dragY = newThumbY + thumbH*0.5
       else:
         sb.state = sbsDragNormal
-        showCursor()
-        setCursorPosY(ui.dragY)
+        restoreCursorPos(ui.mx, ui.dragY)
         ui.dy = ui.dragY
         ui.y0 = ui.dragY
 
@@ -4131,11 +4140,11 @@ proc scrollBarPost() =
     case sb.state:
     of sbsDragHidden:
       sb.state = sbsDefault
-      showCursor()
+
       if ui.dragX > -1.0:
-        setCursorPosX(ui.dragX)
+        restoreCursorPos(ui.dragX, ui.my)
       else:
-        setCursorPosY(ui.dragY)
+        restoreCursorPos(ui.mx, ui.dragY)
 
     else:
       sb.state = sbsDefault
@@ -6741,11 +6750,11 @@ proc sliderPost() =
     if not ui.mbLeftDown or ui.mbRightDown:
       if ss.state == ssDragHidden:
         ss.state = if ui.mbRightDown: ssCancel else: ssDefault
-        showCursor()
+
         if ui.dragX > -1.0:
-          setCursorPosX(ss.cursorPosX)
+          restoreCursorPos(ss.cursorPosX, ui.my)
         else:
-          setCursorPosY(ss.cursorPosY)
+          restoreCursorPos(ui.mx, ss.cursorPosY)
 
       ui.widgetMouseDrag = false
 

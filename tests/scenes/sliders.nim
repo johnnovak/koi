@@ -175,6 +175,53 @@ proc dragScenes() =
   testFineDrag("vert",           x1=300, y1=150, dx=0, dy = -20)
 
 # }}}
+# {{{ checkCursorAfterDrag()
+proc checkCursorAfterDrag() =
+  # Sliders hide the cursor while dragging, and scroll bars do the same if
+  # Shift is pressed. Then it must reappear on the widget, no matter how far
+  # the mouse has moved sideways.
+  var
+    h1 = 30.0
+    v1 = 30.0
+    s1 = 30.0
+    s2 = 30.0
+
+  proc ui() =
+    koi.horizScrollBar(10, 10, 200, 22, 0, 100, h1, thumbSize=20, clickStep=10)
+    koi.vertScrollBar(230, 10, 22, 200, 0, 100, v1, thumbSize=20, clickStep=10)
+
+    koi.horizSlider(10, 70, 200, 22, 0, 100, s1)
+    koi.vertSlider(290, 10, 22, 200, 0, 100, s2)
+
+  uiScene("cursor-after-drag", ui)
+
+  proc dragSlider(x, y: float): tuple[x, y: float] =
+    drag(x, y, x+30, y+30)
+    release(); frame()
+    (koi.mx(), koi.my())
+
+  proc dragScrollBar(x, y: float,
+                     releaseShiftFirst: bool): tuple[x, y: float] =
+    holdKey(keyLeftShift)
+    drag(x, y, x+30, y+30)
+
+    if releaseShiftFirst:
+      releaseKey(keyLeftShift); frame()
+
+    release(); frame()
+    releaseKey(keyLeftShift)
+    (koi.mx(), koi.my())
+
+  doAssert dragSlider(50, 80).y   == 80
+  doAssert dragSlider(300, 150).x == 300
+
+  for releaseShiftFirst in [false, true]:
+    h1 = 30.0
+    v1 = 30.0
+    doAssert dragScrollBar(80, 20, releaseShiftFirst).y  == 20
+    doAssert dragScrollBar(240, 75, releaseShiftFirst).x == 240
+
+# }}}
 # {{{ Entering slider values
 proc sliderEditScenes() =
   var value = 30.0
@@ -244,6 +291,7 @@ proc run*() =
   valueScenes()
   sliderBarScenes()
   dragScenes()
+  checkCursorAfterDrag()
   sliderEditScenes()
   sliderNanScenes()
   trackPadScenes()
