@@ -127,7 +127,7 @@ Create the window and the NanoVG context before calling `koi.init`, which
 installs its own key, character, mouse button, and scroll callbacks in the
 window. Don't replace these, or Koi won't get the input.
 
-The programs in the [examples](../examples) directory are good to copy from:
+The programs in the [examples](../tests/examples) directory are good to copy from:
 
 | Program       | Shows                                                       |
 |---------------|-------------------------------------------------------------|

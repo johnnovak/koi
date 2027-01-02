@@ -13,7 +13,7 @@ Support is currently *alpha level*, meaning that the API or the functionality mi
 ## Documentation
 
 - [Using Koi](/docs/usage.md): a quickstart with a complete first program, then layout, dialogs, styles, themes, and custom drawing
-- [Examples](/examples): programs that show all widgets; Gridmonger is a larger real-world example
+- [Examples](/tests/examples): programs that show all widgets; Gridmonger is a larger real-world example
 - [How Koi works](/docs/design.md): design notes for working on **koi** itself, including its limitations (for example, widgets can't overlap by design)
 - [Tests](/tests/README.md): how to run the screenshot tests, and how they work
 
@@ -48,7 +48,7 @@ nim paneltestRelease
 nim palettetestRelease
 ```
 
-Run them from the root directory, for example with `examples/test`, as they load their fonts from the `data` directory.
+Run them from the root directory, for example with `tests/examples/test`, as they load their fonts from the `data` directory.
 
 See [config.nims](/config.nims) on how to link statically **koi** and **GLFW** to your program.
 

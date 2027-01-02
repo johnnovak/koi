@@ -66,10 +66,10 @@ and do the auto-layout.
 | `src/koi/rect.nim`            | Rectangle type                                           |
 | `src/koi/utils.nim`           | `alias`, `lerp`, and other small helpers                 |
 | `src/koi/deps/with.nim`       | The `with` macro                                         |
-| `src/koi/glad/`, `examples/glad/` | OpenGL loaders; large, don't read                    |
-| `examples/test.nim`           | Example program with the widgets                         |
-| `examples/paneltest.nim`      | Example program with panels                              |
-| `examples/palettetest.nim`    | Example program for trying out palettes                  |
+| `src/koi/glad/`, `tests/examples/glad/` | OpenGL loaders; large, don't read              |
+| `tests/examples/test.nim`     | Example program with the widgets                         |
+| `tests/examples/paneltest.nim` | Example program with panels                              |
+| `tests/examples/palettetest.nim` | Example program for trying out palettes                  |
 | `tests/harness.nim`           | Scripted input, screenshot capture and compare           |
 | `tests/scenes.nim`            | Runs the screenshot scenes                               |
 | `tests/scenes/`               | The scenes, one file per widget or topic                 |

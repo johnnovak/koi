@@ -3,7 +3,7 @@
 | Program  | What it does                                                     |
 |----------|------------------------------------------------------------------|
 | `scenes` | Shows every widget in its various states, at two UI scales       |
-| `demos`  | Clicks through the programs in the `examples` directory          |
+| `demos`  | Clicks through the programs in `tests/examples`                  |
 | `bench`  | Measures the frame time and memory allocations of two of these   |
 
 The first two take screenshots, and compare them with the ones from before a
