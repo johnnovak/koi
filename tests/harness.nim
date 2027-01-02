@@ -11,7 +11,7 @@ import std/os
 import std/strformat
 import std/tables
 
-import glfw
+from glfw import DefaultOpenglWindowConfig, Window, getProcAddress, newWindow
 import nanovg except Image
 import pixie/common
 import pixie/fileformats/png
@@ -136,7 +136,7 @@ proc initHarness*(width, height: int) =
 
   var cfg = DefaultOpenglWindowConfig
 
-  cfg.size    = (w: width, h: height)
+  cfg.size    = (w: width.int32, h: height.int32)
   cfg.title   = "Koi tests"
   cfg.visible = false
 
@@ -146,9 +146,9 @@ proc initHarness*(width, height: int) =
   cfg.nMultiSamples = 0
 
   when defined(macosx):
-    cfg.version       = glv32
+    cfg.version       = glfw.glv32
     cfg.forwardCompat = true
-    cfg.profile       = opCoreProfile
+    cfg.profile       = glfw.opCoreProfile
 
   g_win = newWindow(cfg)
 

@@ -7,8 +7,6 @@
 #
 # See harness.nim for the details.
 
-import glfw
-
 import harness
 import koi
 

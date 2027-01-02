@@ -124,7 +124,8 @@ In your own project, also pass `--deepcopy:on`, which Koi needs to copy styles.
 Here, it comes from Koi's `nim.cfg`.
 
 Create the window and the NanoVG context before calling `koi.init`, which
-installs its own keyboard, mouse button, and scroll callbacks in the window.
+installs its own key, character, mouse button, and scroll callbacks in the
+window. Don't replace these, or Koi won't get the input.
 
 The programs in the [examples](../examples) directory are good to copy from:
 
@@ -142,6 +143,10 @@ Koi only renders when there's something to do. `shouldRenderNextFrame` returns
 true for a few frames after every event, and as long as Koi is animating
 something, such as a tooltip that's fading out. Otherwise the loop sleeps in
 `waitEvents`, and doesn't use the CPU.
+
+Koi handles one input event per frame, so several frames can be needed for the
+events that arrived at once. Keep rendering while `shouldRenderNextFrame`
+returns true, and don't wait for new events before that.
 
 If your program changes what is displayed without any input, for example to play
 an animation, call `koi.setFramesLeft()` in every frame until it's finished.
@@ -385,6 +390,22 @@ if koi.hasEvent():
 `hasEvent` returns false if the event has been used already, which is what
 `setEventHandled` is for. It's also false while a text is being edited, and
 outside of an open dialog or popup.
+
+The keys, modifiers, and mouse buttons are Koi's own types, but they have the
+same names as those of GLFW. If a module uses them and GLFW too, import only
+what you need from `glfw`, or the compiler can't tell them apart:
+
+```nim
+from glfw import Window, newWindow
+import koi
+```
+
+Everything else is available with the name of the module, such as
+`glfw.pollEvents()` and `glfw.glv32`. Creating the window in a separate module
+also avoids the problem.
+
+Apart from the callbacks that Koi installs, you can use GLFW for whatever you
+like.
 
 `koi.mx()` and `koi.my()` are the position of the cursor in the window. There's
 also `mouseInside`, `mbLeftDown`, `isDoubleClick`, `isKeyDown`, `shiftDown`, and

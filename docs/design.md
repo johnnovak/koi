@@ -18,6 +18,9 @@ as which widget is being dragged.
 | `koi/drawlist.nim`        | Draw commands and the lists that store them            |
 | `koi/shapes.nim`          | Mid-level primitives made of several draw commands     |
 | `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                         |
+| `koi/input/glfw.nim`      | Gets the input from GLFW                               |
+| `koi/events.nim`          | Input events, keys, and mouse buttons                  |
+| `koi/cursor.nim`          | Shapes of the mouse cursor                             |
 | `koi/ringbuffer.nim`      | Queue used for the input events                        |
 | `koi/rect.nim`            | Rectangle type                                         |
 | `koi/utils.nim`           | Small helpers such as `alias` and `lerp`               |
@@ -48,10 +51,29 @@ changes without input, such as a tooltip fading out, must keep calling
 
 ## Input
 
-GLFW callbacks put key, mouse button, and scroll events into a queue. **Only one
-event is processed per frame**, so a quick press and release can't get lost. The
-widget that uses an event calls `setEventHandled`, and the others then ignore
-it. Typed characters are kept in a separate buffer.
+Key, mouse button, and scroll events are put into a queue as they arrive. **Only
+one event is processed per frame**, so a quick press and release can't get lost.
+The widget that uses an event calls `setEventHandled`, and the others then
+ignore it. Typed characters are kept in a separate buffer.
+
+The events come from an input module. The only one is `koi/input/glfw.nim`, which
+uses GLFW. `init` gives it a proc for each kind of event, and it calls these from
+its GLFW callbacks. It also provides everything else that Koi needs from the
+window and the system: the size of the window and the framebuffer, the position
+and the shape of the cursor, the clipboard, and the time.
+
+The types in `koi/events.nim` and `koi/cursor.nim` belong to Koi, and only the
+input module knows about those of GLFW. The names and values of the keys,
+modifiers, and mouse buttons are the same as in GLFW, which is checked when
+compiling.
+
+To support another library, write another module with the same procs, and import
+it in `koi.nim` instead. The input module and [the renderer](#the-renderer)
+don't know about each other, so they can be combined freely, as long as the
+window has what the renderer needs. NanoVG needs an OpenGL context.
+
+Koi doesn't wrap the rest of GLFW. Creating the window and polling for events,
+for example, are up to the app.
 
 ## Widget IDs
 

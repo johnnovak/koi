@@ -3,7 +3,6 @@
 import std/math
 import std/options
 
-import glfw
 import nanovg
 
 import ../harness

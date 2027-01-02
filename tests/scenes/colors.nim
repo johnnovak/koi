@@ -1,6 +1,5 @@
 # The colour picker
 
-import glfw
 import nanovg
 
 import ../harness

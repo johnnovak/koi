@@ -2,8 +2,6 @@
 
 import std/strformat
 
-import glfw
-
 import ../harness
 import common
 import koi

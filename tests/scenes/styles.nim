@@ -2,7 +2,6 @@
 
 import std/options
 
-import glfw
 import nanovg
 
 import ../harness

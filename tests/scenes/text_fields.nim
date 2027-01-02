@@ -2,8 +2,6 @@
 
 import std/options
 
-import glfw
-
 import ../harness
 import common
 import koi
