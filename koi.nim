@@ -2395,14 +2395,14 @@ proc handleTooltip*(id: ItemId, tooltip: string) =
     elif tt.state == tsOff and not ui.mbLeftDown and
          tt.lastHotItem != id:
       tt.state = tsShowDelay
-      tt.t0 = currTime()
-      tt.text = tooltip
+      tt.t0    = currTime()
+      tt.text  = tooltip
       setFramesLeft()
 
     elif tt.state >= tsShow:
       tt.state = tsShow
-      tt.t0 = currTime()
-      tt.text = tooltip
+      tt.t0    = currTime()
+      tt.text  = tooltip
       setFramesLeft()
 
 # }}}
@@ -2472,7 +2472,7 @@ proc tooltipPost() =
     drawTooltip(ttx, tty, tt.text)
     if currTime() - tt.t0 > TooltipFadeOutDelay:
       tt.state = tsFadeOut
-      tt.t0 = currTime()
+      tt.t0    = currTime()
 
   of tsFadeOut:
     let t = currTime() - tt.t0
@@ -2493,7 +2493,7 @@ proc tooltipPost() =
     tt.state = tsOff
   elif tt.state == tsShow:
     tt.state = tsFadeOutDelay
-    tt.t0 = currTime()
+    tt.t0    = currTime()
 
   # Make sure to keep drawing until the tooltip animation cycle is over
   if tt.state > tsOff:
@@ -3290,7 +3290,7 @@ proc radioButtons[T](
       bbHeight = numRows * h
       row = ((ui.my - y) / h).int
       # The right edge still belongs to the last column
-      col = min(((ui.mx - x) / w).int, layout.itemsPerRow-1)
+      col    = min(((ui.mx - x) / w).int, layout.itemsPerRow-1)
       button = row * layout.itemsPerRow + col
 
     if row >= 0 and col >= 0 and button < numButtons:
@@ -3305,8 +3305,8 @@ proc radioButtons[T](
       numCols = ceil(numButtons.float / layout.itemsPerColumn).Natural
       bbWidth = numCols * w
       # The bottom edge still belongs to the last row
-      row = min(((ui.my - y) / h).int, layout.itemsPerColumn-1)
-      col = ((ui.mx - x) / w).int
+      row    = min(((ui.my - y) / h).int, layout.itemsPerColumn-1)
+      col    = ((ui.mx - x) / w).int
       button = col * layout.itemsPerColumn + row
 
     if row >= 0 and col >= 0 and button < numButtons:
@@ -3673,6 +3673,7 @@ proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
 proc makeInnerScrollBarStyle(p: Palette): ScrollBarStyle =
   # For scroll bars inside of other widgets, which only show the thumb
   result = makeScrollBarStyle(p)
+
   result.track.fillColors = stateColors(black(0))
 
 var DefaultScrollBarStyle = makeScrollBarStyle(getDarkPalette())
@@ -3767,7 +3768,7 @@ proc updateHorizScrollBar(id:         ItemId,
     thumbW = max((w - s.thumbPad*2) / (abs(startVal - endVal) / thumbSize),
                  s.thumbMinSize)
 
-    thumbH = h - s.thumbPad*2
+    thumbH    = h - s.thumbPad*2
     thumbMinX = x + s.thumbPad
     thumbMaxX = max(x + w - s.thumbPad - thumbW, thumbMinX)
 
@@ -3822,7 +3823,7 @@ proc updateHorizScrollBar(id:         ItemId,
         if ui.mx < thumbX: sb.clickDir = -1 * s
         else:              sb.clickDir =  1 * s
         sb.state = sbsTrackClickFirst
-        ui.t0 = currTime()
+        ui.t0    = currTime()
 
     of sbsDragNormal:
       if shiftDown():
@@ -3867,7 +3868,7 @@ proc updateHorizScrollBar(id:         ItemId,
       newThumbX = calcThumbX(newValue)
 
       sb.state = sbsTrackClickDelay
-      ui.t0 = currTime()
+      ui.t0    = currTime()
       setFramesLeft()
 
     of sbsTrackClickDelay:
@@ -4010,7 +4011,7 @@ proc updateVertScrollBar(id:         ItemId,
         if ui.my < thumbY: sb.clickDir = -1 * s
         else:              sb.clickDir =  1 * s
         sb.state = sbsTrackClickFirst
-        ui.t0 = currTime()
+        ui.t0    = currTime()
 
     of sbsDragNormal:
       if shiftDown():
@@ -4054,7 +4055,7 @@ proc updateVertScrollBar(id:         ItemId,
       newThumbY = calcThumbY(newValue)
 
       sb.state = sbsTrackClickDelay
-      ui.t0 = currTime()
+      ui.t0    = currTime()
       setFramesLeft()
 
     of sbsTrackClickDelay:
@@ -5108,7 +5109,7 @@ proc textField(
          ((ui.mbLeftDown and hasNoActiveItem()) or activate or tabActivate):
         textFieldEnterEditMode(id, text.firstRunes(MaxTextRuneLen),
                                textBoxX)
-        tf.state = tfsEditLMBPressed
+        tf.state        = tfsEditLMBPressed
         tf.originalText = text
 
 
@@ -5189,7 +5190,7 @@ proc textField(
         if (ui.mx < textBoxX and cursorX < textBoxX + 10) or
            (ui.mx > textBoxX + textBoxW - ScrollRightOffset and
             cursorX > textBoxX + textBoxW - ScrollRightOffset - 10):
-          ui.t0 = currTime()
+          ui.t0    = currTime()
           tf.state = tfsDragDelay
         else:
           let mouseCursorPos = getCursorPosAt(ui.mx)
@@ -5225,8 +5226,8 @@ proc textField(
         tf.selection = updateSelection(tf.selection, tf.cursorPos,
                                        newCursorPos)
         tf.cursorPos = newCursorPos
-        ui.t0 = currTime()
-        tf.state = tfsDragDelay
+        ui.t0        = currTime()
+        tf.state     = tfsDragDelay
       else:
         tf.state = tfsEdit
 
@@ -5247,7 +5248,7 @@ proc textField(
             tf.selection.startPos = word.startPos
             tf.selection.endPos   = word.endPos
             tf.cursorPos          = word.endPos
-            tf.state = tfsDoubleClicked
+            tf.state              = tfsDoubleClicked
           else:
             ui.x0 = ui.mx
             tf.state = tfsDragStart
@@ -5697,13 +5698,13 @@ proc textArea(
     # TODO clear at the end of each frame?
     clearCharBuf()
 
-    ta.state = tasEdit
-    ta.activeItem = id
-    ta.cursorPos = cursorPos
-    ta.originalText = text
+    ta.state              = tasEdit
+    ta.activeItem         = id
+    ta.cursorPos          = cursorPos
+    ta.originalText       = text
     ta.selection.startPos = -1
-    ta.selection.endPos = 0
-    ta.lastCursorXPos = float.none
+    ta.selection.endPos   = 0
+    ta.lastCursorXPos     = float.none
 
     ui.focusCaptured = true
 
@@ -5878,7 +5879,7 @@ proc textArea(
             ta.selection.startPos = word.startPos
             ta.selection.endPos   = word.endPos
             ta.cursorPos          = word.endPos
-            ta.state = tasDoubleClicked
+            ta.state              = tasDoubleClicked
           else:
             ui.x0 = ui.mx
             ta.state = tasDragStart
@@ -6479,8 +6480,8 @@ proc horizSlider(id:         ItemId,
         ss.cursorMoved = true
 
       if not ui.mbLeftDown and not ss.cursorMoved:
-        ss.state = ssEditValue
-        ss.valueText = formatValue(value, trimZeros=true)
+        ss.state        = ssEditValue
+        ss.valueText    = formatValue(value, trimZeros=true)
         ss.editModeItem = id
         showCursor()
 
@@ -6596,7 +6597,7 @@ proc horizSlider(id:         ItemId,
       newPosX = calcPosX(value)
 
       ss.editModeItem = 0
-      ss.state = ssDefault
+      ss.state        = ssDefault
 
       # Needed for the tooltips to work correctly
       setHot(id)
@@ -7304,7 +7305,7 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
         colorWheel(x, startY, w+0.5, w+0.5, hue, sat, val)
 
         if (hue, sat, val) != (oldHue, oldSat, oldVal):
-          color = hsva(hue, sat, val, color.a.float)
+          color        = hsva(hue, sat, val, color.a.float)
           cs.hexString = color.toHex
 
         color_out = color
@@ -7552,7 +7553,7 @@ proc sectionHeader(id:           ItemId,
 
       # Ctrl+LMB cascade-opens all sub-headers of this header
       if not subHeader and ctrlDown():
-        expanded_out = true
+        expanded_out      = true
         ss.openSubHeaders = true
       else:
         expanded_out = not expanded_out
@@ -7909,13 +7910,13 @@ proc beginDialog*(w, h: float, title: string,
   alias(ds, ui.dialogState)
   alias(s, style)
 
-  ui.dialogOpen = true
+  ui.dialogOpen    = true
   ui.focusCaptured = ds.widgetInsideDialogCapturedFocus
 
   let x = if x.isSome: x.get else: floor((ui.winWidth - w) * 0.5)
   let y = if y.isSome: y.get else: floor((ui.winHeight - h) * 0.5)
 
-  ds.prevLayer = ui.currentLayer
+  ds.prevLayer    = ui.currentLayer
   ui.currentLayer = layerDialog
 
   # Draw dialog window
@@ -7974,7 +7975,7 @@ proc endDialog*() =
   ui.currentLayer = ds.prevLayer
   if ui.dialogOpen:
     ds.widgetInsideDialogCapturedFocus = ui.focusCaptured
-    ui.focusCaptured = true
+    ui.focusCaptured                   = true
 
 # }}}
 # {{{ closeDialog*()
@@ -8394,7 +8395,7 @@ proc beginFrame*() =
 
   # Reset hit area clipping
   resetHitClip()
-  ui.hitClipStack = @[]
+  ui.hitClipStack                = @[]
   ui.scrollViewState.activeItems = @[]
 
   # Reset auto-layout
