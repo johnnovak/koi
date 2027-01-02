@@ -70,7 +70,7 @@ type
 
 type
   DialogStateVars = object
-    prevLayer: DrawLayer
+    prevLayer:                       DrawLayer
     widgetInsideDialogCapturedFocus: bool
 
 # }}}
@@ -1520,8 +1520,10 @@ proc keyCb(win: Window, key: Key, scanCode: int32, action: KeyAction,
 
   if key notin ExcludedKeyEvents:
     let event = Event(
-      kind: ekKey,
-      key: key, action: action, mods: mods
+      kind:   ekKey,
+      key:    key,
+      action: action,
+      mods:   mods
     )
     discard g_eventBuf.write(event)
 
@@ -3907,10 +3909,16 @@ proc updateHorizScrollBar(id:         ItemId,
                                  alongside=ui.mx >= x and ui.mx <= x + w,
                                  style)
   ScrollBarDrawParams(
-    horiz: true,
-    x: x, y: y, w: w, h: h,
-    thumbPos: newThumbX, thumbW: thumbW, thumbH: thumbH,
-    state: state, alpha: alpha
+    horiz:    true,
+    x:        x,
+    y:        y,
+    w:        w,
+    h:        h,
+    thumbPos: newThumbX,
+    thumbW:   thumbW,
+    thumbH:   thumbH,
+    state:    state,
+    alpha:    alpha
   )
 
 # }}}
@@ -4088,10 +4096,16 @@ proc updateVertScrollBar(id:         ItemId,
                                  alongside=ui.my >= y and ui.my <= y + h,
                                  style)
   ScrollBarDrawParams(
-    horiz: false,
-    x: x, y: y, w: w, h: h,
-    thumbPos: newThumbY, thumbW: thumbW, thumbH: thumbH,
-    state: state, alpha: alpha
+    horiz:    false,
+    x:        x,
+    y:        y,
+    w:        w,
+    h:        h,
+    thumbPos: newThumbY,
+    thumbW:   thumbW,
+    thumbH:   thumbH,
+    state:    state,
+    alpha:    alpha
   )
 
 # }}}
@@ -7721,10 +7735,10 @@ proc beginScrollView*(id: ItemId, x, y, w, h: float,
   # Update scroll view instance state
   discard ui.itemState.hasKeyOrPut(id,
     ScrollViewState(
-      x: x,
-      y: y,
-      w: w,
-      h: h,
+      x:     x,
+      y:     y,
+      w:     w,
+      h:     h,
       style: style
     )
   )
