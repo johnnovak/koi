@@ -60,10 +60,10 @@ proc defaultStyleScenes() =
     s.track.cornerRadius = 0
 
   change(getDefaultSectionHeaderStyle, setDefaultSectionHeaderStyle):
-    s.triangleColor = red()
+    s.triangle.color = red()
 
   change(getDefaultSubSectionHeaderStyle, setDefaultSubSectionHeaderStyle):
-    s.triangleColor = green()
+    s.triangle.color = green()
 
   change(getDefaultScrollViewStyle, setDefaultScrollViewStyle):
     s.scrollBarWidth = 30
@@ -227,7 +227,7 @@ proc styleStateScenes() =
   var header = getDefaultSectionHeaderStyle()
   header.box.fillColors = stateColors(pHeader)
   header.separatorColor = stateColor(pStroke, wsNormal)
-  header.triangleColor  = stateColor(pTriangle, wsNormal)
+  header.triangle.color = stateColor(pTriangle, wsNormal)
   header.label.colors   = stateColors(pText)
 
   var view = getDefaultScrollViewStyle()
