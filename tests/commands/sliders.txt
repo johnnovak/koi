@@ -679,7 +679,7 @@ layerDefault
   rect 10 150 200 22 corner-radius 5 5 5 5 fill #505050ff stroke #00000000 0
   rect 10 150 200 22 corner-radius 5 5 5 5 fill #00000000 stroke #000000ff 0
   push-clip 15 150 190 22
-  text 18 162.1 font 1 14 anchor start baseline middle #333333ff "3"
+  text 18 162.1 font 1 14 anchor start baseline middle #b3b3b3ff "3"
   pop-clip
   rect 10 180 200 22 corner-radius 5 5 5 5 fill #414141ff stroke #00000000 0
   push-clip 12 182 138 18

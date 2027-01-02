@@ -4959,6 +4959,23 @@ proc setDefaultTextFieldStyle*(style: TextFieldStyle) =
   DefaultTextFieldStyle = style.deepCopy
 
 # }}}
+# {{{ RawTextFieldStyle
+
+proc makeRawTextFieldStyle(p: Palette): TextFieldStyle =
+  result = makeTextFieldStyle(p)
+
+  # There's no box, so the text is on the background
+  result.text.colors = stateColors(p.text, disabled=p.text.withAlpha(0.7))
+
+var DefaultRawTextFieldStyle = makeRawTextFieldStyle(getDarkPalette())
+
+proc getDefaultRawTextFieldStyle*(): TextFieldStyle =
+  DefaultRawTextFieldStyle.deepCopy
+
+proc setDefaultRawTextFieldStyle*(style: TextFieldStyle) =
+  DefaultRawTextFieldStyle = style.deepCopy
+
+# }}}
 # {{{ textFieldEnterEditMode()
 proc textFieldEnterEditMode(id: ItemId, text: string, startX: float) =
   alias(ui, g_uiState)
@@ -5443,7 +5460,7 @@ template rawTextField*(
   disabled:   bool = false,
   activate:   bool = false,
   constraint: Option[TextFieldConstraint] = TextFieldConstraint.none,
-  style:      TextFieldStyle = DefaultTextFieldStyle
+  style:      TextFieldStyle = DefaultRawTextFieldStyle
 ) =
 
   let i = instantiationInfo(fullPaths=true)
@@ -6326,7 +6343,7 @@ proc makeSliderStyle(p: Palette): SliderStyle =
     ),
     label:              makeLabelStyle(p),
     value:              makeLabelStyle(p),
-    textField:          makeTextFieldStyle(p),
+    textField:          makeRawTextFieldStyle(p),
     valuePrecision:     3,
     valueSuffix:        "",
     cursorFollowsValue: true
@@ -7931,6 +7948,7 @@ type Theme* = ref object
   scrollBar*:        ScrollBarStyle
   dropDown*:         DropDownStyle
   textField*:        TextFieldStyle
+  rawTextField*:     TextFieldStyle
   textArea*:         TextAreaStyle
   slider*:           SliderStyle
   color*:            ColorStyle
@@ -7956,6 +7974,7 @@ proc makeTheme*(palette: Palette): Theme =
     scrollBar:        makeScrollBarStyle(p),
     dropDown:         makeDropDownStyle(p),
     textField:        makeTextFieldStyle(p),
+    rawTextField:     makeRawTextFieldStyle(p),
     textArea:         makeTextAreaStyle(p),
     slider:           makeSliderStyle(p),
     color:            makeColorStyle(p),
@@ -7981,6 +8000,7 @@ proc getTheme*(): Theme =
     scrollBar:        getDefaultScrollBarStyle(),
     dropDown:         getDefaultDropDownStyle(),
     textField:        getDefaultTextFieldStyle(),
+    rawTextField:     getDefaultRawTextFieldStyle(),
     textArea:         getDefaultTextAreaStyle(),
     slider:           getDefaultSliderStyle(),
     color:            getDefaultColorStyle(),
@@ -8006,6 +8026,7 @@ proc setTheme*(theme: Theme) =
   setDefaultScrollBarStyle(theme.scrollBar)
   setDefaultDropDownStyle(theme.dropDown)
   setDefaultTextFieldStyle(theme.textField)
+  setDefaultRawTextFieldStyle(theme.rawTextField)
   setDefaultTextAreaStyle(theme.textArea)
   setDefaultSliderStyle(theme.slider)
   setDefaultColorStyle(theme.color)

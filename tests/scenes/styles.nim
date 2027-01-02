@@ -560,6 +560,7 @@ proc themeScene() =
     koi.horizScrollBar(10, 220, 100, 22, 0, 100, value)
     koi.horizSlider(10, 250, 100, 22, 0, 100, value)
     koi.textField(10, 280, 100, 22, text)
+    koi.rawTextField(130, 280, 100, 22, text)
     koi.color(10, 310, 100, 22, c)
     koi.dropDown(130, 130, 100, 22, @["One", "Two", "Three"], idx)
     koi.textArea(130, 10, 100, 90, text)

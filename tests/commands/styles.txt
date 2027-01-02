@@ -2880,6 +2880,9 @@ layerDefault
   push-clip 15 280 90 22
   text 18 292.1 font 1 13 anchor start baseline middle #000000ff "Text"
   pop-clip
+  push-clip 135 280 90 22
+  text 138 292.1 font 1 13 anchor start baseline middle #262626ff "Text"
+  pop-clip
   rect 9.5 309.5 50.5 23 corner-radius 2 0 0 2 fill #e64d33ff stroke #00000000 0
   rect 60 309.5 50.5 23 corner-radius 0 2 2 0 fill image 1 20 620 14 14 angle 0 tint #ffffffff stroke #00000000 0
   rect 60 309.5 50.5 23 corner-radius 0 2 2 0 fill #e64d33ff stroke #00000000 0

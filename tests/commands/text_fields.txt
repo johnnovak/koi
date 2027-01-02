@@ -10,7 +10,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-select-next-word
@@ -26,7 +26,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-selection-start
@@ -41,7 +41,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-select-prev-word
@@ -57,7 +57,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-selection-end
@@ -72,7 +72,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-select-chars
@@ -88,7 +88,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-delete-selection
@@ -103,7 +103,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-delete-chars
@@ -118,7 +118,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-delete-next-word
@@ -133,7 +133,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-delete-prev-word
@@ -148,7 +148,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-select-to-end
@@ -164,7 +164,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-select-to-start
@@ -180,7 +180,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-pasted
@@ -195,7 +195,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-cut
@@ -209,7 +209,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-delete-to-end
@@ -224,7 +224,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-delete-to-start
@@ -238,7 +238,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-cancelled
@@ -252,7 +252,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-tab
@@ -268,7 +268,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #b3b3b3ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-keys-tab-raw
@@ -301,7 +301,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #b3b3b3ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-cursor
@@ -316,7 +316,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-select
@@ -332,7 +332,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-select-backwards
@@ -348,7 +348,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-scroll-right
@@ -364,7 +364,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-scroll-left
@@ -380,7 +380,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-released
@@ -395,7 +395,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-double-click
@@ -411,7 +411,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-double-click-released
@@ -427,7 +427,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === textfield-mouse-click-outside
@@ -441,7 +441,7 @@ layerDefault
   text 18 52.1 font 1 14 anchor start baseline middle #333333ff "Second"
   pop-clip
   push-clip 15 70 140 22
-  text 18 82.1 font 1 14 anchor start baseline middle #333333ff "Third"
+  text 18 82.1 font 1 14 anchor start baseline middle #b3b3b3ff "Third"
   pop-clip
 
 === constraints-too-long
