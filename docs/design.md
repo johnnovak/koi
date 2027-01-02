@@ -325,10 +325,15 @@ in `koi.nim`:
 - `widgetTone` mixes the background and a darker widget colour, for everything
   that's more subtle than a button: sliders, scroll bars, section headers,
   drop-down lists, and text fields while they're being edited.
-- `textOn` picks the more readable text colour for a fill, so text on widgets
-  stays readable with any widget or accent colour. It's either the text colour,
-  or an opposite colour with the same hue that's as dark or as light as the
-  background.
+- `textOn` picks the more readable of two text colours for a fill, so the text
+  on widgets works with both light and dark widget and accent colours. It's
+  either the text colour made stronger with `tone`, or an opposite colour with
+  the same hue that's as dark or as light as the background. If the background,
+  the text, and the widgets are all similar, neither of them has much contrast,
+  so try out your own palettes with `palettetest`.
+- Transparent widget and accent colours are mixed with the background before
+  picking the text colour. Text without a box, such as labels and raw text
+  fields, always has the normal text colour.
 - `hoverColor` makes a fill lighter in dark palettes, and darker in light ones.
 - The accent is for everything that's on, selected, or being edited, and
   `pressedColor` is a darker accent for everything that's held down.
