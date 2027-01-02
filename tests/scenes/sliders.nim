@@ -45,7 +45,7 @@ proc valueScenes() =
   sbs.thumb.strokeColors.normal = white()
 
   var fade = getDefaultScrollBarStyle()
-  fade.autoFade = true
+  fade.autoFade.enabled = true
 
   proc ui() =
     koi.horizScrollBar(10, 10, 200, 22, 0, 100, h1, thumbSize=20,

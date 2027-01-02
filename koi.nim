@@ -3345,15 +3345,18 @@ template multiRadioButtons*[E: enum](
 
 # {{{ ScrollBar style
 
+type ScrollBarAutoFadeStyle* = ref object
+  enabled*:    bool
+  startAlpha*: float
+  endAlpha*:   float
+  distance*:   float
+
 type ScrollBarStyle* = ref object
-  track*:              BoxStyle
-  thumb*:              BoxStyle
-  thumbPad*:           float
-  thumbMinSize*:       float
-  autoFade*:           bool
-  autoFadeStartAlpha*: float
-  autoFadeEndAlpha*:   float
-  autoFadeDistance*:   float
+  track*:        BoxStyle
+  thumb*:        BoxStyle
+  thumbPad*:     float
+  thumbMinSize*: float
+  autoFade*:     ScrollBarAutoFadeStyle
 
 var DefaultScrollBarStyle = ScrollBarStyle(
   track: BoxStyle(
@@ -3370,12 +3373,14 @@ var DefaultScrollBarStyle = ScrollBarStyle(
                               down=HighlightColor),
     strokeColors: stateColors(black())
   ),
-  thumbPad:           3.0,
-  thumbMinSize:       10.0,
-  autoFade:           false,
-  autoFadeStartAlpha: 0.5,
-  autoFadeEndAlpha:   1.0,
-  autoFadeDistance:   60.0
+  thumbPad:     3.0,
+  thumbMinSize: 10.0,
+  autoFade: ScrollBarAutoFadeStyle(
+    enabled:    false,
+    startAlpha: 0.5,
+    endAlpha:   1.0,
+    distance:   60.0
+  )
 )
 
 proc getDefaultScrollBarStyle*(): ScrollBarStyle =
@@ -3401,13 +3406,13 @@ proc calcScrollBarAlpha(distance: float, alongside: bool,
                         style: ScrollBarStyle): float =
   alias(s, style)
 
-  if not s.autoFade: 1.0
+  if not s.autoFade.enabled: 1.0
 
-  elif distance < s.autoFadeDistance and alongside and
+  elif distance < s.autoFade.distance and alongside and
        not g_uiState.focusCaptured:
 
-    lerp(s.autoFadeEndAlpha, s.autoFadeStartAlpha,
-         distance / s.autoFadeDistance)
+    lerp(s.autoFade.endAlpha, s.autoFade.startAlpha,
+         distance / s.autoFade.distance)
   else: 0.0
 
 # }}}
@@ -7268,10 +7273,10 @@ with DefaultScrollViewStyle.scrollBar:
   thumb.fillColors   = stateColors(normal=gray(0.52), hover=gray(0.55),
                                    down=gray(0.50))
 
-  autoFade           = true
-  autoFadeStartAlpha = 0.3
-  autoFadeEndAlpha   = 1.0
-  autoFadeDistance   = 60.0
+  autoFade.enabled    = true
+  autoFade.startAlpha = 0.3
+  autoFade.endAlpha   = 1.0
+  autoFade.distance   = 60.0
 
 proc getDefaultScrollViewStyle*(): ScrollViewStyle =
   DefaultScrollViewStyle.deepCopy
