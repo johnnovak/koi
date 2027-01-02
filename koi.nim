@@ -2038,8 +2038,16 @@ func textOn(p: Palette, fill: Color): Color =
 # }}}
 # {{{ hoverColor()
 func hoverColor(p: Palette, c: Color): Color =
-  # Lighter in dark palettes, darker in light ones
-  c.shade(if p.isDark: 0.1 else: -0.1)
+  # Lighter in dark palettes, darker in light ones. Transparent colours also get
+  # more opaque, otherwise the change wouldn't be visible.
+  let
+    shaded  = c.shade(if p.isDark: 0.1 else: -0.1)
+    overlay = if p.isDark: white() else: black()
+    added   = (1-c.a) * 0.15
+    alpha   = c.a + added
+
+  if added == 0: shaded
+  else:          mix(shaded, overlay, added / alpha).withAlpha(alpha)
 
 # }}}
 # {{{ pressedColor()
