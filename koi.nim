@@ -2002,6 +2002,20 @@ func widgetTone(p: Palette, amount: float): Color =
   mix(p.background, darker, amount)
 
 # }}}
+# {{{ textBarTone()
+func textBarTone(p: Palette, amount: float): Color =
+  # `widgetTone` for bars that only cover a part of the text. The same text has
+  # to be readable next to the bar as well, so this can't be too light in dark
+  # palettes, or too dark in light ones. The limits have a contrast of 3 with
+  # white and black text.
+  let
+    c     = p.widgetTone(amount)
+    lum   = luminance(c)
+    limit = if p.isDark: min(lum, 0.3) else: max(lum, 0.1)
+
+  if limit == lum: c else: c.withLuminance(limit)
+
+# }}}
 # {{{ strongText()
 func strongText(p: Palette): Color =
   # Text that stands out from normal text
@@ -6383,8 +6397,8 @@ proc makeSliderStyle(p: Palette): SliderStyle =
 
     bar: BoxStyle(
       cornerRadius: max(p.cornerRadius - TrackPad, 0),
-      fillColors:   stateColors(normal=p.widgetTone(1.0),
-                                hover=p.widgetTone(1.2)),
+      fillColors:   stateColors(normal=p.textBarTone(1.0),
+                                hover=p.textBarTone(1.2)),
       strokeWidth:  0.0
     ),
     label:              makeLabelStyle(p),
