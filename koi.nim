@@ -2331,25 +2331,25 @@ proc label*(labelText: string,
 
 # {{{ Tooltip style
 type TooltipStyle* = ref object
-  box*:      BoxStyle
-  label*:    LabelStyle    # always left-aligned, uses `padHoriz` below
-  shadow*:   ShadowStyle
+  maxWidth*: float
   padHoriz*: float
   padVert*:  float
-  maxWidth*: float
+  box*:      BoxStyle
+  shadow*:   ShadowStyle
+  label*:    LabelStyle    # always left-aligned, uses `padHoriz` above
 
 proc makeTooltipStyle(p: Palette): TooltipStyle =
   result = TooltipStyle(
+    maxWidth: 300.0,
+    padHoriz: 10.0,
+    padVert:  10.0,
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
       fillColors:   stateColors(p.recessed(0.1).withAlpha(0.88)),
       strokeWidth:  0.0
     ),
-    label:    makeLabelStyle(p),
-    shadow:   makeShadowStyle(p),
-    padHoriz: 10.0,
-    padVert:  10.0,
-    maxWidth: 300.0
+    shadow: makeShadowStyle(p),
+    label:  makeLabelStyle(p)
   )
 
   with result.label:
@@ -2977,8 +2977,8 @@ template toggleButton*(
 type CheckBoxStyle* = ref object
   box*:          BoxStyle
   icon*:         LabelStyle
-  iconActive*:   string
   iconInactive*: string
+  iconActive*:   string
 
 proc makeCheckBoxStyle(p: Palette): CheckBoxStyle =
   result = CheckBoxStyle(
@@ -2989,8 +2989,8 @@ proc makeCheckBoxStyle(p: Palette): CheckBoxStyle =
       strokeColors: stateColors(black())
     ),
     icon:         makeLabelStyle(p),
-    iconActive:   "√",
-    iconInactive: ""
+    iconInactive: "",
+    iconActive:   "√"
   )
 
   with result.icon:
@@ -3627,15 +3627,15 @@ template multiRadioButtons*[E: enum](
 
 type ScrollBarAutoFadeStyle* = ref object
   enabled*:    bool
+  distance*:   float
   startAlpha*: float
   endAlpha*:   float
-  distance*:   float
 
 type ScrollBarStyle* = ref object
   track*:        BoxStyle
   thumb*:        BoxStyle
-  thumbPad*:     float
   thumbMinSize*: float
+  thumbPad*:     float
   autoFade*:     ScrollBarAutoFadeStyle
 
 proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
@@ -3655,13 +3655,13 @@ proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
       strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
-    thumbPad:     3.0,
     thumbMinSize: 10.0,
+    thumbPad:     3.0,
     autoFade: ScrollBarAutoFadeStyle(
       enabled:    false,
+      distance:   60.0,
       startAlpha: 0.5,
-      endAlpha:   1.0,
-      distance:   60.0
+      endAlpha:   1.0
     )
   )
 
@@ -4200,14 +4200,14 @@ type DropDownItemStyle* = ref object
   label*: LabelStyle
 
 type DropDownItemListStyle* = ref object
-  box*:            BoxStyle
-  align*:          HorizontalAlign
+  align*:          HorizontalAlign    # relative to the button
   padHoriz*:       float
   padVert*:        float
-  item*:           DropDownItemStyle
+  box*:            BoxStyle
   shadow*:         ShadowStyle
-  scrollBarWidth*: float
+  item*:           DropDownItemStyle
   scrollBar*:      ScrollBarStyle
+  scrollBarWidth*: float
 
 type DropDownStyle* = ref object
   box*:      BoxStyle
@@ -4225,15 +4225,16 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
     label: makeLabelStyle(p),
 
     itemList: DropDownItemListStyle(
+      align:    haCenter,
+      padHoriz: 7.0,
+      padVert:  7.0,
       box: BoxStyle(
         cornerRadius: p.cornerRadius,
         fillColors:   stateColors(p.widgetTone(0.2)),
         strokeWidth:  0.0,
         strokeColors: stateColors(black())
       ),
-      align:    haCenter,
-      padHoriz: 7.0,
-      padVert:  7.0,
+      shadow: makeShadowStyle(p),
 
       item: DropDownItemStyle(
         box: BoxStyle(
@@ -4243,9 +4244,8 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
         ),
         label: makeLabelStyle(p)
       ),
-      shadow:         makeShadowStyle(p),
-      scrollBarWidth: 12.0,
-      scrollBar:      makeInnerScrollBarStyle(p)
+      scrollBar:      makeInnerScrollBarStyle(p),
+      scrollBarWidth: 12.0
     )
   )
 
@@ -4965,9 +4965,9 @@ proc makeTextFieldStyle(p: Palette): TextFieldStyle =
     ),
     text:             makeLabelStyle(p),
     textPadVert:      2.0,
-    cursorColor:      p.accent,
-    cursorPadVert:    2.0,
     cursorWidth:      1.0,
+    cursorPadVert:    2.0,
+    cursorColor:      p.accent,
     selectionPadVert: 2.0,
     selectionColor:   p.selectionColor
   )
@@ -5553,9 +5553,9 @@ type TextAreaStyle* = ref object
   cursorWidth*:     float
   cursorColor*:     Color
   selectionColor*:  Color
-  scrollBarWidth*:  float
   scrollBarNormal*: ScrollBarStyle
   scrollBarEdit*:   ScrollBarStyle
+  scrollBarWidth*:  float
 
 proc makeTextAreaStyle(p: Palette): TextAreaStyle =
   result = TextAreaStyle(
@@ -5568,12 +5568,12 @@ proc makeTextAreaStyle(p: Palette): TextAreaStyle =
     text:            makeLabelStyle(p),
     textPadVert:     2.0,
     textPadTop:      0.0,
-    cursorColor:     p.accent,
     cursorWidth:     1.0,
+    cursorColor:     p.accent,
     selectionColor:  p.selectionColor,
-    scrollBarWidth:  12.0,
     scrollBarNormal: makeInnerScrollBarStyle(p),
-    scrollBarEdit:   makeInnerScrollBarStyle(p)
+    scrollBarEdit:   makeInnerScrollBarStyle(p),
+    scrollBarWidth:  12.0
   )
 
   with result.text:
@@ -6344,9 +6344,9 @@ type SliderStyle* = ref object
   bar*:                BoxStyle
   label*:              LabelStyle
   value*:              LabelStyle
-  textField*:          TextFieldStyle    # for editing the value
   valuePrecision*:     Natural
   valueSuffix*:        string
+  textField*:          TextFieldStyle    # for editing the value
   cursorFollowsValue*: bool
 
 proc makeSliderStyle(p: Palette): SliderStyle =
@@ -6369,9 +6369,9 @@ proc makeSliderStyle(p: Palette): SliderStyle =
     ),
     label:              makeLabelStyle(p),
     value:              makeLabelStyle(p),
-    textField:          makeRawTextFieldStyle(p),
     valuePrecision:     3,
     valueSuffix:        "",
+    textField:          makeRawTextFieldStyle(p),
     cursorFollowsValue: true
   )
 
@@ -6839,12 +6839,10 @@ proc makeColorStyle(p: Palette): ColorStyle =
                                  active=p.textOn(p.accent))
 
   with result.slider:
-    trackPad       = 0.0
-    valuePrecision = 0
-
     track.cornerRadius = p.smallRadius
     track.strokeWidth  = 1.0
     track.strokeColors = stateColors(borderColor)
+    trackPad           = 0.0
     bar.cornerRadius   = p.smallRadius
 
     label.padHoriz = 5.0
@@ -6853,6 +6851,7 @@ proc makeColorStyle(p: Palette): ColorStyle =
     value.padHoriz = 5.0
     value.fontSize = p.fontSize - 1
     value.align    = haRight
+    valuePrecision = 0
 
   with result.textField:
     box.cornerRadius = p.smallRadius
@@ -7420,31 +7419,31 @@ type SectionHeaderTriangleStyle* = ref object
   colors*:  StateColors
 
 type SectionHeaderStyle* = ref object
-  box*:            BoxStyle
-  label*:          LabelStyle
-  labelLeftPad*:   float
   height*:         float
   hitRightPad*:    float
+  box*:            BoxStyle
   separatorColor*: Color
   triangle*:       SectionHeaderTriangleStyle
+  label*:          LabelStyle
+  labelLeftPad*:   float
 
 proc makeSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
+    height:      32.0,
+    hitRightPad: 13.0,
     box: BoxStyle(
       cornerRadius: 0.0,
       fillColors:   stateColors(p.widgetTone(0.5)),
       strokeWidth:  0.0
     ),
-    label:          makeLabelStyle(p),
-    labelLeftPad:   28.0,
-    height:         32.0,
-    hitRightPad:    13.0,
     separatorColor: p.widgetTone(0.7),
     triangle: SectionHeaderTriangleStyle(
       size:    4.0,
       leftPad: 11.0,
       colors:  stateColors(p.tone(1.4))
-    )
+    ),
+    label:        makeLabelStyle(p),
+    labelLeftPad: 28.0
   )
 
   with result.label:
@@ -7463,21 +7462,21 @@ proc setDefaultSectionHeaderStyle*(style: SectionHeaderStyle) =
 
 proc makeSubSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
+    height:      25.0,
+    hitRightPad: 13.0,
     box: BoxStyle(
       cornerRadius: 0.0,
       fillColors:   stateColors(p.widgetTone(0.2)),
       strokeWidth:  0.0
     ),
-    label:          makeLabelStyle(p),
-    labelLeftPad:   38.0,
-    height:         25.0,
-    hitRightPad:    13.0,
     separatorColor: p.widgetTone(0.7),
     triangle: SectionHeaderTriangleStyle(
       size:    3.0,
       leftPad: 21.0,
       colors:  stateColors(p.tone(1.4))
-    )
+    ),
+    label:        makeLabelStyle(p),
+    labelLeftPad: 38.0
   )
 
   with result.label:
@@ -7643,22 +7642,22 @@ template subSectionHeader*(
 # {{{ ScrollView style
 
 type ScrollViewStyle* = ref object
-  scrollBarWidth*:         float
   scrollBar*:              ScrollBarStyle
+  scrollBarWidth*:         float
   scrollWheelSensitivity*: float
 
 proc makeScrollViewStyle(p: Palette): ScrollViewStyle =
   result = ScrollViewStyle(
-    scrollBarWidth:         12.0,
     scrollBar:              makeInnerScrollBarStyle(p),
+    scrollBarWidth:         12.0,
     scrollWheelSensitivity: if defined(macosx): 10.0 else: 40.0
   )
 
   with result.scrollBar.autoFade:
     enabled    = true
+    distance   = 60.0
     startAlpha = 0.3
     endAlpha   = 1.0
-    distance   = 60.0
 
 var DefaultScrollViewStyle = makeScrollViewStyle(getDarkPalette())
 
@@ -7819,8 +7818,8 @@ proc endScrollView*(height: float = -1.0) =
 # {{{ Dialog style
 type DialogTitleBarStyle* = ref object
   enabled*: bool
-  box*:     BoxStyle    # uses the corner radius of the dialog's box
   height*:  float
+  box*:     BoxStyle    # uses the corner radius of the dialog's box
   label*:   LabelStyle
 
 type DialogStyle* = ref object
@@ -7829,8 +7828,8 @@ type DialogStyle* = ref object
   outerStrokeColor*: Color
   innerStrokeWidth*: float
   innerStrokeColor*: Color
-  titleBar*:         DialogTitleBarStyle
   shadow*:           ShadowStyle
+  titleBar*:         DialogTitleBarStyle
 
 proc makeDialogStyle(p: Palette): DialogStyle =
   result = DialogStyle(
@@ -7844,12 +7843,6 @@ proc makeDialogStyle(p: Palette): DialogStyle =
     outerStrokeColor: black(),
     innerStrokeWidth: 0.0,
     innerStrokeColor: white(),
-    titleBar: DialogTitleBarStyle(
-      enabled: true,
-      box:     BoxStyle(fillColors: stateColors(p.recessed(0.15))),
-      height:  30.0,
-      label:   makeLabelStyle(p)
-    ),
     shadow: ShadowStyle(
       enabled:      true,
       xOffset:      2.0,
@@ -7859,6 +7852,12 @@ proc makeDialogStyle(p: Palette): DialogStyle =
       cornerRadius: p.cornerRadius + 3,
       feather:      25.0,
       color:        black(0.4)
+    ),
+    titleBar: DialogTitleBarStyle(
+      enabled: true,
+      height:  30.0,
+      box:     BoxStyle(fillColors: stateColors(p.recessed(0.15))),
+      label:   makeLabelStyle(p)
     )
   )
 

@@ -81,8 +81,8 @@ proc dialogScenes() =
   var style = getDefaultDialogStyle()
 
   style.outerStrokeWidth = 3.0
-  style.innerStrokeWidth = 2.0
   style.outerStrokeColor = red()
+  style.innerStrokeWidth = 2.0
 
   proc ui() =
     koi.horizSlider(10, 10, 200, 22, 0, 100, behind)

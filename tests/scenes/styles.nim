@@ -183,8 +183,8 @@ proc styleStateScenes() =
   var check = getDefaultCheckBoxStyle()
   check.box          = boxStyle(5, 1, pFill, pStroke)
   check.icon.colors  = stateColors(pIcon)
-  check.iconActive   = "X"
   check.iconInactive = "-"
+  check.iconActive   = "X"
 
   var radio = getDefaultRadioButtonsStyle()
   radio.padHoriz     = 5
@@ -206,9 +206,9 @@ proc styleStateScenes() =
   dropDown.box                          = boxStyle(3, 1, pFill, pStroke)
   dropDown.label.colors                 = stateColors(pText)
   dropDown.itemList.box                 = boxStyle(6, 2, pPopup, pPopupStroke)
-  dropDown.itemList.item.label.colors   = stateColors(pItem)
-  dropDown.itemList.item.box.fillColors = stateColors(pItemFill)
   dropDown.itemList.shadow.color        = stateColor(pShadow, wsNormal)
+  dropDown.itemList.item.box.fillColors = stateColors(pItemFill)
+  dropDown.itemList.item.label.colors   = stateColors(pItem)
 
   var field = getDefaultTextFieldStyle()
   field.box            = boxStyle(4, 1, pFill, pStroke)
@@ -218,8 +218,8 @@ proc styleStateScenes() =
 
   var area = getDefaultTextAreaStyle()
   area.box                            = boxStyle(5, 2, pFill, pStroke)
-  area.text.colors                    = stateColors(pText)
   area.text.lineHeight                = 1.2
+  area.text.colors                    = stateColors(pText)
   area.cursorColor                    = stateColor(pCursor, wsNormal)
   area.selectionColor                 = stateColor(pItemFill, wsNormal)
   area.scrollBarNormal                = scrollBar
@@ -245,9 +245,9 @@ proc styleStateScenes() =
   dialog.outerStrokeColor        = stateColor(pPopupStroke, wsNormal)
   dialog.innerStrokeWidth        = 2
   dialog.innerStrokeColor        = stateColor(pStroke, wsNormal)
+  dialog.shadow.color            = stateColor(pShadow, wsNormal)
   dialog.titleBar.box.fillColors = stateColors(pHeader)
   dialog.titleBar.label.colors   = stateColors(pText)
-  dialog.shadow.color            = stateColor(pShadow, wsNormal)
 
   # }}}
 
@@ -379,15 +379,15 @@ proc tooltipStyleScene() =
   let oldStyle = getDefaultTooltipStyle()
 
   var style = getDefaultTooltipStyle()
-  style.box          = boxStyle(3, 2, pPopup, pPopupStroke)
-  style.label.colors = stateColors(pText)
-  style.shadow.color = stateColor(pShadow, wsNormal)
+  style.maxWidth     = 150
   style.padHoriz     = 20
   style.padVert      = 5
-  style.maxWidth     = 150
+  style.box          = boxStyle(3, 2, pPopup, pPopupStroke)
+  style.shadow.color = stateColor(pShadow, wsNormal)
 
   style.label.fontSize   = 18
   style.label.lineHeight = 1.2
+  style.label.colors     = stateColors(pText)
 
   setDefaultTooltipStyle(style)
 
@@ -406,10 +406,10 @@ proc tooltipStyleScene() =
 # {{{ textPaddingStyleScene()
 proc textPaddingStyleScene() =
   var field = getDefaultTextFieldStyle()
+  field.text.vertAlignFactor = 0.8
   field.cursorWidth          = 3
   field.cursorPadVert        = 6
   field.selectionPadVert     = 9
-  field.text.vertAlignFactor = 0.8
 
   var area = getDefaultTextAreaStyle()
   area.textPadTop = 15
