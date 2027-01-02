@@ -536,7 +536,9 @@ proc textScenes() =
 # }}}
 # {{{ Text editing shortcuts
 proc shortcutScenes() =
-  const Text = "One two three"
+  const
+    Text     = "One two three"
+    LongWord = "Abcdefghijklmnopqrstuvwxyz"
 
   var
     text = Text
@@ -576,6 +578,15 @@ proc shortcutScenes() =
     for _ in 1..3: key(keyRight)
 
     key(deleteToLineEnd.key, deleteToLineEnd.mods); shot("delete-to-line-end")
+    key(keyEscape); frame()
+
+    # Selecting to the end of a row that's wrapped inside of a word
+    area = LongWord & LongWord & LongWord
+
+    click(250, 30)
+    key(lineStart.key, lineStart.mods)
+    key(lineEnd.key, lineEnd.mods + {mkShift}); shot("select-to-wrapped-end")
+    key(keyBackspace);                          shot("delete-wrapped-row")
     key(keyEscape); frame()
 
   test(smMac, lineStart=mkKeyShortcut(keyLeft, {mkSuper}),

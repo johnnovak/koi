@@ -5803,8 +5803,15 @@ proc textArea(
           ta.cursorPos = newCursorPos
 
         elif sc in shortcuts[tesSelectionToLineEnd]:
-          let newCursorPos = if currRow.nextRowPos > 0: currRow.endPos
-                             else: text.runeLen
+          let newCursorPos =
+            if currRow.nextRowPos < 0:
+              text.runeLen
+            elif text.runeAtPos(currRow.endPos).isWhiteSpace:
+              currRow.endPos
+            else:
+              # Wrapped after a hyphen or inside of a word, so the last
+              # character is visible
+              currRow.endPos + 1
 
           ta.selection = updateSelection(ta.selection, ta.cursorPos,
                                          newCursorPos)
