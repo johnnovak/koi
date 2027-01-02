@@ -260,9 +260,10 @@ proc shortScrollBarScene(name: string, size, value: float) =
     doAssert (h, v) == (value, value)
 
     moveTo(x+2, 17)
-    press({mkShift})
+    holdKey(keyLeftShift); frame()
     moveTo(x+4, 19)
     release()
+    releaseKey(keyLeftShift)
 
     doAssert (h, v) == (value, value)
 
