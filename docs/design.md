@@ -280,7 +280,7 @@ Styles are made from the same few parts:
 
 - **`BoxStyle`** is a rectangle with a corner radius, a fill, and a stroke, such
   as the background of a button.
-- **`LabelStyle`** has the font, alignment, padding, and colours of a text.
+- **`LabelStyle`** has the padding, font, alignment, and colours of a text.
 - **`ShadowStyle`** is the shadow of popups and dialogs.
 - **`StateColors`** has a colour for each `WidgetState`. Fills, strokes, and
   text colours are all of this type. Parts without states only use `normal`.
@@ -297,6 +297,31 @@ it's disabled. Disabled colours are half-transparent by default. This happens
 only when the object is created: if you change `normal` afterwards, the other
 colours stay the same.
 
+### Order of the fields
+
+The fields of all styles are in the same order, from the outside in and from the
+back to the front:
+
+1. `enabled`, if the part can be turned off
+2. Position, size, and padding: horizontal, vertical, then single sides
+3. The box: corner radius, fill, then stroke, or a `BoxStyle`, followed by any
+   extra strokes and the shadow
+4. The contents, in the order they're drawn. Settings that belong to a part come
+   right after it, such as `scrollBarWidth` after `scrollBar`. In text fields,
+   the cursor and the selection come after the text, as they're only there while
+   editing.
+5. Behaviour, such as `autoClose`
+
+Texts have the padding, font, font size, line height, wrapping, alignment, and
+then the colours. For any part, sizes come before colours, so it's
+`strokeWidth`, then `strokeColors`. Normal or inactive comes before active.
+
+Object constructors use the same order as the type. `Palette` follows it too:
+the colours from the back to the front, then the corner radius, then the font.
+
+`Theme` is different, as it's a list of widgets. It follows the sections of
+`koi.nim`, where every style comes after the ones it's made of.
+
 ### Themes
 
 A `Theme` has the default styles of all widgets. `makeTheme` makes one from a
@@ -312,8 +337,8 @@ koi.setTheme(koi.makeTheme(palette))
 ```
 
 A palette only has the colours that can't be worked out from the others: the
-background, the text, the widgets, and the accent. It also has the font and the
-corner radius. `getDarkPalette` is the palette of the default styles.
+background, the widgets, the accent, and the text. It also has the corner radius
+and the font. `getDarkPalette` is the palette of the default styles.
 
 Everything else is derived from these, with the procs under "Palette formulas"
 in `koi.nim`:
@@ -369,7 +394,8 @@ them to the clipboard as code.
 6. Call `handleTooltip` if the widget is hot.
 
 Then add the templates that create the ID, one with coordinates and one using
-auto-layout.
+auto-layout. If the widget has a style, see
+[Order of the fields](#order-of-the-fields).
 
 Things to watch out for:
 
