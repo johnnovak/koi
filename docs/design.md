@@ -395,6 +395,9 @@ in `koi.nim`:
 - `widgetTone` mixes the background and a darker widget colour, for everything
   that's more subtle than a button: sliders, scroll bars, section headers,
   drop-down lists, and text fields while they're being edited.
+- `textBarTone` is the same for the bar of sliders, but not too light in dark
+  palettes, or too dark in light ones. The text is partly on the bar and partly
+  on the track, so its colour can't depend on the bar.
 - `textOn` picks the more readable of two text colours for a fill, so the text
   on widgets works with both light and dark widget and accent colours. It's
   either the text colour made stronger with `tone`, or an opposite colour with

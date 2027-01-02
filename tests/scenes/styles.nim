@@ -506,6 +506,32 @@ proc checkTextColor() =
       doAssert theme.textField.text.colors.normal.isGreen
 
 # }}}
+# {{{ checkSliderText()
+#
+# The text of sliders is on both the bar and the track, so the bar can't be too
+# close to the text colour, whatever the colour of the widgets is
+proc checkSliderText() =
+  for widget in [black(), gray(0.3), gray(0.85), white()]:
+    var
+      dark  = getDarkPalette()
+      light = getLightPalette()
+
+    dark.widget  = widget
+    light.widget = widget
+
+    let
+      darkStyle  = makeTheme(dark).slider
+      lightStyle = makeTheme(light).slider
+
+    for box in [darkStyle.bar, darkStyle.track]:
+      doAssert box.fillColors.normal.r < 0.59
+      doAssert box.fillColors.hover.r  < 0.59
+
+    for box in [lightStyle.bar, lightStyle.track]:
+      doAssert box.fillColors.normal.r > 0.34
+      doAssert box.fillColors.hover.r  > 0.34
+
+# }}}
 # {{{ themeScene()
 #
 # The widgets with a light theme. Changing a style afterwards must not affect
@@ -696,6 +722,7 @@ proc run*() =
   textPaddingStyleScene()
   colorStyleScene()
   checkTextColor()
+  checkSliderText()
   themeScene()
   transparentThemeScene()
   disabledScene()
