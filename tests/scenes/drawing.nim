@@ -332,6 +332,34 @@ proc renderToImageScenes() =
   vg.deleteImage(image)
 
 # }}}
+# {{{ Tinted images
+#
+# Image patterns multiply the image with their colour
+proc tintedImageScene() =
+  let image = vg.renderToImage(80, 40, pxRatio=1.0, {}):
+    vg.beginPath()
+    vg.roundedRect(5, 5, 70, 30, 8)
+    vg.fillColor(white())
+    vg.fill()
+
+  var
+    plain  = vg.imagePattern(10,  10, 80, 40, 0, image, 1.0)
+    tinted = vg.imagePattern(100, 10, 80, 40, 0, image, 1.0)
+    faint  = vg.imagePattern(190, 10, 80, 40, 0, image, 1.0)
+
+  tinted.innerColor = rgb(1.0, 0.6, 0.0)
+  faint.innerColor  = rgba(1.0, 0.6, 0.0, 0.4)
+
+  proc ui() =
+    koi.image( 10, 10, 80, 40, plain)
+    koi.image(100, 10, 80, 40, tinted)
+    koi.image(190, 10, 80, 40, faint)
+
+  uiScene("tinted-images", ui)
+  shot("normal")
+  vg.deleteImage(image)
+
+# }}}
 # {{{ run*()
 proc run*() =
   customDrawScenes()
@@ -340,6 +368,7 @@ proc run*() =
   drawListScenes()
   drawListTextScenes()
   renderToImageScenes()
+  tintedImageScene()
 
 # }}}
 

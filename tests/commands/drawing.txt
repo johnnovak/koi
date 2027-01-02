@@ -60,7 +60,7 @@ layerDefault
 
 === misc-normal
 layerDefault
-  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 alpha 1 stroke #00000000 0
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 tint #ffffffff stroke #00000000 0
   push-clip 150 20 100 60
   text 160 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
   rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -82,7 +82,7 @@ layerGlobalOverlay
 
 === misc-popup
 layerDefault
-  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 alpha 1 stroke #00000000 0
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 tint #ffffffff stroke #00000000 0
   push-clip 150 20 100 60
   text 160 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
   rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -110,7 +110,7 @@ layerGlobalOverlay
 
 === misc-popup-hover
 layerDefault
-  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 alpha 1 stroke #00000000 0
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 tint #ffffffff stroke #00000000 0
   push-clip 150 20 100 60
   text 160 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
   rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -138,7 +138,7 @@ layerGlobalOverlay
 
 === misc-popup-closing
 layerDefault
-  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 alpha 1 stroke #00000000 0
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 tint #ffffffff stroke #00000000 0
   push-clip 150 20 100 60
   text 160 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
   rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -166,7 +166,7 @@ layerGlobalOverlay
 
 === misc-popup-closed
 layerDefault
-  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 alpha 1 stroke #00000000 0
+  rect 20 20 80 50 corner-radius 0 0 0 0 fill image 1 0 0 100 60 angle 0 tint #ffffffff stroke #00000000 0
   push-clip 150 20 100 60
   text 160 37.1 font 1 14 anchor start baseline middle #b3b3b3ff clip 160 25 200 22 "Clipped by the view"
   rect 210 50 80 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
@@ -226,5 +226,11 @@ layerDefault
 
 === render-to-image-normal
 layerDefault
-  rect 10 10 80 40 corner-radius 0 0 0 0 fill image 1 0 0 80 40 angle 0 alpha 1 stroke #00000000 0
+  rect 10 10 80 40 corner-radius 0 0 0 0 fill image 1 0 0 80 40 angle 0 tint #ffffffff stroke #00000000 0
+
+=== tinted-images-normal
+layerDefault
+  rect 10 10 80 40 corner-radius 0 0 0 0 fill image 1 10 10 80 40 angle 0 tint #ffffffff stroke #00000000 0
+  rect 100 10 80 40 corner-radius 0 0 0 0 fill image 1 100 10 80 40 angle 0 tint #ff9900ff stroke #00000000 0
+  rect 190 10 80 40 corner-radius 0 0 0 0 fill image 1 190 10 80 40 angle 0 tint #ff990066 stroke #00000000 0
 

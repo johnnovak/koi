@@ -2326,7 +2326,7 @@ converter toFill(paint: Paint): Fill =
   let m = paint.xform
 
   imageFill(paint.image, x=m[4], y=m[5], w=paint.extent[0], h=paint.extent[1],
-            angle=arctan2(m[1], m[0]), alpha=paint.innerColor.a)
+            angle=arctan2(m[1], m[0]), tint=paint.innerColor)
 
 # }}}
 # {{{ image*()

@@ -76,12 +76,13 @@ type
       outerColor*: Color
 
     # `imageRect` is where one copy of the image goes; what's outside of it
-    # depends on how the image was created
+    # depends on how the image was created. The image is multiplied with the
+    # tint, including the transparency.
     of fkImage:
       image*:      ImageId
       imageRect*:  Rect32
       imageAngle*: float32    # clockwise around the top left corner, in radians
-      imageAlpha*: float32
+      imageTint*:  Color
 
   PathElementKind* = enum
     peMoveTo,      # starts a new subpath
@@ -223,13 +224,14 @@ func boxGradient*(x, y, w, h: float, cornerRadius, feather: float,
   )
 
 func imageFill*(image: ImageId, x, y, w, h: float,
-                angle: float = 0, alpha: float = 1): Fill =
+                angle: float = 0,
+                tint: Color = Color(r: 1, g: 1, b: 1, a: 1)): Fill =
   Fill(
     kind:       fkImage,
     image:      image,
     imageRect:  rect(x, y, w, h),
     imageAngle: angle,
-    imageAlpha: alpha
+    imageTint:  tint
   )
 
 func isVisible*(fill: Fill): bool = fill.kind != fkColor or fill.color.a > 0
@@ -510,7 +512,7 @@ proc `$`*(dl: DrawList): string =
 
     of fkImage:
       fmt"image {imageNumber(f.image)} {nums(f.imageRect)} " &
-      fmt"angle {num(f.imageAngle)} alpha {num(f.imageAlpha)}"
+      fmt"angle {num(f.imageAngle)} tint {color(f.imageTint)}"
 
   func element(e: PathElement): string =
     case e.kind

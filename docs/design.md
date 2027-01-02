@@ -163,7 +163,8 @@ have a single colour.
 - **Box gradient:** the colour depends on the distance from the edge of a
   rounded rectangle. This is how shadows and glows are drawn. With a zero-sized
   rectangle, it's a radial gradient.
-- **Image:** the image is stretched to a rectangle, which can be rotated.
+- **Image:** the image is stretched to a rectangle, which can be rotated. It's
+  multiplied with a tint colour, which also makes it transparent.
 
 The position of gradients and images doesn't depend on the shape they fill. For
 example, a shadow is a box gradient that fills a larger rectangle, so there's

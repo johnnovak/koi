@@ -64,8 +64,11 @@ proc setFill(vg: NVGContext, fill: Fill) =
                                 fill.innerColor, fill.outerColor))
   of fkImage:
     let r = fill.imageRect
-    vg.fillPaint(vg.imagePattern(r.x, r.y, r.w, r.h, fill.imageAngle,
-                                 Image(fill.image.handle), fill.imageAlpha))
+    var paint = vg.imagePattern(r.x, r.y, r.w, r.h, fill.imageAngle,
+                                Image(fill.image.handle), alpha=1.0)
+
+    paint.innerColor = fill.imageTint
+    vg.fillPaint(paint)
 
 # }}}
 # {{{ drawRect()
