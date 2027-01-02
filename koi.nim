@@ -2343,6 +2343,7 @@ proc makeTooltipStyle(p: Palette): TooltipStyle =
     maxWidth: 300.0,
     padHoriz: 10.0,
     padVert:  10.0,
+
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
       fillColors:   stateColors(p.recessed(0.1).withAlpha(0.88)),
@@ -3144,6 +3145,7 @@ proc makeRadioButtonsStyle(p: Palette): RadioButtonsStyle =
   result = RadioButtonsStyle(
     padHoriz: 3.0,
     padVert:  3.0,
+
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
       fillColors:   p.widgetFills,
@@ -3657,6 +3659,7 @@ proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
     ),
     thumbMinSize: 10.0,
     thumbPad:     3.0,
+
     autoFade: ScrollBarAutoFadeStyle(
       enabled:    false,
       distance:   60.0,
@@ -4228,6 +4231,7 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
       align:    haCenter,
       padHoriz: 7.0,
       padVert:  7.0,
+
       box: BoxStyle(
         cornerRadius: p.cornerRadius,
         fillColors:   stateColors(p.widgetTone(0.2)),
@@ -6361,6 +6365,7 @@ proc makeSliderStyle(p: Palette): SliderStyle =
       strokeColors: stateColors(black())
     ),
     trackPad: TrackPad,
+
     bar: BoxStyle(
       cornerRadius: max(p.cornerRadius - TrackPad, 0),
       fillColors:   stateColors(normal=p.widgetTone(1.0),
@@ -7431,12 +7436,14 @@ proc makeSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
     height:      32.0,
     hitRightPad: 13.0,
+
     box: BoxStyle(
       cornerRadius: 0.0,
       fillColors:   stateColors(p.widgetTone(0.5)),
       strokeWidth:  0.0
     ),
     separatorColor: p.widgetTone(0.7),
+
     triangle: SectionHeaderTriangleStyle(
       size:    4.0,
       leftPad: 11.0,
@@ -7464,12 +7471,14 @@ proc makeSubSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
     height:      25.0,
     hitRightPad: 13.0,
+
     box: BoxStyle(
       cornerRadius: 0.0,
       fillColors:   stateColors(p.widgetTone(0.2)),
       strokeWidth:  0.0
     ),
     separatorColor: p.widgetTone(0.7),
+
     triangle: SectionHeaderTriangleStyle(
       size:    3.0,
       leftPad: 21.0,
@@ -7843,6 +7852,7 @@ proc makeDialogStyle(p: Palette): DialogStyle =
     outerStrokeColor: black(),
     innerStrokeWidth: 0.0,
     innerStrokeColor: white(),
+
     shadow: ShadowStyle(
       enabled:      true,
       xOffset:      2.0,
