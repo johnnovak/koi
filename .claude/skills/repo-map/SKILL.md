@@ -44,6 +44,9 @@ and do the auto-layout.
 | `koi/drawlist.nim`        | Draw commands and the lists that store them        |
 | `koi/shapes.nim`          | Mid-level primitives made of several draw commands |
 | `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                     |
+| `koi/input/glfw.nim`      | Gets the input from GLFW; no other module uses it  |
+| `koi/events.nim`          | Input events, `Key`, `ModifierKey`, `MouseButton`  |
+| `koi/cursor.nim`          | `CursorShape`                                      |
 | `koi/ringbuffer.nim`      | Input event queue                                  |
 | `koi/rect.nim`            | Rectangle type                                     |
 | `koi/utils.nim`           | `alias`, `lerp`, and other small helpers           |

@@ -1,6 +1,5 @@
 # Shared by the scenes
 
-import glfw
 import nanovg
 
 import ../harness

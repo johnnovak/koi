@@ -99,7 +99,7 @@ that would make the result depend on the computer or the user:
 
 It also adds a few procs for setting these, such as `testMoveMouse`,
 `testEvent`, and `testAdvanceTime`. `testEvent` puts an event into the same
-queue that the GLFW callbacks use, so the widgets work exactly as they do in a
+queue that the real input uses, so the widgets work exactly as they do in a
 real program. `testReset` brings Koi back to its initial state, and
 `testDrawCommands` returns the draw commands of the last frame.
 

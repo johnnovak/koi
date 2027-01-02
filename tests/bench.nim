@@ -7,8 +7,6 @@ import std/monotimes
 import std/strformat
 import std/times
 
-import glfw
-
 import harness
 import koi
 

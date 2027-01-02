@@ -4,8 +4,6 @@ import std/options
 import std/strformat
 import std/strutils
 
-import glfw
-
 import ../harness
 import common
 import koi

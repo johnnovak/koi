@@ -11,19 +11,22 @@ import std/strutils
 import std/tables
 import std/unicode
 
-import glfw
 import nanovg
 
+import koi/cursor
 import koi/deps/with
 import koi/drawlist except Color   # clashes with NanoVG's
+import koi/events
 import koi/glad/gl
+from koi/input/glfw as input import nil
 import koi/rect
 import koi/renderer/nanovg as renderer
 import koi/ringbuffer
 import koi/shapes
 import koi/utils
 
-export CursorShape
+export cursor
+export events
 
 
 # {{{ Types
@@ -287,25 +290,6 @@ type WidgetGrouping = enum
 # {{{ UIState
 
 type
-  EventKind* = enum
-    ekKey, ekMouseButton, ekScroll
-
-  Event* = object
-    case kind*: EventKind
-    of ekKey:
-      key*:     Key
-      action*:  KeyAction
-
-    of ekMouseButton:
-      button*:  MouseButton
-      pressed*: bool
-      x*, y*:   float64
-
-    of ekScroll:
-      ox*, oy*: float64
-
-    mods*:      set[ModifierKey]
-
   UIState = object
     # General state
     # *************
@@ -378,7 +362,7 @@ type
 
     # Keyboard state
     # --------------
-    keyStates:      array[ord(Key.high), bool]
+    keyStates:      array[0..ord(Key.high), bool]
 
     # Active & hot items
     # ------------------
@@ -472,16 +456,6 @@ var
   g_nvgContext: NVGContext
   g_uiState: UIState
 
-  g_cursorArrow:       Cursor
-  g_cursorIBeam:       Cursor
-  g_cursorCrosshair:   Cursor
-  g_cursorHand:        Cursor
-  g_cursorResizeEW:    Cursor
-  g_cursorResizeNS:    Cursor
-  g_cursorResizeNWSE:  Cursor
-  g_cursorResizeNESW:  Cursor
-  g_cursorResizeAll:   Cursor
-
 let
   HighlightColor = rgb(1.0, 0.65, 0.0)
 
@@ -535,18 +509,18 @@ when defined(koiTest):
 
 proc currTime(): float =
   when defined(koiTest): g_testTime
-  else:                  getTime()
+  else:                  input.getTime()
 
-proc currCursorPos(win: Window): tuple[x, y: float64] =
+proc currCursorPos(): tuple[x, y: float64] =
   when defined(koiTest): (g_testMouseX.float64, g_testMouseY.float64)
-  else:                  win.cursorPos()
+  else:                  input.cursorPos()
 
-proc moveCursor(win: Window, x, y: float64) =
+proc moveCursor(x, y: float64) =
   when defined(koiTest):
     g_testMouseX = x
     g_testMouseY = y
   else:
-    win.cursorPos = (x, y)
+    input.setCursorPos(x, y)
 
 # }}}
 
@@ -684,12 +658,12 @@ when defined(koiTest):
   # Fixed so the tests don't depend on the display
   const TestPxRatio* = 2
 
-proc currFramebufferSize(win: Window): tuple[w, h: int32] =
+proc currFramebufferSize(): tuple[w, h: int] =
   when defined(koiTest):
-    let (w, h) = win.size
+    let (w, h) = input.windowSize()
     (w * TestPxRatio, h * TestPxRatio)
   else:
-    win.framebufferSize
+    input.framebufferSize()
 
 # }}}
 # {{{ scaleAlpha()
@@ -698,9 +672,8 @@ func scaleAlpha(c: Color, factor: float): Color = c.withAlpha(c.a * factor)
 # }}}
 # {{{ getPxRatio*()
 proc getPxRatio*(): float =
-  let win = glfw.currentContext()
-  let (winWidth, _) = win.size
-  let (fbWidth, _) = currFramebufferSize(win)
+  let (winWidth, _) = input.windowSize()
+  let (fbWidth, _)  = currFramebufferSize()
 
   result = fbWidth / (winWidth / g_uiState.scale)
 
@@ -1468,7 +1441,7 @@ var
   g_charBuf: array[CharBufSize, Rune]
   g_charBufIdx: Natural
 
-proc charCb(win: Window, codePoint: Rune) =
+proc charCb(codePoint: Rune) =
   if g_charBufIdx <= g_charBuf.high:
     g_charBuf[g_charBufIdx] = codePoint
     inc(g_charBufIdx)
@@ -1507,8 +1480,7 @@ const ExcludedKeyEvents = @[
 ]
 
 # {{{ keyCb()
-proc keyCb(win: Window, key: Key, scanCode: int32, action: KeyAction,
-           mods: set[ModifierKey]) =
+proc keyCb(key: Key, action: KeyAction, mods: set[ModifierKey]) =
 
   alias(ui, g_uiState)
 
@@ -1532,13 +1504,14 @@ proc keyCb(win: Window, key: Key, scanCode: int32, action: KeyAction,
 # {{{ toClipboard*()
 proc toClipboard*(s: string) =
   when defined(koiTest): g_testClipboard = s
-  else:                  glfw.currentContext().clipboardString = s
+  else:                  input.toClipboard(s)
 
 # }}}
 # {{{ fromClipboard*()
 proc fromClipboard*(): string =
+  # Returns an empty string if the clipboard has no text in it
   when defined(koiTest): g_testClipboard
-  else:                  $glfw.currentContext().clipboardString
+  else:                  input.fromClipboard()
 
 # }}}
 
@@ -1546,10 +1519,10 @@ proc fromClipboard*(): string =
 # {{{ Mouse handling
 
 # {{{ mouseButtonCb()
-proc mouseButtonCb(win: Window, button: MouseButton, pressed: bool,
+proc mouseButtonCb(button: MouseButton, pressed: bool,
                    modKeys: set[ModifierKey]) =
 
-  let (x, y) = win.currCursorPos()
+  let (x, y) = currCursorPos()
 
   discard g_eventBuf.write(
     Event(
@@ -1564,14 +1537,12 @@ proc mouseButtonCb(win: Window, button: MouseButton, pressed: bool,
 
 # }}}
 # {{{ scrollCb()
-proc scrollCb(win: Window, offset: tuple[x, y: float64]) =
-  # The scroll callback seems to only be called during pollEvents/waitEvents.
-  # GLFW coalesces all scroll events since the last poll into a single event.
+proc scrollCb(ox, oy: float64) =
   discard g_eventBuf.write(
     Event(
       kind: ekScroll,
-      ox:   offset.x,
-      oy:   offset.y
+      ox:   ox,
+      oy:   oy
     )
   )
 
@@ -1579,20 +1550,17 @@ proc scrollCb(win: Window, offset: tuple[x, y: float64]) =
 
 # {{{ showCursor*()
 proc showCursor*() =
-  when not defined(koiTest):
-    glfw.currentContext().cursorMode = cmNormal
+  when not defined(koiTest): input.showCursor()
 
 # }}}
 # {{{ hideCursor*()
 proc hideCursor*() =
-  when not defined(koiTest):
-    glfw.currentContext().cursorMode = cmHidden
+  when not defined(koiTest): input.hideCursor()
 
 # }}}
 # {{{ disableCursor*()
 proc disableCursor*() =
-  when not defined(koiTest):
-    glfw.currentContext().cursorMode = cmDisabled
+  when not defined(koiTest): input.disableCursor()
 
 # }}}
 # {{{ setCursorShape*()
@@ -1600,36 +1568,16 @@ proc setCursorShape*(cs: CursorShape) =
   g_uiState.cursorShape = cs
 
 # }}}
-# {{{ applyCursorShape()
-proc applyCursorShape(cs: CursorShape) =
-  let win = glfw.currentContext()
-
-  var c: Cursor
-  if   cs == csArrow:       c = g_cursorArrow
-  elif cs == csIBeam:       c = g_cursorIBeam
-  elif cs == csCrosshair:   c = g_cursorCrosshair
-  elif cs == csHand:        c = g_cursorHand
-  elif cs == csResizeEW:    c = g_cursorResizeEW
-  elif cs == csResizeNS:    c = g_cursorResizeNS
-  elif cs == csResizeNWSE:  c = g_cursorResizeNWSE
-  elif cs == csResizeNESW:  c = g_cursorResizeNESW
-  elif cs == csResizeAll:   c = g_cursorResizeAll
-
-  win.cursor = c
-
-# }}}
 # {{{ setCursorPosX*()
 proc setCursorPosX*(x: float) =
-  let win = glfw.currentContext()
-  let (_, currY) = win.currCursorPos()
-  win.moveCursor(x * g_uiState.scale, currY)
+  let (_, currY) = currCursorPos()
+  moveCursor(x * g_uiState.scale, currY)
 
 # }}}
 # {{{ setCursorPosY*()
 proc setCursorPosY*(y: float) =
-  let win = glfw.currentContext()
-  let (currX, _) = win.currCursorPos()
-  win.moveCursor(currX, y * g_uiState.scale)
+  let (currX, _) = currCursorPos()
+  moveCursor(currX, y * g_uiState.scale)
 
 # }}}
 # {{{ isDoubleClick*()
@@ -5012,12 +4960,9 @@ proc handleCommonTextEditingShortcuts(
       toClipboard(text.runeSubStr(ns.startPos, ns.endPos - ns.startPos))
 
   elif sc in shortcuts[tesPasteText]:
-    try:
-      let toInsert = fromClipboard()
+    let toInsert = fromClipboard()
+    if toInsert != "":
       res = insertString(text, cursorPos, selection, toInsert, maxLen)
-    except GLFWError:
-      # attempting to retrieve non-text data raises an exception
-      discard
 
   else:
     eventHandled = false
@@ -8389,26 +8334,7 @@ proc init*(nvg: NVGContext, getProcAddress: proc) =
 
   g_nvgContext = nvg
 
-  g_cursorArrow      = createStandardCursor(csArrow)
-  g_cursorIBeam      = createStandardCursor(csIBeam)
-  g_cursorCrosshair  = createStandardCursor(csCrosshair)
-  g_cursorHand       = createStandardCursor(csHand)
-  g_cursorResizeEW   = createStandardCursor(csResizeEW)
-  g_cursorResizeNS   = createStandardCursor(csResizeNS)
-  g_cursorResizeNWSE = createStandardCursor(csResizeNWSE)
-  g_cursorResizeNESW = createStandardCursor(csResizeNESW)
-  g_cursorResizeAll  = createStandardCursor(csResizeAll)
-
-  let win = currentContext()
-
-  win.keyCb         = keyCb
-  win.charCb        = charCb
-  win.mouseButtonCb = mouseButtonCb
-  win.scrollCb      = scrollCb
-
-  # LockKeyMods must be enabled so we can differentiate between keypad keys
-  # and keypad cursor movement keys
-  win.lockKeyMods = true
+  input.init(keyCb, charCb, mouseButtonCb, scrollCb)
 
   # Default to OS-appropriate shortcuts
   let shortcutMode = when defined(windows): smWindows
@@ -8419,21 +8345,11 @@ proc init*(nvg: NVGContext, getProcAddress: proc) =
   setScale(1.0)
   setFramesLeft()
 
-  glfw.swapInterval(1)
-
 # }}}
 # {{{ deinit*()
 
 proc deinit*() =
-  destroyCursor(g_cursorArrow)
-  destroyCursor(g_cursorIBeam)
-  destroyCursor(g_cursorCrosshair)
-  destroyCursor(g_cursorHand)
-  destroyCursor(g_cursorResizeEW)
-  destroyCursor(g_cursorResizeNS)
-  destroyCursor(g_cursorResizeNWSE)
-  destroyCursor(g_cursorResizeNESW)
-  destroyCursor(g_cursorResizeAll)
+  input.deinit()
 
 # }}}
 # {{{ beginFrame*()
@@ -8442,8 +8358,7 @@ proc beginFrame*() =
   alias(ui, g_uiState)
   alias(vg, g_nvgContext)
 
-  let win = glfw.currentContext()
-  let (winWidth, winHeight) = win.size
+  let (winWidth, winHeight) = input.windowSize()
 
   ui.winWidth  = winWidth.float  / g_uiState.scale
   ui.winHeight = winHeight.float / g_uiState.scale
@@ -8459,11 +8374,11 @@ proc beginFrame*() =
   ui.lastMy = ui.my
 
   if ui.widgetMouseDrag:
-    (ui.dx, ui.dy) = win.currCursorPos()
+    (ui.dx, ui.dy) = currCursorPos()
     ui.dx /= g_uiState.scale
     ui.dy /= g_uiState.scale
   else:
-    (ui.mx, ui.my) = win.currCursorPos()
+    (ui.mx, ui.my) = currCursorPos()
     ui.mx /= g_uiState.scale
     ui.my /= g_uiState.scale
 
@@ -8516,7 +8431,7 @@ proc beginFrame*() =
     createCheckeredImage(vg)
 
   # Update and render
-  let (fbWidth, fbHeight) = currFramebufferSize(win)
+  let (fbWidth, fbHeight) = currFramebufferSize()
   glViewport(0, 0, fbWidth.GLsizei, fbHeight.GLsizei)
 
   glClear(GL_COLOR_BUFFER_BIT or
@@ -8535,7 +8450,7 @@ proc endFrame*() =
   # Post-frame processing
   tooltipPost()
 
-  applyCursorShape(ui.cursorShape)
+  input.setCursorShape(ui.cursorShape)
 
   drawDrawLayers(g_nvgContext)
 
@@ -8616,7 +8531,7 @@ when defined(koiTest):
     g_uiState.keyStates[ord(key)] = down
 
   proc testTypeText*(s: string) =
-    for r in s.runes: charCb(nil, r)
+    for r in s.runes: charCb(r)
 
 # }}}
 

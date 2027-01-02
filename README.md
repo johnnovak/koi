@@ -4,7 +4,7 @@
 
 **koi** is a small (~9 KLOC, with comments) immediate mode UI library that uses OpenGL for rendering via NanoVG. It was mainly invented for the dungeon mapping tool [Gridmonger](https://gridmonger.johnnovak.net/) (see screenshot below), and then it evolved into a minimalist but feature-rich general-purpose UI library.
 
-GLFW is currently a hard requirement, but it should be easy to adapt it to other frameworks or backends.
+GLFW is currently a hard requirement, but all the code that uses it is in a [single module](/koi/input/glfw.nim), so it should be easy to adapt it to other frameworks.
 
 Support is currently *alpha level*, meaning that the API or the functionality might change without warning at any moment.
 
