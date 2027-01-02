@@ -2964,7 +2964,7 @@ layerDefault
 === theme-transparent-hover
 layerDefault
   custom
-  rect 10 10 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #000000ff 0
+  rect 10 10 100 22 corner-radius 5 5 5 5 fill #ffffff26 stroke #000000ff 0
   text 60 22.1 font 1 14 anchor middle baseline middle #ffffffff clip 18 10 84 22 "Button"
   rect 10 40 100 22 corner-radius 5 5 5 5 fill #ffffff00 stroke #00000080 0
   text 60 52.1 font 1 14 anchor middle baseline middle #ffffffb3 clip 18 40 84 22 "Disabled"

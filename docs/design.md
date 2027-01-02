@@ -409,6 +409,8 @@ in `koi.nim`:
   fields, doesn't use `textOn`. It has the normal text colour, and active labels
   have the stronger one.
 - `hoverColor` makes a fill lighter in dark palettes, and darker in light ones.
+  It also makes transparent fills a bit more opaque, so there's something to
+  see.
 - The accent is for everything that's on, selected, or being edited, and
   `pressedColor` is a darker accent for everything that's held down.
 
