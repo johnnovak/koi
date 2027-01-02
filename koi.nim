@@ -4101,7 +4101,8 @@ proc dropDown[T](id:               ItemId,
 
   assert selectedItem_out.ord <= items.high
   # All items must be selectable
-  assert items.len == 0 or items.high.uint64 <= T.high.uint64
+  assert items.len == 0 or
+         (T.low.int64 <= 0 and items.high.uint64 <= T.high.uint64)
 
   var selectedItem = selectedItem_out.clamp(T.low, T.high)
 
