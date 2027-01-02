@@ -4,7 +4,7 @@
 
 **koi** is a small (~9 KLOC, with comments) immediate mode UI library that uses OpenGL for rendering via NanoVG. It was mainly invented for the dungeon mapping tool [Gridmonger](https://gridmonger.johnnovak.net/) (see screenshot below), and then it evolved into a minimalist but feature-rich general-purpose UI library.
 
-GLFW is currently a hard requirement, but all the code that uses it is in a [single module](/koi/input/glfw.nim), so it should be easy to adapt it to other frameworks.
+GLFW is currently a hard requirement, but all the code that uses it is in a [single module](/src/koi/input/glfw.nim), so it should be easy to adapt it to other frameworks.
 
 Support is currently *alpha level*, meaning that the API or the functionality might change without warning at any moment.
 
@@ -13,7 +13,7 @@ Support is currently *alpha level*, meaning that the API or the functionality mi
 ## Documentation
 
 - [Using Koi](/docs/usage.md): a quickstart with a complete first program, then layout, dialogs, styles, themes, and custom drawing
-- [Examples](/examples): programs that show all widgets; Gridmonger is a larger real-world example
+- [Examples](/tests/examples): programs that show all widgets; Gridmonger is a larger real-world example
 - [How Koi works](/docs/design.md): design notes for working on **koi** itself, including its limitations (for example, widgets can't overlap by design)
 - [Tests](/tests/README.md): how to run the screenshot tests, and how they work
 
@@ -48,7 +48,7 @@ nim paneltestRelease
 nim palettetestRelease
 ```
 
-Run them from the root directory, for example with `examples/test`, as they load their fonts from the `data` directory.
+Run them from the root directory, for example with `tests/examples/test`, as they load their fonts from the `data` directory.
 
 See [config.nims](/config.nims) on how to link statically **koi** and **GLFW** to your program.
 

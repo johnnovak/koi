@@ -117,7 +117,7 @@ Save it as `first.nim` in the root directory of Koi, where it finds the font,
 then build and run it:
 
 ```
-nim c -r --path:. -d:nvgGL3 -d:glfwStaticLib -d:glStaticProcs first.nim
+nim c -r --path:src -d:nvgGL3 -d:glfwStaticLib -d:glStaticProcs first.nim
 ```
 
 In your own project, also pass `--deepcopy:on`, which Koi needs to copy styles.
@@ -127,7 +127,7 @@ Create the window and the NanoVG context before calling `koi.init`, which
 installs its own key, character, mouse button, and scroll callbacks in the
 window. Don't replace these, or Koi won't get the input.
 
-The programs in the [examples](../examples) directory are good to copy from:
+The programs in the [examples](../tests/examples) directory are good to copy from:
 
 | Program       | Shows                                                       |
 |---------------|-------------------------------------------------------------|

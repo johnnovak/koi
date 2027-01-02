@@ -1,69 +1,84 @@
 ---
 name: repo-map
-description: Map of the Koi repo - where things live and how to find a section of the 8000-line koi.nim without reading it all. Use before searching or exploring the code, unless you already know the location.
+description: Map of the Koi repo - where things live and how to find a widget or a section of the larger files without reading them all. Use before searching or exploring the code, unless you already know the location.
 ---
 
 # Koi repo map
 
 Koi is an immediate mode UI library for Nim, on top of GLFW and NanoVG.
 
-## Finding code in koi.nim
+## Finding code
 
-Never read `koi.nim` whole. Its sections are marked with nested `# {{{ Name` /
-`# }}}` folds, which work as an index. Exported procs usually have a `*` in the
-name.
+`src/koi.nim` only exports the modules that programs can use. They are:
 
-    grep -in '{{{.*dropdown' koi.nim    # one widget's sections
-    grep -n '{{{ [A-Z]' koi.nim         # mostly the larger sections
+| Path                    | Contents                                                 |
+|-------------------------|----------------------------------------------------------|
+| `src/koi/core.nim`      | What all widgets share; see below                        |
+| `src/koi/frame.nim`     | `init`, `deinit`, `beginFrame`, `endFrame`, `shouldRenderNextFrame`, scale; the test API |
+| `src/koi/shortcuts.nim` | `KeyShortcut`, separate Windows/Linux and Mac tables     |
+| `src/koi/styles.nim`    | `StateColors`, `Palette` and its formulas, boxes, shadows |
+| `src/koi/theme.nim`     | `Theme`, `makeTheme`, `getTheme`, `setTheme`             |
+| `src/koi/widgets/`      | The widgets                                              |
 
-Then Read from the matching line up to the next heading.
+The widget files have the name of the widget, except for:
 
-Order of the file:
+- `buttons.nim`: Button, ToggleButton, CheckBox, RadioButtons
+- `containers.nim`: Popup, View, ScrollView, Dialog
+- `label.nim`: Label, Image
+- `color.nim`: the colour picker
+- `textediting.nim`: what TextField and TextArea share
+- `menu.nim`: unfinished, commented out, and not imported
+
+Order of `core.nim`:
 
 1. Types: the state object of each widget, then `UIState`
 2. Globals (`g_uiState`, `g_nvgContext`), configuration constants, test hooks
 3. Drawing & widget utils, draw layers
-4. Keyboard handling and shortcuts (separate Windows/Linux and Mac tables),
-   mouse handling, layout handling
-5. Widgets: common styles, Palette formulas, Boxes, Shadow, Label, Tooltip,
-   Popup, Image, Button, ToggleButton, CheckBox, RadioButtons, ScrollBar,
-   DropDown, common text functions, TextField, TextArea, Slider, Color, View,
-   SectionHeader, ScrollView, Dialog, then the themes, Menu (commented out)
-6. General: `init`, `deinit`, `beginFrame`, `endFrame`,
-   `shouldRenderNextFrame`, scale
-7. Test API, only compiled for the tests
+4. Keyboard, mouse, and layout handling
+
+Don't read the larger files whole. Their sections are marked with nested
+`# {{{ Name` / `# }}}` folds, which work as an index. Exported procs usually
+have a `*` in the name.
+
+    grep -rin '{{{.*dropdown' src/koi       # one widget's sections
+    grep -n '{{{' src/koi/core.nim          # the sections of a file
+
+Then Read from the matching line up to the next heading.
 
 A widget section typically has: style, `addX()` (adds the draw commands), `x()`
 (input handling and state), then the public templates, which generate the ID
 and do the auto-layout.
 
+`*` means public for programs. The modules get each other's private symbols with
+`import ... {.all.}`; see "Public and private" in `docs/design.md`.
+
 ## Other files
 
-| Path                      | Contents                                           |
-|---------------------------|----------------------------------------------------|
-| `koi/drawlist.nim`        | Draw commands and the lists that store them        |
-| `koi/shapes.nim`          | Mid-level primitives made of several draw commands |
-| `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                     |
-| `koi/input/glfw.nim`      | Gets the input from GLFW; no other module uses it  |
-| `koi/events.nim`          | Input events, `Key`, `ModifierKey`, `MouseButton`  |
-| `koi/cursor.nim`          | `CursorShape`                                      |
-| `koi/ringbuffer.nim`      | Input event queue                                  |
-| `koi/rect.nim`            | Rectangle type                                     |
-| `koi/utils.nim`           | `alias`, `lerp`, and other small helpers           |
-| `koi/deps/with.nim`       | The `with` macro                                   |
-| `koi/glad/`, `examples/glad/` | OpenGL loaders; large, don't read              |
-| `examples/test.nim`       | Example program with the widgets                   |
-| `examples/paneltest.nim`  | Example program with panels                        |
-| `examples/palettetest.nim` | Example program for trying out palettes           |
-| `tests/harness.nim`       | Scripted input, screenshot capture and compare     |
-| `tests/scenes.nim`        | Runs the screenshot scenes                         |
-| `tests/scenes/`           | The scenes, one file per widget or topic           |
-| `tests/demos.nim`         | Clicks through the example programs                |
-| `tests/bench.nim`         | Frame time and allocation benchmark                |
-| `tests/commands/`         | Checked-in draw command dumps; generated, only diff them |
-| `menutest.nim`            | Standalone menu macro experiment                   |
-| `config.nims`             | Build tasks and compile flags                      |
-| `data/`                   | Roboto fonts                                       |
+| Path                          | Contents                                                 |
+|-------------------------------|----------------------------------------------------------|
+| `src/koi/drawlist.nim`        | Draw commands and the lists that store them              |
+| `src/koi/shapes.nim`          | Mid-level primitives made of several draw commands       |
+| `src/koi/renderer/nanovg.nim` | Draws the commands with NanoVG                           |
+| `src/koi/input/glfw.nim`      | Gets the input from GLFW; no other module uses it        |
+| `src/koi/events.nim`          | Input events, `Key`, `ModifierKey`, `MouseButton`        |
+| `src/koi/cursor.nim`          | `CursorShape`                                            |
+| `src/koi/ringbuffer.nim`      | Input event queue                                        |
+| `src/koi/rect.nim`            | Rectangle type                                           |
+| `src/koi/utils.nim`           | `alias`, `lerp`, and other small helpers                 |
+| `src/koi/deps/with.nim`       | The `with` macro                                         |
+| `src/koi/glad/`, `tests/examples/glad/` | OpenGL loaders; large, don't read              |
+| `tests/examples/test.nim`     | Example program with the widgets                         |
+| `tests/examples/paneltest.nim` | Example program with panels                              |
+| `tests/examples/palettetest.nim` | Example program for trying out palettes                  |
+| `tests/harness.nim`           | Scripted input, screenshot capture and compare           |
+| `tests/scenes.nim`            | Runs the screenshot scenes                               |
+| `tests/scenes/`               | The scenes, one file per widget or topic                 |
+| `tests/demos.nim`             | Clicks through the example programs                      |
+| `tests/bench.nim`             | Frame time and allocation benchmark                      |
+| `tests/commands/`             | Checked-in draw command dumps; generated, only diff them |
+| `menutest.nim`                | Standalone menu macro experiment                         |
+| `config.nims`                 | Build tasks and compile flags                            |
+| `data/`                       | Roboto fonts                                             |
 
 ## Docs
 
@@ -87,5 +102,5 @@ Run from the repo root. The tasks only compile; run the binary separately.
 
 ## Keeping this up to date
 
-Update this file when files, build tasks, or the order of `koi.nim` change.
+Update this file when files, build tasks, or the order of `core.nim` change.
 Don't add line numbers.

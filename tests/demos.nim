@@ -10,9 +10,9 @@
 import harness
 import koi
 
-import ../examples/test as testdemo
-import ../examples/palettetest
-import ../examples/paneltest
+import examples/test as testdemo
+import examples/palettetest
+import examples/paneltest
 
 # {{{ Widget test
 

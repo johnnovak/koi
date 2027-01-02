@@ -5,7 +5,7 @@ proc setCommonCompileParams() =
   --d:nvgGL3
   --d:glfwStaticLib
   --d:glStaticProcs
-  --path:"."
+  --path:"src"
 
   # Nim 2.4 generates the C code in a child process by default, but that
   # crashes in tasks that use setCommand
@@ -15,32 +15,32 @@ proc setCommonCompileParams() =
 
 task test, "build test":
   --d:debug
-  setCommand "c", "examples/test"
+  setCommand "c", "tests/examples/test"
   setCommonCompileParams()
 
 task paneltest, "build panel test":
   --d:debug
-  setCommand "c", "examples/paneltest"
+  setCommand "c", "tests/examples/paneltest"
   setCommonCompileParams()
 
 task palettetest, "build palette test":
   --d:debug
-  setCommand "c", "examples/palettetest"
+  setCommand "c", "tests/examples/palettetest"
   setCommonCompileParams()
 
 task testRelease, "build test":
   --d:release
-  setCommand "c", "examples/test"
+  setCommand "c", "tests/examples/test"
   setCommonCompileParams()
 
 task paneltestRelease, "build panel test":
   --d:release
-  setCommand "c", "examples/paneltest"
+  setCommand "c", "tests/examples/paneltest"
   setCommonCompileParams()
 
 task palettetestRelease, "build palette test":
   --d:release
-  setCommand "c", "examples/palettetest"
+  setCommand "c", "tests/examples/palettetest"
   setCommonCompileParams()
 
 task scenes, "build screenshot test of all widgets":

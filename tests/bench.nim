@@ -10,8 +10,8 @@ import std/times
 import harness
 import koi
 
-import ../examples/test as testdemo
-import ../examples/paneltest
+import examples/test as testdemo
+import examples/paneltest
 
 const
   WarmupFrames = 100

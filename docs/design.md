@@ -12,23 +12,53 @@ shapes to a list, which is drawn at the end of the frame. There's no widget
 tree. Between frames, Koi only remembers what's needed for the interaction, such
 as which widget is being dragged.
 
-| File                      | Contents                                               |
-|---------------------------|--------------------------------------------------------|
-| `koi.nim`                 | Everything not listed below, including all the widgets |
-| `koi/drawlist.nim`        | Draw commands and the lists that store them            |
-| `koi/shapes.nim`          | Mid-level primitives made of several draw commands     |
-| `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                         |
-| `koi/input/glfw.nim`      | Gets the input from GLFW                               |
-| `koi/events.nim`          | Input events, keys, and mouse buttons                  |
-| `koi/cursor.nim`          | Shapes of the mouse cursor                             |
-| `koi/ringbuffer.nim`      | Queue used for the input events                        |
-| `koi/rect.nim`            | Rectangle type                                         |
-| `koi/utils.nim`           | Small helpers such as `alias` and `lerp`               |
-| `koi/deps/with.nim`       | The `with` macro                                       |
-| `koi/glad`                | OpenGL loader                                          |
+The source files are in `src`:
+
+| File                      | Contents                                                      |
+|---------------------------|---------------------------------------------------------------|
+| `koi.nim`                 | What programs import; exports the modules up to `koi/widgets` |
+| `koi/core.nim`            | What all widgets share: UI state, input, layout, draw layers  |
+| `koi/frame.nim`           | `init`, `beginFrame`, `endFrame`, and the procs for the tests |
+| `koi/shortcuts.nim`       | Keyboard shortcuts                                            |
+| `koi/styles.nim`          | `Palette` and its formulas, boxes, shadows                    |
+| `koi/theme.nim`           | `Theme`, with the styles of all widgets                       |
+| `koi/widgets`             | The widgets, with similar ones in the same file               |
+| `koi/drawlist.nim`        | Draw commands and the lists that store them                   |
+| `koi/shapes.nim`          | Mid-level primitives made of several draw commands            |
+| `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                                |
+| `koi/input/glfw.nim`      | Gets the input from GLFW                                      |
+| `koi/events.nim`          | Input events, keys, and mouse buttons                         |
+| `koi/cursor.nim`          | Shapes of the mouse cursor                                    |
+| `koi/ringbuffer.nim`      | Queue used for the input events                               |
+| `koi/rect.nim`            | Rectangle type                                                |
+| `koi/utils.nim`           | Small helpers such as `alias` and `lerp`                      |
+| `koi/deps/with.nim`       | The `with` macro                                              |
+| `koi/glad`                | OpenGL loader                                                 |
 
 Koi uses GLFW for the window and input, and NanoVG for drawing. The UI state is
 in a single global object, `g_uiState`.
+
+### Public and private
+
+In the modules that `koi.nim` exports, `*` means that programs can use
+something. Everything else is private, but these modules still have to share it.
+They import each other with `{.all.}`, which makes the private symbols available
+too:
+
+```nim
+import koi/core {.all.}
+```
+
+The fields of private types also need a `*`, as `{.all.}` doesn't include those.
+Programs can't get to them, because they can't get to the type.
+
+`koi.nim` exports the modules, so it must import them without `{.all.}`.
+Otherwise, it would make their private symbols public. It also gives them other
+names, such as `koiLabel`. The name of an exported module is visible to
+programs, and `koi.label(...)` wouldn't compile with a module called `label`.
+
+`core.nim` doesn't import any widgets, and a widget only imports those it's made
+of, so there are no circular imports.
 
 ## The frame
 
@@ -68,9 +98,10 @@ modifiers, and mouse buttons are the same as in GLFW, which is checked when
 compiling.
 
 To support another library, write another module with the same procs, and import
-it in `koi.nim` instead. The input module and [the renderer](#the-renderer)
-don't know about each other, so they can be combined freely, as long as the
-window has what the renderer needs. NanoVG needs an OpenGL context.
+it in `koi/core.nim` and `koi/frame.nim` instead. The input module and
+[the renderer](#the-renderer) don't know about each other, so they can be
+combined freely, as long as the window has what the renderer needs. NanoVG needs
+an OpenGL context.
 
 Koi doesn't wrap the rest of GLFW. Creating the window and polling for events,
 for example, are up to the app.
@@ -408,7 +439,7 @@ background, the widgets, the accent, and the text. It also has the corner radius
 and the font.
 
 Everything else is derived from these, with the procs under "Palette formulas"
-in `koi.nim`:
+in `koi/styles.nim`:
 
 - `tone` is for text that stands out. It's the text colour, but further away
   from the background: lighter in dark palettes, and darker in light ones.
@@ -469,6 +500,10 @@ takes the ID as its first parameter:
 Then add the templates that create the ID, one with coordinates and one using
 auto-layout. If the widget has a style, see
 [Order of the fields](#order-of-the-fields).
+
+Put the widget in a file in `koi/widgets`, and import and export that in
+`koi.nim`; see [Public and private](#public-and-private). Add its style to
+`koi/theme.nim`.
 
 Things to watch out for:
 
