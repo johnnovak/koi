@@ -510,6 +510,9 @@ proc checkTextColor() =
 #
 # The text of sliders is on both the bar and the track, so the bar can't be too
 # close to the text colour, whatever the colour of the widgets is
+#
+# The colours are grey, so it's enough to check one channel. A grey of 0.584 has
+# a contrast of 3 with white text, and one of 0.349 with black text.
 proc checkSliderText() =
   for widget in [black(), gray(0.3), gray(0.85), white()]:
     var
@@ -524,12 +527,12 @@ proc checkSliderText() =
       lightStyle = makeTheme(light).slider
 
     for box in [darkStyle.bar, darkStyle.track]:
-      doAssert box.fillColors.normal.r < 0.59
-      doAssert box.fillColors.hover.r  < 0.59
+      doAssert box.fillColors.normal.r < 0.585
+      doAssert box.fillColors.hover.r  < 0.585
 
     for box in [lightStyle.bar, lightStyle.track]:
-      doAssert box.fillColors.normal.r > 0.34
-      doAssert box.fillColors.hover.r  > 0.34
+      doAssert box.fillColors.normal.r > 0.349
+      doAssert box.fillColors.hover.r  > 0.349
 
 # }}}
 # {{{ themeScene()
