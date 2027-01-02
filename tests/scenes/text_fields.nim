@@ -103,7 +103,9 @@ proc textFieldEditScenes() =
 proc constraintScenes() =
   const
     Length = TextFieldConstraint(
-      kind: tckString, minLen: 3, maxLen: 6.Natural.some
+      kind:   tckString,
+      minLen: 3,
+      maxLen: 6.Natural.some
     )
     Range = TextFieldConstraint(kind: tckInteger, minInt: 10, maxInt: 50)
 
@@ -160,7 +162,9 @@ proc doubleClickScenes() =
 # {{{ Minimum length of accented text
 proc minLengthScenes() =
   const MinLength = TextFieldConstraint(
-    kind: tckString, minLen: 3, maxLen: 6.Natural.some
+    kind:   tckString,
+    minLen: 3,
+    maxLen: 6.Natural.some
   )
 
   var text = "hello"
