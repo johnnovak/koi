@@ -157,8 +157,8 @@ proc stateColors(part: Part): StateColors =
 proc boxStyle(cornerRadius, strokeWidth: float, fill, stroke: Part): BoxStyle =
   BoxStyle(
     cornerRadius: cornerRadius,
-    strokeWidth:  strokeWidth,
     fillColors:   stateColors(fill),
+    strokeWidth:  strokeWidth,
     strokeColors: stateColors(stroke)
   )
 

@@ -32,9 +32,9 @@ proc valueScenes() =
 
   var ss = getDefaultSliderStyle()
 
+  ss.track.cornerRadius        = 4.0
   ss.track.strokeWidth         = 1.0
   ss.track.strokeColors.normal = white()
-  ss.track.cornerRadius        = 4.0
   ss.bar.cornerRadius          = 4.0
   ss.valueSuffix               = "%"
 

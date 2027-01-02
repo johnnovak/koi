@@ -2094,8 +2094,8 @@ func smallRadius(p: Palette): float =
 # Widgets without states only use the `normal` colours.
 type BoxStyle* = ref object
   cornerRadius*: float
-  strokeWidth*:  float
   fillColors*:   StateColors
+  strokeWidth*:  float
   strokeColors*: StateColors
 
 # }}}
@@ -2122,22 +2122,22 @@ proc addBox(dl: var DrawList; x, y, w, h: float;
 # {{{ Shadow style
 type ShadowStyle* = ref object
   enabled*:      bool
-  cornerRadius*: float
   xOffset*:      float
   yOffset*:      float
   widthOffset*:  float
   heightOffset*: float
+  cornerRadius*: float
   feather*:      float
   color*:        Color
 
 proc makeShadowStyle(p: Palette): ShadowStyle =
   ShadowStyle(
     enabled:      true,
-    cornerRadius: p.cornerRadius + 3,
     xOffset:      1.0,
     yOffset:      1.0,
     widthOffset:  0.0,
     heightOffset: 0.0,
+    cornerRadius: p.cornerRadius + 3,
     feather:      8.0,
     color:        black(0.4)
   )
@@ -2197,24 +2197,24 @@ proc addShadow(dl: var DrawList; x, y, w, h: float; style: ShadowStyle,
 # {{{ Label style
 #
 type LabelStyle* = ref object
-  fontSize*:        float
-  fontFace*:        string
-  vertAlignFactor*: float
   padHoriz*:        float
-  align*:           HorizontalAlign
-  multiLine*:       bool
+  fontFace*:        string
+  fontSize*:        float
   lineHeight*:      float
+  multiLine*:       bool
+  align*:           HorizontalAlign
+  vertAlignFactor*: float
   colors*:          StateColors
 
 proc makeLabelStyle(p: Palette): LabelStyle =
   LabelStyle(
-    fontSize:        p.fontSize,
-    fontFace:        p.fontFace,
-    vertAlignFactor: 0.55,
     padHoriz:        0.0,
-    align:           haLeft,
-    multiLine:       false,
+    fontFace:        p.fontFace,
+    fontSize:        p.fontSize,
     lineHeight:      1.4,
+    multiLine:       false,
+    align:           haLeft,
+    vertAlignFactor: 0.55,
     colors:          stateColors(normal=p.text, active=p.strongText)
   )
 
@@ -2342,8 +2342,8 @@ proc makeTooltipStyle(p: Palette): TooltipStyle =
   result = TooltipStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
-      fillColors:   stateColors(p.recessed(0.1).withAlpha(0.88))
+      fillColors:   stateColors(p.recessed(0.1).withAlpha(0.88)),
+      strokeWidth:  0.0
     ),
     label:    makeLabelStyle(p),
     shadow:   makeShadowStyle(p),
@@ -2514,8 +2514,8 @@ proc makePopupStyle(p: Palette): PopupStyle =
   PopupStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   stateColors(p.recessed(0.1)),
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     shadow:          makeShadowStyle(p),
@@ -2684,16 +2684,16 @@ proc makeButtonStyle(p: Palette): ButtonStyle =
   result = ButtonStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.widgetFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     label: makeLabelStyle(p)
   )
 
   with result.label:
-    align    = haCenter
     padHoriz = 8.0
+    align    = haCenter
     colors   = p.widgetTexts
 
 var DefaultButtonStyle = makeButtonStyle(getDarkPalette())
@@ -2823,16 +2823,16 @@ proc makeToggleButtonStyle(p: Palette): ToggleButtonStyle =
   result = ToggleButtonStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.widgetFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     label: makeLabelStyle(p)
   )
 
   with result.label:
-    align    = haCenter
     padHoriz = 8.0
+    align    = haCenter
     colors   = p.widgetTexts
 
 var DefaultToggleButtonStyle = makeToggleButtonStyle(getDarkPalette())
@@ -2984,8 +2984,8 @@ proc makeCheckBoxStyle(p: Palette): CheckBoxStyle =
   result = CheckBoxStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.widgetFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     icon:         makeLabelStyle(p),
@@ -3146,16 +3146,16 @@ proc makeRadioButtonsStyle(p: Palette): RadioButtonsStyle =
     padVert:  3.0,
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.widgetFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     label: makeLabelStyle(p)
   )
 
   with result.label:
-    align    = haCenter
     padHoriz = 8.0
+    align    = haCenter
     colors   = p.widgetTexts
 
 var DefaultRadioButtonsStyle = makeRadioButtonsStyle(getDarkPalette())
@@ -3642,17 +3642,17 @@ proc makeScrollBarStyle(p: Palette): ScrollBarStyle =
   ScrollBarStyle(
     track: BoxStyle(
       cornerRadius: p.smallRadius,
-      strokeWidth:  0.0,
       fillColors:   stateColors(normal=p.widgetTone(0.2),
                                 hover=p.widgetTone(0.4)),
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     thumb: BoxStyle(
       cornerRadius: p.smallRadius,
-      strokeWidth:  0.0,
       fillColors:   stateColors(normal=p.widgetTone(1.2),
                                 hover=p.widgetTone(1.4),
                                 down=p.pressedColor),
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     thumbPad:     3.0,
@@ -4218,8 +4218,8 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
   result = DropDownStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.widgetFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     label: makeLabelStyle(p),
@@ -4227,8 +4227,8 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
     itemList: DropDownItemListStyle(
       box: BoxStyle(
         cornerRadius: p.cornerRadius,
-        strokeWidth:  0.0,
         fillColors:   stateColors(p.widgetTone(0.2)),
+        strokeWidth:  0.0,
         strokeColors: stateColors(black())
       ),
       align:    haCenter,
@@ -4238,8 +4238,8 @@ proc makeDropDownStyle(p: Palette): DropDownStyle =
       item: DropDownItemStyle(
         box: BoxStyle(
           cornerRadius: 0.0,
-          strokeWidth:  0.0,
-          fillColors:   stateColors(p.accent)
+          fillColors:   stateColors(p.accent),
+          strokeWidth:  0.0
         ),
         label: makeLabelStyle(p)
       ),
@@ -4959,8 +4959,8 @@ proc makeTextFieldStyle(p: Palette): TextFieldStyle =
   result = TextFieldStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.fieldFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     text:             makeLabelStyle(p),
@@ -5561,8 +5561,8 @@ proc makeTextAreaStyle(p: Palette): TextAreaStyle =
   result = TextAreaStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   p.fieldFills,
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     text:            makeLabelStyle(p),
@@ -6355,17 +6355,17 @@ proc makeSliderStyle(p: Palette): SliderStyle =
   result = SliderStyle(
     track: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   stateColors(normal=p.widgetTone(0.2),
                                 hover=p.widgetTone(0.4)),
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     trackPad: TrackPad,
     bar: BoxStyle(
       cornerRadius: max(p.cornerRadius - TrackPad, 0),
-      strokeWidth:  0.0,
       fillColors:   stateColors(normal=p.widgetTone(1.0),
-                                hover=p.widgetTone(1.2))
+                                hover=p.widgetTone(1.2)),
+      strokeWidth:  0.0
     ),
     label:              makeLabelStyle(p),
     value:              makeLabelStyle(p),
@@ -6856,10 +6856,10 @@ proc makeColorStyle(p: Palette): ColorStyle =
 
   with result.textField:
     box.cornerRadius = p.smallRadius
-    box.strokeWidth  = 1.0
     box.fillColors   = stateColors(normal=p.widgetTone(0.2),
                                    hover=p.widgetTone(0.4),
                                    active=p.widgetTone(0.2))
+    box.strokeWidth  = 1.0
     box.strokeColors = stateColors(borderColor)
 
     text.fontSize = p.fontSize - 1
@@ -7432,8 +7432,8 @@ proc makeSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
     box: BoxStyle(
       cornerRadius: 0.0,
-      strokeWidth:  0.0,
-      fillColors:   stateColors(p.widgetTone(0.5))
+      fillColors:   stateColors(p.widgetTone(0.5)),
+      strokeWidth:  0.0
     ),
     label:          makeLabelStyle(p),
     labelLeftPad:   28.0,
@@ -7465,8 +7465,8 @@ proc makeSubSectionHeaderStyle(p: Palette): SectionHeaderStyle =
   result = SectionHeaderStyle(
     box: BoxStyle(
       cornerRadius: 0.0,
-      strokeWidth:  0.0,
-      fillColors:   stateColors(p.widgetTone(0.2))
+      fillColors:   stateColors(p.widgetTone(0.2)),
+      strokeWidth:  0.0
     ),
     label:          makeLabelStyle(p),
     labelLeftPad:   38.0,
@@ -7836,8 +7836,8 @@ proc makeDialogStyle(p: Palette): DialogStyle =
   result = DialogStyle(
     box: BoxStyle(
       cornerRadius: p.cornerRadius,
-      strokeWidth:  0.0,
       fillColors:   stateColors(p.background),
+      strokeWidth:  0.0,
       strokeColors: stateColors(black())
     ),
     outerStrokeWidth: 0.0,
@@ -7852,19 +7852,19 @@ proc makeDialogStyle(p: Palette): DialogStyle =
     ),
     shadow: ShadowStyle(
       enabled:      true,
-      cornerRadius: p.cornerRadius + 3,
       xOffset:      2.0,
       yOffset:      3.0,
       widthOffset:  0.0,
       heightOffset: 0.0,
+      cornerRadius: p.cornerRadius + 3,
       feather:      25.0,
       color:        black(0.4)
     )
   )
 
   with result.titleBar.label:
-    fontSize = p.fontSize + 1
     padHoriz = 10.0
+    fontSize = p.fontSize + 1
     colors   = stateColors(p.tone(1.3))
 
 var DefaultDialogStyle = makeDialogStyle(getDarkPalette())
