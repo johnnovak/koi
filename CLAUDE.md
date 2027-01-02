@@ -4,9 +4,12 @@ Immediate mode UI library for Nim. Use the `repo-map` skill to find code, and
 `tests/README.md` for the screenshot tests.
 
 Read the relevant sections of `docs/design.md` before changing how Koi works or
-adding a widget, and update it in the same PR if the change affects it. Some
-limitations are by design, for example that widgets can't overlap; don't try to
-fix those.
+adding a widget. Some limitations are by design, for example that widgets can't
+overlap; don't try to fix those.
+
+Update the docs in the same PR if a change affects them: `docs/usage.md` is for
+programs that use Koi, and `docs/design.md` for its internals. Compile any
+changed code examples.
 
 ## Code style
 
