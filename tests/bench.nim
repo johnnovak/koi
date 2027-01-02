@@ -1,5 +1,5 @@
 # Measures the frame time and the number of memory allocations per frame of the
-# two example programs.
+# `test` and `paneltest` example programs.
 #
 # Build with "nim bench", then run tests/bin/bench from the project root.
 

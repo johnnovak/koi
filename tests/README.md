@@ -7,7 +7,7 @@ the result with earlier screenshots. Everything is rendered off-screen, and the
 system clipboard isn't touched.
 
 - `scenes` shows every widget in its various states, at two UI scales
-- `demos` clicks through the two programs in the `examples` directory
+- `demos` clicks through the programs in the `examples` directory
 
 The screenshots are saved as PNG files with [Pixie](https://github.com/treeform/pixie),
 which only the tests need:
@@ -55,4 +55,4 @@ Commit the updated files if the differences are intended.
 ## Benchmark
 
 `nim bench && tests/bin/bench` prints the frame time and the number of memory
-allocations for the two example programs.
+allocations for the `test` and `paneltest` example programs.

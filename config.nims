@@ -23,6 +23,11 @@ task paneltest, "build panel test":
   setCommand "c", "examples/paneltest"
   setCommonCompileParams()
 
+task palettetest, "build palette test":
+  --d:debug
+  setCommand "c", "examples/palettetest"
+  setCommonCompileParams()
+
 task testRelease, "build test":
   --d:release
   setCommand "c", "examples/test"
@@ -31,6 +36,11 @@ task testRelease, "build test":
 task paneltestRelease, "build panel test":
   --d:release
   setCommand "c", "examples/paneltest"
+  setCommonCompileParams()
+
+task palettetestRelease, "build palette test":
+  --d:release
+  setCommand "c", "examples/palettetest"
   setCommonCompileParams()
 
 task scenes, "build screenshot test of all widgets":

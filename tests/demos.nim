@@ -1,4 +1,4 @@
-# Drives the two example programs, clicking through all their widgets.
+# Drives the example programs, clicking through all their widgets.
 #
 # Build with "nim demos", then run from the project root:
 #
@@ -13,6 +13,7 @@ import harness
 import koi
 
 import ../examples/test as testdemo
+import ../examples/palettetest
 import ../examples/paneltest
 
 # {{{ Widget test
@@ -186,12 +187,51 @@ proc runPanelDemo() =
   moveTo(890, 400);         shot("panel-scrollbar-near")
 
 # }}}
+# {{{ Palette test
+
+proc runPaletteDemo() =
+  let oldTheme = koi.getTheme()
+  palettetest.vg = harness.vg
+
+  scene("palette", palettetest.renderUI)
+  shot("dark")
+
+  moveTo(150, 182);         shot("button-hover")
+  press();                  shot("button-down")
+  release(); frame();       shot("dialog")
+  click(610, 476); frame(); shot("dialog-closed")
+
+  click(150, 327); frame(); shot("dropdown")
+  moveTo(150, 380);         shot("dropdown-hover")
+  key(keyEscape); frame()
+
+  click(450, 230);          shot("textarea-edit")
+  key(keyEscape); frame()
+
+  # Changing the palette
+  click(425, 74); frame();  shot("dark-blue")
+  click(193, 74); frame();  shot("light")
+  click(150, 327); frame(); shot("light-dropdown")
+  key(keyEscape); frame()
+  click(577, 74); frame();  shot("light-red")
+
+  drag(484, 40, 424, 40);   shot("no-corner-radius")
+  release()
+
+  # The colour inputs have their own pickers
+  click(380, 40); frame();  shot("accent-picker")
+  key(keyEscape); frame()
+
+  koi.setTheme(oldTheme)
+
+# }}}
 
 startTests(1000, 800)
 koi.setScale(1.0)
 
 runTestDemo()
 runPanelDemo()
+runPaletteDemo()
 
 finishTests()
 
