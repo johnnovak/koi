@@ -5,7 +5,7 @@ proc setCommonCompileParams() =
   --d:nvgGL3
   --d:glfwStaticLib
   --d:glStaticProcs
-  --path:"."
+  --path:"src"
 
   # Nim 2.4 generates the C code in a child process by default, but that
   # crashes in tasks that use setCommand

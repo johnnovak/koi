@@ -117,7 +117,7 @@ Save it as `first.nim` in the root directory of Koi, where it finds the font,
 then build and run it:
 
 ```
-nim c -r --path:. -d:nvgGL3 -d:glfwStaticLib -d:glStaticProcs first.nim
+nim c -r --path:src -d:nvgGL3 -d:glfwStaticLib -d:glStaticProcs first.nim
 ```
 
 In your own project, also pass `--deepcopy:on`, which Koi needs to copy styles.

@@ -9,12 +9,12 @@ Koi is an immediate mode UI library for Nim, on top of GLFW and NanoVG.
 
 ## Finding code in koi.nim
 
-Never read `koi.nim` whole. Its sections are marked with nested `# {{{ Name` /
-`# }}}` folds, which work as an index. Exported procs usually have a `*` in the
-name.
+Never read `src/koi.nim` whole. Its sections are marked with nested
+`# {{{ Name` / `# }}}` folds, which work as an index. Exported procs usually
+have a `*` in the name.
 
-    grep -in '{{{.*dropdown' koi.nim    # one widget's sections
-    grep -n '{{{ [A-Z]' koi.nim         # mostly the larger sections
+    grep -in '{{{.*dropdown' src/koi.nim    # one widget's sections
+    grep -n '{{{ [A-Z]' src/koi.nim         # mostly the larger sections
 
 Then Read from the matching line up to the next heading.
 
@@ -39,31 +39,31 @@ and do the auto-layout.
 
 ## Other files
 
-| Path                      | Contents                                           |
-|---------------------------|----------------------------------------------------|
-| `koi/drawlist.nim`        | Draw commands and the lists that store them        |
-| `koi/shapes.nim`          | Mid-level primitives made of several draw commands |
-| `koi/renderer/nanovg.nim` | Draws the commands with NanoVG                     |
-| `koi/input/glfw.nim`      | Gets the input from GLFW; no other module uses it  |
-| `koi/events.nim`          | Input events, `Key`, `ModifierKey`, `MouseButton`  |
-| `koi/cursor.nim`          | `CursorShape`                                      |
-| `koi/ringbuffer.nim`      | Input event queue                                  |
-| `koi/rect.nim`            | Rectangle type                                     |
-| `koi/utils.nim`           | `alias`, `lerp`, and other small helpers           |
-| `koi/deps/with.nim`       | The `with` macro                                   |
-| `koi/glad/`, `examples/glad/` | OpenGL loaders; large, don't read              |
-| `examples/test.nim`       | Example program with the widgets                   |
-| `examples/paneltest.nim`  | Example program with panels                        |
-| `examples/palettetest.nim` | Example program for trying out palettes           |
-| `tests/harness.nim`       | Scripted input, screenshot capture and compare     |
-| `tests/scenes.nim`        | Runs the screenshot scenes                         |
-| `tests/scenes/`           | The scenes, one file per widget or topic           |
-| `tests/demos.nim`         | Clicks through the example programs                |
-| `tests/bench.nim`         | Frame time and allocation benchmark                |
-| `tests/commands/`         | Checked-in draw command dumps; generated, only diff them |
-| `menutest.nim`            | Standalone menu macro experiment                   |
-| `config.nims`             | Build tasks and compile flags                      |
-| `data/`                   | Roboto fonts                                       |
+| Path                          | Contents                                                 |
+|-------------------------------|----------------------------------------------------------|
+| `src/koi/drawlist.nim`        | Draw commands and the lists that store them              |
+| `src/koi/shapes.nim`          | Mid-level primitives made of several draw commands       |
+| `src/koi/renderer/nanovg.nim` | Draws the commands with NanoVG                           |
+| `src/koi/input/glfw.nim`      | Gets the input from GLFW; no other module uses it        |
+| `src/koi/events.nim`          | Input events, `Key`, `ModifierKey`, `MouseButton`        |
+| `src/koi/cursor.nim`          | `CursorShape`                                            |
+| `src/koi/ringbuffer.nim`      | Input event queue                                        |
+| `src/koi/rect.nim`            | Rectangle type                                           |
+| `src/koi/utils.nim`           | `alias`, `lerp`, and other small helpers                 |
+| `src/koi/deps/with.nim`       | The `with` macro                                         |
+| `src/koi/glad/`, `examples/glad/` | OpenGL loaders; large, don't read                    |
+| `examples/test.nim`           | Example program with the widgets                         |
+| `examples/paneltest.nim`      | Example program with panels                              |
+| `examples/palettetest.nim`    | Example program for trying out palettes                  |
+| `tests/harness.nim`           | Scripted input, screenshot capture and compare           |
+| `tests/scenes.nim`            | Runs the screenshot scenes                               |
+| `tests/scenes/`               | The scenes, one file per widget or topic                 |
+| `tests/demos.nim`             | Clicks through the example programs                      |
+| `tests/bench.nim`             | Frame time and allocation benchmark                      |
+| `tests/commands/`             | Checked-in draw command dumps; generated, only diff them |
+| `menutest.nim`                | Standalone menu macro experiment                         |
+| `config.nims`                 | Build tasks and compile flags                            |
+| `data/`                       | Roboto fonts                                             |
 
 ## Docs
 

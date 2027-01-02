@@ -12,6 +12,8 @@ shapes to a list, which is drawn at the end of the frame. There's no widget
 tree. Between frames, Koi only remembers what's needed for the interaction, such
 as which widget is being dragged.
 
+The source files are in `src`:
+
 | File                      | Contents                                               |
 |---------------------------|--------------------------------------------------------|
 | `koi.nim`                 | Everything not listed below, including all the widgets |
