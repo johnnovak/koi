@@ -358,7 +358,8 @@ in `koi.nim`:
   so try out your own palettes with `palettetest`.
 - Transparent widget and accent colours are mixed with the background before
   picking the text colour. Text without a box, such as labels and raw text
-  fields, always has the normal text colour.
+  fields, doesn't use `textOn`. It has the normal text colour, and active labels
+  have the stronger one.
 - `hoverColor` makes a fill lighter in dark palettes, and darker in light ones.
 - The accent is for everything that's on, selected, or being edited, and
   `pressedColor` is a darker accent for everything that's held down.
