@@ -55,6 +55,26 @@ cfg.bits = (r: 8'i32.some, g: 8'i32.some, b: 8'i32.some,
 cfg.nMultiSamples = 0
 ```
 
+- Line up the values of object constructors too, including that of `kind`. Put a
+  blank line before a nested object that follows single-line fields, but not
+  after it:
+
+```nim
+SectionHeaderStyle(
+  box: BoxStyle(
+    cornerRadius: 0.0,
+    strokeWidth:  0.0
+  ),
+  labelLeftPad:   28.0,
+  separatorColor: gray(0.3),
+
+  triangle: SectionHeaderTriangleStyle(
+    size:    4.0,
+    leftPad: 11.0
+  )
+)
+```
+
 ### Folds
 
 - Use two levels of `# {{{ Name` / `# }}}` folds: the outer ones group related
