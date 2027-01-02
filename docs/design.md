@@ -319,8 +319,8 @@ then the colours. For any part, sizes come before colours, so it's
 Object constructors use the same order as the type. `Palette` follows it too:
 the colours from the back to the front, then the corner radius, then the font.
 
-`Theme` is different, as it's a list of widgets. It follows the sections of
-`koi.nim`, where every style comes after the ones it's made of.
+`Theme` is different, as it's only a list of the widgets' styles. It's in
+alphabetical order.
 
 ### Themes
 
