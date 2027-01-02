@@ -2228,3 +2228,81 @@ layerDefault
   rect 238 85 14 67 corner-radius 8 8 8 8 fill #404040ff stroke #00000000 0
   rect 230 10 30 150 corner-radius 10 10 10 10 fill #00000000 stroke #000000ff 0
 
+=== scrollbar-short-0-dragged
+layerDefault
+  rect 10 10 16 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 13 13 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 50 10 22 16 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 53 13 16 10 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 100 10 100 16 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 108 12 94 12
+  text 108 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 188 10 12 16 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 191 13 6 10 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+
+=== scrollbar-too-short-0-dragged
+layerDefault
+  rect 10 10 10 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 13 13 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 50 10 22 10 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 53 13 16 10 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 100 10 100 10 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 108 12 94 6
+  text 108 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 188 10 12 10 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 191 13 6 10 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+
+=== scrollbar-short-50-dragged
+layerDefault
+  rect 10 10 16 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 13 13 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 50 10 22 16 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 53 13 16 10 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 100 10 100 16 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 108 12 94 12
+  text 108 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 188 10 12 16 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 191 13 6 10 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+
+=== scrollbar-too-short-50-dragged
+layerDefault
+  rect 10 10 10 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 13 13 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 50 10 22 10 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 53 13 16 10 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 100 10 100 10 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 108 12 94 6
+  text 108 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 188 10 12 10 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 191 13 6 10 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+
+=== scrollbar-short-100-dragged
+layerDefault
+  rect 10 10 16 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 13 13 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 50 10 22 16 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 53 13 16 10 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 100 10 100 16 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 108 12 94 12
+  text 108 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 188 10 12 16 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 191 13 6 10 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+
+=== scrollbar-too-short-100-dragged
+layerDefault
+  rect 10 10 10 22 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 13 13 10 16 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 50 10 22 10 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  rect 53 13 16 10 corner-radius 5 5 5 5 fill #404040ff stroke #000000ff 0
+  rect 100 10 100 10 corner-radius 5 5 5 5 fill #999999ff stroke #000000ff 0
+  push-clip 108 12 94 6
+  text 108 32 font 1 14 anchor start baseline alphabetic #404040ff "One\x0A"
+  pop-clip
+  rect 188 10 12 10 corner-radius 3 3 3 3 fill #00000000 stroke #000000ff 0
+  rect 191 13 6 10 corner-radius 3 3 3 3 fill #0000006e stroke #000000ff 0
+

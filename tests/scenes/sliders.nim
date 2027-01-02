@@ -239,6 +239,41 @@ proc trackPadScenes() =
   shot("normal")
 
 # }}}
+# {{{ Scroll bars without room for moving the thumb
+#
+# Holding and dragging the thumb must not change the value
+proc shortScrollBarScene(name: string, size, value: float) =
+  var
+    h    = value
+    v    = value
+    text = "One\nTwo\nThree"
+
+  proc ui() =
+    koi.horizScrollBar(10, 10, size, 22, 0, 100, h)
+    koi.vertScrollBar(50, 10, 22, size, 0, 100, v)
+    koi.textArea(100, 10, 100, size, text)
+
+  uiScene(name, ui)
+
+  for x in [15.0, 55.0, 194.0]:
+    drag(x, 15, x, 15)
+    doAssert (h, v) == (value, value)
+
+    moveTo(x+2, 17)
+    press({mkShift})
+    moveTo(x+4, 19)
+    release()
+
+    doAssert (h, v) == (value, value)
+
+  shot("dragged")
+
+proc shortScrollBarScenes() =
+  for value in [0.0, 50.0, 100.0]:
+    shortScrollBarScene(fmt"scrollbar-short-{value:g}",     size=16, value)
+    shortScrollBarScene(fmt"scrollbar-too-short-{value:g}", size=10, value)
+
+# }}}
 # {{{ run*()
 proc run*() =
   valueScenes()
@@ -247,6 +282,7 @@ proc run*() =
   sliderEditScenes()
   sliderNanScenes()
   trackPadScenes()
+  shortScrollBarScenes()
 
 # }}}
 

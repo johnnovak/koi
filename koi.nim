@@ -3501,7 +3501,7 @@ proc updateHorizScrollBar(id:         ItemId,
 
     thumbH = h - s.thumbPad*2
     thumbMinX = x + s.thumbPad
-    thumbMaxX = x + w - s.thumbPad - thumbW
+    thumbMaxX = max(x + w - s.thumbPad - thumbW, thumbMinX)
 
   func calcThumbX(val: float): float =
     let t = invLerp(startVal, endVal, val)
@@ -3523,6 +3523,9 @@ proc updateHorizScrollBar(id:         ItemId,
     newValue = value
 
   func calcNewValue(newThumbX: float): float =
+    # There's no room for moving the thumb in very short scroll bars
+    if thumbMinX == thumbMaxX: return value
+
     let t = invLerp(thumbMinX, thumbMaxX, newThumbX)
     lerp(startVal, endVal, t)
 
@@ -3679,7 +3682,7 @@ proc updateVertScrollBar(id:         ItemId,
                  s.thumbMinSize)
 
     thumbMinY = y + s.thumbPad
-    thumbMaxY = y + h - s.thumbPad - thumbH
+    thumbMaxY = max(y + h - s.thumbPad - thumbH, thumbMinY)
 
   func calcThumbY(value: float): float =
     let t = invLerp(startVal, endVal, value)
@@ -3701,6 +3704,9 @@ proc updateVertScrollBar(id:         ItemId,
     newValue = value
 
   func calcNewValue(newThumbY: float): float =
+    # There's no room for moving the thumb in very short scroll bars
+    if thumbMinY == thumbMaxY: return value
+
     let t = invLerp(thumbMinY, thumbMaxY, newThumbY)
     lerp(startVal, endVal, t)
 
