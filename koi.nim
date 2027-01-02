@@ -4100,6 +4100,9 @@ proc dropDown[T](id:               ItemId,
                  style:            DropDownStyle) =
 
   assert selectedItem_out.ord <= items.high
+  # All items must be selectable
+  assert items.len == 0 or items.high.uint64 <= T.high.uint64
+
   var selectedItem = selectedItem_out.clamp(T.low, T.high)
 
   alias(ui, g_uiState)
