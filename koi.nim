@@ -378,7 +378,7 @@ type
 
     # Keyboard state
     # --------------
-    keyStates:      array[ord(Key.high), bool]
+    keyStates:      array[0..ord(Key.high), bool]
 
     # Active & hot items
     # ------------------
