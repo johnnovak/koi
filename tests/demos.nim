@@ -185,6 +185,15 @@ proc runPanelDemo() =
   moveTo(750, 400)
   scroll(-10);              shot("panel-scrolled")
   moveTo(890, 400);         shot("panel-scrollbar-near")
+  scroll(1000)
+
+  # Disabling all widgets. Clicking on them has no effect then.
+  click(670, 112);          shot("disabled")
+  click(798, 205);          shot("disabled-checkbox")
+  click(835, 320); frame(); shot("disabled-dropdown")
+  click(200, 117);          shot("disabled-section")
+  click(330, 178); frame(); shot("disabled-color")
+  click(670, 112);          shot("enabled-again")
 
 # }}}
 # {{{ Palette test
