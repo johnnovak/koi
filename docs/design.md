@@ -1,14 +1,16 @@
 # How Koi works
 
-Design notes for people working on Koi itself. For using it, see the programs in
-the `examples` directory.
+Design notes for people working on Koi itself. See [Using Koi](usage.md) for how
+to use it in a program. That's also worth reading first, as it isn't repeated
+here.
 
 ## Overview
 
 Koi is an immediate mode UI library. The app calls a proc for every widget in
-every frame; the widget handles its input, updates the app's data, and draws
-itself. There's no widget tree, and the app never has to synchronise its data
-with the UI.
+every frame; the widget handles its input, updates the app's data, and adds its
+shapes to a list, which is drawn at the end of the frame. There's no widget
+tree. Between frames, Koi only remembers what's needed for the interaction, such
+as which widget is being dragged.
 
 | File                      | Contents                                               |
 |---------------------------|--------------------------------------------------------|
@@ -27,28 +29,22 @@ in a single global object, `g_uiState`.
 
 ## The frame
 
-```nim
-while not win.shouldClose:
-  if koi.shouldRenderNextFrame(): glfw.pollEvents()
-  else:                           glfw.waitEvents()
-
-  koi.beginFrame()
-  # call the widgets here
-  koi.endFrame()
-
-  glfw.swapBuffers(win)
-```
+A frame is everything between `beginFrame` and `endFrame`. See
+[The main loop](usage.md#the-main-loop) for how apps call these.
 
 1. `beginFrame` reads the mouse position, takes one event from the queue, resets
    the per-frame state, clears the draw lists, and starts a NanoVG frame.
 2. Each widget handles its input and adds its draw commands to a draw list.
-3. `endFrame` updates the tooltip, draws all lists, and resets the active item
-   if no mouse button is down.
+3. `endFrame` updates the tooltip, draws all lists, calls the `...Post` procs
+   that clean up after the scroll bars and the sliders, and resets the active
+   item if no mouse button is down.
 
 Koi only renders when needed. Every event sets `framesLeft` to 5, `endFrame`
-decrements it, and the app waits for the next event once it reaches zero.
-Anything that changes without input, such as a tooltip fading out, must keep
-calling `setFramesLeft`.
+decrements it, and the app waits for the next event once it reaches zero. A
+single frame isn't enough: a widget can change something that the widgets called
+before it display, and they only show it in the next frame. Anything that
+changes without input, such as a tooltip fading out, must keep calling
+`setFramesLeft`.
 
 ## Input
 
@@ -60,10 +56,16 @@ it. Typed characters are kept in a separate buffer.
 ## Widget IDs
 
 Widgets need an ID to be recognised across frames. The public widget calls are
-templates that create it by hashing the source file name and line number of the
-call. Two widgets created by the same line, for example in a loop, therefore get
-the same ID. Call `setNextId` with a unique string before each one to avoid
-that.
+templates, so they know where they were called from. They create the ID by
+hashing the source file name and the line number, then call a proc that takes
+the ID as its first parameter.
+
+Two widgets created by the same line, for example in a loop, get the same ID.
+`setNextId` avoids that: the next ID is then the hash of the string passed to
+it. Section headers also add their label to the hash.
+
+Widgets made of other widgets derive the IDs of the inner ones from their own.
+For example, a scroll view uses `hashId($id & ":scrollBar")` for its scroll bar.
 
 ## Hot, active, and focus
 
@@ -106,7 +108,9 @@ what's needed for the interaction, in one of two places:
 - **Per widget type,** for example `sliderState`. This is enough when only one
   widget of that type can be in use at a time.
 - **Per widget,** in the `itemState` table by ID. Used by scroll views,
-  drop-downs, and text areas, which must remember their scroll position.
+  drop-downs, and text areas, which must remember their scroll position. Nothing
+  is ever removed from the table, as a widget that isn't called in a frame can
+  come back later.
 
 Most widgets with several stages of interaction are small state machines, such
 as `ScrollBarState`. The `...Post` procs called by `endFrame` clean up when the
@@ -115,19 +119,75 @@ button is released outside of the widget.
 ## Coordinates and layout
 
 All coordinates are in *virtual pixels*: window coordinates divided by the UI
+scale. `beginFrame` converts the size of the window and the mouse position, and
+passes the matching pixel ratio to NanoVG, so nothing else has to deal with the
 scale. `snapToGrid` rounds shapes to whole virtual pixels to keep edges sharp.
 
-Views, dialogs, and popups push a *draw offset*, so the coordinates of the
-widgets inside them are relative to their top left corner. Views also restrict
-hit testing to their own area.
+Views, dialogs, and popups push a *draw offset*, which makes the coordinates of
+the widgets inside them relative to their top left corner. Widgets convert their
+position with `addDrawOffset` first, and only use window coordinates after that.
 
-Most widgets come in two versions:
+### Auto-layout
 
-- With `x, y, w, h` parameters, placed exactly there.
-- Without them, using *auto-layout*. This fills rows from left to right,
-  typically with a label and a widget. `initAutoLayout` sets the row width,
-  column count, and padding; `nextRowHeight`, `nextItemWidth`, and
-  `nextItemHeight` override the next row or item.
+The version of a widget without `x, y, w, h` parameters is a template that gets
+them from the auto-layout state. It calls `autoLayoutPre`, which starts a new
+row if needed, then the widget with the position and size of the current cell,
+then `autoLayoutPost`, which moves on to the next cell.
+
+There's only one auto-layout state. `initAutoLayout` resets it, and nothing
+saves and restores it around views, dialogs, or popups.
+
+### Views
+
+`beginView` and `beginScrollView` restrict both the drawing and the input to an
+area. These are separate: the clip command in the draw list only affects the
+drawing, and `hitClipRect` only the hit testing in `isHit`. For nested views,
+both are intersected with the area of the outer view.
+
+The draw offset of a scroll view includes the scroll position. Its height is
+only known in `endScrollView`, from the auto-layout or from the app, so that's
+where the scroll bar and the scroll wheel are handled. The new position is used
+from the next frame on.
+
+## Dialogs and popups
+
+Both are drawn in a higher layer. Between the begin and end calls, this becomes
+the current layer, so the widgets inside don't have to know about it.
+
+Both also keep the focus captured while they're open. The begin call lifts this
+for their contents, and the end call captures it again. This is why the widgets
+outside don't react, regardless of whether they're called before or after the
+dialog. If a widget inside captures the focus itself, such as a text field being
+edited, this is remembered in `widgetInsideDialogCapturedFocus` or
+`widgetInsidePopupCapturedFocus` for the next frame.
+
+- `closeDialog` releases the focus, and ends the editing of any text or slider
+  value.
+- `beginPopup` checks whether the popup should close. The click that opened it
+  is ignored until the button is released, which is what the `psOpenLMBDown`
+  state is for.
+- Popups also replace `hitClipRect` with their own area, so they work from
+  inside a view.
+
+## Tooltips
+
+A widget calls `handleTooltip` in every frame while it's hot, and `tooltipPost`
+draws the tooltip at the end of the frame. `tooltipPost` also starts to hide it
+every time, and `handleTooltip` takes that back in the next frame. So when the
+cursor leaves the widget, or the widget disappears, the tooltip goes away by
+itself.
+
+## Text
+
+Text is measured and wrapped with NanoVG. `textBreakLines` splits a text into
+rows, which are positions in the original string rather than copies.
+
+Text fields and text areas also need the position of every glyph, to place the
+cursor and the selection. These are in `g_glyphs`, a single buffer shared by all
+of them, so its contents are only valid until the next measurement.
+
+The shortcuts for editing are in two tables, one for Windows and Linux, and one
+for macOS. `init` picks one, and apps can change it with `setShortcuts`.
 
 ## Drawing
 
@@ -210,15 +270,17 @@ all to a single path.
 
 ### Custom drawing
 
-- `addDrawLayer` adds a closure to a layer, which is called with the NanoVG
-  context when the layer is drawn. Variables are captured by reference, so it
-  sees the values they have at that point.
-- Buttons, toggle buttons, checkboxes, and radio buttons accept a `drawProc`
-  that replaces their built-in drawing. It works the same way.
-- Drawing with NanoVG directly during the frame ends up beneath all layers.
+Apps can draw with NanoVG themselves, either with `addDrawLayer`, or by passing
+a `drawProc` to a button, toggle button, checkbox, or radio buttons. Both add a
+command with a closure to the list, which the renderer calls with the NanoVG
+context when it gets there.
 
-NanoVG's state isn't saved and restored around custom drawing, so an app can
-open a clip in one closure and close it in another.
+- Closures capture variables by reference, so they see the values that these
+  have at the end of the frame.
+- Drawing with NanoVG directly during the frame ends up beneath all layers, as
+  these are only drawn in `endFrame`.
+- NanoVG's state isn't saved and restored around closures, so an app can open a
+  clip in one and close it in another.
 
 ### The renderer
 
@@ -262,19 +324,10 @@ See [cpp-port.md](cpp-port.md) for ideas about a future renderer.
 
 ## Styles
 
-Most widget types have a style, a `ref object` with colours and sizes. Pass one
-to a widget to change its look, or change the default for all of them with
-`setDefault...Style`. `getDefault...Style` returns a copy that can be modified
-safely:
-
-```nim
-var style = koi.getDefaultButtonStyle()
-
-style.box.fillColors.hover = gray(0.8)
-style.label.fontSize       = 16
-
-koi.setDefaultButtonStyle(style)
-```
+Most widget types have a style, a `ref object` with colours and sizes. The
+default of each type is in a global variable, such as `DefaultButtonStyle`.
+`getDefault...Style` and `setDefault...Style` copy it, so that changing a style
+never affects the defaults by accident.
 
 Styles are made from the same few parts:
 
@@ -294,8 +347,7 @@ of drop-downs is `style.itemList`, and the title bar of dialogs is
 The `stateColors` proc fills in the colours that aren't given from similar
 states, so `stateColors(gray(0.5))` is enough for a part that only changes when
 it's disabled. Disabled colours are half-transparent by default. This happens
-only when the object is created: if you change `normal` afterwards, the other
-colours stay the same.
+only when the object is created, not when one of its colours changes later.
 
 ### Order of the fields
 
@@ -324,21 +376,14 @@ alphabetical order.
 
 ### Themes
 
-A `Theme` has the default styles of all widgets. `makeTheme` makes one from a
-`Palette`:
-
-```nim
-var palette = koi.getLightPalette()
-
-palette.accent       = rgb(0.2, 0.45, 0.9)
-palette.cornerRadius = 0
-
-koi.setTheme(koi.makeTheme(palette))
-```
+A `Theme` has the styles of all widgets, and `setTheme` makes them the defaults.
+Every widget type has a proc that makes its style from a `Palette`, such as
+`makeButtonStyle`, and `makeTheme` calls all of them. The built-in defaults are
+made in the same way from `getDarkPalette`.
 
 A palette only has the colours that can't be worked out from the others: the
 background, the widgets, the accent, and the text. It also has the corner radius
-and the font. `getDarkPalette` is the palette of the default styles.
+and the font.
 
 Everything else is derived from these, with the procs under "Palette formulas"
 in `koi.nim`:
@@ -369,21 +414,13 @@ The text colour must only affect text, and the symbols next to it.
 If a new widget needs another colour, use these instead of adding a field to
 `Palette`.
 
-Individual styles can be changed before calling `setTheme`, or later with the
-`setDefault...Style` procs. Themes are copied when they're set, so changing one
-later has no effect until it's set again. After changing a palette, make a new
-theme from it, and set that.
-
-Styles passed to widgets by the app don't follow the theme, unless they're
-created from the defaults in every frame. See `setTheme` in
-[examples/test.nim](../examples/test.nim) for switching between a dark and a
-light theme. To try out palettes, run
-[examples/palettetest.nim](../examples/palettetest.nim), which can also copy
-them to the clipboard as code.
+To see the effect of a change to the formulas, run `palettetest`, which shows
+most widgets with any palette.
 
 ## Writing a widget
 
-`button` is a good example of the usual structure:
+`button` is a good example of the usual structure. The proc that does the work
+takes the ID as its first parameter:
 
 1. Convert the position with `addDrawOffset`.
 2. Hit test with `isHit`, then call `setHot`, and `setActive` if the button is
@@ -405,8 +442,7 @@ Things to watch out for:
 - If the widget contains a scroll bar, update it first with
   `updateVertScrollBar`, then draw the contents, then call `addScrollBar`. The
   scroll bar changes what is displayed, but must be drawn on top.
-- Text widgets share one buffer for glyph positions. Its contents are only valid
-  until the next measurement.
+- Text widgets share one buffer for glyph positions; see [Text](#text).
 - Create closures in a separate proc. Nim allocates their context when entering
   the enclosing proc, even if the closure is never created.
 
@@ -423,5 +459,9 @@ Things to watch out for:
 
 ## Tests
 
-Compiling with `-d:koiTest` replaces the mouse, keyboard, and clock with
-scripted input. See [tests/README.md](../tests/README.md).
+The tests send scripted input to the widgets, and compare the screenshots and
+the draw commands with earlier ones. See [tests/README.md](../tests/README.md)
+for how to run them, and how they work.
+
+After changing or adding a widget, also add its new states to the scenes in
+`tests/scenes`.
