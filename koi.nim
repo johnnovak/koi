@@ -7310,13 +7310,19 @@ proc color(id: ItemId, x, y, w, h: float, color_out: var Color,
                 elif isHit(x, y, w, h) and hasNoActiveItem(): wsHover
                 else: wsNormal
 
-    let alpha = if disabled: 0.5 else: 1.0
+    let
+      alpha = if disabled: 0.5 else: 1.0
+
+      # The checkered background must only be visible through transparent
+      # colours, so it's fainter than the colour on top of it
+      checkeredAlpha = if disabled: alpha * (1-color.a) / (1 - alpha*color.a)
+                       else: 1.0
 
     # it's important to use "unsnapped" x & y coords here
     let checkeredFill = imageFill(g_checkeredImage, x=ox+x, y=oy+y,
                                   w=g_checkeredImageSize,
                                   h=g_checkeredImageSize,
-                                  tint=white(alpha))
+                                  tint=white(checkeredAlpha))
 
     let
       (x, y, w, h) = snapToGrid(x, y, w, h, s.box.strokeWidth)

@@ -3005,13 +3005,17 @@ layerDefault
   rect 163 87.4 16 29.6 corner-radius 2 2 2 2 fill #7a7a7a80 stroke #00000000 0
   rect 160 40 22 80 corner-radius 5 5 5 5 fill #00000000 stroke #00000080 0
   rect 9.5 99.5 50.5 23 corner-radius 5 0 0 5 fill #e64d3380 stroke #00000000 0
-  rect 60 99.5 50.5 23 corner-radius 0 5 5 0 fill image 1 20 200 14 14 angle 0 tint #ffffff80 stroke #00000000 0
+  rect 60 99.5 50.5 23 corner-radius 0 5 5 0 fill image 1 20 200 14 14 angle 0 tint #ffffff55 stroke #00000000 0
   rect 60 99.5 50.5 23 corner-radius 0 5 5 0 fill #e64d3340 stroke #00000000 0
   rect 9.5 99.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1a80 1
   rect 9.5 129.5 50.5 23 corner-radius 5 0 0 5 fill #00ff00ff stroke #00000000 0
   rect 60 129.5 50.5 23 corner-radius 0 5 5 0 fill image 1 20 260 14 14 angle 0 tint #ffffffff stroke #00000000 0
   rect 60 129.5 50.5 23 corner-radius 0 5 5 0 fill #00ff00ff stroke #00000000 0
   rect 9.5 129.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1aff 1
+  rect 129.5 129.5 50.5 23 corner-radius 5 0 0 5 fill #00ff0080 stroke #00000000 0
+  rect 180 129.5 50.5 23 corner-radius 0 5 5 0 fill image 1 260 260 14 14 angle 0 tint #ffffff00 stroke #00000000 0
+  rect 180 129.5 50.5 23 corner-radius 0 5 5 0 fill #00ff0080 stroke #00000000 0
+  rect 129.5 129.5 101 23 corner-radius 5 5 5 5 fill #00000000 stroke #1a1a1a80 1
   push-clip 250 10 150 120
   rect 250 10 150 32 corner-radius 0 0 0 0 fill #57575780 stroke #00000000 0
   path M 248.5 41.5 L 399.5 41.5 fill #00000000 stroke #656565ff 1 lcSquare

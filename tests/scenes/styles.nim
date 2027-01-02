@@ -646,6 +646,7 @@ proc disabledScene() =
     koi.vertSlider(160, 40, 22, 80, 0, 100, value, disabled=true)
     koi.color(10, 100, 100, 22, c, disabled=true)
     koi.color(10, 130, 100, 22, c2)
+    koi.color(130, 130, 100, 22, c2, disabled=true)
 
     koi.beginScrollView(x=250, y=10, w=150, h=120)
 
